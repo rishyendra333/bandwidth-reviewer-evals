@@ -39,9 +39,14 @@ def cmd_stats(a) -> None:
 
 def cmd_run_blast(a) -> None:
     preds = adapters.run_blast_radius(Path(a.reviewer), arms=a.arms, runs=a.runs, llm=not a.no_llm)
-    out = Path(a.out)
-    write_predictions(out, preds)
-    print(f"{len(preds)} predictions -> {out}")
+    # One file per arm: scoring groups runs by case, so arms must not share a file.
+    by_arm: dict[str, list] = {}
+    for p in preds:
+        by_arm.setdefault(p.reviewer.split("@")[-1], []).append(p)
+    for arm, arm_preds in by_arm.items():
+        out = Path(a.out_dir) / f"{arm}.jsonl"
+        write_predictions(out, arm_preds)
+        print(f"{len(arm_preds)} predictions -> {out}")
 
 
 def _load(a):
@@ -135,7 +140,7 @@ def main() -> None:
     p.add_argument("--arms", default="3")
     p.add_argument("--runs", type=int, default=1)
     p.add_argument("--no-llm", action="store_true", help="rules only, no Bedrock")
-    p.add_argument("--out", default=str(RUNS_DIR / "blast-radius.jsonl"))
+    p.add_argument("--out-dir", default=str(RUNS_DIR), help="writes <arm>.jsonl per arm")
     p.set_defaults(func=cmd_run_blast)
 
     p = sub.add_parser("score", help="score a predictions file")

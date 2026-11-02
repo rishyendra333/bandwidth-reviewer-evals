@@ -41,7 +41,7 @@ uv run evals mine getsentry/sentry --limit 300
 uv run evals run-blast-radius --no-llm      # rules only; drop --no-llm and add --runs 3 with Bedrock
 
 # 3. Score
-uv run evals score runs/blast-radius.jsonl --source fixture
+uv run evals score runs/blast-radius.jsonl --source fixture   # one file per arm: diff-only, agent-no-graph, blast-radius
 
 # 4. Settle findings the rule matcher couldn't
 uv run evals judge runs/blast-radius.jsonl --model <bedrock-model-id>   # LLM judge
