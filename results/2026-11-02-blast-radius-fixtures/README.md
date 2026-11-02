@@ -18,7 +18,7 @@ Three versions of the reviewer, run on the same PRs with the same model:
 | --- | --- | --- | --- | --- |
 | **Blast radius** | **10/10** (95% CI 72–100%) | 41/42 = 98% | 0 | $0.07 |
 | Agent, no graph | 8/10 (49–94%) | 29/33 = 88% | 0 | $0.09 |
-| Diff-only | 0/10, **pending rerun** (see below) | – | 0 | $0.02 |
+| Diff-only | 0/10 (0–28%) | 1/67 = 1% | 13 over 9 clean runs (1.4 per PR) | $0.02 |
 
 "Caught" means the break was found in at least 2 of 3 runs. Precision counts findings that matched a planted break, over all inline findings.
 
@@ -28,13 +28,19 @@ Three versions of the reviewer, run on the same PRs with the same model:
 2. **The code graph helped on 2 cases**: the removed API field (contract) and the Go rate-limiter behavior change. The agent without the graph missed both. It also produced 4 findings that didn't match any planted break, while blast radius produced 1.
 3. **That isn't proof yet.** On the same 10 breaks, the graph won 2 and lost 0. The paired test gives p = 0.5, so this could be luck. A clear result needs a larger set, roughly 6 or more breaks that one arm catches and the other doesn't.
 4. **These fixtures favor our design.** We planted them to test the graph, so they're the easiest possible cases for it. The real test is public PRs (SWE-PRBench, Qodo and mined Sentry PRs), which are already imported as cases.
-5. **The diff-only result isn't trustworthy yet.** The model replied every time, but the harness was silently dropping findings with slightly wrong formatting. That was fixed in blast-radius-demo `49c41ae`, and the arm needs a rerun. A real result could still be low: these fixtures put the broken caller outside the diff, which a diff-only reviewer can't see.
+5. **A reviewer that only sees the diff knows something changed but can't find who it breaks.** It caught 0 of 10 breaks (the rounding issue was named once, in 1 of 3 runs). It made 67 comments:
+   - **Invented files.** When it named a broken caller, it often made up a file. `app/orders.py`, `app/reporting.py`, `web/src/utils.ts`, `src/models/Message.ts` and `web/src/components/PriceDisplay.ts` don't exist in the repo.
+   - **False alarms.** It warned "signature changed, breaking existing callers" on the clean refactor, where every caller was updated: 1.4 comments per clean PR.
+   - **Breakdown:** 16 comments are known wrong. Most of the 50 unjudged ones cite invented files, so the judge would mark nearly all of them invalid.
+
+   An earlier run showed 0 findings because the harness dropped loosely formatted findings; that was fixed in blast-radius-demo `49c41ae` before this run.
+
+**In short:** diff only → knows something changed, guesses who breaks, and invents files. Tools → finds most real callers (8/10). Tools plus the graph → finds all of them (10/10) with no noise. This is the case for giving every agent real code knowledge, with the caveat in point 4.
 
 ## Next steps
 
-1. Rerun diff-only: `uv run evals run-blast-radius --arms 1 --runs 3`.
-2. Run blast radius on the public cases tagged blast-radius (the adapter for this isn't built yet).
-3. Use the LLM judge for findings that don't match the answer key, and have two people check 10% of its verdicts.
+1. Run blast radius on the public cases tagged blast-radius (the adapter for this isn't built yet).
+2. Use the LLM judge for findings that don't match the answer key, and have two people check 10% of its verdicts.
 
 ## Files
 
