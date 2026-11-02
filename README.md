@@ -1,6 +1,6 @@
 # Bandwidth Reviewer Evals
 
-Eval harness for the Bandwidth AI code reviewer agents (security, tests, conventions, blast radius, infra). Design: [../bandwidth-code-reviewer/eval-design.md](../bandwidth-code-reviewer/eval-design.md).
+Eval harness for the Bandwidth AI code reviewer agents (security, tests, conventions, blast radius, infra). Plan: [docs/eval-plan.md](docs/eval-plan.md). Results: [results/](results/).
 
 ## Setup
 
