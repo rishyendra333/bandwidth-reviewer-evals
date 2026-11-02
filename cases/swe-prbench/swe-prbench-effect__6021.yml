@@ -1,0 +1,22 @@
+id: swe-prbench-effect__6021
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/Effect-TS/effect.git
+pr_url: https://github.com/Effect-TS/effect/pull/6021
+base: 7b8165f45779380fea8ac8e09badef898b63eb41
+head: 784721d6940997fada9c93f51cdd96cd41d870e0
+language: TypeScript
+title: 'fix(platform): properly join URL paths in HttpClientRequest.appendUrl'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: packages/platform/test/HttpClient.test.ts
+  start_line: 245
+  end_line: 245
+  title: '```suggestion'
+  description: "```suggestion\n      strictEqual(request.url, \"https://api.example.com/v1\")\n```"
+  evidence_url: https://github.com/Effect-TS/effect/pull/6021
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

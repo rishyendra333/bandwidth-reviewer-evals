@@ -1,0 +1,33 @@
+id: swe-prbench-sqlfluff__7471
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/sqlfluff/sqlfluff.git
+pr_url: https://github.com/sqlfluff/sqlfluff/pull/7471
+base: ddbc4a2928d0ee6edc053887019b9db9b32c8d87
+head: 9ffc84c712cad8938c9ad00f7cb46aec4e987e84
+language: Python
+title: '[T-SQL] Parser supporting money literals and inline indexes'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: src/sqlfluff/dialects/dialect_tsql.py
+  start_line: 221
+  end_line: 221
+  title: Should we consider using the unicode block for currency codes here for readability? https://en.wikipedia.org/wiki/Curren
+  description: Should we consider using the unicode block for currency codes here for readability? https://en.wikipedia.org/wiki/Currency_Symbols_(Unicode_block)
+  evidence_url: https://github.com/sqlfluff/sqlfluff/pull/7471
+  category_confidence: keyword
+- id: c_2
+  file: utils/build_lexers.py
+  start_line: 96
+  end_line: 96
+  title: Don't merge yet.  Need to add remaining symbols.  Still debating the best method.  Just wanted to make
+    sure this resolve
+  description: Don't merge yet.  Need to add remaining symbols.  Still debating the best method.  Just wanted to
+    make sure this resolved the build issue.
+  evidence_url: https://github.com/sqlfluff/sqlfluff/pull/7471
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

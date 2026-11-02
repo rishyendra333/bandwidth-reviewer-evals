@@ -1,0 +1,37 @@
+id: swe-prbench-ratelimit__996
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/envoyproxy/ratelimit.git
+pr_url: https://github.com/envoyproxy/ratelimit/pull/996
+base: 99d855108d0b97f3eec29f88dd788b34adbd4139
+head: f60829f7c09266a6ef6d48122400b52c3c6dcb87
+language: Go
+title: 'feat: Add field to add unspecified value to metric'
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: src/config/config_impl.go
+  start_line: 359
+  end_line: 359
+  title: "could entry.Value here be empty potentially?  If so, maybe add a guard\r"
+  description: "could entry.Value here be empty potentially?  If so, maybe add a guard\r\n\r\nif entry.Value !=\
+    \ \"\" {\r\n    valueToMetricFullKey.WriteString(\"_\")\r\n    valueToMetricFullKey.WriteString(entry.Value)\r\
+    \n}"
+  evidence_url: https://github.com/envoyproxy/ratelimit/pull/996
+  category_confidence: keyword
+- id: c_2
+  file: src/config/config_impl.go
+  start_line: 429
+  end_line: 429
+  title: "@xuannam230201 \r"
+  description: "@xuannam230201 \r\n\r\nShould we add after 419:\r\n\r\nrateLimit.FullKey = enhancedKey \r\n\r\n\
+    FullKey is used for logging/debugging (e.g., in base_limiter.go),  Stats.Key is the actual metric key used for\
+    \ statistics.  They should match so logging reflects the actual metrics being tracked\r\n\r\n\r\n// Without\
+    \ the fix:\r\nrateLimit.FullKey = \"domain.route.http_method\"  // Old key (shown in logs)\r\nrateLimit.Stats.Key\
+    \ = \"domain.route_api.http_method_GET\"  // New key (used for metrics)"
+  evidence_url: https://github.com/envoyproxy/ratelimit/pull/996
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

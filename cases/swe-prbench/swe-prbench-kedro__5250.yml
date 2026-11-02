@@ -1,0 +1,87 @@
+id: swe-prbench-kedro__5250
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/kedro-org/kedro.git
+pr_url: https://github.com/kedro-org/kedro/pull/5250
+base: 8d44b2a516b5bdf9138c6ad0e0cb4849d5344cae
+head: 8a21b9a52378af4d1a87eaec4040393137e0da69
+language: Python
+title: Add `@experimental` decorator
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: docs/api/index.md
+  start_line: 14
+  end_line: 14
+  title: '```suggestion'
+  description: '```suggestion
+
+    | [`kedro.utils`](kedro.utils.md)                   | This module provides a set of helper functions being used
+    across different components of Kedro package.  |
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5250
+  category_confidence: keyword
+- id: c_2
+  file: docs/experimental/index.md
+  start_line: 37
+  end_line: 37
+  title: '```suggestion'
+  description: '```suggestion
+
+    - modify runtime behaviour
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5250
+  category_confidence: keyword
+- id: c_3
+  file: docs/experimental/index.md
+  start_line: 40
+  end_line: 40
+  title: What do you mean with "additional visibility"?
+  description: What do you mean with "additional visibility"?
+  evidence_url: https://github.com/kedro-org/kedro/pull/5250
+  category_confidence: keyword
+- id: c_4
+  file: docs/experimental/index.md
+  start_line: 47
+  end_line: 47
+  title: '```suggestion'
+  description: '```suggestion
+
+    - Features likely to stabilise soon
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5250
+  category_confidence: keyword
+- id: c_5
+  agent: tests
+  file: kedro/utils.py
+  start_line: 186
+  end_line: 186
+  title: I tried testing this, but couldn't get it to work.. how should I test it?
+  description: I tried testing this, but couldn't get it to work.. how should I test it?
+  evidence_url: https://github.com/kedro-org/kedro/pull/5250
+  category_confidence: keyword
+- id: c_6
+  file: tests/test_utils.py
+  start_line: 195
+  end_line: 195
+  title: cool
+  description: cool
+  evidence_url: https://github.com/kedro-org/kedro/pull/5250
+  category_confidence: keyword
+- id: c_7
+  agent: conventions
+  file: kedro/utils.py
+  start_line: 253
+  end_line: 253
+  title: '[Nit] Should we do -'
+  description: '[Nit] Should we do -
+
+    setattr(new_init, "_ _wrapped_ _", original_init) ?'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5250
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

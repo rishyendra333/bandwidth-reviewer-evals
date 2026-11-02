@@ -1,0 +1,13 @@
+id: mined-getsentry-sentry-129327-clean
+source: mined
+label_quality: weak
+split: test
+repo: https://github.com/getsentry/sentry.git
+pr_url: https://github.com/getsentry/sentry/pull/129327
+base: 28635fb99a4f9aaa0098372445ff2edb771e90fe
+head: 6eec663cc40f35a4b0003ecc0ee95f62ddc09099
+title: 'fix(deletions): Retry and report failed nodestore deletion pages'
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

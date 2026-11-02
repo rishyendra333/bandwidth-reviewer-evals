@@ -1,0 +1,43 @@
+id: swe-prbench-sqlfluff__7491
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/sqlfluff/sqlfluff.git
+pr_url: https://github.com/sqlfluff/sqlfluff/pull/7491
+base: ae5fb1f9a16bbbc4accb3176e4c501a181151685
+head: 81bf6fc995ced1e7fe4323b03d1896da12651b85
+language: Python
+title: Add support for additional `OPENROWSET(BULK)` options
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/sqlfluff/dialects/dialect_tsql.py
+  start_line: 5438
+  end_line: 5438
+  title: I know it was coming from the existing grammar but if we are modifying this segment, I have checked the
+    specification, a
+  description: I know it was coming from the existing grammar but if we are modifying this segment, I have checked
+    the specification, and there is no brackets around the filename, and only one file is supported, so if you could
+    check it and update that would be great.
+  evidence_url: https://github.com/sqlfluff/sqlfluff/pull/7491
+  category_confidence: keyword
+- id: c_2
+  agent: tests
+  file: src/sqlfluff/dialects/dialect_tsql.py
+  start_line: 5480
+  end_line: 5480
+  title: According to the spec it is not a single column, but a comma delimited list of multiple columns
+  description: According to the spec it is not a single column, but a comma delimited list of multiple columns
+  evidence_url: https://github.com/sqlfluff/sqlfluff/pull/7491
+  category_confidence: keyword
+- id: c_3
+  agent: tests
+  file: test/fixtures/dialects/tsql/openrowset.sql
+  start_line: 46
+  end_line: 46
+  title: I think the brackets around the filename are not spec conform
+  description: I think the brackets around the filename are not spec conform
+  evidence_url: https://github.com/sqlfluff/sqlfluff/pull/7491
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

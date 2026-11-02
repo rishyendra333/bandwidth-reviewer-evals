@@ -1,0 +1,80 @@
+id: qodo-aspnetcore-9
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/aspnetcore.git
+pr_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/9
+head: refs/pull/9/head
+title: aspnetcore
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/Components/test/E2ETest/ServerExecutionTests/WebSocketCompressionTests.cs
+  start_line: 16
+  end_line: 17
+  rule: Use File-Scoped Namespace Declarations
+  title: Traditional namespace declaration used
+  description: The rule requires C# files to use file-scoped namespace declarations (ending with semicolon without
+    braces), but this file uses traditional namespace declarations with opening and closing braces.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/9
+- id: q2
+  agent: blast-radius
+  file: .azure/pipelines/jobs/default-build.yml
+  start_line: 165
+  end_line: 167
+  title: XCode version mismatch with macOS image
+  description: The build pipeline configures macOS-15 image but attempts to use XCode 15.2.0 instead of the required
+    XCode 16.4.0. The display name shows 'Use XCode 16.4.0' but the actual command selects XCode 15.2.0. This mismatch
+    will cause build failures on macOS-15 runners since XCode 15.2.0 is not available on macOS-15 images, only on
+    macOS-13. The PR originally upgraded both the macOS image and XCode version together, but this bug breaks that
+    pairing.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/9
+  category_confidence: keyword
+- id: q3
+  file: eng/Versions.props
+  start_line: 22
+  end_line: 28
+  title: Missing PreReleaseBrandingLabel for servicing builds
+  description: The PreReleaseBrandingLabel configuration is missing the condition for 'servicing' builds. While
+    the PreReleaseVersionLabel is set to 'servicing', there is no corresponding conditional assignment for PreReleaseBrandingLabel
+    when PreReleaseVersionLabel equals 'servicing'. This means servicing builds will have an undefined or incorrect
+    branding label, causing incorrect version strings in build outputs and package metadata. The original PR added
+    this condition to properly support servicing releases.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/9
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: eng/targets/ResolveReferences.targets
+  start_line: 210
+  end_line: 213
+  title: Inverted logic in servicing build validation
+  description: The condition for servicing build validation has inverted logic - it triggers an error when AspNetCorePatchVersion
+    equals '1' instead of when it does not equal '1'. This means the first servicing release (patch version 1) will
+    incorrectly fail builds if package references changed, while subsequent servicing releases (patch version 2,
+    3, etc.) will incorrectly allow breaking changes to package references. The original intent was to allow package
+    reference changes only for the first servicing release (version 10.0.1) but block them for later releases.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/9
+  category_confidence: keyword
+- id: q5
+  agent: blast-radius
+  title: Invalid C# extension syntax causing compilation error
+  description: 'The IdentityUserPasskeyExtensions.cs file uses invalid C# extension syntax on line 8: `extension<TKey>(IdentityUserPasskey<TKey>
+    passkey)`. This is neither valid traditional extension method syntax (which requires `this` keyword and proper
+    method signature) nor valid C# 13 implicit extension syntax (which requires `implicit extension ClassName for
+    TypeName`). This code will fail to compile, breaking the Identity.EntityFrameworkCore project build. The syntax
+    appears to be a hybrid that doesn''t conform to any C# language version.'
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/9
+  category_confidence: keyword
+- id: q6
+  agent: blast-radius
+  title: Nginx installation script incompatible with macOS
+  description: The PR unified the nginx installation scripts into a single `install-nginx.sh` file, but the implementation
+    only supports the Linux approach (compiling from source using configure/make). The previous macOS-specific script
+    used Homebrew (`brew install nginx`), which is the standard macOS package management approach. The new unified
+    script is now called for both Linux AND macOS CI jobs, but attempting to compile nginx from source on macOS
+    will fail because macOS build environments lack the same build tools and dependencies that Linux has pre-installed.
+    This will break all macOS CI pipeline builds that require nginx.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/9
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

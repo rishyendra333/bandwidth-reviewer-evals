@@ -1,0 +1,44 @@
+id: swe-prbench-espnet__6356
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/espnet/espnet.git
+pr_url: https://github.com/espnet/espnet/pull/6356
+base: 665c25adcd86bd1a1f9d3835fbda7ef79e2bc897
+head: 06f2e839ca5f67b7bc3fba974fba1398980aeb9a
+language: Python
+title: Fix Whisper tokenizer to use extra_special_tokens for Transformers v5 compatibility
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: security
+  file: espnet2/text/whisper_token_id_converter.py
+  start_line: 72
+  end_line: 72
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: "![high](https://www.gstatic.com/codereviewagent/high-priority.svg)\n\nThe current logic rebuilds\
+    \ the list of special tokens by concatenating existing `extra_special_tokens` with new `timestamps` and `sc`\
+    \ tokens, and then passes this entire list to `add_special_tokens`. While this works because `add_special_tokens`\
+    \ is idempotent, it's inefficient and not idiomatic. The method is designed to *add* new tokens, not reset the\
+    \ list.\n\nA clearer, more efficient, and more robust approach is to only add the new tokens. This avoids unnecessary\
+    \ processing and makes the intent of the code explicit.\n\n```suggestion\n        self.tokenizer.tokenizer.add_special_tokens(\n\
+    \            dict(extra_special_tokens=timestamps + sc)\n        )\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6356
+  category_confidence: keyword
+- id: c_2
+  agent: security
+  file: espnet2/text/whisper_tokenizer.py
+  start_line: 94
+  end_line: 94
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: "![high](https://www.gstatic.com/codereviewagent/high-priority.svg)\n\nThe current logic rebuilds\
+    \ the list of special tokens by concatenating existing `extra_special_tokens` with new `timestamps` and `sc`\
+    \ tokens, and then passes this entire list to `add_special_tokens`. While this works because `add_special_tokens`\
+    \ is idempotent, it's inefficient and not idiomatic. The method is designed to *add* new tokens, not reset the\
+    \ list.\n\nA clearer, more efficient, and more robust approach is to only add the new tokens. This avoids unnecessary\
+    \ processing and makes the intent of the code explicit.\n\n```suggestion\n        self.tokenizer.tokenizer.add_special_tokens(\n\
+    \            dict(extra_special_tokens=timestamps + sc)\n        )\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6356
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

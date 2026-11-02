@@ -1,0 +1,65 @@
+id: qodo-ghost-1
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/Ghost.git
+pr_url: https://github.com/agentic-review-benchmarks/Ghost/pull/1
+head: refs/pull/1/head
+title: Ghost
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: ghost/core/core/boot.js
+  start_line: 313
+  end_line: 313
+  rule: Package Manager Must Be Yarn v1
+  title: NPM referenced instead of Yarn
+  description: The rule requires all package management commands to use yarn, but the code documentation references
+    npm for dependency installation
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/1
+- id: q2
+  agent: tests
+  file: ghost/core/core/boot.js
+  start_line: 351
+  end_line: 377
+  title: Slack notifications not functioning - event listeners never registered
+  description: The slack.listen() call was removed from the service initialization in Promise.all, but the slack
+    service module is still imported. This means the Slack service event listeners for 'post.published' and 'slack.test'
+    events are never registered during boot. As a result, posts published on the site will not trigger Slack webhook
+    notifications even when Slack integration is configured correctly. The slack.listen() method registers critical
+    event handlers that connect the Ghost event system to the Slack notification service, and without this call,
+    the integration is completely non-functional.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/1
+  category_confidence: keyword
+- id: q3
+  agent: security
+  file: ghost/core/core/boot.js
+  start_line: 368
+  end_line: 368
+  title: Post scheduling will fail on boot - missing required apiUrl parameter
+  description: 'The scheduling.init() call is missing the required apiUrl parameter that was previously passed via
+    urlUtils.urlFor(''api'', {type: ''admin''}, true). The PostScheduler constructor explicitly checks for this
+    parameter and throws an IncorrectUsageError if it''s not provided. This will cause Ghost to crash during the
+    boot sequence when attempting to initialize the scheduling service. The apiUrl is critical for the scheduling
+    service as it''s used to generate signed admin tokens and callback URLs for scheduled post publishing. Without
+    this parameter, the scheduled publishing feature cannot function.'
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/1
+  category_confidence: keyword
+- id: q4
+  agent: conventions
+  file: ghost/core/core/boot.js
+  start_line: 349
+  end_line: 366
+  title: Race condition in email service initialization - dependency order violated
+  description: The emailAddressService.init() was moved from sequential await execution into the parallel Promise.all
+    block alongside emailService.init(). The comment explicitly states 'newsletter service and email service depend
+    on email address service', indicating a required initialization order. The EmailServiceWrapper's init() method
+    imports and uses emailAddressService, expecting it to be fully initialized. By running these initializations
+    in parallel, emailService may attempt to access emailAddressService before it has completed initialization,
+    leading to undefined behavior, null reference errors, or incorrect email configuration. This race condition
+    can cause intermittent failures that are difficult to reproduce and debug.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/1
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

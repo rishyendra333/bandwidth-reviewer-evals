@@ -1,0 +1,36 @@
+id: swe-prbench-pipecat__3392
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/3392
+base: a992f95c02728c115f32baf982f27073dc733cc4
+head: f58d21862beab8af4f8b202af92f4bfa359149db
+language: Python
+title: Add reconnect logic to WebsocketService in the event of ConnectionClo…
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: src/pipecat/services/websocket_service.py
+  start_line: 144
+  end_line: 144
+  title: Maybe make it a warning (so it's easy to see) and mention there was an error, otherwise it would be easy
+    to miss that so
+  description: "Maybe make it a warning (so it's easy to see) and mention there was an error, otherwise it would\
+    \ be easy to miss that something went wrong (service might need to fix something).\r\n\r\n```\r\nlogger.warning(f\"\
+    {self} connection closed with an error during disconnect: {e}\")\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3392
+  category_confidence: keyword
+- id: c_2
+  file: src/pipecat/services/websocket_service.py
+  start_line: 180
+  end_line: 180
+  title: Should we do the same if there's an Exception? It seems the logic is kind of the same, maybe we can extract
+    it into a `_
+  description: Should we do the same if there's an Exception? It seems the logic is kind of the same, maybe we can
+    extract it into a `_maybe_try_reconnect` method.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3392
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,47 @@
+id: swe-prbench-espnet__6325
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/espnet/espnet.git
+pr_url: https://github.com/espnet/espnet/pull/6325
+base: df9514742b18d7f599be6fdc0db83cba627abf44
+head: 94929e6e49b056609e231da1d32c8825cc922b35
+language: Python
+title: Add TAL_ZH_ADULT_TEACH ASR recipe (ESPnet Bootcamp)
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: egs2/tal_zh_adult_teach/asr1/local/data.sh
+  start_line: 25
+  end_line: 25
+  title: '![critical](https://www.gstatic.com/codereviewagent/critical.svg)'
+  description: "![critical](https://www.gstatic.com/codereviewagent/critical.svg)\n\nThe `echo <<EOF` syntax is\
+    \ incorrect for printing a multi-line here-document. This will cause a syntax error and prevent the usage message\
+    \ from being displayed correctly. You should use `cat <<EOF` instead.\n\n```suggestion\n  cat <<EOF\n  Usage:\
+    \ local/data.sh [--downloads_dir <path>]\n\n  Options:\n    --downloads_dir : Directory that contains TAL_ASR-*.zip\
+    \ files.\nEOF\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6325
+  category_confidence: keyword
+- id: c_2
+  file: egs2/tal_zh_adult_teach/asr1/local/download_and_untar.sh
+  start_line: 20
+  end_line: 20
+  title: '![critical](https://www.gstatic.com/codereviewagent/critical.svg)'
+  description: "![critical](https://www.gstatic.com/codereviewagent/critical.svg)\n\nThe `echo <<EOF` syntax is\
+    \ incorrect for printing a multi-line here-document. This will cause a syntax error and prevent the usage message\
+    \ from being displayed correctly. You should use `cat <<EOF` instead.\n\n```suggestion\n  cat <<EOF\nUsage:\
+    \ local/download_and_untar.sh <extract-dir> [<zip-dir>]\n\n<extract-dir> : Destination directory for the extracted\
+    \ TAL ASR folders.\n<zip-dir>     : Location of TAL_ASR-*.zip archives. Defaults to <extract-dir>.\n       \
+    \         If provided but missing, the script falls back to <extract-dir>.\nEOF\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6325
+  category_confidence: keyword
+- id: c_3
+  file: egs2/tal_zh_adult_teach/asr1/run.sh
+  start_line: 26
+  end_line: 26
+  title: usually, we can set these hyperparameters to default ones
+  description: usually, we can set these hyperparameters to default ones
+  evidence_url: https://github.com/espnet/espnet/pull/6325
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

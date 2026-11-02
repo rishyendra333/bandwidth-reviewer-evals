@@ -1,0 +1,76 @@
+id: swe-prbench-vitest__9521
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/vitest-dev/vitest.git
+pr_url: https://github.com/vitest-dev/vitest/pull/9521
+base: 619179fb741c1b63a8bb983843ff6758de1333f3
+head: 05a0b99d76784cb830e0fae2667f53200de026ba
+language: TypeScript
+title: 'feat(coverage): add `coverage.changed` option to report only changed files'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: tests
+  file: packages/vitest/src/node/core.ts
+  start_line: 1387
+  end_line: 1387
+  title: 'I think this logic should be here instead:'
+  description: 'I think this logic should be here instead:
+
+
+    https://github.com/vitest-dev/vitest/blob/7ce3417b1be71689a784cc7a717bd0bce18e39a3/packages/vitest/src/node/coverage.ts#L77'
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9521
+  category_confidence: keyword
+- id: c_2
+  agent: infra
+  file: packages/vitest/src/node/coverage.ts
+  start_line: 352
+  end_line: 352
+  title: Filtering at this point will be more expensive than filtering before remapping is done, e.g. in `isIncluded`.
+  description: Filtering at this point will be more expensive than filtering before remapping is done, e.g. in `isIncluded`.
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9521
+  category_confidence: keyword
+- id: c_3
+  file: packages/vitest/src/node/types/coverage.ts
+  start_line: 71
+  end_line: 71
+  title: '```suggestion'
+  description: '```suggestion
+
+    ```'
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9521
+  category_confidence: keyword
+- id: c_4
+  agent: tests
+  file: test/coverage-test/test/query-param-transforms.test.ts
+  start_line: 52
+  end_line: 52
+  title: 'Oh good catch! Looks like this is also broken for existing `{ test: { changed: ''HEAD'' } }`. I''ll extend
+    the test to cove'
+  description: 'Oh good catch! Looks like this is also broken for existing `{ test: { changed: ''HEAD'' } }`. I''ll
+    extend the test to cover both options. 💯 '
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9521
+  category_confidence: keyword
+- id: c_5
+  agent: tests
+  file: packages/vitest/src/node/coverage.ts
+  start_line: 342
+  end_line: 342
+  title: Is this if-else order correct? From the test `coverage.changed inherits from test.changed but can be overridden`,
+    it loo
+  description: Is this if-else order correct? From the test `coverage.changed inherits from test.changed but can
+    be overridden`, it looks like `this.options.changed` should be respected over `this.ctx.config.changed`.
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9521
+  category_confidence: keyword
+- id: c_6
+  agent: tests
+  file: test/coverage-test/test/changed.test.ts
+  title: 'Add test for https://github.com/vitest-dev/vitest/pull/9521#discussion_r2810335643 and apply fix if needed. '
+  description: 'Add test for https://github.com/vitest-dev/vitest/pull/9521#discussion_r2810335643 and apply fix
+    if needed. '
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9521
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

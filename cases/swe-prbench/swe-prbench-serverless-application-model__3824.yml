@@ -1,0 +1,26 @@
+id: swe-prbench-serverless-application-model__3824
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/aws/serverless-application-model.git
+pr_url: https://github.com/aws/serverless-application-model/pull/3824
+base: 2d6818822ef99f4de6cc066920e7ad7fc9ca7f41
+head: dd77e73a53fb58ef3de68a77661c36990027ea5b
+language: Python
+title: 'Fix(Intrinsic Resolver): should ignore CFN placeholder in parameter'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: samtranslator/intrinsics/actions.py
+  start_line: 10
+  end_line: 10
+  title: Minor, but the comment should also mention that it returns the default when the `param_name` is not in
+    the `parameters`.
+  description: Minor, but the comment should also mention that it returns the default when the `param_name` is not
+    in the `parameters`. I think in that case the CloudFormation deployment might fail overall, but at least in
+    this function context that case is supposed to be handled too..
+  evidence_url: https://github.com/aws/serverless-application-model/pull/3824
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,62 @@
+id: swe-prbench-pip__13482
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/pypa/pip.git
+pr_url: https://github.com/pypa/pip/pull/13482
+base: 758a1724c42e7f4369106dac09a50dcb0270931d
+head: afa16f2395bd3cb41b823b741c7287e2f89c48b3
+language: Python
+title: Avoid `pip install --dry-run` downloading full wheels
+tags:
+- performance
+- Type2_Contextual
+expected:
+- id: c_1
+  agent: blast-radius
+  file: src/pip/_internal/resolution/resolvelib/resolver.py
+  start_line: 184
+  end_line: 184
+  title: This is the key change - the resolver no longer triggers additional preparation. Instead, we move this
+    responsibility to
+  description: "This is the key change - the resolver no longer triggers additional preparation. Instead, we move\
+    \ this responsibility to consumers of the resolve result.\r\n\r\nTechnically, I could have made the `preparer`\
+    \ aware of the fact that we don't want to download anything, but the preparer is already a grab-bag of flags,\
+    \ and it felt cleaner to do it this way."
+  evidence_url: https://github.com/pypa/pip/pull/13482
+  category_confidence: keyword
+- id: c_2
+  file: news/12603.feature.rst
+  start_line: 1
+  end_line: 1
+  title: This needs to be updated slightly, in-particular all sdists are still downloaded (at least for now), either
+    specifically
+  description: "This needs to be updated slightly, in-particular all sdists are still downloaded (at least for now),\
+    \ either specifically call out wheels or change to something like:\r\n\r\n> When PEP-658 metadata is available\
+    \ for a distribution the full file is no longer downloaded\r\n\r\nOr\r\n\r\n> When PEP-658 metadata is available,\
+    \ full wheel download no longer occurs\r\n\r\nFurther, also add that `pip lock` no longer downloads distributions."
+  evidence_url: https://github.com/pypa/pip/pull/13482
+  category_confidence: keyword
+- id: c_3
+  file: src/pip/_internal/commands/download.py
+  start_line: 140
+  end_line: 140
+  title: I'm not very familiar with the preparer, could you explain why we need to prepare requirements earlier
+    now?
+  description: I'm not very familiar with the preparer, could you explain why we need to prepare requirements earlier
+    now?
+  evidence_url: https://github.com/pypa/pip/pull/13482
+  category_confidence: keyword
+- id: c_4
+  file: news/12603.feature.rst
+  start_line: 1
+  end_line: 1
+  title: '```suggestion'
+  description: '```suggestion
+
+    When PEP-658 metadata is available, full distribution files are no longer downloaded when using ``pip lock``
+    or ``pip install --dry-run``.
+
+    ```'
+  evidence_url: https://github.com/pypa/pip/pull/13482
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

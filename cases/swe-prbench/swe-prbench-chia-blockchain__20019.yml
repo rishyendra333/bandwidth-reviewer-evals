@@ -1,0 +1,121 @@
+id: swe-prbench-chia-blockchain__20019
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/Chia-Network/chia-blockchain.git
+pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20019
+base: e124fe05956b2a51e80909659e7cfec1fe0d2357
+head: 5c15e29d57b7b0d03656fb151bd2a12664a9805d
+language: Python
+title: Farmer solver networking
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: chia/_tests/util/setup_nodes.py
+  start_line: 389
+  end_line: 389
+  title: did the solver used to connect to the farmer?
+  description: did the solver used to connect to the farmer?
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20019
+  category_confidence: keyword
+- id: c_2
+  file: chia/cmds/configure.py
+  start_line: 77
+  end_line: 77
+  title: does this work if you upgrade from a previous installation? It seems like the "solver" key may not exist
+    in the config i
+  description: does this work if you upgrade from a previous installation? It seems like the "solver" key may not
+    exist in the config in that case, and this would throw a key error. Or are keys created automatically?
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20019
+  category_confidence: keyword
+- id: c_3
+  file: chia/cmds/configure.py
+  start_line: 261
+  end_line: 261
+  title: If you have a setup with a farmer running on a separate machine, I imagine this has to be run on the farmer
+    machine itse
+  description: If you have a setup with a farmer running on a separate machine, I imagine this has to be run on
+    the farmer machine itself, right?
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20019
+  category_confidence: keyword
+- id: c_4
+  file: chia/cmds/farm.py
+  start_line: 114
+  end_line: 114
+  title: "is the solver really interacting with the farmer RPC?\r"
+  description: "is the solver really interacting with the farmer RPC?\r\nI would have expected the *farmer* to connect\
+    \ to the solver, not the other way around. And that they would talk the solver protocol, not RPC"
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20019
+  category_confidence: keyword
+- id: c_5
+  file: chia/cmds/configure.py
+  start_line: 264
+  end_line: 264
+  title: does this mean the solver only accepts connections from trusted farmers? or does it mean farmers only make
+    connections t
+  description: "does this mean the solver only accepts connections from trusted farmers? or does it mean farmers\
+    \ only make connections to trusted solvers? I think this help message should clarify this.\r\n\r\nI can see\
+    \ an argument for the trust needing to go both way. A malicious farmer can DoS a solver with tons of work. A\
+    \ malicious solver may steal the proof-of-work and farm its own blocks."
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20019
+  category_confidence: keyword
+- id: c_6
+  file: chia/cmds/farm_funcs.py
+  start_line: 246
+  end_line: 246
+  title: something's not right here. the output is talking about connecting to a solver, but you use a `FarmerRpcClient`
+    to do so
+  description: something's not right here. the output is talking about connecting to a solver, but you use a `FarmerRpcClient`
+    to do so. It shouldn't be the farmer nor the RPC protocol.
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20019
+  category_confidence: keyword
+- id: c_7
+  file: chia/util/initial-config.yaml
+  start_line: 646
+  end_line: 646
+  title: 'maybe this should use `*self_hostname` too. I think the rationale for that is that sometimes `localhost`
+    refers to IPv6 '
+  description: maybe this should use `*self_hostname` too. I think the rationale for that is that sometimes `localhost`
+    refers to IPv6 which then fails.
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20019
+  category_confidence: keyword
+- id: c_8
+  file: chia/util/initial-config.yaml
+  start_line: 645
+  end_line: 645
+  title: is this how we trust other kinds of peers too? It doesn't seem safe to just base it on IP and port. On
+    a multi-user syst
+  description: is this how we trust other kinds of peers too? It doesn't seem safe to just base it on IP and port.
+    On a multi-user system, for instance, any other user would automatically be trusted by this mechanism.
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20019
+  category_confidence: keyword
+- id: c_9
+  file: chia/solver/solver.py
+  start_line: 80
+  end_line: 80
+  title: I would swap these check around, and make this log clearly state that we accepted a connection from an
+    *untrusted* farme
+  description: I would swap these check around, and make this log clearly state that we accepted a connection from
+    an *untrusted* farmer
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20019
+  category_confidence: keyword
+- id: c_10
+  file: chia/server/resolve_peer_info.py
+  start_line: 27
+  end_line: 27
+  title: I think `localhost` sometimes fails. But I don't recall the details
+  description: I think `localhost` sometimes fails. But I don't recall the details
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20019
+  category_confidence: keyword
+- id: c_11
+  file: chia/util/initial-config.yaml
+  start_line: 646
+  end_line: 646
+  title: do we need this in the `initial-config.yaml` at all? it looks like something that will be added by `chia
+    init` or at lea
+  description: do we need this in the `initial-config.yaml` at all? it looks like something that will be added by
+    `chia init` or at least programmatically.
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20019
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

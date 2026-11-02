@@ -1,0 +1,144 @@
+id: qodo-cal.com-3
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/cal.com.git
+pr_url: https://github.com/agentic-review-benchmarks/cal.com/pull/3
+head: refs/pull/3/head
+title: cal.com
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: packages/features/bookings/repositories/PrismaBookingAttendeeRepository.ts
+  start_line: 1
+  end_line: 13
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Missing semicolons and single quotes used
+  description: The rule requires using double quotes and always including semicolons, but the code uses single quotes
+    for imports and omits semicolons after import statements and method calls
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/3
+- id: q2
+  file: packages/features/bookings/lib/handleCancelBooking.ts
+  start_line: 497
+  end_line: 520
+  title: Inconsistent date filter causes missing bookings in recurring event cancellation
+  description: When cancelling recurring bookings with 'allRemainingBookings' flag, the code updates bookings using
+    'new Date()' as the time threshold but then fetches updated bookings using 'bookingToDelete.startTime'. This
+    creates a time window mismatch where bookings between these two timestamps will be cancelled in the database
+    but won't be included in 'allUpdatedBookings', causing workflow reminders and calendar event cleanup to be skipped
+    for those bookings. This leads to orphaned reminders and stale calendar events that were cancelled but never
+    properly cleaned up.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/3
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: packages/features/bookings/repositories/BookingRepository.ts
+  start_line: 1502
+  end_line: 1507
+  title: Missing return value breaks caller's count tracking
+  description: 'The ''updateMany'' method in BookingRepository no longer returns the Prisma update result object
+    which contains the count of updated records. According to the IBookingRepository interface, this method should
+    return ''Promise<{ count: number }>'', but the implementation now returns ''Promise<void>''. This breaks any
+    calling code that depends on knowing how many bookings were updated, potentially affecting audit logging, metrics,
+    or conditional logic that needs to verify if the update affected any records.'
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/3
+  category_confidence: keyword
+- id: q4
+  file: packages/features/users/repositories/UserRepository.ts
+  start_line: 83
+  end_line: 102
+  title: Missing locale field causes translation failure in cancellation flow
+  description: The 'userSelect' object used by UserRepository.findById (and subsequently findByIdOrThrow) no longer
+    includes the 'locale' field. However, in handleCancelBooking.ts, the code calls 'getTranslation(organizer.locale
+    ?? "en", "common")' which expects the locale property on the organizer object. Since locale is now undefined,
+    the translation will always fall back to 'en' regardless of the user's actual locale preference, causing cancellation
+    emails and notifications to be sent in the wrong language for non-English users.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/3
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  title: Repository files violate naming convention using dot-suffix pattern
+  description: 'Three new repository files in apps/api/v2 use dot-suffix naming pattern (.repository.ts) which violates
+    Rule #1 of the compliance rules. The rule explicitly prohibits dot-suffixes like ''.repository.ts'' and requires
+    PascalCase filenames matching class names (e.g., PrismaBookingAttendeeRepository.ts). This affects code discoverability,
+    consistency, and violates the established architectural standards documented in AGENTS.md. The files should
+    be renamed to match the PascalCase pattern used throughout the rest of the codebase.'
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/3
+  category_confidence: keyword
+- id: q6
+  agent: conventions
+  file: apps/api/v2/src/lib/services/booking-cancel.service.ts
+  start_line: 1
+  end_line: 25
+  rule: Repository and Service Classes Must Follow Naming Conventions
+  title: Service file uses disallowed dot-suffix and does not match required <Entity>Service.ts naming
+  description: Rule requires service files to be named in PascalCase as <Entity>Service.ts and explicitly disallows
+    dot-suffixes like .service.ts. This service lives in booking-cancel.service.ts (kebab-case + .service.ts), which
+    violates the convention.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/3
+- id: q7
+  agent: conventions
+  file: apps/api/v2/src/lib/repositories/prisma-booking-attendee.repository.ts
+  start_line: 1
+  end_line: 10
+  rule: Repository and Service Classes Must Follow Naming Conventions
+  title: Repository file uses disallowed .repository.ts suffix and is not PascalCase
+  description: Rule requires repository filenames to be Prisma<Entity>Repository.ts (PascalCase) and disallows dot-suffixes
+    like .repository.ts. The file name prisma-booking-attendee.repository.ts violates this requirement.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/3
+- id: q8
+  agent: conventions
+  file: apps/api/v2/src/lib/repositories/prisma-booking-reference.repository.ts
+  start_line: 1
+  end_line: 10
+  rule: Repository and Service Classes Must Follow Naming Conventions
+  title: Repository file uses disallowed .repository.ts suffix and is not PascalCase
+  description: Rule requires repository filenames to be Prisma<Entity>Repository.ts (PascalCase) and disallows dot-suffixes
+    like .repository.ts. The file name prisma-booking-reference.repository.ts violates this requirement.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/3
+- id: q9
+  agent: conventions
+  file: apps/api/v2/src/lib/repositories/prisma-profile.repository.ts
+  start_line: 1
+  end_line: 10
+  rule: Repository and Service Classes Must Follow Naming Conventions
+  title: Repository file uses disallowed .repository.ts suffix and is not PascalCase
+  description: Rule requires repository filenames to be Prisma<Entity>Repository.ts (PascalCase) and disallows dot-suffixes
+    like .repository.ts. The file name prisma-profile.repository.ts violates this requirement.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/3
+- id: q10
+  agent: conventions
+  file: packages/features/bookingReference/repositories/BookingReferenceRepository.ts
+  start_line: 18
+  end_line: 18
+  rule: Repository and Service Classes Must Follow Naming Conventions
+  title: Repository class/file does not follow required Prisma<Entity>Repository naming
+  description: Rule requires repository classes/files to use the Prisma<Entity>Repository pattern. This modified
+    line still declares BookingReferenceRepository (and file BookingReferenceRepository.ts), which does not match
+    the Prisma<Entity>Repository naming convention.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/3
+- id: q11
+  agent: conventions
+  file: packages/features/bookings/repositories/BookingRepository.ts
+  start_line: 334
+  end_line: 334
+  rule: Repository and Service Classes Must Follow Naming Conventions
+  title: Repository class/file does not follow required Prisma<Entity>Repository naming
+  description: Rule requires repository classes/files to use the Prisma<Entity>Repository pattern. This modified
+    line still declares BookingRepository (and file BookingRepository.ts), which does not match the Prisma<Entity>Repository
+    naming convention.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/3
+- id: q12
+  agent: conventions
+  file: packages/features/profile/repositories/ProfileRepository.ts
+  start_line: 100
+  end_line: 100
+  rule: Repository and Service Classes Must Follow Naming Conventions
+  title: Repository class/file does not follow required Prisma<Entity>Repository naming
+  description: Rule requires repository classes/files to use the Prisma<Entity>Repository pattern. This modified
+    line still declares ProfileRepository (and file ProfileRepository.ts), which does not match the Prisma<Entity>Repository
+    naming convention.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/3
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

@@ -1,0 +1,24 @@
+id: swe-prbench-dvc__10866
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/treeverse/dvc.git
+pr_url: https://github.com/treeverse/dvc/pull/10866
+base: b39a888948ad770cbd77e74c50aa74b901375231
+head: e4897b62ec01e219d098aa54038674a6b9f1c0cd
+language: Python
+title: 'exp: add support for --no-hydra flag'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: tests/func/experiments/test_set_params.py
+  start_line: 196
+  end_line: 196
+  title: 'What''s the point of using `--no-hydra` here? '
+  description: "What's the point of using `--no-hydra` here? \n\nWould this still hydrate `yaml` file using hydra?\
+    \ Or, is this only limited to sweeps?"
+  evidence_url: https://github.com/treeverse/dvc/pull/10866
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

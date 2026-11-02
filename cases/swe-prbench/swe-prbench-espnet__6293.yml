@@ -1,0 +1,32 @@
+id: swe-prbench-espnet__6293
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/espnet/espnet.git
+pr_url: https://github.com/espnet/espnet/pull/6293
+base: 5d058f788952182920837aed785b77d2c72dc794
+head: 5cf99eb7ca68431e12df3a5da01e6bb5f5287c71
+language: Python
+title: '[POWSM] Fix data processing mentioned in issue #6289'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: infra
+  file: egs2/powsm/s2t1/local/data.sh
+  start_line: 67
+  end_line: 67
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: "![high](https://www.gstatic.com/codereviewagent/high-priority.svg)\n\nThe `for dir in data/*` loop\
+    \ is not robust. If the `data/` directory is empty, the glob `data/*` will be treated as a literal string, causing\
+    \ the commands within the loop to fail as they expect a directory path. \n\nAdditionally, variables containing\
+    \ file paths like `$dir` should be quoted to handle names with spaces or special characters correctly. This\
+    \ is a general shell scripting best practice.\n\nI recommend adding a check to ensure that `$dir` is a directory\
+    \ before processing it and quoting its usage. This will make the script more robust.\n\nHere is a suggested\
+    \ implementation:\n```bash\nfor dir in data/*; do\n    if [ -d \"$dir\" ]; then\n        utils/fix_data_dir.sh\
+    \ --utt_extra_files \"orthography\" \"$dir\"\n        utils/validate_data_dir.sh --non-print --no-feats \"$dir\"\
+    \ || exit 1\n        # make empty files for not-yet generated extra texts\n        touch \"$dir/text.prev\"\
+    \ \"$dir/text.ctc\"\n    fi\ndone\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6293
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

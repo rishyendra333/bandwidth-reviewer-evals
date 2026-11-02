@@ -1,0 +1,91 @@
+id: qodo-cal.com-11
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/cal.com.git
+pr_url: https://github.com/agentic-review-benchmarks/cal.com/pull/11
+head: refs/pull/11/head
+title: cal.com
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: packages/features/bookings/lib/handleCancelBooking.ts
+  start_line: 413
+  end_line: 416
+  rule: Environment Variables Must Not Be Accessed Directly in Non-Configuration Code
+  title: Direct process.env access in handler
+  description: Business logic directly accesses process.env.ENABLE_WEBHOOKS instead of receiving the configuration
+    value through dependency injection or a configuration object
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/11
+- id: q2
+  agent: blast-radius
+  file: packages/features/bookings/lib/handleSeats/cancel/cancelAttendeeSeat.ts
+  start_line: 162
+  end_line: 168
+  title: Incorrect requestReschedule flag for seat cancellation webhooks
+  description: The cancelAttendeeSeat function incorrectly sets requestReschedule to true when cancelling individual
+    attendee seats, even though this is not a reschedule request. This flag should be false for regular seat cancellations
+    and only true for actual reschedule requests. External webhook consumers receiving BOOKING_CANCELLED events
+    will incorrectly interpret seat cancellations as reschedule requests, potentially triggering wrong automated
+    workflows, email templates, or business logic in integrated systems.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/11
+  category_confidence: keyword
+- id: q3
+  agent: security
+  file: packages/trpc/server/routers/viewer/bookings/requestReschedule.handler.ts
+  start_line: 130
+  end_line: 141
+  title: Missing id field in Person object for reschedule webhooks
+  description: The usersToPeopleType helper function in requestReschedule handler omits the id field when constructing
+    Person objects, even though the original PR explicitly adds this field. The id field is required for webhook
+    consumers to properly identify users. Without it, external systems cannot correctly track which specific user
+    is involved in the reschedule request, breaking integrations that rely on user.id for database lookups, audit
+    trails, or permission checks.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/11
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: packages/features/webhooks/lib/factory/versioned/v2021-10-20/BookingPayloadBuilder.ts
+  start_line: 37
+  end_line: 50
+  title: Incorrect default value for requestReschedule in webhook payload builder
+  description: The BookingPayloadBuilder sets the default value of requestReschedule to true instead of false when
+    the field is not provided. This means any BOOKING_CANCELLED webhook that doesn't explicitly pass requestReschedule
+    will be incorrectly flagged as a reschedule request. This affects all existing code paths that trigger cancellation
+    webhooks without specifying this field, causing webhook consumers to misinterpret normal cancellations as reschedule
+    requests and potentially trigger incorrect business logic, notifications, or automated processes.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/11
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: packages/features/bookings/lib/handleCancelBooking.ts
+  start_line: 371
+  end_line: 379
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Incorrect indentation in conditional object spread
+  description: The added block is indented inconsistently (the `team` object is over-indented relative to the surrounding
+    spread/condition). This deviates from the Biome-enforced 2-space indentation formatting standard.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/11
+- id: q6
+  agent: conventions
+  file: packages/features/bookings/repositories/BookingRepository.ts
+  start_line: 139
+  end_line: 146
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Inconsistent indentation in ternary object literal
+  description: The added indentation inside the ternary branch is inconsistent with the file’s surrounding 2-space
+    indentation style expected under Biome formatting rules.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/11
+- id: q7
+  agent: conventions
+  file: packages/features/bookings/repositories/BookingRepository.ts
+  start_line: 159
+  end_line: 176
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Misformatted nested ternary indentation
+  description: The newly formatted nested ternary branches (`createdAt` / `startTime`) are indented more deeply
+    than the surrounding structure, violating the standardized Biome indentation formatting expectation.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/11
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

@@ -1,0 +1,281 @@
+id: swe-prbench-kedro__4686
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/kedro-org/kedro.git
+pr_url: https://github.com/kedro-org/kedro/pull/4686
+base: 743d589ccf8ddd417f7fa50a29d2205f666e3ad2
+head: a92245afebe387bb07e7704b2f949800e953f4a7
+language: Python
+title: Proposal to update the TSC terms
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: docs/source/contribution/technical_steering_committee.md
+  start_line: 5
+  end_line: 5
+  title: I would not equate committers and "contributors". I think committers are an elevated level of access (including
+    commit r
+  description: "I would not equate committers and \"contributors\". I think committers are an elevated level of\
+    \ access (including commit rights, access to #kedro-tsc), whereas anybody who raises PRs is a contributor (they\
+    \ also follow CONTRIBUTING.md).\r\n\r\nI like the callout below that maintainers can add committers at their\
+    \ discretion, since I think this reflects the reality of the QB team."
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_2
+  file: docs/source/contribution/technical_steering_committee.md
+  start_line: 13
+  end_line: 13
+  title: "```suggestion\r"
+  description: "```suggestion\r\n- [Responsibilities of a committer](#responsibilities-of-a-committer)\r\n- [Requirements\
+    \ to become a committer](#requirements-to-become-a-committer)\r\n```"
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_3
+  agent: conventions
+  file: docs/source/contribution/technical_steering_committee.md
+  start_line: 44
+  end_line: 44
+  title: "```suggestion\r"
+  description: "```suggestion\r\nWe look for committers who can do at least some of the following:\r\n```\r\nI assume\
+    \ \"commitment markers\" is a typo of sorts?\r\n\r\nHowever, I think many of these are what you're looking for\
+    \ in a committer, not just in a maintainer. I will mark below what I think is a maintainer vs. committer responsibility."
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_4
+  file: docs/source/contribution/technical_steering_committee.md
+  start_line: 46
+  end_line: 46
+  title: Committer responsibility
+  description: Committer responsibility
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_5
+  file: docs/source/contribution/technical_steering_committee.md
+  start_line: 48
+  end_line: 48
+  title: "Maintainer responsibility\r"
+  description: "Maintainer responsibility\r\n\r\nMaybe reword to something like \"Steer the direction of the project\
+    \ to ensure it retains relevance, including by bringing awareness of industry trends to the team and connecting\
+    \ the project to complementary initiatives\"\r\n\r\n(Don't have to take my wording, just trying to get my point\
+    \ across)"
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_6
+  file: docs/source/contribution/technical_steering_committee.md
+  start_line: 63
+  end_line: 63
+  title: "Maintainer responsibility?\r"
+  description: "Maintainer responsibility?\r\n\r\nCould be either I guess"
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_7
+  file: docs/source/contribution/technical_steering_committee.md
+  start_line: 55
+  end_line: 55
+  title: This is more a contributor -> committer thing
+  description: This is more a contributor -> committer thing
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_8
+  file: docs/source/contribution/technical_steering_committee.md
+  start_line: 64
+  end_line: 64
+  title: 'Maintainer responsibility? Would be nice in committers too :) But I think the commitment to the future
+    is more critical '
+  description: Maintainer responsibility? Would be nice in committers too :) But I think the commitment to the future
+    is more critical for maintainers
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_9
+  file: docs/source/contribution/technical_steering_committee.md
+  start_line: 64
+  end_line: 64
+  title: "```suggestion\r"
+  description: "```suggestion\r\nCommitters are observer (non-voting) members of the TSC. They are active contributors\
+    \ who are responsible for maintaining the health of the project, participating in planning and technical design\
+    \ decisions, and otherwise acting as part of the core Kedro development team.\r\n```"
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_10
+  file: docs/source/contribution/technical_steering_committee.md
+  start_line: 21
+  end_line: 21
+  title: "```suggestion\r"
+  description: "```suggestion\r\nMaintainers are the voting members of the TSC. Beyond contributing to regular development,\
+    \ they are responsible for longer-term and strategic decisions.\r\n```\r\nMaybe there's a better way to word\
+    \ this added responsibility."
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_11
+  file: docs/source/contribution/technical_steering_committee.md
+  start_line: 135
+  end_line: 135
+  title: "```suggestion\r"
+  description: "```suggestion\r\n## Application process for committers\r\n```\r\nI think? Since this is being added\
+    \ to `kedro-developers`, and based on activity. I think this can also be merged with \"Existing maintainers\
+    \ can appoint new committers at their discretion\" above.\r\n\r\nI don't know if this needs to specify every\
+    \ year, unless actually going to have a regular meeting; I think ad-hoc is OK.\r\n\r\nFor \"Maintainers\", I\
+    \ think it would be more likely \"demonstrated commitment towards the long-term success of Kedro, beyond the\
+    \ regular activities of a committer\". Probably needs some nicer wording. :)"
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_12
+  file: docs/about/technical_steering_committee.md
+  start_line: 68
+  end_line: 68
+  title: '?'
+  description: '?
+
+    ```suggestion
+
+    - Make pull requests from our backlog or roadmap; committers need to work towards a common goal
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_13
+  file: docs/about/technical_steering_committee.md
+  start_line: 52
+  end_line: 52
+  title: "```suggestion\r"
+  description: "```suggestion\r\n```\r\nIs there any real reason for this carve-out? Contributor -> committer ->\
+    \ maintainer seems standard enough."
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_14
+  file: docs/about/technical_steering_committee.md
+  start_line: 142
+  end_line: 142
+  title: "```suggestion\r"
+  description: "```suggestion\r\nAt any point, existing maintainers can propose that a committer who fulfills the\
+    \ [requirements to become a maintainer](#requirements-to-become-a-maintainer) is promoted to maintainer. A TSC\
+    \ [vote](#voting-process) is required.\r\n```\r\nIn line with the above suggestion"
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_15
+  agent: conventions
+  file: docs/about/technical_steering_committee.md
+  start_line: 3
+  end_line: 3
+  title: "```suggestion\r"
+  description: "```suggestion\r\nKedro is a graduate-stage project within [LF AI & Data](https://lfaidata.foundation/).\r\
+    \n```\r\nNit: I think this is the right terminology; see https://lfaidata.foundation/projects/kedro/."
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_16
+  agent: conventions
+  file: docs/about/technical_steering_committee.md
+  start_line: 5
+  end_line: 5
+  title: "```suggestion\r"
+  description: "```suggestion\r\nThe term \"Technical Steering Committee\" (TSC) describes the group of Kedro maintainers,\
+    \ committers, and advisors. We list Kedro's [current](#current-kedro-tsc-members) and [past](#past-kedro-tsc-members)\
+    \ TSC members on this page.\r\n```\r\n\r\nI'm sorry, I should have brought this up earlier, but I hope it's\
+    \ minor enough to consider. In terms of terminology, I think it would be better to stay with maintainers and\
+    \ committers instead of voting members and committers. My reasoning is two-fold:\r\n\r\n- I think it's more\
+    \ standard in the open-source community. If you have some examples where the structure is \"voting members\"\
+    \ and \"maintainers\", happy to learn/reconsider; otherwise, I think \"maintainers\" and \"committers\" is much\
+    \ more widely understood.\r\n- If the plan/expectations is to retain most people as maintainers, this creates\
+    \ less role churn.\r\n\r\nNit: I also think it's unnecessary to denote past \"TSC members and maintainers\"\
+    ; just calling them past \"TSC members\" to be consistent and more concise is probably fine. Even from the subheading,\
+    \ you could consider dropping \"Kedro\"; it's pretty obvious we wouldn't be documenting another project TSC."
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_17
+  file: docs/about/technical_steering_committee.md
+  start_line: 53
+  end_line: 53
+  title: How about Kedro-Datasets? Does the current process still stand there, and should be mentioned?
+  description: How about Kedro-Datasets? Does the current process still stand there, and should be mentioned?
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_18
+  file: docs/about/technical_steering_committee.md
+  start_line: 56
+  end_line: 56
+  title: 'I think they should be promoted from one of the existing non-voting roles? As in, it doesn''t make sense
+    to me to become '
+  description: I think they should be promoted from one of the existing non-voting roles? As in, it doesn't make
+    sense to me to become a voting member directly, but rather to have been part of the TSC for at least one year
+    prior (not just working with them).
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_19
+  file: docs/about/technical_steering_committee.md
+  start_line: 58
+  end_line: 58
+  title: "```suggestion\r"
+  description: "```suggestion\r\nWe look for people who can do at least some of the following on top of the responsibility\
+    \ of a maintainer:\r\n```\r\nOr something like this? To make it explicit that the responsibilities are additive."
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_20
+  file: docs/about/technical_steering_committee.md
+  start_line: 112
+  end_line: 112
+  title: On the whole, "Advisor" sounds like a new term for "Kedroid" (when we had a channel specifically for that);
+    is that a fa
+  description: On the whole, "Advisor" sounds like a new term for "Kedroid" (when we had a channel specifically
+    for that); is that a fair understanding?
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_21
+  agent: conventions
+  file: docs/about/technical_steering_committee.md
+  start_line: 109
+  end_line: 109
+  title: "To be honest, I'm not 100% clear on this role still, but it sounds like most people are happy with it.\r"
+  description: "To be honest, I'm not 100% clear on this role still, but it sounds like most people are happy with\
+    \ it.\r\n\r\nMy personal view is, as an OSS maintainer, I consider opinions and feedback from anybody on issues.\
+    \ If it's somebody I've seen show up in the community more with consistent, good feedback, I'm already going\
+    \ to be factoring in their thoughts more—good OSS is built on this spirit of community! In that sense, I don't\
+    \ necessarily think denoting somebody as an advisor is doing much.\r\n\r\nBut I guess it doesn't hurt, and gives\
+    \ them access to the #kedro-tsc channel?"
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_22
+  file: docs/about/technical_steering_committee.md
+  start_line: 111
+  end_line: 111
+  title: 'To play the devil''s advocate: as a maintainer who has been contributing to the project for the past many
+    years, why woul'
+  description: 'To play the devil''s advocate: as a maintainer who has been contributing to the project for the
+    past many years, why would I look for ongoing guidance on direction, governance, etc. from somebody who has
+    not put the same time and effort into Kedro?  I would expect this guidance to come from the voting members of
+    the TSC (and, conversely, voting members should be able to provide this sort of direction).'
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_23
+  file: docs/about/technical_steering_committee.md
+  start_line: 120
+  end_line: 120
+  title: I think the automatic removal could honestly be faster (and should be faster than for voting members/maintainers).
+    One o
+  description: I think the automatic removal could honestly be faster (and should be faster than for voting members/maintainers).
+    One of my worries (probably unfounded) is that you could end up with a lot of advisors, since the requirement
+    feels quite minimal.
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_24
+  agent: conventions
+  file: docs/about/technical_steering_committee.md
+  start_line: 202
+  end_line: 202
+  title: 'Nit: I think nomination should generally happen from a person in a higher-commitment role rather than
+    driven by somebody'
+  description: 'Nit: I think nomination should generally happen from a person in a higher-commitment role rather
+    than driven by somebody''s own desire. But this is not super important.'
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+- id: c_25
+  file: docs/about/technical_steering_committee.md
+  start_line: 52
+  end_line: 52
+  title: "> Additions and removals of maintainers require **a 2/3 majority** of voting members.\r"
+  description: "> Additions and removals of maintainers require **a 2/3 majority** of voting members.\r\n\r\nIs\
+    \ there a reason we're moving from 2/3 to 1/2? This seems to have been updated in the most recent set of commits."
+  evidence_url: https://github.com/kedro-org/kedro/pull/4686
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

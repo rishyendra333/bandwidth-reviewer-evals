@@ -1,0 +1,50 @@
+id: swe-prbench-kedro__5290
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/kedro-org/kedro.git
+pr_url: https://github.com/kedro-org/kedro/pull/5290
+base: 1a9349f3ac7e1e9168a2ddf58abb132c897a5c45
+head: 1abc46898517b44cd33cc4b7c70a579717a7ba52
+language: Python
+title: Implement list_versions for versioned datasets
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: kedro/io/core.py
+  start_line: 754
+  end_line: 754
+  title: "Are we duplicating logic around line 764 when computing `most_recent`?  \r"
+  description: "Are we duplicating logic around line 764 when computing `most_recent`?  \r\nIt looks like `_get_versions()`\
+    \ already filters existing paths, so the additional `exists` check here may be redundant."
+  evidence_url: https://github.com/kedro-org/kedro/pull/5290
+  category_confidence: keyword
+- id: c_2
+  agent: tests
+  file: kedro/io/core.py
+  start_line: 827
+  end_line: 827
+  title: It would be good to add an end-to-end test covering this behaviour, as this line may cause issues on Windows
+    due to path
+  description: It would be good to add an end-to-end test covering this behaviour, as this line may cause issues
+    on Windows due to path separator differences.
+  evidence_url: https://github.com/kedro-org/kedro/pull/5290
+  category_confidence: keyword
+- id: c_3
+  file: kedro/io/core.py
+  start_line: 827
+  end_line: 827
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        rreturn [PurePath(path).parent.name for path in version_paths]\r\n```"
+  evidence_url: https://github.com/kedro-org/kedro/pull/5290
+  category_confidence: keyword
+- id: c_4
+  file: kedro/io/core.py
+  start_line: 756
+  end_line: 756
+  title: we removed cachetools as I remember?
+  description: we removed cachetools as I remember?
+  evidence_url: https://github.com/kedro-org/kedro/pull/5290
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,44 @@
+id: swe-prbench-pipecat__3410
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/3410
+base: 1df9575e2022a28677b65652bdcc46d0494399ae
+head: 3e982f7a4a9804774600e9f135e9a36cb2217f8b
+language: Python
+title: 'feat: update FastAPI WebSocket transport and add Vonage serializer'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: src/pipecat/serializers/vonage.py
+  start_line: 30
+  end_line: 30
+  title: 'Thinking about naming—will this FrameSerializer be used for future Vonage Voice APIs? If not, we might
+    want to make the '
+  description: Thinking about naming—will this FrameSerializer be used for future Vonage Voice APIs? If not, we
+    might want to make the class name more specific. @varunps2003 I think we'll need your opinion on this. We just
+    want this module to support future Vonage APIs and use cases.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3410
+  category_confidence: keyword
+- id: c_2
+  file: src/pipecat/transports/websocket/fastapi.py
+  start_line: 66
+  end_line: 66
+  title: "In taking one last look, I think renaming to `fixed_audio_packet_size` might be more accurate. WDYT\r"
+  description: "In taking one last look, I think renaming to `fixed_audio_packet_size` might be more accurate. WDYT\r\
+    \n```suggestion\r\n    fixed_audio_packet_size: Optional[int] = None\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3410
+  category_confidence: keyword
+- id: c_3
+  file: changelog/3410.changed.md
+  start_line: 1
+  end_line: 1
+  title: Can you list the `fixed_audio_packet_size` param in the changelog?
+  description: Can you list the `fixed_audio_packet_size` param in the changelog?
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3410
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

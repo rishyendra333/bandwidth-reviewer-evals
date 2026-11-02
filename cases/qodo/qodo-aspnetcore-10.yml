@@ -1,0 +1,75 @@
+id: qodo-aspnetcore-10
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/aspnetcore.git
+pr_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/10
+head: refs/pull/10/head
+title: aspnetcore
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/Validation/src/ValidationOptions.cs
+  start_line: 66
+  end_line: 67
+  rule: Opening Braces Must Be on New Line (Allman Style)
+  title: Method brace on same line
+  description: The rule requires opening braces to appear on a new line after method declarations, but this method
+    has its opening brace on the same line as the declaration (K&R style).
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/10
+- id: q2
+  agent: blast-radius
+  file: src/Logging.AzureAppServices/src/BatchingLoggerOptions.cs
+  start_line: 42
+  end_line: 53
+  title: BackgroundQueueSize incorrectly rejects zero value despite 'non-negative' contract
+  description: The BackgroundQueueSize property validation was changed to reject values less than or equal to zero,
+    but the error message states 'must be non-negative' which includes zero. According to the XML documentation,
+    null represents no limit. While zero is semantically different from null, the validation is now inconsistent
+    with the documented contract that explicitly states 'non-negative' (which mathematically includes zero). This
+    prevents callers from setting a zero queue size if that was their intent, even though zero is a valid non-negative
+    integer. The validation logic contradicts the error message, creating a confusing API contract.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/10
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: src/Logging.AzureAppServices/src/AzureFileLoggerOptions.cs
+  start_line: 48
+  end_line: 59
+  title: RetainedFileCountLimit allows zero value violating positive-only constraint
+  description: The RetainedFileCountLimit property validation was changed from rejecting values <= 0 to only rejecting
+    values < 0, which now allows zero as a valid value. However, both the XML documentation and the error message
+    explicitly state that this must be a 'positive' value, and zero is not positive. The remarks indicate this controls
+    maximum retained file count - a value of zero would mean no log files are retained, which could lead to complete
+    log loss. This violates the documented API contract and creates a dangerous configuration scenario where all
+    logs could be immediately discarded.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/10
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: src/Validation/src/ValidationOptions.cs
+  start_line: 44
+  end_line: 56
+  title: Premature null assignment in TryGetValidatableTypeInfo violates out parameter semantics
+  description: The validatableTypeInfo out parameter is now being set to null at the beginning of the method before
+    iterating through resolvers, rather than after the loop when no resolver was found. While this may appear equivalent,
+    it violates proper out parameter semantics and the contract implied by [NotNullWhen(true)]. If a resolver incorrectly
+    returns true while leaving the out parameter unassigned or null (a buggy resolver implementation), the early
+    null assignment would mask this contract violation. Additionally, this creates unnecessary assignment overhead
+    since the parameter will be overwritten by successful resolvers. The original pattern of assigning null only
+    when no resolver succeeds is more semantically correct and provides better detection of misbehaving resolvers.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/10
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: src/Logging.AzureAppServices/src/AzureAppServicesLoggerFactoryExtensions.cs
+  start_line: 21
+  end_line: 21
+  rule: Public APIs Must Have XML Documentation Comments
+  title: Empty <returns> XML documentation on public method
+  description: The public API method `AddAzureWebAppDiagnostics` includes a `<returns>` XML doc tag with no content.
+    This results in incomplete XML documentation for a public API, violating the requirement that public APIs have
+    complete XML documentation (including meaningful `<returns>` content when applicable).
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/10
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

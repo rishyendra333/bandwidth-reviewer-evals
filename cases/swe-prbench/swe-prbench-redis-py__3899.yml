@@ -1,0 +1,24 @@
+id: swe-prbench-redis-py__3899
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/redis/redis-py.git
+pr_url: https://github.com/redis/redis-py/pull/3899
+base: 334cb3b4fdf57ef8772c3320927385f517e89cab
+head: b2b314b1c620390207a9f2880f3f3c045c7ec1ff
+language: Python
+title: Fix handling of circular MOVED redirects in cluster slot mapping
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: redis/asyncio/cluster.py
+  start_line: 1460
+  end_line: 1460
+  title: '@barshaul Shouldn''t you embrace this in an if-else block and just skip the rest of the handling in case
+    we have same add'
+  description: "@barshaul Shouldn't you embrace this in an if-else block and just skip the rest of the handling\
+    \ in case we have same address? \nWhen you directly return you don't reset the  `self._moved_exception` property."
+  evidence_url: https://github.com/redis/redis-py/pull/3899
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

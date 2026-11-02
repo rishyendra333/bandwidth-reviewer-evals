@@ -1,0 +1,48 @@
+id: swe-prbench-espnet__6284
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/espnet/espnet.git
+pr_url: https://github.com/espnet/espnet/pull/6284
+base: 2e878bfb35c5d5e56493f100a9be21400f33785c
+head: b0be59bf38b14a2b80c20e82fa2894e2a5e17f18
+language: Python
+title: 'codec fix: DDP logic and dead code revival logic'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: espnet2/gan_codec/shared/quantizer/modules/core_vq.py
+  start_line: 113
+  end_line: 113
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: "![high](https://www.gstatic.com/codereviewagent/high-priority.svg)\n\nThe current implementation\
+    \ of `sample_multinomial` is functionally correct but overly complex and potentially fragile due to manual floating-point\
+    \ arithmetic for re-normalizing probabilities (`prob / remainder`). A much simpler, more robust, and idiomatic\
+    \ way to achieve this is by using `torch.distributions.Multinomial`. This will also avoid the unnecessary device\
+    \ transfer to CPU and back.\n\n```suggestion\n    from torch.distributions import Multinomial\n\n    dist =\
+    \ Multinomial(total_count, probs=probs)\n    return dist.sample().to(dtype=torch.long)\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6284
+  category_confidence: keyword
+- id: c_2
+  file: espnet2/gan_codec/shared/quantizer/modules/core_vq.py
+  start_line: 183
+  end_line: 183
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: "![high](https://www.gstatic.com/codereviewagent/high-priority.svg)\n\nThe current order of operations\
+    \ in the k-means update step (division then `all_reduce`) is mathematically correct but can be numerically unstable.\
+    \ Performing `all_reduce` on the summed vectors *before* dividing by the counts is generally more robust as\
+    \ it avoids potential precision loss from intermediate divisions, especially when cluster counts (`bins`) are\
+    \ large.\n\n```suggestion\n        all_reduce_fn(new_means)\n        new_means = new_means / rearrange(bins_min_clamped,\
+    \ '... -> ... 1')\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6284
+  category_confidence: keyword
+- id: c_3
+  file: espnet2/gan_codec/shared/quantizer/modules/core_vq.py
+  start_line: 375
+  end_line: 375
+  title: If expire codes are in later stage, shall we do another all_reduce to keep all gpus the same?
+  description: If expire codes are in later stage, shall we do another all_reduce to keep all gpus the same?
+  evidence_url: https://github.com/espnet/espnet/pull/6284
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,21 @@
+id: fixture-yaml-config
+source: fixture
+label_quality: confirmed
+repo: ../blast-radius-demo
+base: main
+head: fixture/yaml-config
+title: bulk_send_handler is renamed, but config/routes.yaml still names it.
+tags:
+- planted
+- blast-radius
+max_inline: 1
+expected:
+- id: e1
+  agent: blast-radius
+  file: app/api.py
+  symbol: app/api.py:handle_bulk_send
+  affected:
+  - config/routes.yaml
+  rule: blast-radius/removed-still-used
+  title: renamed
+notes: bulk_send_handler is renamed, but config/routes.yaml still names it.

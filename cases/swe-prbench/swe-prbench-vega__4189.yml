@@ -1,0 +1,92 @@
+id: swe-prbench-vega__4189
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/vega/vega.git
+pr_url: https://github.com/vega/vega/pull/4189
+base: 562d311bbb7ddd3a9cfa451e9c0269263dfadae2
+head: ff4c0d079cba96eef4da579fb666c0c48aef7861
+language: JavaScript
+title: 'chore: use typescript source / replace rollup in `vega-util`'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: packages/vega-util/package.json
+  start_line: 25
+  end_line: 25
+  title: Do we actually need rollup? We could also have the export point directly at the output of tsc maybe.
+  description: Do we actually need rollup? We could also have the export point directly at the output of tsc maybe.
+  evidence_url: https://github.com/vega/vega/pull/4189
+  category_confidence: keyword
+- id: c_2
+  file: packages/vega-util/src/index.ts
+  start_line: 1
+  end_line: 1
+  title: This replaces the previous `src/index.js` . It's a common ts package pattern that everything in the `src`
+    directory will
+  description: This replaces the previous `src/index.js` . It's a common ts package pattern that everything in the
+    `src` directory will be compiled.
+  evidence_url: https://github.com/vega/vega/pull/4189
+  category_confidence: keyword
+- id: c_3
+  file: packages/vega-util/index.d.ts
+  start_line: 34
+  end_line: 34
+  title: This file will be deleted after everything is converted to TS.
+  description: This file will be deleted after everything is converted to TS.
+  evidence_url: https://github.com/vega/vega/pull/4189
+  category_confidence: keyword
+- id: c_4
+  file: packages/vega-util/index.js
+  start_line: 1
+  end_line: 1
+  title: This became `src/index.ts`
+  description: This became `src/index.ts`
+  evidence_url: https://github.com/vega/vega/pull/4189
+  category_confidence: keyword
+- id: c_5
+  file: packages/vega-util/rollup.config.js
+  start_line: 1
+  end_line: 1
+  title: No need for rollup, it's all compiled by `tsc`
+  description: No need for rollup, it's all compiled by `tsc`
+  evidence_url: https://github.com/vega/vega/pull/4189
+  category_confidence: keyword
+- id: c_6
+  agent: conventions
+  file: packages/vega-util/src/isArray.ts
+  start_line: 6
+  end_line: 6
+  title: 'It might be cleaner not to do a default export and then we don''t need to rename in the import either. '
+  description: 'It might be cleaner not to do a default export and then we don''t need to rename in the import either. '
+  evidence_url: https://github.com/vega/vega/pull/4189
+  category_confidence: keyword
+- id: c_7
+  file: packages/vega-util/tsconfig.json
+  start_line: 13
+  end_line: 13
+  title: 'I usually prefer to only import the index.ts file and then let ts figure out the dependencies. This way
+    I make sure not '
+  description: 'I usually prefer to only import the index.ts file and then let ts figure out the dependencies. This
+    way I make sure not to forget an import. '
+  evidence_url: https://github.com/vega/vega/pull/4189
+  category_confidence: keyword
+- id: c_8
+  file: packages/vega-util/tsconfig.json
+  start_line: 5
+  end_line: 5
+  title: 'What''s this for now? '
+  description: 'What''s this for now? '
+  evidence_url: https://github.com/vega/vega/pull/4189
+  category_confidence: keyword
+- id: c_9
+  file: packages/vega-util/src/isBoolean.ts
+  start_line: 4
+  end_line: 4
+  title: 'Do we export as default or not? Seems inconsistent now. '
+  description: 'Do we export as default or not? Seems inconsistent now. '
+  evidence_url: https://github.com/vega/vega/pull/4189
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

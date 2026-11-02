@@ -1,0 +1,31 @@
+id: swe-prbench-metaflow__2616
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/Netflix/metaflow.git
+pr_url: https://github.com/Netflix/metaflow/pull/2616
+base: 96b0783fa6b97c734438e2371cb9abd9c265856a
+head: b2a0bb06b2eadb8445fd8e7eab592cc3653e4467
+language: Python
+title: '[S3] Log original error code for transient errors'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: metaflow/plugins/datatools/s3/s3.py
+  start_line: 1765
+  end_line: 1765
+  title: Can we move the above code into this if block -- I don't think anything is used outside of this block.
+  description: Can we move the above code into this if block -- I don't think anything is used outside of this block.
+  evidence_url: https://github.com/Netflix/metaflow/pull/2616
+  category_confidence: keyword
+- id: c_2
+  file: metaflow/plugins/datatools/s3/s3.py
+  start_line: 1783
+  end_line: 1783
+  title: space before %s?
+  description: space before %s?
+  evidence_url: https://github.com/Netflix/metaflow/pull/2616
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,72 @@
+id: swe-prbench-agents__4237
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/livekit/agents.git
+pr_url: https://github.com/livekit/agents/pull/4237
+base: f9d519563aedb559e742d75e3cc6d5dd1ab83f2a
+head: ac7291301552988431b44395859398d7904310b1
+language: Python
+title: fix generate_reply timeout for gemini
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: livekit-plugins/livekit-plugins-google/livekit/plugins/google/realtime/realtime_api.py
+  start_line: 419
+  end_line: 419
+  title: 'nitpicking: we don''t need to declare a new variable since we don''t use it. But fine to keep it if we
+    want it with the co'
+  description: 'nitpicking: we don''t need to declare a new variable since we don''t use it. But fine to keep it
+    if we want it with the commented `# new_ch.send_nowait(msg)`'
+  evidence_url: https://github.com/livekit/agents/pull/4237
+  category_confidence: keyword
+- id: c_2
+  file: livekit-plugins/livekit-plugins-google/livekit/plugins/google/realtime/realtime_api.py
+  start_line: 428
+  end_line: 428
+  title: "QQ: is there a reason we don't want to forward this? \r"
+  description: "QQ: is there a reason we don't want to forward this? \r\n\r\nI guess the `on_error` part means the\
+    \ input likely caused the issue and we don't want to repeat the error."
+  evidence_url: https://github.com/livekit/agents/pull/4237
+  category_confidence: keyword
+- id: c_3
+  file: livekit-plugins/livekit-plugins-google/livekit/plugins/google/realtime/realtime_api.py
+  start_line: 425
+  end_line: 425
+  title: so when the session is resumed, everything in chat context should be added again right? or maybe we should
+    carry over us
+  description: so when the session is resumed, everything in chat context should be added again right? or maybe
+    we should carry over user responses that have not yet been sent? wdyt?
+  evidence_url: https://github.com/livekit/agents/pull/4237
+  category_confidence: keyword
+- id: c_4
+  file: livekit-plugins/livekit-plugins-google/livekit/plugins/google/realtime/realtime_api.py
+  start_line: 760
+  end_line: 760
+  title: great catch!
+  description: great catch!
+  evidence_url: https://github.com/livekit/agents/pull/4237
+  category_confidence: keyword
+- id: c_5
+  file: livekit-plugins/livekit-plugins-google/livekit/plugins/google/realtime/realtime_api.py
+  start_line: 595
+  end_line: 595
+  title: I think this might result in duplicate turns again? so when a text message is received, it will perform
+    update_chat_cont
+  description: I think this might result in duplicate turns again? so when a text message is received, it will perform
+    update_chat_context first, then call generate_reply with `instructions=None`.. in that case, we'd add the chat
+    context but also the extra `.`?
+  evidence_url: https://github.com/livekit/agents/pull/4237
+  category_confidence: keyword
+- id: c_6
+  file: livekit-plugins/livekit-plugins-google/livekit/plugins/google/realtime/realtime_api.py
+  start_line: 593
+  end_line: 593
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        turns = []\r\n        if is_given(instructions):\r\n```\r\ni get `UnboundLocalError:\
+    \ cannot access local variable 'turns' where it is not associated with a value` from line 595"
+  evidence_url: https://github.com/livekit/agents/pull/4237
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

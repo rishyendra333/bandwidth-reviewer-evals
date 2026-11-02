@@ -1,0 +1,129 @@
+id: qodo-firefox-ios-12
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/firefox-ios.git
+pr_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/12
+head: refs/pull/12/head
+title: firefox-ios
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: BrowserKit/Tests/WebEngineTests/Utilities/WebKitTestHelpers.swift
+  start_line: 13
+  end_line: 13
+  rule: Classes That Should Not Be Subclassed Must Be Marked Final
+  title: Nested test delegate missing final modifier
+  description: The rule requires that classes not designed for subclassing must be marked with the 'final' keyword
+    to prevent unintended inheritance and enable compiler optimizations. The FakeWKNavigationDelegate class is a
+    test utility not intended for inheritance but lacks the 'final' modifier.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/12
+- id: q2
+  agent: blast-radius
+  file: BrowserKit/Tests/WebEngineTests/Utilities/WebKitTestHelpers.swift
+  start_line: 23
+  end_line: 25
+  title: Wrong frame captured in navigation delegate
+  description: The delegate captures navigationAction.targetFrame instead of navigationAction.sourceFrame. The targetFrame
+    represents the frame that will be navigated (which may be nil for new windows), while sourceFrame represents
+    the frame that initiated the navigation. This causes the helper to capture nil or incorrect frame information,
+    breaking all tests that depend on valid WKFrameInfo objects. The original intent was to capture the frame initiating
+    the navigation request.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/12
+  category_confidence: keyword
+- id: q3
+  agent: tests
+  file: BrowserKit/Tests/WebEngineTests/Utilities/WebKitTestHelpers.swift
+  start_line: 44
+  end_line: 45
+  title: Ignoring XCTWaiter result allows returning stale data on timeout
+  description: The captureFrameAndOrigin method no longer checks if waiter == .completed before returning captured
+    values. This means the function will return potentially nil or incomplete frame and origin data even when the
+    expectation times out or is interrupted. The function may return cached/partial data from a failed navigation
+    attempt, causing tests to use invalid WebKit objects and producing false test results.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/12
+  category_confidence: keyword
+- id: q4
+  agent: security
+  file: BrowserKit/Tests/WebEngineTests/WKUIHandlerTests.swift
+  start_line: 43
+  end_line: 54
+  title: Test expectation fulfilled after wait causes timeout
+  description: The expectation.fulfill() call was moved outside the decisionHandler closure and placed after the
+    wait() call. This creates a logic error where the test waits for an expectation that will never be fulfilled
+    by the decision handler. The expectation is only fulfilled after the wait times out, causing the test to always
+    fail with a timeout error rather than validating the actual permission decision behavior.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/12
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: BrowserKit/Tests/WebEngineTests/WKUIHandlerTests.swift
+  start_line: 38
+  end_line: 38
+  rule: Code Must Pass All Enabled SwiftLint Rules
+  title: Force unwrap of URL initializer in tests
+  description: SwiftLint commonly forbids force-unwrapping. The test code force-unwraps the result of `URL(string:)`
+    via `!` in newly added lines.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/12
+- id: q6
+  agent: conventions
+  file: BrowserKit/Tests/WebEngineTests/WKUIHandlerTests.swift
+  start_line: 55
+  end_line: 55
+  rule: Code Must Pass All Enabled SwiftLint Rules
+  title: Force unwrap of URL initializer in tests (second occurrence)
+  description: Same SwiftLint force-unwrapping violation as above; appears again in the added lines for another
+    test.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/12
+- id: q7
+  agent: conventions
+  file: BrowserKit/Tests/WebEngineTests/WKUIHandlerTests.swift
+  start_line: 73
+  end_line: 73
+  rule: Code Must Pass All Enabled SwiftLint Rules
+  title: Force unwrap of URL initializer in tests (third occurrence)
+  description: Same SwiftLint force-unwrapping violation as above; appears again in the added lines for another
+    test.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/12
+- id: q8
+  agent: conventions
+  file: BrowserKit/Tests/WebEngineTests/Utilities/WebKitTestHelpers.swift
+  start_line: 44
+  end_line: 44
+  rule: Code Must Pass All Enabled SwiftLint Rules
+  title: Unused local constant
+  description: '`waiter` is assigned but never used, which typically triggers SwiftLint''s `unused_variable`/compiler
+    warning. The code calls `XCTWaiter.wait` and stores the result without referencing it.'
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/12
+- id: q9
+  agent: conventions
+  file: BrowserKit/Tests/WebEngineTests/Utilities/WebKitTestHelpers.swift
+  start_line: 13
+  end_line: 28
+  rule: Properties and Methods Must Have Appropriate Access Control
+  title: Missing explicit access control on class members
+  description: Rule requires explicit access control modifiers. The added properties and methods (`expect`, `capturedFrame`,
+    `capturedOrigin`, `init`, and `webView(...)`) have no explicit `private/internal` modifiers (defaulting to `internal`).
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/12
+- id: q10
+  agent: conventions
+  file: BrowserKit/Tests/WebEngineTests/Utilities/WebKitTestHelpers.swift
+  start_line: 38
+  end_line: 38
+  rule: Properties and Methods Must Have Appropriate Access Control
+  title: Missing explicit access control on helper method
+  description: Rule requires explicit access control modifiers. The newly added `captureFrameAndOrigin` method lacks
+    an explicit access level (defaults to `internal`).
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/12
+- id: q11
+  agent: conventions
+  file: BrowserKit/Tests/WebEngineTests/Utilities/WebKitTestHelpers.swift
+  start_line: 13
+  end_line: 14
+  rule: Code Sections Must Be Organized with MARK Comments
+  title: 'Missing // MARK: section organization'
+  description: The new Swift file defines multiple logical sections (nested delegate type, static helper function)
+    but includes no `// MARK:` comments to delineate them, violating the required section organization rule.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/12
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

@@ -1,0 +1,207 @@
+id: swe-prbench-kedro__5142
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/kedro-org/kedro.git
+pr_url: https://github.com/kedro-org/kedro/pull/5142
+base: bc4aac5d5e4afadb9dd78a7a9540a0c494c17dcf
+head: 705ce431f96d03d269a54aa8a3ffa6831fe4d33d
+language: Python
+title: Add docs on working with Pandera for data validation
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: docs/integrations-and-plugins/pandera.md
+  start_line: 5
+  end_line: 5
+  title: I would against promoting this pattern while this is possible. The I/O are usually define in DataCatalog,
+    if the logic s
+  description: I would against promoting this pattern while this is possible. The I/O are usually define in DataCatalog,
+    if the logic start leaking to hooks/data validation this makes it harder to debug. It also cause potentially
+    problem, i.e. if data validation is not enable, the pipeline will be incorrect because of not casting the type.
+  evidence_url: https://github.com/kedro-org/kedro/pull/5142
+  category_confidence: keyword
+- id: c_2
+  file: docs/integrations-and-plugins/pandera.md
+  start_line: 156
+  end_line: 156
+  title: "```suggestion\r"
+  description: "```suggestion\r\nclass PanderaValidationHook:\r\n```"
+  evidence_url: https://github.com/kedro-org/kedro/pull/5142
+  category_confidence: keyword
+- id: c_3
+  file: docs/integrations-and-plugins/pandera.md
+  start_line: 1
+  end_line: 1
+  title: "```suggestion\r"
+  description: "```suggestion\r\n# How to validate data using Pandera in your Kedro workflow\r\n```\r\nMaybe? I\
+    \ feel like it emphasizes validating data as the end goal more than adding a Pandera integration, but could\
+    \ go either way."
+  evidence_url: https://github.com/kedro-org/kedro/pull/5142
+  category_confidence: keyword
+- id: c_4
+  file: docs/integrations-and-plugins/pandera.md
+  start_line: 3
+  end_line: 3
+  title: Not just pandas.
+  description: Not just pandas.
+  evidence_url: https://github.com/kedro-org/kedro/pull/5142
+  category_confidence: keyword
+- id: c_5
+  file: docs/integrations-and-plugins/pandera.md
+  start_line: 35
+  end_line: 35
+  title: "```suggestion\r"
+  description: "```suggestion\r\n```\r\nI don't understand the purpose of this note? What are you trying to communicate?"
+  evidence_url: https://github.com/kedro-org/kedro/pull/5142
+  category_confidence: keyword
+- id: c_6
+  file: docs/integrations-and-plugins/pandera.md
+  start_line: 39
+  end_line: 39
+  title: "```suggestion\r"
+  description: "```suggestion\r\nThis section explains how you can use Pandera to validate your Kedro datasets.\r\
+    \n```\r\nToo wordy?"
+  evidence_url: https://github.com/kedro-org/kedro/pull/5142
+  category_confidence: keyword
+- id: c_7
+  file: docs/integrations-and-plugins/pandera.md
+  start_line: 20
+  end_line: 20
+  title: "```suggestion\r"
+  description: "```suggestion\r\nNavigate to your project directory and add Pandera with pandas support to your\
+    \ `requirements.txt`:\r\n```\r\n\r\nor\r\n\r\n```suggestion\r\nNavigate to your project directory and add Pandera\
+    \ with pandas support to your requirements file:\r\n```"
+  evidence_url: https://github.com/kedro-org/kedro/pull/5142
+  category_confidence: keyword
+- id: c_8
+  file: docs/integrations-and-plugins/pandera.md
+  start_line: 181
+  end_line: 181
+  title: Why is the `isinstance()` check required?
+  description: Why is the `isinstance()` check required?
+  evidence_url: https://github.com/kedro-org/kedro/pull/5142
+  category_confidence: keyword
+- id: c_9
+  agent: blast-radius
+  file: docs/integrations-and-plugins/pandera.md
+  start_line: 141
+  end_line: 141
+  title: Feels very weird that you're defining your schemas in the hook; seems like it breaks the software engineering
+    principles
+  description: Feels very weird that you're defining your schemas in the hook; seems like it breaks the software
+    engineering principles that Kedro advocates for. I know you mention somewhere below that you could store schemas
+    in YAML, but maybe even for this example it makes sense to put a pointer to the schema in YAML or some other
+    config?
+  evidence_url: https://github.com/kedro-org/kedro/pull/5142
+  category_confidence: keyword
+- id: c_10
+  agent: conventions
+  file: docs/integrations-and-plugins/pandera.md
+  start_line: 220
+  end_line: 220
+  title: "```suggestion\r"
+  description: "```suggestion\r\nLet's make one schema rule deliberately fail so you can see Pandera in action.\r\
+    \n```\r\nNit: I think \"too strict\" would be more like if it was the wrong type but still usable; arbitrarily\
+    \ high value sounds more like deliberately failing. :)"
+  evidence_url: https://github.com/kedro-org/kedro/pull/5142
+  category_confidence: keyword
+- id: c_11
+  agent: conventions
+  file: docs/integrations-and-plugins/pandera.md
+  start_line: 245
+  end_line: 245
+  title: "```suggestion\r"
+  description: "```suggestion\r\nReset the schema back to the correct check (`greater_than_or_equal_to(0)`) before\
+    \ continuing with the rest of the tutorial.\r\n```\r\n\r\nNit: I don't know if this needs to be a callout."
+  evidence_url: https://github.com/kedro-org/kedro/pull/5142
+  category_confidence: keyword
+- id: c_12
+  file: docs/integrations-and-plugins/pandera.md
+  start_line: 359
+  end_line: 359
+  title: Does it add additional value to go through this?
+  description: Does it add additional value to go through this?
+  evidence_url: https://github.com/kedro-org/kedro/pull/5142
+  category_confidence: keyword
+- id: c_13
+  agent: infra
+  file: docs/integrations-and-plugins/pandera.md
+  start_line: 319
+  end_line: 319
+  title: "This seems like a good, more advanced tip.\r"
+  description: "This seems like a good, more advanced tip.\r\n\r\nIf we're covering things like this, I think it's\
+    \ also worth covering caching validation results (i.e. if a dataset is an input to 10 nodes, it's only validated\
+    \ once)."
+  evidence_url: https://github.com/kedro-org/kedro/pull/5142
+  category_confidence: keyword
+- id: c_14
+  file: docs/integrations-and-plugins/pandera.md
+  start_line: 504
+  end_line: 504
+  title: But there was use of built-in `Check`s before that was more than just column types and uniqueness. Not
+    sure what is "bus
+  description: "But there was use of built-in `Check`s before that was more than just column types and uniqueness.\
+    \ Not sure what is \"business rules;\" maybe this is more custom checks?\r\n\r\nThat said, that's also covered\
+    \ in Pandera documentation, so not sure if need to cover all the types of checks unless the integration is different."
+  evidence_url: https://github.com/kedro-org/kedro/pull/5142
+  category_confidence: keyword
+- id: c_15
+  file: docs/integrations-and-plugins/pandera.md
+  start_line: 546
+  end_line: 546
+  title: Interesting use case, didn't think about it before
+  description: Interesting use case, didn't think about it before
+  evidence_url: https://github.com/kedro-org/kedro/pull/5142
+  category_confidence: keyword
+- id: c_16
+  agent: conventions
+  file: docs/integrations-and-plugins/pandera.md
+  start_line: 547
+  end_line: 547
+  title: 'Nit: Wonder if Kedro documentation should be responsible for this. I guess, on the one hand, you could
+    say it''s promotin'
+  description: 'Nit: Wonder if Kedro documentation should be responsible for this. I guess, on the one hand, you
+    could say it''s promoting better practices overall.'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5142
+  category_confidence: keyword
+- id: c_17
+  file: docs/integrations-and-plugins/pandera.md
+  start_line: 623
+  end_line: 623
+  title: Ibis also.
+  description: Ibis also.
+  evidence_url: https://github.com/kedro-org/kedro/pull/5142
+  category_confidence: keyword
+- id: c_18
+  file: docs/integrations-and-plugins/pandera.md
+  start_line: 687
+  end_line: 687
+  title: 'It''s not really maintained right now AFAIK. 😅 '
+  description: 'It''s not really maintained right now AFAIK. 😅 '
+  evidence_url: https://github.com/kedro-org/kedro/pull/5142
+  category_confidence: keyword
+- id: c_19
+  file: docs/integrations-and-plugins/pandera.md
+  start_line: 121
+  end_line: 121
+  title: "is there a reference about this? I am not sure if this is true.\r"
+  description: "is there a reference about this? I am not sure if this is true.\r\n\r\nWhat does this mean then\
+    \ when you use nullable integer in the example?\r\n```\r\n\"number_of_reviews\": Column(\r\n            int,\r\
+    \n            nullable=True,\r\n     \r\n```"
+  evidence_url: https://github.com/kedro-org/kedro/pull/5142
+  category_confidence: keyword
+- id: c_20
+  file: docs/integrations-and-plugins/pandera.md
+  start_line: 34
+  end_line: 34
+  title: '```suggestion'
+  description: '```suggestion
+
+    ## Integration Options
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5142
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

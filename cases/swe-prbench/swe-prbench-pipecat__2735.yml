@@ -1,0 +1,36 @@
+id: swe-prbench-pipecat__2735
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/2735
+base: 3797f41c8c744f2b6c9bc7f4ebd38368c8561033
+head: 6faa50ae5b867c3b0b9d46102b0218503fa8f634
+language: Python
+title: Remove remaining usage of `OpenAILLMContext` throughout the codebase …
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: tests/integration/test_integration_unified_function_calling.py
+  start_line: 64
+  end_line: 64
+  title: 'Using universal `LLMContext` let us get rid of this hack 👍 '
+  description: 'Using universal `LLMContext` let us get rid of this hack 👍 '
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2735
+  category_confidence: keyword
+- id: c_2
+  agent: blast-radius
+  file: tests/integration/test_integration_unified_function_calling.py
+  start_line: 49
+  end_line: 49
+  title: I changed the way we're mocking the function to avoid this unit test printing a deprecation warning.
+  description: 'I changed the way we''re mocking the function to avoid this unit test printing a deprecation warning.
+
+
+    The issue was that the `AsyncMock()`''s signature didn''t match the single-`FunctionCallParams`-argument signature
+    our code is expecting. Our code would then assume it was a deprecated old-style function.'
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2735
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

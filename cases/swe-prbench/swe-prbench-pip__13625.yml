@@ -1,0 +1,129 @@
+id: swe-prbench-pip__13625
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/pypa/pip.git
+pr_url: https://github.com/pypa/pip/pull/13625
+base: 54de6f95754d25b4024f95b276740c88c424d23a
+head: 663a4b0de715af61c5190e50e6ac5aebf3725afa
+language: Python
+title: Implement `--uploaded-prior-to`
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: docs/html/user_guide.rst
+  start_line: 338
+  end_line: 338
+  title: Is it worth mentioning that VCS requirements are similarly unaffected by `--uploaded-prior-to`?
+  description: Is it worth mentioning that VCS requirements are similarly unaffected by `--uploaded-prior-to`?
+  evidence_url: https://github.com/pypa/pip/pull/13625
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: docs/html/user_guide.rst
+  start_line: 327
+  end_line: 327
+  title: Just to clarify, the space vs T difference is insignificant right? It’s not entirely clear from the examples;
+    if I’m jus
+  description: Just to clarify, the space vs T difference is insignificant right? It’s not entirely clear from the
+    examples; if I’m just reading those I’d assume I need to use a space instead of T if I want the local timezone.
+    I’d just use T for all examples and just silently support those not-actually-ISO-8601-compatible formats supported
+    by Python’s `fromisoformat`.
+  evidence_url: https://github.com/pypa/pip/pull/13625
+  category_confidence: keyword
+- id: c_3
+  file: src/pip/_internal/utils/datetime.py
+  start_line: 24
+  end_line: 24
+  title: This introduces a weird edge case
+  description: "This introduces a weird edge case\n\n```pycon\n>>> # Note: Python 3.14\n>>> import datetime\n>>>\
+    \ datetime.datetime.fromisoformat('20220101Z')\nTraceback (most recent call last):\n  File \"<python-input-1>\"\
+    , line 1, in <module>\n    datetime.datetime.fromisoformat('20220101Z')\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n\
+    ValueError: Invalid isoformat string: '20220101Z'\n>>> datetime.datetime.fromisoformat('20220101+00:00')\ndatetime.datetime(2022,\
+    \ 1, 1, 0, 0)\n```\n\nSo this non-standard value `20220101Z` would parse on older Python but not newer versions.\
+    \ Which is technically fine (it’s non-standard), but might be slightly confusing if the user ever hit it.\n\n\
+    Since Python 3.10 is reaching its EOL next year anyway, maybe it wouldn’t be a terrible idea to simply not support\
+    \ Zulu when pip is running on 3.10.x or older."
+  evidence_url: https://github.com/pypa/pip/pull/13625
+  category_confidence: keyword
+- id: c_4
+  file: src/pip/_internal/models/link.py
+  start_line: 311
+  end_line: 311
+  title: "```suggestion\r"
+  description: "```suggestion\r\n```\r\n\r\nmypy is smart enough to infer optional types if None is assigned in\
+    \ an else branch."
+  evidence_url: https://github.com/pypa/pip/pull/13625
+  category_confidence: keyword
+- id: c_5
+  agent: tests
+  file: tests/unit/test_index.py
+  start_line: 458
+  end_line: 458
+  title: Correct me if I'm wrong, but this is redundant with the last case in the parametrized `test_evaluate_link_uploaded_prior
+  description: Correct me if I'm wrong, but this is redundant with the last case in the parametrized `test_evaluate_link_uploaded_prior_to`
+    test.
+  evidence_url: https://github.com/pypa/pip/pull/13625
+  category_confidence: keyword
+- id: c_6
+  agent: tests
+  file: tests/unit/test_index.py
+  start_line: 442
+  end_line: 442
+  title: Arguably this could be elided into the main parametrized test (especially since the next test is already
+    duplicated in i
+  description: Arguably this could be elided into the main parametrized test (especially since the next test is
+    already duplicated in it, see below).
+  evidence_url: https://github.com/pypa/pip/pull/13625
+  category_confidence: keyword
+- id: c_7
+  file: src/pip/_internal/index/package_finder.py
+  start_line: 240
+  end_line: 240
+  title: I'm afraid that I'm not familiar with the link class. When would the `comes_from` attribute be a string
+    vs a IndexConten
+  description: I'm afraid that I'm not familiar with the link class. When would the `comes_from` attribute be a
+    string vs a IndexContent object? I'm just worried that this may not return the index URL in certain edge cases.
+  evidence_url: https://github.com/pypa/pip/pull/13625
+  category_confidence: keyword
+- id: c_8
+  file: src/pip/_internal/commands/install.py
+  start_line: 211
+  end_line: 211
+  title: At some point, it would probably make sense to reorganise our options since our command help can be a bit
+    unwieldy. Argu
+  description: "At some point, it would probably make sense to reorganise our options since our command help can\
+    \ be a bit unwieldy. Arguably, this would make more sense if it lived under \"package index options\". \r\n\r\
+    \n<img width=\"1242\" height=\"1104\" alt=\"image\" src=\"https://github.com/user-attachments/assets/19c44131-d763-474e-9027-1c9235bd3ab7\"\
+    \ />\r\n\r\nAlso, IMO, more sectioning of the options would be nice. "
+  evidence_url: https://github.com/pypa/pip/pull/13625
+  category_confidence: keyword
+- id: c_9
+  file: src/pip/_internal/cli/cmdoptions.py
+  start_line: 876
+  end_line: 876
+  title: Let's leave the option name out of the error message. It's going to be included anyway, and otherwise we'll
+    get quite th
+  description: "Let's leave the option name out of the error message. It's going to be included anyway, and otherwise\
+    \ we'll get quite the repetitive error message!\r\n\r\n```console\r\n$ pip install --uploaded-prior-to 100\r\
+    \nUsage:   \r\n  pip install [options] <requirement specifier> [package-index-options] ...\r\n  pip install\
+    \ [options] -r <requirements file> [package-index-options] ...\r\n  pip install [options] [-e] <vcs project\
+    \ url> ...\r\n  pip install [options] [-e] <local project path> ...\r\n  pip install [options] <archive url/path>\
+    \ ...\r\n\r\n--uploaded-prior-to error: invalid --uploaded-prior-to value: '100':\r\nInvalid isoformat string:\
+    \ '100'. Expected an ISO 8601 datetime string,\r\ne.g '2023-01-01' or '2023-01-01T00:00:00Z'\r\n```\r\n"
+  evidence_url: https://github.com/pypa/pip/pull/13625
+  category_confidence: keyword
+- id: c_10
+  agent: tests
+  file: tests/unit/test_cmdoptions.py
+  start_line: 150
+  end_line: 150
+  title: 'Hmm, there are two naive time unit tests in this file. Could we give them more descriptive names that
+    distinguishes the '
+  description: Hmm, there are two naive time unit tests in this file. Could we give them more descriptive names
+    that distinguishes the differences between them? Although frankly the logic for the two tests seem almost the
+    same.
+  evidence_url: https://github.com/pypa/pip/pull/13625
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

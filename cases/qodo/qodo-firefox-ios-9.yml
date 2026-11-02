@@ -1,0 +1,60 @@
+id: qodo-firefox-ios-9
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/firefox-ios.git
+pr_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/9
+head: refs/pull/9/head
+title: firefox-ios
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: firefox-ios/Client/Frontend/Browser/Toolbars/ToolbarTelemetry.swift
+  start_line: 8
+  end_line: 13
+  rule: Properties and Methods Must Have Appropriate Access Control
+  title: Missing private modifier on gleanWrapper
+  description: The rule requires that properties have explicit access control modifiers with 'private' for implementation
+    details. The gleanWrapper property lacks the 'private' modifier, exposing an internal implementation detail
+    that should not be accessible outside the struct.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/9
+- id: q2
+  agent: blast-radius
+  file: firefox-ios/Client/Frontend/Browser/Toolbars/Redux/ToolbarMiddleware.swift
+  start_line: 482
+  end_line: 486
+  title: Incorrect Reader Mode URL handling in cancelEditMode
+  description: The cancelEditMode function now incorrectly preserves reader mode URLs when canceling edit mode.
+    The logic was changed from '&&' (AND) to '||' (OR), which means reader mode URLs will now be kept instead of
+    being cleared. This breaks the expected behavior where reader mode URLs should be filtered out when canceling
+    URL editing, potentially causing the address bar to display internal reader:// URLs to users instead of the
+    original webpage URL.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/9
+  category_confidence: keyword
+- id: q3
+  file: firefox-ios/Client/Frontend/Browser/Toolbars/Redux/ToolbarMiddleware.swift
+  start_line: 520
+  end_line: 529
+  title: Inverted reader mode telemetry state tracking
+  description: The recordReaderModeTelemetry function has inverted logic for determining reader mode state. When
+    the reader mode is 'available' (about to be enabled), it reports false instead of true, and for all other states
+    it reports true instead of false. This causes telemetry data to incorrectly track reader mode usage patterns
+    - reporting that reader mode is being disabled when it's actually being enabled and vice versa. This will corrupt
+    analytics data about reader mode feature usage.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/9
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: firefox-ios/Client/Frontend/Browser/BrowserViewController/State/BrowserViewControllerState.swift
+  start_line: 558
+  end_line: 568
+  title: Wrong display view type for reader mode action
+  description: The handleShowReaderModeAction function sets the wrong displayView type when the user taps the reader
+    mode button. Instead of setting displayView to '.readerMode' (which would show the reader mode view), it's set
+    to '.readerModeLongPressAction' (which is meant for long-press actions). This causes the wrong UI component
+    to be displayed when users try to activate reader mode, breaking the core reader mode functionality and showing
+    an incorrect action sheet instead of the reader view.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/9
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

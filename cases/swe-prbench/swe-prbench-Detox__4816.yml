@@ -1,0 +1,82 @@
+id: swe-prbench-Detox__4816
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/wix/Detox.git
+pr_url: https://github.com/wix/Detox/pull/4816
+base: 51ba12d0853a7d0c24c34312ca244c047e377fc8
+head: bf6605fff464388daa16233c2769c2168b0bf323
+language: JavaScript
+title: 'Detox iOS18 compatibility - #4749'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: detox/ios/Detox/Invocation/WKWebViewConfiguration+Detox.m
+  start_line: 21
+  end_line: 21
+  title: Wouldn't you rather keep this explanation?
+  description: Wouldn't you rather keep this explanation?
+  evidence_url: https://github.com/wix/Detox/pull/4816
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: detox/ios/Detox/Invocation/WKWebViewConfiguration+Detox.m
+  start_line: 45
+  end_line: 45
+  title: slightly on the (styling) nit-picky side here but since `WKPreferencesSetWebSecurityEnabled` is called
+    in both cases, wo
+  description: slightly on the (styling) nit-picky side here but since `WKPreferencesSetWebSecurityEnabled` is called
+    in both cases, wouldn't it be nicer to implement a `getWKPrefsRef()` kind of function and call `WKPreferencesSetWebSecurityEnabled`
+    with the result?
+  evidence_url: https://github.com/wix/Detox/pull/4816
+  category_confidence: keyword
+- id: c_3
+  file: detox/test/e2e/detox.config.js
+  start_line: 102
+  end_line: 102
+  title: guess we also need this in `demo-react-native/detox.config.js`
+  description: guess we also need this in `demo-react-native/detox.config.js`
+  evidence_url: https://github.com/wix/Detox/pull/4816
+  category_confidence: keyword
+- id: c_4
+  file: detox/test/ios/UI/OverlayMessageView.swift
+  start_line: 18
+  end_line: 18
+  title: maybe use `3.0` in all versions?
+  description: maybe use `3.0` in all versions?
+  evidence_url: https://github.com/wix/Detox/pull/4816
+  category_confidence: keyword
+- id: c_5
+  file: detox/ios/Detox/Invocation/WKWebViewConfiguration+Detox.h
+  start_line: 12
+  end_line: 12
+  title: '👍🏻 '
+  description: '👍🏻 '
+  evidence_url: https://github.com/wix/Detox/pull/4816
+  category_confidence: keyword
+- id: c_6
+  file: detox/ios/Detox/Invocation/WKWebViewConfiguration+Detox.m
+  start_line: 39
+  end_line: 39
+  title: Isn't this soft-failing approach dangerous here?
+  description: Isn't this soft-failing approach dangerous here?
+  evidence_url: https://github.com/wix/Detox/pull/4816
+  category_confidence: keyword
+- id: c_7
+  agent: blast-radius
+  file: detox/ios/Detox/Invocation/WKWebViewConfiguration+Detox.m
+  start_line: 52
+  end_line: 52
+  title: '- not a fan of `break`, unless commonly used, please avoid using it; is there a functional-programming
+    alternative to th'
+  description: '- not a fan of `break`, unless commonly used, please avoid using it; is there a functional-programming
+    alternative to this `for` loop? (e.g. array.some())
+
+    - `ivars` and `ivar` is really close and a bit confusing
+
+
+    other than that - looks ok 😄'
+  evidence_url: https://github.com/wix/Detox/pull/4816
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

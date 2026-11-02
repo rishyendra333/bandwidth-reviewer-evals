@@ -1,0 +1,23 @@
+id: swe-prbench-prowler__9837
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/prowler-cloud/prowler.git
+pr_url: https://github.com/prowler-cloud/prowler/pull/9837
+base: ea847d88248dc798f50f410ccabc06a0f45ebd06
+head: edc3881af49b8227efb2dd98c843ef369ff090a2
+language: Python
+title: 'feat(m365): add defender_atp_safe_attachments_and_docs_configured security check'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: prowler/providers/m365/services/defender/defender_atp_safe_attachments_and_docs_configured/defender_atp_safe_attachments_and_docs_configured.py
+  title: 'This does not cover all the cases we need to cover, so please take a look at that and do as you did with
+    other checks. '
+  description: 'This does not cover all the cases we need to cover, so please take a look at that and do as you
+    did with other checks. '
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9837
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

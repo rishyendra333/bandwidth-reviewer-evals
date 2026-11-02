@@ -1,0 +1,84 @@
+id: qodo-cal.com-13
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/cal.com.git
+pr_url: https://github.com/agentic-review-benchmarks/cal.com/pull/13
+head: refs/pull/13/head
+title: cal.com
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: packages/features/feature-opt-in/services/IFeatureOptInService.ts
+  start_line: 11
+  end_line: 11
+  rule: Lint Staged Files Before Commit with Error-on-Warnings Enforcement
+  title: Trailing whitespace on line 11
+  description: The rule requires that all staged TypeScript files pass 'biome lint --error-on-warnings' before commit,
+    but line 11 contains trailing whitespace that would trigger a linting warning
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/13
+- id: q2
+  agent: blast-radius
+  file: packages/features/di/containers/FeaturesRepository.ts
+  start_line: 4
+  end_line: 8
+  title: Container created on every function call breaks singleton pattern
+  description: The getFeaturesRepository() function now creates a new DI container instance on every invocation
+    instead of reusing a module-level singleton container. This causes each call to return a different FeaturesRepository
+    instance with its own PrismaClient connection, breaking the singleton pattern. This leads to database connection
+    pool exhaustion and inconsistent cached state across repository instances, as FeaturesRepository maintains an
+    internal cache for features (line 34 in features.repository.ts checks FeaturesRepository.featuresCache).
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/13
+  category_confidence: keyword
+- id: q3
+  agent: security
+  file: packages/features/di/modules/FeaturesRepository.ts
+  start_line: 19
+  end_line: 22
+  title: Incorrect token in moduleLoader breaks DI resolution
+  description: 'The moduleLoader exports the wrong token for dependency resolution. The FeaturesRepository class
+    is bound to the container using FLAGS_DI_TOKENS.FEATURES_REPOSITORY (line 14: token parameter in bindModuleToClassOnToken),
+    but the moduleLoader.token is set to FLAGS_DI_TOKENS.FEATURES_REPOSITORY_MODULE (line 20). When consumers try
+    to retrieve the FeaturesRepository from the container using moduleLoader.token, the lookup will fail because
+    the binding was registered under a different token. This causes a runtime error when getFeaturesRepository()
+    or any service depending on FeaturesRepository attempts to resolve it from the DI container.'
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/13
+  category_confidence: keyword
+- id: q4
+  agent: security
+  file: packages/features/di/containers/FeatureOptInService.ts
+  start_line: 6
+  end_line: 10
+  title: FeatureOptInService creates isolated containers breaking dependency sharing
+  description: The getFeatureOptInService() function creates a fresh DI container on every call, which then loads
+    its dependencies including FeaturesRepository into that isolated container. This breaks the expected dependency
+    injection pattern where services should share repository instances. When code calls both getFeaturesRepository()
+    and getFeatureOptInService(), they each create separate containers with separate FeaturesRepository instances,
+    leading to inconsistent cached state and duplicated database connections. The FeatureOptInService's repository
+    will have different cached data than repositories retrieved elsewhere, causing unpredictable behavior in feature
+    flag resolution.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/13
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: packages/features/di/containers/FeatureOptInService.ts
+  start_line: 9
+  end_line: 9
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Line exceeds 110 character limit (Biome)
+  description: This newly added line appears to exceed the 110 character line-width limit required by the Biome
+    formatting rules.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/13
+- id: q6
+  agent: conventions
+  file: packages/features/di/containers/FeaturesRepository.ts
+  start_line: 7
+  end_line: 7
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Line exceeds 110 character limit (Biome)
+  description: This newly added line appears to exceed the 110 character line-width limit required by the Biome
+    formatting rules.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/13
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

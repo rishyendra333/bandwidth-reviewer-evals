@@ -1,0 +1,48 @@
+id: qodo-aspnetcore-6
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/aspnetcore.git
+pr_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/6
+head: refs/pull/6/head
+title: aspnetcore
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/Components/WebAssembly/WebAssembly.Authentication/src/RemoteAuthenticatorViewCore.cs
+  start_line: 291
+  end_line: 291
+  rule: Async Methods Must Use ConfigureAwait(false) in Library Code
+  title: Missing ConfigureAwait(false) on Task.Yield
+  description: The rule requires all await expressions in library code (non-test, non-sample projects) to use .ConfigureAwait(false)
+    to avoid capturing the synchronization context, but the await Task.Yield() expression at line 291 omits it.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/6
+- id: q2
+  agent: blast-radius
+  file: src/Components/WebAssembly/WebAssembly.Authentication/src/RemoteAuthenticatorViewCore.cs
+  start_line: 281
+  end_line: 281
+  title: Logout validation incorrectly rejects valid logout requests when HistoryEntryState is null
+  description: The sign-out validation logic was modified to remove the null check for Navigation.HistoryEntryState
+    before calling ValidateSignOutRequestState(). This causes ValidateSignOutRequestState() to return false when
+    HistoryEntryState is null (since GetCachedNavigationState() returns null), which incorrectly redirects users
+    to the logout failure page even for legitimate logout operations. The original code correctly allowed logout
+    when HistoryEntryState is null by using the condition 'HistoryEntryState != null && !ValidateSignOutRequestState()',
+    which only validated if state existed. This breaks backward compatibility with logout flows that don't use history
+    state.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/6
+  category_confidence: keyword
+- id: q3
+  file: src/Components/WebAssembly/WebAssembly.Authentication/src/Services/AccessTokenNotAvailableException.cs
+  start_line: 38
+  end_line: 41
+  title: Missing null check for InteractiveRequestUrl causes potential null reference in navigation
+  description: The Redirect() method condition was changed from checking both InteractionOptions and InteractiveRequestUrl
+    to only checking InteractionOptions. This creates a bug where if InteractionOptions is not null but InteractiveRequestUrl
+    is null, the code will call NavigateToLogin with a null URL parameter at line 40. The NavigateToLogin method
+    expects a non-null URL, so this will cause a null reference exception or navigation failure. The original PR
+    properly validated both properties before choosing the navigation method.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/6
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

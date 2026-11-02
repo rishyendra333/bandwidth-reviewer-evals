@@ -1,0 +1,34 @@
+id: swe-prbench-numba__10366
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/numba/numba.git
+pr_url: https://github.com/numba/numba/pull/10366
+base: 9424eeeecbce5de2e2763ea338a43ccc658606fb
+head: b9dc7f10a458f0269353767f665620d0cd18f4d9
+language: Python
+title: Support for np.moveaxis
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: numba/np/arrayobj.py
+  start_line: 6978
+  end_line: 6978
+  title: "This is out of scope of this PR. I can remove.\r"
+  description: "This is out of scope of this PR. I can remove.\r\n\r\nWas there a reason for it, when `normalize_axis`\
+    \ already handles the conversion from negative to positive axis?"
+  evidence_url: https://github.com/numba/numba/pull/10366
+  category_confidence: keyword
+- id: c_2
+  file: numba/np/arrayobj.py
+  start_line: 7082
+  end_line: 7082
+  title: I assume there is no tuple_insert helper? If there is (or it is easy to add) we can implement in a single
+    pass
+  description: I assume there is no tuple_insert helper? If there is (or it is easy to add) we can implement in
+    a single pass
+  evidence_url: https://github.com/numba/numba/pull/10366
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

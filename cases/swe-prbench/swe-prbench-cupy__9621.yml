@@ -1,0 +1,20 @@
+id: swe-prbench-cupy__9621
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/cupy/cupy.git
+pr_url: https://github.com/cupy/cupy/pull/9621
+base: 0362252fe60b82efc7f6d38715a131a8bfa7b00a
+head: 3f774845bd4f607fc9af226cb8afe20ab8edf0e4
+language: Python
+title: 'BUG: Fix RandomState thread safety (and memory initialization)'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: cupy/cuda/memory.pyx
+  title: 'I don''t get why the previous implementation is buggy 😅 '
+  description: 'I don''t get why the previous implementation is buggy 😅 '
+  evidence_url: https://github.com/cupy/cupy/pull/9621
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

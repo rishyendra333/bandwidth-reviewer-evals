@@ -1,0 +1,68 @@
+id: swe-prbench-espnet__6352
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/espnet/espnet.git
+pr_url: https://github.com/espnet/espnet/pull/6352
+base: f70c4f63368a599fbee26c343ebb791bac5c2e35
+head: d3ea7642f4a7a3a430204584ab4f15632c108267
+language: Python
+title: '[SpeechLM] Update SpeechLM bin files'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: infra
+  file: espnet2/speechlm/bin/inference.py
+  start_line: 163
+  end_line: 163
+  title: '![critical](https://www.gstatic.com/codereviewagent/critical.svg)'
+  description: "![critical](https://www.gstatic.com/codereviewagent/critical.svg)\n\nThe CUDA device is hardcoded\
+    \ to `cuda:0`, which will cause all worker processes on a node to use the same GPU. This leads to inefficient\
+    \ resource usage and potential out-of-memory errors in a multi-GPU setup.\n\nTo fix this, you should assign\
+    \ each worker to a different GPU. This can be done by passing a `local_rank` to the `inference_worker` and using\
+    \ it with `torch.cuda.set_device()`.\n\nYou'll also need to update the call to `inference_worker` in the `main`\
+    \ function to calculate and pass this `local_rank`:\n\n```python\n# In main()\nstart_rank = args.rank * args.num_workers\n\
+    end_rank = (args.rank + 1) * args.num_workers\nfor rank in range(start_rank, end_rank):\n    local_rank = rank\
+    \ - start_rank\n    p = mp.Process(\n        target=inference_worker,\n        args=(\n            rank,\n \
+    \           local_rank,  # Pass local_rank\n            args.world_size * args.num_workers,\n            # ...\
+    \ other args\n        ),\n    )\n    # ...\n```\n\n```suggestion\n@torch.no_grad()\ndef inference_worker(\n\
+    \    rank: int,\n    local_rank: int,\n    world_size: int,\n    train_config_path: Path,\n    inference_config_path:\
+    \ Path,\n    model_checkpoint_path: Path,\n    unregistered_specifier: str,\n    registered_specifier: str,\n\
+    \    output_dir: Path,\n    seed: int,\n):\n    \"\"\"Worker process for inference with data sharding.\"\"\"\
+    \n    # Set up logger for this worker\n    logger = setup_worker_logger(rank)\n    logger.info(f\"Starting inference\
+    \ worker (rank {rank}/{world_size})\")\n\n    torch.cuda.set_device(local_rank)\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6352
+  category_confidence: keyword
+- id: c_2
+  agent: infra
+  file: espnet2/speechlm/bin/inference.py
+  start_line: 239
+  end_line: 239
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)
+
+
+    The `results.json` file is rewritten in every iteration of the loop. This is very inefficient for large datasets
+    as the entire `results` dictionary is serialized and written to disk repeatedly, causing a significant I/O bottleneck.
+
+
+    This block should be moved to after the `for` loop on line 203, so the file is written only once with all the
+    results.'
+  evidence_url: https://github.com/espnet/espnet/pull/6352
+  category_confidence: keyword
+- id: c_3
+  file: espnet2/speechlm/bin/inference.py
+  start_line: 289
+  end_line: 289
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)
+
+
+    Using a hardcoded 60-second sleep to stagger worker startups is inefficient and not robust. This will significantly
+    delay the start of the inference, especially with a larger number of workers (e.g., 8 workers would mean an
+    8-minute startup delay). If staggering is truly necessary to prevent resource contention, consider a much shorter
+    delay or a more sophisticated synchronization method. If not, this sleep should be removed.'
+  evidence_url: https://github.com/espnet/espnet/pull/6352
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

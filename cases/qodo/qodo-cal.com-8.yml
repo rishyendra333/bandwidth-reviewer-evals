@@ -1,0 +1,69 @@
+id: qodo-cal.com-8
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/cal.com.git
+pr_url: https://github.com/agentic-review-benchmarks/cal.com/pull/8
+head: refs/pull/8/head
+title: cal.com
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: apps/web/components/ui/LimitedBadges.tsx
+  start_line: 7
+  end_line: 7
+  rule: Lint Staged Files Before Commit with Error-on-Warnings Enforcement
+  title: Unused import in new component
+  description: The rule requires that all staged files pass 'biome lint --error-on-warnings' before commit. The
+    code imports 'useEffect' from React but never uses it, which triggers a linting warning that should have been
+    caught and fixed by the pre-commit hook.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/8
+- id: q2
+  agent: blast-radius
+  file: apps/web/components/ui/LimitedBadges.tsx
+  start_line: 92
+  end_line: 97
+  title: onClick handler lost for hidden items in popover
+  description: The LimitedBadges component displays overflow items in a popover when there are more items than maxVisible.
+    However, the onClick handler is removed from hidden items in the popover (line 93-97). While visible badge items
+    preserve their onClick functionality (line 69), the span elements in the popover don't call item.onClick. This
+    breaks interactive functionality for users trying to click on hidden badges in the teams column or attribute
+    columns, where clicking should filter the table.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/8
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: apps/web/modules/users/components/UserTable/UserListTable.tsx
+  start_line: 243
+  end_line: 253
+  title: Unconditional weight concatenation adds empty space to attribute labels
+  description: In the attribute columns rendering logic, the weight string is always concatenated to the label even
+    when weights are disabled. When attribute.isWeightsEnabled is false, weight remains an empty string but is still
+    added to the label with a space (line 252). This causes attribute labels to have trailing spaces when weights
+    are not enabled, affecting display formatting and potentially breaking string matching or filtering operations
+    that expect exact label text.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/8
+  category_confidence: keyword
+- id: q4
+  agent: conventions
+  file: apps/web/components/ui/LimitedBadges.tsx
+  start_line: 62
+  end_line: 68
+  rule: Lint Staged Files Before Commit with Error-on-Warnings Enforcement
+  title: Unused parameter `index` in map callback
+  description: '`index` is declared but never used in the `visibleItems.map` callback, which will trigger a Biome/TS
+    lint warning (unused variable). The pre-commit hook rule requires lint to pass with `--error-on-warnings`.'
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/8
+- id: q5
+  agent: conventions
+  file: apps/web/components/ui/LimitedBadges.tsx
+  start_line: 91
+  end_line: 99
+  rule: Lint Staged Files Before Commit with Error-on-Warnings Enforcement
+  title: Unused parameter `index` in map callback
+  description: '`index` is declared but never used in the `hiddenItems.map` callback, which will trigger a Biome/TS
+    lint warning (unused variable). The pre-commit hook rule requires lint to pass with `--error-on-warnings`.'
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/8
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

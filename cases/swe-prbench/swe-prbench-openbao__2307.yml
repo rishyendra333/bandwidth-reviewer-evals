@@ -1,0 +1,22 @@
+id: swe-prbench-openbao__2307
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/openbao/openbao.git
+pr_url: https://github.com/openbao/openbao/pull/2307
+base: cefeb84b27b69e90bd0870e2b0f9783415dd7404
+head: 85a7d69830e0471ef1a45d54677b4ee90931ad78
+language: Go
+title: Remove some additional enterprise license references
+tags:
+- refactor
+- Type1_Direct
+expected:
+- id: c_1
+  file: .copywrite.hcl
+  title: Not related to enterprise licensing but references mostly enterprise paths in the ignores. I also don't
+    think we use thi
+  description: Not related to enterprise licensing but references mostly enterprise paths in the ignores. I also
+    don't think we use this tool, but if we wanted to could trivially add this file back.
+  evidence_url: https://github.com/openbao/openbao/pull/2307
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,30 @@
+id: swe-prbench-firebase-android-sdk__7619
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/firebase/firebase-android-sdk.git
+pr_url: https://github.com/firebase/firebase-android-sdk/pull/7619
+base: a9f0d20ac37bed2a243428590d0f00e3cf61ade1
+head: 14f5fa65a48fd3122a0f8ecc23564681e7259003
+language: Java
+title: 'dataconnect: testing: re-write Struct and ListValue arbs'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: firebase-dataconnect/testutil/src/main/kotlin/com/google/firebase/dataconnect/testutil/property/arbitrary/proto.kt
+  start_line: 529
+  end_line: 529
+  title: '![medium](https://www.gstatic.com/codereviewagent/medium-priority.svg)'
+  description: "![medium](https://www.gstatic.com/codereviewagent/medium-priority.svg)\n\nThe number of parameters\
+    \ in this function is quite large, which can impact readability and maintainability. The probability-related\
+    \ parameters (`structSizeEdgeCaseProbability` through `nestedProbability`) are passed through this function\
+    \ only to be used in the recursive call to `generateValue`.\n\nTo improve clarity, consider encapsulating these\
+    \ probabilities into a dedicated data class. For example:\n\n```kotlin\nprivate data class GenerationProbabilities(\n\
+    \  val structSizeEdgeCase: Float,\n  val listSizeEdgeCase: Float,\n  val structKeyEdgeCase: Float,\n  val scalarValueEdgeCase:\
+    \ Float,\n  val nested: Float\n)\n```\n\nAdopting this would simplify the signatures for `generateCompositeValue`,\
+    \ `generateValue`, `generateStruct`, and `generateListValue`, making the code easier to follow."
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7619
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

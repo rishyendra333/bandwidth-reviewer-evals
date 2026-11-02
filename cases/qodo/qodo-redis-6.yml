@@ -1,0 +1,85 @@
+id: qodo-redis-6
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/redis.git
+pr_url: https://github.com/agentic-review-benchmarks/redis/pull/6
+head: refs/pull/6/head
+title: redis
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/version.h
+  start_line: 1
+  end_line: 3
+  rule: All Source Files Must Include Tri-License Header
+  title: Missing tri-license header in version.h
+  description: The rule requires that every .c and .h file in the src/ directory contains a copyright header with
+    the text 'Licensed under your choice of (a) the Redis Source Available License 2.0 (RSALv2); or (b) the Server
+    Side Public License v1 (SSPLv1); or (c) the GNU Affero General Public License v3 (AGPLv3)', but src/version.h
+    lacks this required tri-license header
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/6
+- id: q2
+  agent: blast-radius
+  file: src/replication.c
+  start_line: 1956
+  end_line: 1962
+  title: Active defragmentation incorrectly forced ON after replication sync
+  description: The code saves the original active_defrag_enabled value but then unconditionally sets it to 1 instead
+    of restoring the original value. This means if active defragmentation was disabled before the replication sync
+    (orig_active_defrag = 0), it will be incorrectly enabled after emptyData() completes. This breaks the intended
+    behavior of preserving the user's defragmentation configuration and can cause unexpected performance degradation
+    or memory operations on replicas that should not have defragmentation running.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/6
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: src/t_stream.c
+  start_line: 2707
+  end_line: 2711
+  title: Stream entries incorrectly marked as referenced when cgroups_ref is NULL
+  description: When cgroups_ref is NULL (which occurs after DEBUG RELOAD with empty PEL), the function returns 1
+    indicating the entry IS referenced, when it should return 0 indicating it is NOT referenced. This inverted logic
+    prevents XADD/XTRIM operations with the ACKED strategy from correctly deleting entries that have been fully
+    acknowledged by all consumer groups. The result is a memory leak where stream entries accumulate unnecessarily
+    because they are incorrectly protected from deletion even though no consumer group has them in their pending
+    entry list.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/6
+  category_confidence: keyword
+- id: q4
+  agent: tests
+  file: tests/unit/memefficiency.tcl
+  start_line: 70
+  end_line: 75
+  title: Inverted reply discard logic causes test infrastructure failure
+  description: The condition for discarding replies is inverted - replies are discarded when count is NOT a multiple
+    of frequency (!=), rather than when it IS a multiple (==). This causes the test to read and discard replies
+    at the wrong times, leading to a buffer overflow of unread replies. The discard_replies_every helper is called
+    throughout the test suite after batches of Redis commands to prevent reply buffer buildup. With this bug, replies
+    accumulate in the buffer instead of being cleared, causing test hangs or failures when the client tries to send
+    new commands with a full reply buffer.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/6
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: src/replication.c
+  start_line: 1956
+  end_line: 1963
+  rule: Build Must Compile Without Warnings When -Werror is Enabled
+  title: Unused local variable triggers -Werror build failure
+  description: The newly introduced local variable `orig_active_defrag` is never used, which will trigger an `-Wunused-variable`
+    warning. With `-Werror`, this becomes a compilation error, violating the rule that the build must compile cleanly
+    with warnings treated as errors.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/6
+- id: q6
+  agent: conventions
+  file: src/version.h
+  start_line: 1
+  end_line: 3
+  rule: Header Files Must Use Double-Underscore Include Guards
+  title: Header file lacks required double-underscore include guard
+  description: '`src/version.h` does not define any include guard, violating the requirement that header files use
+    standardized double-underscore include guards (e.g., `#ifndef __VERSION_H__` / `#define __VERSION_H__` / `#endif`).'
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/6
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

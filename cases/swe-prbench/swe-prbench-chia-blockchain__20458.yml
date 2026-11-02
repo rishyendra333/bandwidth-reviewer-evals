@@ -1,0 +1,50 @@
+id: swe-prbench-chia-blockchain__20458
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/Chia-Network/chia-blockchain.git
+pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20458
+base: 11a333717c9019c47f01f1d9e303b76d49578b66
+head: e5480b925c6a798b87c4eaae895f23c28def0871
+language: Python
+title: update the fast FullBlock parser
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  agent: tests
+  file: chia/full_node/full_block_utils.py
+  start_line: 146
+  end_line: 146
+  title: i think we should wrap this in a util call that outputs has_vdf_info and has_mmr_root, and have some unit
+    testing for it
+  description: i think we should wrap this in a util call that outputs has_vdf_info and has_mmr_root, and have some
+    unit testing for it
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20458
+  category_confidence: keyword
+- id: c_2
+  file: chia/full_node/full_block_utils.py
+  start_line: 300
+  end_line: 300
+  title: we are now including the info even if we request filter is false but this is ok because its not big ?
+  description: we are now including the info even if we request filter is false but this is ok because its not big
+    ?
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20458
+  category_confidence: keyword
+- id: c_3
+  file: chia/_tests/util/test_full_block_utils.py
+  start_line: 87
+  end_line: 87
+  title: why did you move to using iterator ?
+  description: why did you move to using iterator ?
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20458
+  category_confidence: keyword
+- id: c_4
+  file: chia/_tests/util/test_full_block_utils.py
+  start_line: 135
+  end_line: 135
+  title: can you explain "shard" ?
+  description: can you explain "shard" ?
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20458
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

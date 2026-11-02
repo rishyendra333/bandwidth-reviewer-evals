@@ -1,0 +1,82 @@
+id: swe-prbench-firebase-android-sdk__7649
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/firebase/firebase-android-sdk.git
+pr_url: https://github.com/firebase/firebase-android-sdk/pull/7649
+base: 6404b283750aed647ad7b69ec91fe500debeb9eb
+head: ee4fa86ba2ecb866c98ebaa29532fa48f689ae99
+language: Java
+title: '[AI] Fix crash caused by unhandled goAway server message in LiveSession'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: firebase-ai/src/main/kotlin/com/google/firebase/ai/type/LiveServerMessage.kt
+  start_line: 201
+  end_line: 201
+  title: The SDK should convert this string into a public facing duration object and not expose the String.
+  description: The SDK should convert this string into a public facing duration object and not expose the String.
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7649
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: firebase-ai/src/main/kotlin/com/google/firebase/ai/type/LiveServerMessage.kt
+  start_line: 210
+  end_line: 210
+  title: Re the previous comment, this method should be removed and called implicitly on toPublic
+  description: Re the previous comment, this method should be removed and called implicitly on toPublic
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7649
+  category_confidence: keyword
+- id: c_3
+  file: firebase-ai/src/main/kotlin/com/google/firebase/ai/type/LiveServerMessage.kt
+  start_line: 243
+  end_line: 243
+  title: "Could be rewritten as\r"
+  description: "Could be rewritten as\r\n`secondsStr.toDoubleOrNull()?.seconds` removing the lines below"
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7649
+  category_confidence: keyword
+- id: c_4
+  file: firebase-ai/src/main/kotlin/com/google/firebase/ai/type/LiveServerMessage.kt
+  start_line: 246
+  end_line: 246
+  title: What could be throwing an exception here? Is there a more scoped type possible, or is this vestigial?
+  description: What could be throwing an exception here? Is there a more scoped type possible, or is this vestigial?
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7649
+  category_confidence: keyword
+- id: c_5
+  file: firebase-ai/src/main/kotlin/com/google/firebase/ai/type/LiveSession.kt
+  start_line: 101
+  end_line: 101
+  title: Is this necessary for this PR? Ideally PRs should be well scoped.
+  description: Is this necessary for this PR? Ideally PRs should be well scoped.
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7649
+  category_confidence: keyword
+- id: c_6
+  file: firebase-ai/src/main/kotlin/com/google/firebase/ai/type/LiveSession.kt
+  start_line: 315
+  end_line: 315
+  title: This is a notable behavior change, is avoiding crashes and skipping server messages actually the ideal
+    behavior?
+  description: This is a notable behavior change, is avoiding crashes and skipping server messages actually the
+    ideal behavior?
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7649
+  category_confidence: keyword
+- id: c_7
+  file: firebase-ai/src/main/kotlin/com/google/firebase/ai/type/LiveSession.kt
+  start_line: 562
+  end_line: 562
+  title: '@emilypgoogle  I have one question for handling goAway behavior in `processModelResponses()`'
+  description: '@emilypgoogle  I have one question for handling goAway behavior in `processModelResponses()`
+
+
+    Currently, the code calls `close()` immediately upon receiving the LiveServerGoAway message. If the message
+    includes a timeLeft (e.g., 60 seconds), calling close() here terminates the connection instantly on the client
+    side, ignoring the grace period offered by the server.
+
+
+    What do you think would be the ideal behavior here? Should sdk keep the connection alive until the server actually
+    closes it, or is immediate termination better?'
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7649
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

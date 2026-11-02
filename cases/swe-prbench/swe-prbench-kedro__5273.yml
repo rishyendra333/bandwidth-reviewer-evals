@@ -1,0 +1,174 @@
+id: swe-prbench-kedro__5273
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/kedro-org/kedro.git
+pr_url: https://github.com/kedro-org/kedro/pull/5273
+base: eaf192be85aeff550c73d8dae3cdd4be5e19de12
+head: 83caa064b8fc2ef8c1f35fc952fadbb3a45392ca
+language: Python
+title: LLM context abstraction
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: kedro/pipeline/llm_context.py
+  start_line: 92
+  end_line: 92
+  title: What is this for?
+  description: What is this for?
+  evidence_url: https://github.com/kedro-org/kedro/pull/5273
+  category_confidence: keyword
+- id: c_2
+  file: kedro/pipeline/llm_context.py
+  start_line: 102
+  end_line: 102
+  title: Doesn't having a default name cause issues if a user then doesn't give a name and has multiple `llm_context_node`s
+    in on
+  description: Doesn't having a default name cause issues if a user then doesn't give a name and has multiple `llm_context_node`s
+    in one pipeline?
+  evidence_url: https://github.com/kedro-org/kedro/pull/5273
+  category_confidence: keyword
+- id: c_3
+  agent: conventions
+  file: kedro/pipeline/__init__.py
+  start_line: 5
+  end_line: 5
+  title: Some Nit comments would be around the naming of the node. LLM Context can also be misinterpreted as the
+    context window f
+  description: Some Nit comments would be around the naming of the node. LLM Context can also be misinterpreted
+    as the context window for the LLM which includes conversational history, a global state and external knowledge.
+    How about `llm_node` ?
+  evidence_url: https://github.com/kedro-org/kedro/pull/5273
+  category_confidence: keyword
+- id: c_4
+  agent: infra
+  file: kedro/pipeline/llm_context.py
+  start_line: 245
+  end_line: 245
+  title: I am not sure if this is relevant here but in generic sense, tools are something we can reuse in multiple
+    llm contexts o
+  description: "I am not sure if this is relevant here but in generic sense, tools are something we can reuse in\
+    \ multiple llm contexts or in our case llm_context_node. \n\nHow can someone reuse tools in multiple llm_context_node\
+    \ ? Lets say if the tool does not have varying inputs. Should I still instantiate the tool in every llm_context_node\
+    \ or can we cache these object in a pipeline run ?"
+  evidence_url: https://github.com/kedro-org/kedro/pull/5273
+  category_confidence: keyword
+- id: c_5
+  agent: security
+  file: kedro/pipeline/llm_context.py
+  start_line: 42
+  end_line: 42
+  title: "The @experimental decorator injects an admonition into the object docstring and emits runtime warnings.\r"
+  description: "The @experimental decorator injects an admonition into the object docstring and emits runtime warnings.\r\
+    \nHowever, mkdocstrings does not reliably render dynamically injected docstrings for decorated functions and\
+    \ classes. Therefore, experimental APIs are explicitly marked as such in user-facing documentation as well."
+  evidence_url: https://github.com/kedro-org/kedro/pull/5273
+  category_confidence: keyword
+- id: c_6
+  agent: conventions
+  file: docs/build/llm_context_node.md
+  start_line: 15
+  end_line: 15
+  title: 'Nit, according to https://github.com/kedro-org/kedro/wiki/Kedro-documentation-style-guide#bullets:'
+  description: 'Nit, according to https://github.com/kedro-org/kedro/wiki/Kedro-documentation-style-guide#bullets:
+
+    ```suggestion
+
+    - An LLM instance
+
+    - One or more prompt datasets
+
+    - Optionally, dynamically constructed tool objects
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5273
+  category_confidence: keyword
+- id: c_7
+  agent: blast-radius
+  file: docs/build/llm_context_node.md
+  start_line: 42
+  end_line: 42
+  title: '```suggestion'
+  description: '```suggestion
+
+    - Cleanly separate LLM configuration from execution logic.
+
+    - Reuse the same LLM, prompts, or tools across multiple downstream node.
+
+    - Integrate agent frameworks (for example LangGraph, OpenAI Agents, AutoGen) into a Kedro pipeline.
+
+    - Treat LLM setup as a first-class pipeline artifact.
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5273
+  category_confidence: keyword
+- id: c_8
+  agent: security
+  file: docs/build/llm_context_node.md
+  start_line: 48
+  end_line: 48
+  title: '```suggestion'
+  description: '```suggestion
+
+    - Managing conversational history or token context windows.
+
+    - Executing or calling the LLM.
+
+    - Implementing agent control flow.
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5273
+  category_confidence: keyword
+- id: c_9
+  file: docs/build/llm_context_node.md
+  start_line: 57
+  end_line: 57
+  title: 'I''m not sure the bullet points make sense for this sentence, it''s less clear whether it''s a OR or AND
+    this way. '
+  description: 'I''m not sure the bullet points make sense for this sentence, it''s less clear whether it''s a OR
+    or AND this way. '
+  evidence_url: https://github.com/kedro-org/kedro/pull/5273
+  category_confidence: keyword
+- id: c_10
+  file: docs/build/llm_context_node.md
+  start_line: 166
+  end_line: 166
+  title: I would also remove the bullets here and just write it as a sentence.
+  description: I would also remove the bullets here and just write it as a sentence.
+  evidence_url: https://github.com/kedro-org/kedro/pull/5273
+  category_confidence: keyword
+- id: c_11
+  file: docs/build/llm_context_node.md
+  start_line: 127
+  end_line: 127
+  title: "```suggestion\r"
+  description: "```suggestion\r\n### 2. Define a node that consumes the `LLMContext`\r\n```"
+  evidence_url: https://github.com/kedro-org/kedro/pull/5273
+  category_confidence: keyword
+- id: c_12
+  file: docs/build/llm_context_node.md
+  start_line: 155
+  end_line: 155
+  title: 'Over here, maybe we show an exact tool definition - u can show the func `build_look_up docs`? '
+  description: 'Over here, maybe we show an exact tool definition - u can show the func `build_look_up docs`? '
+  evidence_url: https://github.com/kedro-org/kedro/pull/5273
+  category_confidence: keyword
+- id: c_13
+  file: RELEASE.md
+  start_line: 7
+  end_line: 7
+  title: Should we add a separate section for Experimental things so it's highlighted a little bit?
+  description: Should we add a separate section for Experimental things so it's highlighted a little bit?
+  evidence_url: https://github.com/kedro-org/kedro/pull/5273
+  category_confidence: keyword
+- id: c_14
+  file: docs/build/llm_context_node.md
+  start_line: 84
+  end_line: 84
+  title: "```suggestion\r"
+  description: "```suggestion\r\nThe `llm` argument of LLM context node must reference a Kedro dataset that returns\
+    \ an initialised LLM or LLM wrapper object.\r\n```"
+  evidence_url: https://github.com/kedro-org/kedro/pull/5273
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

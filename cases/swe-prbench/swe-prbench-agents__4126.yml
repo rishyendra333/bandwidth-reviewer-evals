@@ -1,0 +1,107 @@
+id: swe-prbench-agents__4126
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/livekit/agents.git
+pr_url: https://github.com/livekit/agents/pull/4126
+base: 1c98380d921b5b07828ade919abc05e6a998b8a2
+head: 685f573450f7c709e360efd0d081abf71e7f5574
+language: Python
+title: 'add WarmTransferTask '
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: examples/warm-transfer/warm_transfer.py
+  start_line: 25
+  end_line: 25
+  title: 'nitpicking: Should we use `os.env["xxx"]` call here to fail fast? Otherwise, we need to handle the `None`
+    cases later.'
+  description: 'nitpicking: Should we use `os.env["xxx"]` call here to fail fast? Otherwise, we need to handle the
+    `None` cases later.'
+  evidence_url: https://github.com/livekit/agents/pull/4126
+  category_confidence: keyword
+- id: c_2
+  file: livekit-agents/livekit/agents/voice/room_io/types.py
+  start_line: 172
+  end_line: 172
+  title: "nitpicking\r"
+  description: "nitpicking\r\n```suggestion\r\n            raise ValueError(f\"expected RoomOptions, got {type(options)}\"\
+    )\r\n```"
+  evidence_url: https://github.com/livekit/agents/pull/4126
+  category_confidence: keyword
+- id: c_3
+  file: livekit-agents/livekit/agents/voice/room_io/room_io.py
+  start_line: 445
+  end_line: 445
+  title: "```suggestion\r"
+  description: "```suggestion\r\n                    \"room\": self._room.name,\r\n```\r\nLet's always use the same\
+    \ attributes for common livekit features. It makes it way easier to search for logs just based on the room name"
+  evidence_url: https://github.com/livekit/agents/pull/4126
+  category_confidence: keyword
+- id: c_4
+  file: livekit-agents/livekit/agents/beta/workflows/warm_transfer.py
+  start_line: 96
+  end_line: 96
+  title: Can we add something in the constructor checking for the JobContext and raising an error if this isn't
+    using Cloud (Move
+  description: Can we add something in the constructor checking for the JobContext and raising an error if this
+    isn't using Cloud (MoveParticipant is only supported on Cloud)
+  evidence_url: https://github.com/livekit/agents/pull/4126
+  category_confidence: keyword
+- id: c_5
+  file: livekit-agents/livekit/agents/beta/workflows/warm_transfer.py
+  start_line: 112
+  end_line: 112
+  title: 'I never really tested that, but do we know if two BackgroundAudio could conflict between each other? '
+  description: 'I never really tested that, but do we know if two BackgroundAudio could conflict between each other? '
+  evidence_url: https://github.com/livekit/agents/pull/4126
+  category_confidence: keyword
+- id: c_6
+  file: livekit-agents/livekit/agents/beta/workflows/warm_transfer.py
+  start_line: 122
+  end_line: 122
+  title: 'I''ll try to think more about prompt templates today, ideally we have something similar for every other
+    task we have '
+  description: 'I''ll try to think more about prompt templates today, ideally we have something similar for every
+    other task we have '
+  evidence_url: https://github.com/livekit/agents/pull/4126
+  category_confidence: keyword
+- id: c_7
+  file: examples/warm-transfer/warm_transfer.py
+  start_line: 106
+  end_line: 106
+  title: 'Are we sure the human cannot speak at the same time? '
+  description: 'Are we sure the human cannot speak at the same time? '
+  evidence_url: https://github.com/livekit/agents/pull/4126
+  category_confidence: keyword
+- id: c_8
+  file: examples/warm-transfer/warm_transfer.py
+  start_line: 96
+  end_line: 96
+  title: 'Let''s raise a ToolError instead '
+  description: 'Let''s raise a ToolError instead '
+  evidence_url: https://github.com/livekit/agents/pull/4126
+  category_confidence: keyword
+- id: c_9
+  agent: conventions
+  file: livekit-agents/livekit/agents/voice/background_audio.py
+  start_line: 33
+  end_line: 33
+  title: maybe we can reduce the size of the music file a bit using same ogg format
+  description: maybe we can reduce the size of the music file a bit using same ogg format
+  evidence_url: https://github.com/livekit/agents/pull/4126
+  category_confidence: keyword
+- id: c_10
+  file: livekit-agents/livekit/agents/beta/workflows/warm_transfer.py
+  start_line: 57
+  end_line: 57
+  title: "Maybe we can include something like that:\r"
+  description: "Maybe we can include something like that:\r\n\r\nTASK: Write from your perspective as the AI assistant\
+    \ who participated in this call:\r\n- WHO you're talking to (name, role, company if mentioned)\r\n- WHY they\
+    \ contacted you (goal, problem, request)\r\n- WHY a human agent is requested or needed at this point\r\n- Brief\
+    \ summary in 100-200 characters from a first-person perspective"
+  evidence_url: https://github.com/livekit/agents/pull/4126
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

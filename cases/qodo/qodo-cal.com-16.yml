@@ -1,0 +1,71 @@
+id: qodo-cal.com-16
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/cal.com.git
+pr_url: https://github.com/agentic-review-benchmarks/cal.com/pull/16
+head: refs/pull/16/head
+title: cal.com
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: packages/platform/types/bookings/2024-08-13/outputs/get-booking-recordings.output.ts
+  start_line: 1
+  end_line: 6
+  rule: Prevent Circular Dependencies Between Core Packages
+  title: Types package imports from features
+  description: The rule requires that lower-level packages do not import from higher-level packages. The platform
+    types package should not import from the features package as this violates the dependency hierarchy.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/16
+- id: q2
+  agent: security
+  file: apps/api/v2/src/ee/bookings/2024-08-13/controllers/bookings.controller.ts
+  start_line: 214
+  end_line: 217
+  title: Incorrect permission level on recordings endpoint
+  description: The GET /bookings/:bookingUid/recordings endpoint is decorated with @Permissions([BOOKING_WRITE])
+    which requires write permissions to read recordings. This is incorrect - read-only operations should use BOOKING_READ
+    permission. As a result, users with only read permissions (who should be able to view recordings) will be denied
+    access with a 403 Forbidden error, while users with write permissions can unexpectedly access recordings even
+    if that wasn't intended for their role.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/16
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: apps/api/v2/src/ee/bookings/2024-08-13/controllers/bookings.controller.ts
+  start_line: 226
+  end_line: 232
+  title: Missing await on async service call returns Promise instead of data
+  description: The getBookingRecordings method calls this.calVideoService.getRecordings(bookingUid) without awaiting
+    the Promise. Since getRecordings is an async method that fetches recordings from the database and external Cal
+    Video API, the recordings variable will contain a Promise object instead of the actual recordings array. This
+    Promise will be returned to the client in the response data field, causing a type mismatch and breaking the
+    API contract.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/16
+  category_confidence: keyword
+- id: q4
+  agent: security
+  file: apps/api/v2/src/ee/bookings/2024-08-13/controllers/bookings.controller.ts
+  start_line: 235
+  end_line: 238
+  title: Incorrect guard execution order breaks authorization
+  description: 'The transcripts endpoint has guards in wrong order: @UseGuards(BookingPbacGuard, ApiAuthGuard, BookingUidGuard).
+    NestJS executes guards left-to-right, so BookingPbacGuard runs first. However, BookingPbacGuard requires request.user
+    to be populated by ApiAuthGuard (which extracts the authenticated user from the token). Since BookingPbacGuard
+    runs before ApiAuthGuard, request.user will be undefined, causing BookingPbacGuard to throw UnauthorizedException
+    even for valid authenticated requests. All requests to this endpoint will fail with 401 Unauthorized.'
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/16
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: apps/api/v2/src/ee/bookings/2024-08-13/controllers/e2e/booking-access-auth.e2e-spec.ts
+  start_line: 189
+  end_line: 222
+  rule: All Tests Must Use Vitest Framework and UTC Timezone
+  title: E2E tests use Jest APIs (jest.spyOn) instead of Vitest
+  description: Rule 8 requires tests to use Vitest APIs (e.g., vi.spyOn/vi.fn). The added test cases reintroduce
+    Jest-specific usage via `jest.spyOn(...)`, which violates the test framework standardization rule.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/16
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

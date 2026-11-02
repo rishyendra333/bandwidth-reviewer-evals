@@ -1,0 +1,50 @@
+id: swe-prbench-dask__12119
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/dask/dask.git
+pr_url: https://github.com/dask/dask/pull/12119
+base: 9915a79b0fc0ac4365a35116a13d252cc39c569b
+head: 03c5e8c61e96ad8219ae4da85c6c46d7ce858f61
+language: Python
+title: Fix ufunc in dask.array.cumreduction
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: dask/array/reductions.py
+  start_line: 1228
+  end_line: 1228
+  title: '🫡 '
+  description: "\U0001FAE1 \n\nCan you add a comment for the next person to read this code please?"
+  evidence_url: https://github.com/dask/dask/pull/12119
+  category_confidence: keyword
+- id: c_2
+  file: dask/array/reductions.py
+  start_line: 1228
+  end_line: 1228
+  title: We should probably handle all the ufuncs, not just `accumulate`
+  description: We should probably handle all the ufuncs, not just `accumulate`
+  evidence_url: https://github.com/dask/dask/pull/12119
+  category_confidence: keyword
+- id: c_3
+  file: dask/array/tests/test_reductions.py
+  start_line: 670
+  end_line: 670
+  title: I'm curious why not use `np.ufunc` directly in the places wher eyou use `ufunc_obj`?
+  description: I'm curious why not use `np.ufunc` directly in the places wher eyou use `ufunc_obj`?
+  evidence_url: https://github.com/dask/dask/pull/12119
+  category_confidence: keyword
+- id: c_4
+  agent: blast-radius
+  file: dask/array/reductions.py
+  start_line: 1227
+  end_line: 1227
+  title: '```suggestion'
+  description: "```suggestion\n            # Workaround for https://github.com/numpy/numpy/issues/30095\n      \
+    \      # np.ufunc.accumulate doesn't have a signature, but it does accept dtype\n```"
+  evidence_url: https://github.com/dask/dask/pull/12119
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

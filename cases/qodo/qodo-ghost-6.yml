@@ -1,0 +1,49 @@
+id: qodo-ghost-6
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/Ghost.git
+pr_url: https://github.com/agentic-review-benchmarks/Ghost/pull/6
+head: refs/pull/6/head
+title: Ghost
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: ghost/core/core/server/services/members/members-api/repositories/MemberRepository.js
+  start_line: 340
+  end_line: 340
+  rule: Code Must Use let or const Instead of var
+  title: Variable declared using var keyword
+  description: The rule requires all variable declarations to use let (for reassignable variables) or const (for
+    constants), never var. The code uses var to declare the member variable.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/6
+- id: q2
+  agent: blast-radius
+  file: ghost/core/core/server/services/member-welcome-emails/jobs/index.js
+  start_line: 15
+  end_line: 15
+  title: Job scheduler will never schedule on first invocation
+  description: The condition `hasScheduled.processOutbox && !process.env.NODE_ENV.startsWith('test')` is incorrect
+    - it checks if the job is already scheduled before scheduling it, creating a logical impossibility. The job
+    will never be scheduled on the first call since `hasScheduled.processOutbox` starts as `false`. This should
+    be `!hasScheduled.processOutbox` to schedule the job when it hasn't been scheduled yet. This breaks the welcome
+    email processing functionality entirely, as the background job that processes the outbox entries will never
+    be registered.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/6
+  category_confidence: keyword
+- id: q3
+  file: ghost/core/core/server/services/members/members-api/repositories/MemberRepository.js
+  start_line: 342
+  end_line: 342
+  title: Incorrect logical operator allows unwanted welcome email triggers
+  description: 'The condition uses OR (`||`) instead of AND (`&&`) when checking whether to create welcome email
+    outbox entries. This means welcome emails will be triggered if EITHER the config is set OR the source is ''member'',
+    instead of requiring BOTH conditions. This causes two problems: (1) welcome emails are sent even when the feature
+    is disabled (config not set) as long as source is ''member'', and (2) welcome emails are sent for disallowed
+    sources (like ''import'' or ''admin'') when the config is set. The correct logic should require both the feature
+    to be enabled AND the source to be in the allowed list.'
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/6
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

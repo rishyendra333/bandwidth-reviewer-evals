@@ -1,0 +1,41 @@
+id: swe-prbench-litgpt__2188
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/Lightning-AI/litgpt.git
+pr_url: https://github.com/Lightning-AI/litgpt/pull/2188
+base: ac816e7729deeb459cfe1d0d00c1fedf2314c46b
+head: bad42270724cad9c447ff2ed821c2bbca2500cc5
+language: Python
+title: 'feat: add generate_strategy option to litgpt serve'
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: litgpt/deploy/serve.py
+  start_line: 91
+  end_line: 91
+  title: '```suggestion'
+  description: "```suggestion\n        generate_strategy: Optional[str] = None,\n```\nperhaps we could use the same\
+    \ pattern as quantize"
+  evidence_url: https://github.com/Lightning-AI/litgpt/pull/2188
+  category_confidence: keyword
+- id: c_2
+  file: litgpt/deploy/serve.py
+  start_line: 136
+  end_line: 136
+  title: '```suggestion'
+  description: "```suggestion\n        generate_strategy: Optional[str] = None,\n```"
+  evidence_url: https://github.com/Lightning-AI/litgpt/pull/2188
+  category_confidence: keyword
+- id: c_3
+  agent: tests
+  file: tests/test_serve.py
+  start_line: 298
+  end_line: 298
+  title: Should we also parameterize `generate_strategy` in this test and cover both cases—`sequential`and `tensor_parallel`?
+  description: Should we also parameterize `generate_strategy` in this test and cover both cases—`sequential`and
+    `tensor_parallel`?
+  evidence_url: https://github.com/Lightning-AI/litgpt/pull/2188
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

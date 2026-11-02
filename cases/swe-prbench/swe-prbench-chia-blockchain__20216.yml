@@ -1,0 +1,63 @@
+id: swe-prbench-chia-blockchain__20216
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/Chia-Network/chia-blockchain.git
+pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20216
+base: 8c50242410d260be0d55604911759c6503a59fab
+head: 78d1f92550d640a7a9e6322d78bed7d0b2e44ae3
+language: Python
+title: '[CHIA-3795] change v1 plot phase-out'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: tests
+  file: chia/_tests/conftest.py
+  start_line: 203
+  end_line: 203
+  title: the test blockchains we use in tests were generated before the hard fork 2 and the phase out. These chains
+    won't be vali
+  description: the test blockchains we use in tests were generated before the hard fork 2 and the phase out. These
+    chains won't be valid when run as if hard fork 2 has activated. The proofs of space won't be valid. Once we
+    have new chains we can enable these tests
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20216
+  category_confidence: keyword
+- id: c_2
+  file: chia/full_node/weight_proof.py
+  start_line: 1330
+  end_line: 1330
+  title: this is wrong you dont know that you have these blocks
+  description: this is wrong you dont know that you have these blocks
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20216
+  category_confidence: keyword
+- id: c_3
+  file: chia/types/blockchain_format/proof_of_space.py
+  start_line: 123
+  end_line: 123
+  title: i would probably add a log for this
+  description: i would probably add a log for this
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20216
+  category_confidence: keyword
+- id: c_4
+  file: chia/full_node/full_node_api.py
+  start_line: 880
+  end_line: 880
+  title: we are getting the last transaction block a few lines down (curr_l_tb) i think we should consolidate, its
+    under the lock
+  description: we are getting the last transaction block a few lines down (curr_l_tb) i think we should consolidate,
+    its under the lock so should be the same but would be cleaner
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20216
+  category_confidence: keyword
+- id: c_5
+  file: chia/full_node/weight_proof.py
+  start_line: 1373
+  end_line: 1373
+  title: here we dont have information about where the previous transaction block is, passing 0 currently ignores
+    the phaseout co
+  description: 'here we dont have information about where the previous transaction block is, passing 0 currently
+    ignores the phaseout completely i think we can do better just give x blocks bellow height, wouldn''t be accurate
+    but i dont see other options  '
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20216
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

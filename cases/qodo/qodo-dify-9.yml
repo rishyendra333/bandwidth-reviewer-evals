@@ -1,0 +1,61 @@
+id: qodo-dify-9
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/dify.git
+pr_url: https://github.com/agentic-review-benchmarks/dify/pull/9
+head: refs/pull/9/head
+title: dify
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: web/app/components/plugins/plugin-page/context.tsx
+  start_line: 51
+  end_line: 53
+  rule: TypeScript Must Avoid any Type Annotations
+  title: Any type used for selector parameter
+  description: The rule requires using specific types instead of 'any' annotations. The selector parameter uses
+    'any' instead of a proper function type signature.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/9
+- id: q2
+  agent: blast-radius
+  file: web/app/components/plugins/marketplace/atoms.ts
+  start_line: 22
+  end_line: 24
+  title: Query parameter naming collision between plugin page and marketplace
+  description: The plugin page context changed from 'category' to 'tab' query parameter (line 71), but the marketplace
+    useActivePluginType still uses 'tab' instead of 'category' (line 23 in atoms.ts). This creates a naming collision
+    where both components try to control the same 'tab' URL query parameter for different purposes. When users navigate
+    between the plugin page tabs and marketplace categories, the URL state will conflict causing incorrect active
+    states and navigation issues. The marketplace should use 'category' parameter while the plugin page uses 'tab'
+    parameter to maintain their independent states.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/9
+  category_confidence: keyword
+- id: q3
+  file: web/app/components/plugins/marketplace/atoms.ts
+  start_line: 35
+  end_line: 45
+  title: Inverted logic for search mode activation based on category collections
+  description: 'The search mode logic has been inverted on line 43. The original logic was `!PLUGIN_CATEGORY_WITH_COLLECTIONS.has(activePluginType)`
+    (force search mode when category has NO collections), but it''s now `PLUGIN_CATEGORY_WITH_COLLECTIONS.has(activePluginType)`
+    (force search mode when category HAS collections). This causes the opposite behavior: categories that are designed
+    to show collections will be forced into search mode, while categories without collections will try to show a
+    collection view that doesn''t exist. Users will see incorrect UI states when switching between different plugin
+    categories.'
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/9
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: web/app/components/plugins/plugin-page/context.tsx
+  start_line: 71
+  end_line: 73
+  title: Reverted query parameter change breaks plugin page tab navigation
+  description: The PR intended to change the plugin page query parameter from 'category' to 'tab' to avoid conflicts
+    with the marketplace (which uses 'category'), but line 71 still uses 'category'. This causes the plugin page
+    tabs to share the same URL query parameter as the marketplace category filter. When users switch tabs on the
+    plugin page, it will inadvertently change the marketplace category selection, and vice versa. This cross-component
+    state pollution breaks the independent navigation of both features.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/9
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

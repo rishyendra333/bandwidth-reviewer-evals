@@ -1,0 +1,164 @@
+id: swe-prbench-redis-py__3949
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/redis/redis-py.git
+pr_url: https://github.com/redis/redis-py/pull/3949
+base: 3d6b571e3df69c1ab0060e7a53fea7ac0c50a725
+head: cd0bed118adab5538b3fb35ba56f7f987da93b02
+language: Python
+title: Renamed initial health check policies and unhealthy database argument
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  agent: blast-radius
+  file: redis/multidb/client.py
+  start_line: 147
+  end_line: 147
+  title: Renaming the keyword argument from `skip_unhealthy` to `allow_unhealthy` will break any callers passing
+    the old kwarg (t
+  description: 'Renaming the keyword argument from `skip_unhealthy` to `allow_unhealthy` will break any callers
+    passing the old kwarg (they’ll get a `TypeError`). Consider keeping a backwards-compatible alias/deprecation
+    path for this public method (even if experimental).
+
+
+    **Severity: medium**
+
+
+
+
+    <details open>
+
+    <summary>Other Locations</summary>
+
+
+    - `redis/asyncio/multidb/client.py:164`
+
+    </details>
+
+
+    [![Fix This in Augment](https://public.augment-assets.com/code-review/fix-in-augment.svg "Fix This in Augment")](https://app.augmentcode.com/open-chat?mode=agent&prompt=%23%23%20Review%20Comment%20Fix%20Request%0A%0APlease%20help%20me%20address%20this%20specific%20review%20comment%20from%20PR%3A%20https%3A%2F%2Fgithub.com%2Fredis%2Fredis-py%2Fpull%2F3949%0A%0A%23%23%23%20Review%20Comment%20Details%3A%0A-%20%2A%2AFile%20Location%2A%2A%3A%20redis%2Fmultidb%2Fclient.py%0A-%20%2A%2ALocation%2A%2A%3A%20Line%20147%0A-%20%2A%2AComment%2A%2A%3A%20%22Renaming%20the%20keyword%20argument%20from%20%60skip_unhealthy%60%20to%20%60allow_unhealthy%60%20will%20break%20any%20callers%20passing%20the%20old%20kwarg%20%28they%E2%80%99ll%20get%20a%20%60TypeError%60%29.%20Consider%20keeping%20a%20backwards-compatible%20alias%2Fdeprecation%20path%20for%20this%20public%20method%20%28even%20if%20experimental%29.%22%0A%0A%23%23%23%20Steps%20to%20Follow%3A%0A%0A1.%20%2A%2ADetermine%20Github%20Branch%2A%2A%3A%20Use%20%60git%20branch%20--show-current%60%20to%20get%20the%20current%20branch%2C%20then%20fetch%20PR%20details%20from%20the%20Github%20API%20to%20determine%20the%20correct%20branch%20for%20this%20PR%0A2.%20%2A%2ABranch%20Verification%2A%2A%3A%20Ask%20the%20user%20to%20switch%20branches%20if%20they%20are%20not%20on%20the%20correct%20branch%0A3.%20%2A%2AAddress%20Comment%2A%2A%3A%20Help%20me%20fix%20the%20issue%20described%20in%20the%20review%20comment%20above%0A%0APlease%20start%20by%20checking%20the%20current%20branch%20and%20PR%20details.)
+
+
+
+    <h2></h2>
+
+
+    <sub>🤖 Was this useful? React with 👍 or 👎, or 🚀 if it prevented an incident/outage.</sub>'
+  evidence_url: https://github.com/redis/redis-py/pull/3949
+  category_confidence: keyword
+- id: c_2
+  agent: blast-radius
+  file: redis/multidb/config.py
+  start_line: 47
+  end_line: 47
+  title: Renaming `InitialHealthCheck` members (and their `.value` strings) is a breaking change for user code/configs
+    that refer
+  description: 'Renaming `InitialHealthCheck` members (and their `.value` strings) is a breaking change for user
+    code/configs that reference the old `*_HEALTHY` names/values. Consider retaining deprecated aliases for the
+    old enum members to avoid hard breaks.
+
+
+    **Severity: medium**
+
+
+
+
+    <details open>
+
+    <summary>Other Locations</summary>
+
+
+    - `redis/asyncio/multidb/config.py:48`
+
+    </details>
+
+
+    [![Fix This in Augment](https://public.augment-assets.com/code-review/fix-in-augment.svg "Fix This in Augment")](https://app.augmentcode.com/open-chat?mode=agent&prompt=%23%23%20Review%20Comment%20Fix%20Request%0A%0APlease%20help%20me%20address%20this%20specific%20review%20comment%20from%20PR%3A%20https%3A%2F%2Fgithub.com%2Fredis%2Fredis-py%2Fpull%2F3949%0A%0A%23%23%23%20Review%20Comment%20Details%3A%0A-%20%2A%2AFile%20Location%2A%2A%3A%20redis%2Fmultidb%2Fconfig.py%0A-%20%2A%2ALocation%2A%2A%3A%20Line%2047%0A-%20%2A%2AComment%2A%2A%3A%20%22Renaming%20%60InitialHealthCheck%60%20members%20%28and%20their%20%60.value%60%20strings%29%20is%20a%20breaking%20change%20for%20user%20code%2Fconfigs%20that%20reference%20the%20old%20%60%2A_HEALTHY%60%20names%2Fvalues.%20Consider%20retaining%20deprecated%20aliases%20for%20the%20old%20enum%20members%20to%20avoid%20hard%20breaks.%22%0A%0A%23%23%23%20Steps%20to%20Follow%3A%0A%0A1.%20%2A%2ADetermine%20Github%20Branch%2A%2A%3A%20Use%20%60git%20branch%20--show-current%60%20to%20get%20the%20current%20branch%2C%20then%20fetch%20PR%20details%20from%20the%20Github%20API%20to%20determine%20the%20correct%20branch%20for%20this%20PR%0A2.%20%2A%2ABranch%20Verification%2A%2A%3A%20Ask%20the%20user%20to%20switch%20branches%20if%20they%20are%20not%20on%20the%20correct%20branch%0A3.%20%2A%2AAddress%20Comment%2A%2A%3A%20Help%20me%20fix%20the%20issue%20described%20in%20the%20review%20comment%20above%0A%0APlease%20start%20by%20checking%20the%20current%20branch%20and%20PR%20details.)
+
+
+
+    <h2></h2>
+
+
+    <sub>🤖 Was this useful? React with 👍 or 👎, or 🚀 if it prevented an incident/outage.</sub>'
+  evidence_url: https://github.com/redis/redis-py/pull/3949
+  category_confidence: keyword
+- id: c_3
+  agent: tests
+  file: tests/test_multidb/test_client.py
+  start_line: 522
+  end_line: 522
+  title: This test still refers to `skip_unhealthy` in its name/docstring/comments, but the API under test is now
+    `allow_unhealth
+  description: 'This test still refers to `skip_unhealthy` in its name/docstring/comments, but the API under test
+    is now `allow_unhealthy`. Consider updating the test description to match the new argument name so failures
+    remain easy to interpret.
+
+
+    **Severity: low**
+
+
+
+
+    <details open>
+
+    <summary>Other Locations</summary>
+
+
+    - `tests/test_asyncio/test_multidb/test_client.py:489`
+
+    </details>
+
+
+    [![Fix This in Augment](https://public.augment-assets.com/code-review/fix-in-augment.svg "Fix This in Augment")](https://app.augmentcode.com/open-chat?mode=agent&prompt=%23%23%20Review%20Comment%20Fix%20Request%0A%0APlease%20help%20me%20address%20this%20specific%20review%20comment%20from%20PR%3A%20https%3A%2F%2Fgithub.com%2Fredis%2Fredis-py%2Fpull%2F3949%0A%0A%23%23%23%20Review%20Comment%20Details%3A%0A-%20%2A%2AFile%20Location%2A%2A%3A%20tests%2Ftest_multidb%2Ftest_client.py%0A-%20%2A%2ALocation%2A%2A%3A%20Line%20522%0A-%20%2A%2AComment%2A%2A%3A%20%22This%20test%20still%20refers%20to%20%60skip_unhealthy%60%20in%20its%20name%2Fdocstring%2Fcomments%2C%20but%20the%20API%20under%20test%20is%20now%20%60allow_unhealthy%60.%20Consider%20updating%20the%20test%20description%20to%20match%20the%20new%20argument%20name%20so%20failures%20remain%20easy%20to%20interpret.%22%0A%0A%23%23%23%20Steps%20to%20Follow%3A%0A%0A1.%20%2A%2ADetermine%20Github%20Branch%2A%2A%3A%20Use%20%60git%20branch%20--show-current%60%20to%20get%20the%20current%20branch%2C%20then%20fetch%20PR%20details%20from%20the%20Github%20API%20to%20determine%20the%20correct%20branch%20for%20this%20PR%0A2.%20%2A%2ABranch%20Verification%2A%2A%3A%20Ask%20the%20user%20to%20switch%20branches%20if%20they%20are%20not%20on%20the%20correct%20branch%0A3.%20%2A%2AAddress%20Comment%2A%2A%3A%20Help%20me%20fix%20the%20issue%20described%20in%20the%20review%20comment%20above%0A%0APlease%20start%20by%20checking%20the%20current%20branch%20and%20PR%20details.)
+
+
+
+    <h2></h2>
+
+
+    <sub>🤖 Was this useful? React with 👍 or 👎, or 🚀 if it prevented an incident/outage.</sub>'
+  evidence_url: https://github.com/redis/redis-py/pull/3949
+  category_confidence: keyword
+- id: c_4
+  agent: tests
+  file: tests/test_multidb/test_client.py
+  start_line: 802
+  end_line: 802
+  title: The enum values were renamed to `*_AVAILABLE`/`ONE_AVAILABLE`, but several test names/docstrings still
+    mention `ALL_HEAL
+  description: 'The enum values were renamed to `*_AVAILABLE`/`ONE_AVAILABLE`, but several test names/docstrings
+    still mention `ALL_HEALTHY`/`MAJORITY_HEALTHY`/`ANY_HEALTHY`. Updating those descriptions would keep the tests
+    consistent with the renamed API.
+
+
+    **Severity: low**
+
+
+
+
+    <details open>
+
+    <summary>Other Locations</summary>
+
+
+    - `tests/test_asyncio/test_multidb/test_client.py:792`
+
+    - `tests/test_asyncio/test_multidb/test_client.py:866`
+
+    </details>
+
+
+    [![Fix This in Augment](https://public.augment-assets.com/code-review/fix-in-augment.svg "Fix This in Augment")](https://app.augmentcode.com/open-chat?mode=agent&prompt=%23%23%20Review%20Comment%20Fix%20Request%0A%0APlease%20help%20me%20address%20this%20specific%20review%20comment%20from%20PR%3A%20https%3A%2F%2Fgithub.com%2Fredis%2Fredis-py%2Fpull%2F3949%0A%0A%23%23%23%20Review%20Comment%20Details%3A%0A-%20%2A%2AFile%20Location%2A%2A%3A%20tests%2Ftest_multidb%2Ftest_client.py%0A-%20%2A%2ALocation%2A%2A%3A%20Line%20800%0A-%20%2A%2AComment%2A%2A%3A%20%22The%20enum%20values%20were%20renamed%20to%20%60%2A_AVAILABLE%60%2F%60ONE_AVAILABLE%60%2C%20but%20several%20test%20names%2Fdocstrings%20still%20mention%20%60ALL_HEALTHY%60%2F%60MAJORITY_HEALTHY%60%2F%60ANY_HEALTHY%60.%20Updating%20those%20descriptions%20would%20keep%20the%20tests%20consistent%20with%20the%20renamed%20API.%22%0A%0A%23%23%23%20Steps%20to%20Follow%3A%0A%0A1.%20%2A%2ADetermine%20Github%20Branch%2A%2A%3A%20Use%20%60git%20branch%20--show-current%60%20to%20get%20the%20current%20branch%2C%20then%20fetch%20PR%20details%20from%20the%20Github%20API%20to%20determine%20the%20correct%20branch%20for%20this%20PR%0A2.%20%2A%2ABranch%20Verification%2A%2A%3A%20Ask%20the%20user%20to%20switch%20branches%20if%20they%20are%20not%20on%20the%20correct%20branch%0A3.%20%2A%2AAddress%20Comment%2A%2A%3A%20Help%20me%20fix%20the%20issue%20described%20in%20the%20review%20comment%20above%0A%0APlease%20start%20by%20checking%20the%20current%20branch%20and%20PR%20details.)
+
+
+
+    <h2></h2>
+
+
+    <sub>🤖 Was this useful? React with 👍 or 👎, or 🚀 if it prevented an incident/outage.</sub>'
+  evidence_url: https://github.com/redis/redis-py/pull/3949
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,57 @@
+id: qodo-prefect-8
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/prefect.git
+pr_url: https://github.com/agentic-review-benchmarks/prefect/pull/8
+head: refs/pull/8/head
+title: prefect
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/prefect/server/api/server.py
+  start_line: 529
+  end_line: 532
+  rule: Logger Instances Must Follow Standard Initialization Pattern
+  title: Direct logging.getLogger() call used
+  description: 'The rule requires loggers to be instantiated using the pattern `logger: "logging.Logger" = get_logger("module_name")`
+    instead of direct `logging.getLogger()` calls'
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/8
+- id: q2
+  file: src/prefect/server/api/server.py
+  start_line: 462
+  end_line: 469
+  title: Wrong static subpath used for V2 UI
+  description: When v2_enabled is True, the code incorrectly assigns static_subpath to prefect.__ui_static_subpath__
+    (V1 path) instead of prefect.__ui_v2_static_subpath__ (V2 path). This causes the V2 UI files to be copied to
+    the wrong temporary directory (ui_build instead of ui_v2_build), resulting in incorrect file serving and potential
+    conflicts with V1 UI files. The bug occurs because the variable assignment on line 464 doesn't follow the conditional
+    logic properly.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/8
+  category_confidence: keyword
+- id: q3
+  file: src/prefect/__init__.py
+  start_line: 67
+  end_line: 72
+  title: Path mismatch for V2 UI static files
+  description: The V2 UI static path is defined as 'server/ui_v2' with an underscore, but the Docker build process
+    copies files to 'server/ui-v2' with a hyphen (as seen in Dockerfile line 108). This path mismatch will cause
+    the existence check on line 524-525 to fail, preventing the V2 UI from being served even when enabled. The application
+    will either fail to start or fall back silently without serving any UI.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/8
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: src/prefect/settings/models/server/ui.py
+  start_line: 22
+  end_line: 25
+  title: Experimental V2 UI enabled by default
+  description: The default value for v2_enabled is set to True, making the experimental V2 UI the default instead
+    of the stable V1 UI. This is problematic because the PR description indicates V2 is experimental and should
+    be opt-in. Users who upgrade will unexpectedly get the experimental UI by default, potentially encountering
+    bugs, incomplete features, or breaking changes. The setting should default to False to maintain backward compatibility
+    and allow users to explicitly opt into the experimental V2 UI.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/8
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

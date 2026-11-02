@@ -1,0 +1,35 @@
+id: swe-prbench-pip__13732
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/pypa/pip.git
+pr_url: https://github.com/pypa/pip/pull/13732
+base: 5534937274d10c04811750d10275840bae7a9d9a
+head: 0b9c2d304e1a64858df076ac59ce2f60ffb99a15
+language: Python
+title: Remove support for non-bare egg fragments
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/pip/_internal/exceptions.py
+  start_line: 916
+  end_line: 916
+  title: "The reason why I'm using `re.sub` instead of a split is to preserve `#subdirectory=dir` fragments. \r"
+  description: "The reason why I'm using `re.sub` instead of a split is to preserve `#subdirectory=dir` fragments.\
+    \ \r\n\r\n```\r\npip install -e \"pip @ file:///home/ichard26/dev/oss#subdirectory=pip\"\r\n```"
+  evidence_url: https://github.com/pypa/pip/pull/13732
+  category_confidence: keyword
+- id: c_2
+  file: src/pip/_internal/req/constructors.py
+  start_line: 262
+  end_line: 262
+  title: Normally, editable requirements are rejected during the resolution step. This error check is too late for
+    editable URL c
+  description: 'Normally, editable requirements are rejected during the resolution step. This error check is too
+    late for editable URL constraints that also happen to have a non-bare egg fragment, since the fragment check
+    is performed during command startup. As the main issue is that you can''t even have an editable constraint,
+    we now check and raise early in requirement construction. '
+  evidence_url: https://github.com/pypa/pip/pull/13732
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

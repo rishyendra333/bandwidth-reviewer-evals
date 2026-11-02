@@ -1,0 +1,25 @@
+id: swe-prbench-cupy__9660
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/cupy/cupy.git
+pr_url: https://github.com/cupy/cupy/pull/9660
+base: 513b954dcac7cdb70a725e8eed1af58642a79972
+head: e7a794b5f93bfd61b2c80c42f5ea21f206625220
+language: Python
+title: 'MAINT: Fix cuda-version check and disable bfloat16 on NumPy <2.1.2'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: cupy/_util.pyx
+  start_line: 230
+  end_line: 230
+  title: Yeah, a bit weird to raise, but I didn't feel like adding an indentation level below.
+  description: 'Yeah, a bit weird to raise, but I didn''t feel like adding an indentation level below.
+
+
+    Could refactor it though, to define `bf16_loop` versions and then alias the one we actually want to use.'
+  evidence_url: https://github.com/cupy/cupy/pull/9660
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

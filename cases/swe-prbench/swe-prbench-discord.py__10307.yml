@@ -1,0 +1,53 @@
+id: swe-prbench-discord.py__10307
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/Rapptz/discord.py.git
+pr_url: https://github.com/Rapptz/discord.py/pull/10307
+base: 830858cde8c67fcb4e2a5884be389a4107369e5b
+head: cdebeefb2867072ce7b2d0f5d7a39e508324f9ac
+language: Python
+title: Add support for new FileUpload component and fixes for modals
+tags:
+- bug_fix
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  agent: tests
+  file: examples/modals/uploader.py
+  start_line: 8
+  end_line: 8
+  title: '> guild separate from your production "bot"'
+  description: '> guild separate from your production "bot"
+
+    A guild separated from a bot makes little sense, or at least this reads poorly to me.
+
+    Maybe change it to something akin to "test guild before syncing globally" or similar.'
+  evidence_url: https://github.com/Rapptz/discord.py/pull/10307
+  category_confidence: keyword
+- id: c_2
+  file: examples/modals/uploader.py
+  start_line: 103
+  end_line: 103
+  title: We should practice what we preach in the discord server. We should not be making "public access" commands
+    that are restr
+  description: 'We should practice what we preach in the discord server. We should not be making "public access"
+    commands that are restricted to an owner.
+
+
+    Could we change the example command to something like anonymous photo submission or similar?'
+  evidence_url: https://github.com/Rapptz/discord.py/pull/10307
+  category_confidence: keyword
+- id: c_3
+  agent: conventions
+  file: examples/modals/uploader.py
+  start_line: 35
+  end_line: 35
+  title: Again, practicing our preaching. We don't sync on startup and we advise everyone not to.
+  description: 'Again, practicing our preaching. We don''t sync on startup and we advise everyone not to.
+
+
+    I''m not sure if this is what we do in other examples, but if so, a comment explaining to not do this in "real"
+    bots would be ideal.'
+  evidence_url: https://github.com/Rapptz/discord.py/pull/10307
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

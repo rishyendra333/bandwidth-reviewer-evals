@@ -1,0 +1,67 @@
+id: swe-prbench-falcon__2572
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/falconry/falcon.git
+pr_url: https://github.com/falconry/falcon/pull/2572
+base: 49f0cb1dbca97a9c1a03f981e1961fab9bc5f4d5
+head: 53f1255e4df770a4b1fee5a796b6cbcd70aad89d
+language: Python
+title: 'feat: deprecate falcon.testing.redirected in favor of contextlib'
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: falcon/testing/__init__.py
+  start_line: 198
+  end_line: 198
+  title: Please use `NOTE(TudorGR)` instead of `NOTE(vytas)`. You have marked in the checklist that the comments
+    are prefixed wit
+  description: Please use `NOTE(TudorGR)` instead of `NOTE(vytas)`. You have marked in the checklist that the comments
+    are prefixed with your nickname.
+  evidence_url: https://github.com/falconry/falcon/pull/2572
+  category_confidence: keyword
+- id: c_2
+  file: falcon/testing/__init__.py
+  title: We need a [newsfragment](https://falcon.readthedocs.io/en/stable/community/contributing.html#changelog)
+    for this change.
+  description: We need a [newsfragment](https://falcon.readthedocs.io/en/stable/community/contributing.html#changelog)
+    for this change. I suggest the `misc` fragment type for deprecation.
+  evidence_url: https://github.com/falconry/falcon/pull/2572
+  category_confidence: keyword
+- id: c_3
+  agent: blast-radius
+  file: tests/test_cmd_inspect_app.py
+  title: "We need to add a new test that still uses this method, and verifies that it emits the expected warning.\r"
+  description: "We need to add a new test that still uses this method, and verifies that it emits the expected warning.\r\
+    \nGrep the tests for `pytest.warns` for inspiration."
+  evidence_url: https://github.com/falconry/falcon/pull/2572
+  category_confidence: keyword
+- id: c_4
+  agent: tests
+  file: falcon/testing/__init__.py
+  start_line: 200
+  end_line: 200
+  title: I think a better course of action is decorating directly where `redirected` is implemented. Otherwise importing
+    directly
+  description: I think a better course of action is decorating directly where `redirected` is implemented. Otherwise
+    importing directly from `falcon.testing.helpers` would result in a missed warning.
+  evidence_url: https://github.com/falconry/falcon/pull/2572
+  category_confidence: keyword
+- id: c_5
+  file: docs/_newsfragments/2569.misc.rst
+  start_line: 2
+  end_line: 2
+  title: Not critical, but we use InterSphinx, so you can actually link to these functions.
+  description: Not critical, but we use InterSphinx, so you can actually link to these functions.
+  evidence_url: https://github.com/falconry/falcon/pull/2572
+  category_confidence: keyword
+- id: c_6
+  file: falcon/testing/__init__.py
+  start_line: 200
+  end_line: 200
+  title: No need to import via `_redirected`. Just import as before.
+  description: No need to import via `_redirected`. Just import as before.
+  evidence_url: https://github.com/falconry/falcon/pull/2572
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

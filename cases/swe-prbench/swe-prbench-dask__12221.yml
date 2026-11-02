@@ -1,0 +1,45 @@
+id: swe-prbench-dask__12221
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/dask/dask.git
+pr_url: https://github.com/dask/dask/pull/12221
+base: 0a075534b29af7364b82fdf04a33838ab7189d77
+head: 59dab320f45e409dec89df9e13f02cb049db6eb4
+language: Python
+title: Better CPU affinity detection
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: tests
+  file: dask/system.py
+  start_line: 82
+  end_line: 82
+  title: 'Out of scope: this should belong to `os.process_cpu_count`. As it is complicated to test without mocking,
+    I did not inve'
+  description: 'Out of scope: this should belong to `os.process_cpu_count`. As it is complicated to test without
+    mocking, I did not investigate if any of it is actually implemented. Let''s revisit this after Python 3.13 becomes
+    the minimum version in a few years.'
+  evidence_url: https://github.com/dask/dask/pull/12221
+  category_confidence: keyword
+- id: c_2
+  agent: tests
+  file: dask/tests/test_system.py
+  start_line: 12
+  end_line: 12
+  title: Run most tests when psutil is not installed
+  description: Run most tests when psutil is not installed
+  evidence_url: https://github.com/dask/dask/pull/12221
+  category_confidence: keyword
+- id: c_3
+  agent: tests
+  file: dask/system.py
+  start_line: 77
+  end_line: 77
+  title: '```suggestion'
+  description: "```suggestion\n                assert affinity > 0\n```\n\nmore readable at a glance IMO."
+  evidence_url: https://github.com/dask/dask/pull/12221
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

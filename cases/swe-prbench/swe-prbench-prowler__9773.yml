@@ -1,0 +1,58 @@
+id: swe-prbench-prowler__9773
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/prowler-cloud/prowler.git
+pr_url: https://github.com/prowler-cloud/prowler/pull/9773
+base: 9ee77c2b9727ff94cdffea0e7a78104b5e23ed03
+head: ca2bcd86936403a06834f2ca516e5866cf63ec01
+language: Python
+title: 'feat(ui): improve threatscore visualization per pillar'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: ui/components/compliance/compliance-charts/threatscore-breakdown-card.tsx
+  start_line: 31
+  end_line: 31
+  title: This logic is duplicated.
+  description: "This logic is duplicated.\nHardcoded magic numbers\n```\n  if (score >= 80) return \"SUCCESS\";\n\
+    \  if (score >= 40) return \"WARNING\";\n```\nConsider extracting these thresholds to named constants for maintainability:\n\
+    `const SCORE_THRESHOLDS = { SUCCESS: 80, WARNING: 40 } as const;`"
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9773
+  category_confidence: keyword
+- id: c_2
+  agent: blast-radius
+  file: ui/components/compliance/compliance-charts/threatscore-breakdown-card.tsx
+  start_line: 92
+  end_line: 92
+  title: Repeated JSX for score text coloring `(threatscore-breakdown-card.tsx:82-88, 118-123, 140-145)`
+  description: 'Repeated JSX for score text coloring `(threatscore-breakdown-card.tsx:82-88, 118-123, 140-145)`
+
+    The ternary chain for text colors appears 3 times:
+
+    ```jsx
+
+    className={`... ${score >= 80 ? "text-success" : score >= 40 ? "text-warning" : "text-danger"}`}
+
+    ```
+
+    Consider extracting to a helper function for DRYness.'
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9773
+  category_confidence: keyword
+- id: c_3
+  file: ui/components/compliance/threatscore-badge.tsx
+  start_line: 148
+  end_line: 148
+  title: Missing aria labels on collapsible
+  description: 'Missing aria labels on collapsible
+
+    The collapsible button lacks explicit accessibility attributes:
+
+    `<CollapsibleTrigger className="text-default-500...">`
+
+    Suggestion: Add aria-expanded handling (though Radix handles this automatically, verify it''s working).'
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9773
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

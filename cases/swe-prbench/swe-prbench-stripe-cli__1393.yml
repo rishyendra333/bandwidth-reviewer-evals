@@ -1,0 +1,110 @@
+id: swe-prbench-stripe-cli__1393
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/stripe/stripe-cli.git
+pr_url: https://github.com/stripe/stripe-cli/pull/1393
+base: 7b3fe48cf022db72ef04e2e0c204336edd09182e
+head: 787ee3df1f195525c1513228872c7a422e5f078b
+language: Go
+title: Support unified OpenAPI files for codegen
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: pkg/cmd/resources_cmds.go
+  start_line: 14
+  end_line: 14
+  title: "`resources_cmds.go` has been regenerated from the unified specs, and there were no changes to the commands.\r"
+  description: "`resources_cmds.go` has been regenerated from the unified specs, and there were no changes to the\
+    \ commands.\r\n\r\nWorking as expected, since the unified OAS is supposed to represent the exact same as the\
+    \ separate OAS files."
+  evidence_url: https://github.com/stripe/stripe-cli/pull/1393
+  category_confidence: keyword
+- id: c_2
+  file: pkg/gen/events_list.go.tpl
+  start_line: 21
+  end_line: 21
+  title: If we decide to add v1 preview APIs, the logic is already present, and the `validPreviewEvents` variable
+    is added condit
+  description: If we decide to add v1 preview APIs, the logic is already present, and the `validPreviewEvents` variable
+    is added conditionally on these previewEvents existing.
+  evidence_url: https://github.com/stripe/stripe-cli/pull/1393
+  category_confidence: keyword
+- id: c_3
+  file: pkg/gen/gen_events_list.go
+  start_line: 22
+  end_line: 22
+  title: Renamed `PreviewEvents` to `PreviewThinEvents`, as only v2 thin events are in this array.
+  description: Renamed `PreviewEvents` to `PreviewThinEvents`, as only v2 thin events are in this array.
+  evidence_url: https://github.com/stripe/stripe-cli/pull/1393
+  category_confidence: keyword
+- id: c_4
+  file: pkg/gen/gen_events_list.go
+  start_line: 36
+  end_line: 36
+  title: '`getTemplateData()` was left mostly untouched, so if we decide/need to move codegen to the separate specs,
+    we can do so '
+  description: '`getTemplateData()` was left mostly untouched, so if we decide/need to move codegen to the separate
+    specs, we can do so with a one line change'
+  evidence_url: https://github.com/stripe/stripe-cli/pull/1393
+  category_confidence: keyword
+- id: c_5
+  file: pkg/gen/gen_events_list.go
+  start_line: 85
+  end_line: 85
+  title: the `getEvents()` functions were changed to return a set (well, a map) so that we could, in the new codegen
+    logic, exclu
+  description: the `getEvents()` functions were changed to return a set (well, a map) so that we could, in the new
+    codegen logic, exclude GA events from the preview list
+  evidence_url: https://github.com/stripe/stripe-cli/pull/1393
+  category_confidence: keyword
+- id: c_6
+  agent: tests
+  file: pkg/gen/gen_events_list.go
+  start_line: 153
+  end_line: 153
+  title: By adding a filter for `x-stripeEvent.kind == "thin"`, the same logic can be used to get thin/v2 events
+    from the v2-only
+  description: By adding a filter for `x-stripeEvent.kind == "thin"`, the same logic can be used to get thin/v2
+    events from the v2-only or the unified spec
+  evidence_url: https://github.com/stripe/stripe-cli/pull/1393
+  category_confidence: keyword
+- id: c_7
+  agent: tests
+  file: pkg/gen/gen_resources_cmds.go
+  start_line: 23
+  end_line: 23
+  title: Renamed from SpecVersion to ApiNamespace because we now only have one spec, but we still want to namespace
+    our commands
+  description: Renamed from SpecVersion to ApiNamespace because we now only have one spec, but we still want to
+    namespace our commands
+  evidence_url: https://github.com/stripe/stripe-cli/pull/1393
+  category_confidence: keyword
+- id: c_8
+  file: pkg/gen/gen_resources_cmds.go
+  start_line: 66
+  end_line: 66
+  title: paths moved to common `openapi_paths.go` file
+  description: paths moved to common `openapi_paths.go` file
+  evidence_url: https://github.com/stripe/stripe-cli/pull/1393
+  category_confidence: keyword
+- id: c_9
+  file: scripts/validate_unified_specs.py
+  start_line: 1
+  end_line: 1
+  title: Claude and I wrote this script to do a sanity check that there's a perfect 1:1 pairing of paths in the
+    separate vs unifi
+  description: Claude and I wrote this script to do a sanity check that there's a perfect 1:1 pairing of paths in
+    the separate vs unified specs
+  evidence_url: https://github.com/stripe/stripe-cli/pull/1393
+  category_confidence: keyword
+- id: c_10
+  file: pkg/gen/gen_events_list.go
+  start_line: 123
+  end_line: 123
+  title: oh i see the answer to my question here
+  description: oh i see the answer to my question here
+  evidence_url: https://github.com/stripe/stripe-cli/pull/1393
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

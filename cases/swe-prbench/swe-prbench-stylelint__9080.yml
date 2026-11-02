@@ -1,0 +1,86 @@
+id: swe-prbench-stylelint__9080
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/stylelint/stylelint.git
+pr_url: https://github.com/stylelint/stylelint/pull/9080
+base: 6f1b66717bfbb573e2d9c275ed0b8f8e4a6e9a6f
+head: 7724d1157c7e27a5736f75056f13ddf1af16715d
+language: JavaScript
+title: Fix and refactor benchmark script
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: scripts/benchmarking/apiRunner.mjs
+  start_line: 14
+  end_line: 14
+  title: '[note] the custom syntax generation includes html and vue'
+  description: '[note] the custom syntax generation includes html and vue'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9080
+  category_confidence: keyword
+- id: c_2
+  agent: security
+  file: scripts/benchmarking/config.mjs
+  start_line: 156
+  end_line: 156
+  title: '[notes] range of component authoring styles'
+  description: '[notes] range of component authoring styles
+
+
+    I''ve kept most of the parts and declarations the same.'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9080
+  category_confidence: keyword
+- id: c_3
+  file: scripts/benchmarking/config.mjs
+  start_line: 348
+  end_line: 348
+  title: '[note] Alphabetical order'
+  description: '[note] Alphabetical order'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9080
+  category_confidence: keyword
+- id: c_4
+  file: scripts/benchmarking/generateExtensions.mjs
+  start_line: 158
+  end_line: 158
+  title: '[note] Alphabetical order'
+  description: '[note] Alphabetical order'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9080
+  category_confidence: keyword
+- id: c_5
+  file: scripts/benchmarking/generateWorkspace.mjs
+  start_line: 14
+  end_line: 14
+  title: '[note] renamed as file contains generators for what we call "points of extension", not just plugins, which
+    are a specifi'
+  description: '[note] renamed as file contains generators for what we call "points of extension", not just plugins,
+    which are a specific thing in Stylelint.'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9080
+  category_confidence: keyword
+- id: c_6
+  file: scripts/benchmarking/generateWorkspace.mjs
+  start_line: 45
+  end_line: 45
+  title: '[note] Alphabetical order'
+  description: '[note] Alphabetical order'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9080
+  category_confidence: keyword
+- id: c_7
+  file: scripts/benchmarking/generateWorkspace.mjs
+  start_line: 56
+  end_line: 56
+  title: '[note] Alphabetical order'
+  description: '[note] Alphabetical order'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9080
+  category_confidence: keyword
+- id: c_8
+  file: scripts/benchmarking/generateWorkspace.mjs
+  start_line: 159
+  end_line: 159
+  title: '[note] fixes invalid option warnings by starting with most specific first and adding conditionals for
+    special cases'
+  description: '[note] fixes invalid option warnings by starting with most specific first and adding conditionals
+    for special cases'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9080
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,46 @@
+id: qodo-redis-7
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/redis.git
+pr_url: https://github.com/agentic-review-benchmarks/redis/pull/7
+head: refs/pull/7/head
+title: redis
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/server.h
+  start_line: 15
+  end_line: 16
+  rule: Header Files Must Use Double-Underscore Include Guards
+  title: Single underscore include guard used
+  description: The rule requires header files to use include guards with double underscores at the start (e.g.,
+    __FILENAME_H), but the code uses a single underscore prefix instead (_REDIS_H)
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/7
+- id: q2
+  file: src/aof.c
+  start_line: 1727
+  end_line: 1727
+  title: Unsigned integer wraparound in AOF corruption size check
+  description: The size comparison casts both operands to size_t (unsigned), which causes undefined behavior when
+    valid_up_to exceeds sb.st_size. In this edge case, the subtraction sb.st_size - valid_up_to produces a negative
+    value that wraps around to a very large unsigned integer, always exceeding aof_load_broken_max_size. This prevents
+    automatic recovery even when the corruption is actually small, causing the server to fail to start when it should
+    recover successfully.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/7
+  category_confidence: keyword
+- id: q3
+  file: src/aof.c
+  start_line: 1841
+  end_line: 1842
+  title: Incorrect early exit prevents loading incremental AOF after successful base recovery
+  description: The error handling condition incorrectly treats AOF_BROKEN_RECOVERED as a failure state, causing
+    the function to exit immediately after successfully recovering a corrupted base AOF file. When a base AOF is
+    the last file and gets successfully recovered (ret == AOF_BROKEN_RECOVERED), the server should continue to load
+    any incremental AOF files. However, this bug causes an early exit to cleanup, preventing incremental files from
+    being loaded and potentially losing data. The correct behavior is to only exit on AOF_OPEN_ERR or AOF_FAILED,
+    not on successful recovery.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/7
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

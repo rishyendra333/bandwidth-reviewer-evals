@@ -1,0 +1,32 @@
+id: swe-prbench-chia-blockchain__20237
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/Chia-Network/chia-blockchain.git
+pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20237
+base: ab53414e2aa5988d6feb91ce868b8e62f895b21d
+head: 470f977cf5d3d22ea390b0ad75e90b5091e1a3c4
+language: Python
+title: make sure to pass in the correct previous transaction block height
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: chia/consensus/blockchain.py
+  start_line: 273
+  end_line: 273
+  title: nit but i would move this right before the call to get_flags_for_height_and_constants where it is used
+  description: nit but i would move this right before the call to get_flags_for_height_and_constants where it is
+    used
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20237
+  category_confidence: keyword
+- id: c_2
+  file: chia/full_node/eligible_coin_spends.py
+  start_line: 276
+  end_line: 276
+  title: this function is implemented in `chia_rs` and uses the height only to pass into `get_flags_for_height_and_constants()`.
+  description: this function is implemented in `chia_rs` and uses the height only to pass into `get_flags_for_height_and_constants()`.
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20237
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

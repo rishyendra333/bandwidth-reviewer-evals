@@ -1,0 +1,46 @@
+id: swe-prbench-pipecat__3431
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/3431
+base: 86fbfaddd18c1767244050c7b31f19a00082e01a
+head: bb00d223c96cb45d31ca2c1264a24bb95fa5407e
+language: Python
+title: Update GeminiLiveLLMService to push thought frames, update 26a for new transcript events
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: blast-radius
+  file: src/pipecat/services/google/gemini_live/llm.py
+  start_line: 1467
+  end_line: 1467
+  title: '@kompfner I see the `LLMThoughtEndFrame` definition includes the ability to set the thought signature.
+    I''m assuming this'
+  description: "@kompfner I see the `LLMThoughtEndFrame` definition includes the ability to set the thought signature.\
+    \ I'm assuming this is acceptable.\r\n\r\nI can see that the signature is always None, at least for now. I'm\
+    \ not sure if/when that will change. The Gemini Live API has been changing a lot and I expect that it will continue\
+    \ to."
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3431
+  category_confidence: keyword
+- id: c_2
+  file: examples/foundational/26a-gemini-live-transcription.py
+  start_line: 142
+  end_line: 142
+  title: Oh man, I thought I updated everything :disappointed:. Thanks!
+  description: Oh man, I thought I updated everything :disappointed:. Thanks!
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3431
+  category_confidence: keyword
+- id: c_3
+  file: src/pipecat/services/google/gemini_live/llm.py
+  start_line: 1461
+  end_line: 1461
+  title: Wait so prior to this PR we were treating thoughts as regular responses? Why haven't we always been hearing
+    strange long
+  description: Wait so prior to this PR we were treating thoughts as regular responses? Why haven't we always been
+    hearing strange long inner monologue when talking to Gemini Live?
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3431
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

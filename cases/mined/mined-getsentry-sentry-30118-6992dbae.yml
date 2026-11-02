@@ -1,0 +1,20 @@
+id: mined-getsentry-sentry-30118-6992dbae
+source: mined
+label_quality: weak
+split: test
+repo: https://github.com/getsentry/sentry.git
+pr_url: https://github.com/getsentry/sentry/pull/30118
+base: 0a8db2b428038ad370755f1b1da33ed18e1e924b
+head: 6992dbaea2cc850384e24d28cd9d0b030533a8f0
+title: 'feat(wizard): add flutter and kotlin to missing wizard categories'
+expected:
+- id: c753202875
+  file: static/app/data/platformCategories.tsx
+  start_line: 126
+  end_line: 126
+  title: 'I believe it''s just `flutter` as it''s a top level platform: https://github.com/getsentry/sentry-docs/tree/master/src/wiz'
+  description: "I believe it's just `flutter` as it's a top level platform: https://github.com/getsentry/sentry-docs/tree/master/src/wizard/flutter\r\
+    \n\r\n```suggestion\r\n```"
+  evidence_url: https://github.com/getsentry/sentry/pull/30118#discussion_r753202875
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

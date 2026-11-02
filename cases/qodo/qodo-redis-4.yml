@@ -1,0 +1,69 @@
+id: qodo-redis-4
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/redis.git
+pr_url: https://github.com/agentic-review-benchmarks/redis/pull/4
+head: refs/pull/4/head
+title: redis
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/cluster.c
+  start_line: 2135
+  end_line: 2141
+  rule: Use zmalloc/zfree Wrappers Instead of Direct malloc/free
+  title: Direct malloc instead of zmalloc
+  description: The rule requires using zmalloc() wrapper for memory allocation, but malloc() was used directly in
+    the cluster initialization code
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/4
+- id: q2
+  file: src/cluster.c
+  start_line: 2209
+  end_line: 2212
+  title: Incorrect operation order causes potential data loss during cluster verification
+  description: 'The verifyClusterConfigWithData() function executes clusterDeleteKeysInUnownedSlots() before clusterClaimUnassignedSlots().
+    This reverses the intended logic: the function should first claim ownership of unassigned slots that contain
+    keys (preventing orphaned data), then delete keys from slots that are genuinely owned by other nodes. With this
+    bug, keys in unassigned slots may be incorrectly deleted before the node has a chance to claim ownership, resulting
+    in permanent data loss during cluster startup or recovery scenarios.'
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/4
+  category_confidence: keyword
+- id: q3
+  agent: conventions
+  file: src/server.c
+  start_line: 1658
+  end_line: 1659
+  title: ASM cron runs before cluster state update causing stale state issues
+  description: The serverCron() function now calls asmCron() before clusterCron(). This is problematic because clusterCron()
+    contains the call to clusterUpdateState() which updates the cluster's operational state (CLUSTER_OK vs CLUSTER_FAIL).
+    ASM (Atomic Slot Migration) operations depend on having an accurate view of the cluster state to make correct
+    migration decisions. By executing asmCron() first, migration tasks may operate on stale cluster state information
+    from the previous iteration, potentially leading to incorrect slot migration decisions, failed migrations, or
+    data consistency issues during cluster rebalancing operations.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/4
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  title: Internal helper function clusterDeleteKeysInUnownedSlots missing static declaration
+  description: 'The function clusterDeleteKeysInUnownedSlots() is defined and used only within cluster.c (no external
+    callers, not declared in any header file), but lacks the ''static'' keyword. According to AGENTS.md Rule #7,
+    all internal helper functions that are not part of the public API must be declared static to enforce proper
+    encapsulation and prevent symbol pollution. This violation could lead to naming conflicts in large codebases
+    and breaks the repository''s explicit encapsulation requirements.'
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/4
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: src/cluster.c
+  start_line: 2143
+  end_line: 2176
+  rule: 'Rule 7: Internal Helper Functions Must Be Declared Static'
+  title: Non-static internal helper function exported from cluster.c
+  description: '`clusterDeleteKeysInUnownedSlots()` is introduced as a file-local helper and is only used within
+    `src/cluster.c` (called by `verifyClusterConfigWithData()`), but it is declared without `static`, unnecessarily
+    exporting the symbol outside this compilation unit. Per the rule, internal helper functions must be declared
+    `static`.'
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/4
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

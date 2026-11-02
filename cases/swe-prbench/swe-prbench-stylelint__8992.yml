@@ -1,0 +1,41 @@
+id: swe-prbench-stylelint__8992
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/stylelint/stylelint.git
+pr_url: https://github.com/stylelint/stylelint/pull/8992
+base: 86d90ec437585ece71af6a4573635d7f196632ce
+head: 3b4b2dc1a79033a603e1ffa585ea20df86c96b22
+language: JavaScript
+title: Fix `GlobbyOptions` TypeScript errors
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: lib/printConfig.mjs
+  start_line: 38
+  end_line: 38
+  title: '```suggestion'
+  description: "```suggestion\n\t\t\tcwd: toPath(globbyOptions?.cwd) || cwd,\n```"
+  evidence_url: https://github.com/stylelint/stylelint/pull/8992
+  category_confidence: keyword
+- id: c_2
+  file: lib/standalone.mjs
+  start_line: 185
+  end_line: 185
+  title: '```suggestion'
+  description: "```suggestion\n\t\tconst globCWD = toPath(globbyOptions?.cwd) || cwd;\n```"
+  evidence_url: https://github.com/stylelint/stylelint/pull/8992
+  category_confidence: keyword
+- id: c_3
+  agent: tests
+  file: lib/utils/__tests__/toPath.test.mjs
+  start_line: 14
+  end_line: 14
+  title: '[suggestion] Optional. Using `import.meta.url` could simplify the test code a bit: no need for `process`
+    or related modu'
+  description: "[suggestion] Optional. Using `import.meta.url` could simplify the test code a bit: no need for `process`\
+    \ or related modules.\n\n```suggestion\n\t\tconst url = new URL(import.meta.url);\n```"
+  evidence_url: https://github.com/stylelint/stylelint/pull/8992
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

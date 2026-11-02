@@ -1,0 +1,55 @@
+id: swe-prbench-pipecat__2932
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/2932
+base: 84ed2468e5628ca0d212f30ca136806d68b10168
+head: 9dafb715c4c4e21c2d4d845c7c9bd3cef07cd1e4
+language: Python
+title: Update `GeminiLLMService` to work with `LLMContext` and `LLMContextAg…
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: examples/foundational/26a-gemini-live-transcription.py
+  start_line: 97
+  end_line: 97
+  title: This pattern is a bit ugly.
+  description: 'This pattern is a bit ugly.
+
+
+    Prior to this change, though, we actually had a bug—`create_context_aggregator()` would *always* return an assistant
+    context aggregator configured with `expect_stripped_words=False`, even when it ought not to have been (i.e.
+    when the LLM was configured to output text).'
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2932
+  category_confidence: keyword
+- id: c_2
+  file: src/pipecat/services/google/gemini_live/llm.py
+  start_line: 226
+  end_line: 226
+  title: I'm just guessing that this PR won't land for version 0.0.92.
+  description: 'I''m just guessing that this PR won''t land for version 0.0.92.
+
+
+    Note to self: update this if this assumed version turns out to be wrong.'
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2932
+  category_confidence: keyword
+- id: c_3
+  file: src/pipecat/services/google/gemini_live/llm.py
+  start_line: 1583
+  end_line: 1583
+  title: Yuck.
+  description: Yuck.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2932
+  category_confidence: keyword
+- id: c_4
+  file: src/pipecat/services/google/gemini_live/llm.py
+  start_line: 971
+  end_line: 971
+  title: Is this for the case where we’re loading a previous context ?
+  description: Is this for the case where we’re loading a previous context ?
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2932
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

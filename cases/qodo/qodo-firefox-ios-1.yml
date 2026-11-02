@@ -1,0 +1,140 @@
+id: qodo-firefox-ios-1
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/firefox-ios.git
+pr_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/1
+head: refs/pull/1/head
+title: firefox-ios
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: focus-ios/Blockzilla/UIComponents/UIConstants.swift
+  start_line: 418
+  end_line: 430
+  rule: UI-Related Code Must Be Annotated with @MainActor
+  title: SettingsTextFormatter missing @MainActor annotation
+  description: The rule requires that classes interacting with UIKit or performing UI updates must be marked with
+    @MainActor annotation. The SettingsTextFormatter class formats text for UI display in settings screens but lacks
+    the @MainActor annotation.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/1
+- id: q2
+  agent: tests
+  file: focus-ios/Blockzilla/UIComponents/UIConstants.swift
+  start_line: 423
+  end_line: 425
+  title: Incorrect localized string reference in SettingsTextFormatter
+  description: The formatStudiesText method references strings.detailTextStudies instead of strings.detailTextStudiesV2.
+    This causes the formatter to display the old v1 Studies message ('%@ may install and run studies from time to
+    time.') instead of the new v148 message ('%@ randomly selects users to test features, which improves quality
+    for everyone.') that was added in this PR. The helper class was clearly intended to format the new v148 strings
+    based on the PR context, but uses the wrong string constant.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/1
+  category_confidence: keyword
+- id: q3
+  agent: conventions
+  file: firefox-ios/Shared/Strings.swift
+  start_line: 6257
+  end_line: 6261
+  title: Inconsistent format specifier documentation in RolloutsSettingMessage comment
+  description: The comment for RolloutsSettingMessage incorrectly documents the format specifier as '%1$@' (positional
+    format) while the actual value string uses '%@' (simple format). This mismatch creates confusion for localization
+    teams and could lead to incorrect translations, as translators may attempt to use positional formatting based
+    on the comment when the string implementation doesn't support it. The comment should match the actual format
+    specifier used in the value field.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/1
+  category_confidence: keyword
+- id: q4
+  agent: conventions
+  file: .github/l10n/linter_config_ios.json
+  start_line: 6
+  end_line: 10
+  title: Linter exclusion points to wrong message key version
+  description: The linter configuration exclusion was updated to reference 'Settings.Studies.Message.v148' but the
+    original PR added this key to exclude quotes validation for the v136 message. Since the PR adds new v148 strings
+    with similar content containing quotes, the exclusion should have remained as v136 to maintain the existing
+    exclusion, or both versions should be excluded. This change will cause the linter to fail validation on the
+    v136 string that legitimately needs the exclusion, while potentially missing issues in the new v148 string.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/1
+  category_confidence: keyword
+- id: q5
+  title: SettingsTextFormatter class missing final keyword
+  description: 'The newly added SettingsTextFormatter class violates repository Rule #12 from AGENTS.md, which requires
+    classes that are not designed for subclassing to be marked with the ''final'' keyword. This helper class is
+    clearly not intended for inheritance (it has a private initializer and is a simple utility class), but lacks
+    the final modifier. This prevents compiler optimizations and fails to communicate design intent explicitly,
+    violating an explicit compliance rule added in this same PR.'
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/1
+  category_confidence: keyword
+- id: q6
+  agent: conventions
+  file: focus-ios/Blockzilla/UIComponents/UIConstants.swift
+  start_line: 418
+  end_line: 430
+  rule: Properties and Methods Must Have Appropriate Access Control
+  title: SettingsTextFormatter and its methods lack explicit access control
+  description: Rule requires explicit access control modifiers. The new nested class and its members use default
+    (implicit) access levels (`class`, `static let shared`, and `func` declarations have no explicit `internal`/`private`/`public`).
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/1
+- id: q7
+  agent: conventions
+  file: focus-ios/Blockzilla/UIComponents/UIConstants.swift
+  start_line: 418
+  end_line: 418
+  rule: Classes That Should Not Be Subclassed Must Be Marked Final
+  title: SettingsTextFormatter should be marked final
+  description: The helper singleton class is not designed for inheritance but is declared as a non-final class.
+    Per the rule, such classes must be marked `final` to prevent unintended subclassing and enable compiler optimizations.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/1
+- id: q8
+  agent: conventions
+  file: focus-ios/Blockzilla/UIComponents/UIConstants.swift
+  start_line: 203
+  end_line: 203
+  rule: Code Must Pass All Enabled SwiftLint Rules
+  title: Line length exceeds SwiftLint limit
+  description: This added line is very likely >125 characters due to the long `NSLocalizedString` call and comment
+    string, violating the SwiftLint line_length rule referenced by Rule 2.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/1
+- id: q9
+  agent: conventions
+  file: focus-ios/Blockzilla/UIComponents/UIConstants.swift
+  start_line: 204
+  end_line: 204
+  rule: Code Must Pass All Enabled SwiftLint Rules
+  title: Line length exceeds SwiftLint limit
+  description: This added line is very likely >125 characters due to the long `NSLocalizedString` call and comment
+    string, violating the SwiftLint line_length rule referenced by Rule 2.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/1
+- id: q10
+  agent: conventions
+  file: focus-ios/Blockzilla/UIComponents/UIConstants.swift
+  start_line: 206
+  end_line: 206
+  rule: Code Must Pass All Enabled SwiftLint Rules
+  title: Line length exceeds SwiftLint limit
+  description: This added/modified line is very likely >125 characters due to the long `NSLocalizedString` call
+    and comment string, violating the SwiftLint line_length rule referenced by Rule 2.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/1
+- id: q11
+  agent: conventions
+  file: focus-ios/Blockzilla/UIComponents/UIConstants.swift
+  start_line: 208
+  end_line: 208
+  rule: Code Must Pass All Enabled SwiftLint Rules
+  title: Line length exceeds SwiftLint limit
+  description: This added line is very likely >125 characters due to the long `NSLocalizedString` call and comment
+    string, violating the SwiftLint line_length rule referenced by Rule 2.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/1
+- id: q12
+  agent: conventions
+  file: focus-ios/Blockzilla/UIComponents/UIConstants.swift
+  start_line: 210
+  end_line: 210
+  rule: Code Must Pass All Enabled SwiftLint Rules
+  title: Line length exceeds SwiftLint limit
+  description: This added line is very likely >125 characters due to the long `NSLocalizedString` call, long value
+    string, and long comment string, violating the SwiftLint line_length rule referenced by Rule 2.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/1
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

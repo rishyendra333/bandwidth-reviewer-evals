@@ -1,0 +1,46 @@
+id: swe-prbench-inference__4393
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/xorbitsai/inference.git
+pr_url: https://github.com/xorbitsai/inference/pull/4393
+base: 92d4c7b035da47456fee1b90bff3310eeed9de89
+head: 05fe9e5d809de383ded8e2311f23be0804a46f57
+language: Python
+title: 'BLD: Update Dockerfile to 12.9 to use VLLM v0.11.2 version'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: xinference/deploy/docker/requirements_12.9/requirements-cu129-ml.txt
+  start_line: 54
+  end_line: 54
+  title: Should numpy be such an old version?
+  description: Should numpy be such an old version?
+  evidence_url: https://github.com/xorbitsai/inference/pull/4393
+  category_confidence: keyword
+- id: c_2
+  file: xinference/deploy/docker/Dockerfile.cu129
+  start_line: 29
+  end_line: 29
+  title: In dockerfile cannot be the proxy.
+  description: In dockerfile cannot be the proxy.
+  evidence_url: https://github.com/xorbitsai/inference/pull/4393
+  category_confidence: keyword
+- id: c_3
+  file: xinference/deploy/docker/Dockerfile.cu129
+  start_line: 81
+  end_line: 81
+  title: Why pin triton and torchcodec
+  description: Why pin triton and torchcodec
+  evidence_url: https://github.com/xorbitsai/inference/pull/4393
+  category_confidence: keyword
+- id: c_4
+  file: xinference/deploy/docker/Dockerfile.cu129
+  start_line: 46
+  end_line: 46
+  title: xinference v1.10.1发布说明已经支持qwen3-next模型，而transformers 4.57.0才支持qwen3-next，docker的transformers的版本是否可以高些。
+  description: xinference v1.10.1发布说明已经支持qwen3-next模型，而transformers 4.57.0才支持qwen3-next，docker的transformers的版本是否可以高些。
+  evidence_url: https://github.com/xorbitsai/inference/pull/4393
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

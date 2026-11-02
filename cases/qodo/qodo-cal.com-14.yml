@@ -1,0 +1,101 @@
+id: qodo-cal.com-14
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/cal.com.git
+pr_url: https://github.com/agentic-review-benchmarks/cal.com/pull/14
+head: refs/pull/14/head
+title: cal.com
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: packages/features/feature-opt-in/config.ts
+  start_line: 4
+  end_line: 5
+  rule: Lint Staged Files Before Commit with Error-on-Warnings Enforcement
+  title: Unused constant fails linting check
+  description: The rule requires that all staged files pass linting checks (including Biome's noUnusedVariables
+    rule) before commit, but an unused constant UNUSED_CONSTANT was introduced that would cause 'biome lint --error-on-warnings'
+    to fail
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/14
+- id: q2
+  file: packages/features/feature-opt-in/services/FeatureOptInService.ts
+  start_line: 264
+  end_line: 273
+  title: Inverted conditional logic in setUserFeatureState causes wrong branch execution
+  description: The conditional check for handling the 'inherit' state has been inverted from `if (state === 'inherit')`
+    to `if (state !== 'inherit')`. This causes the method to incorrectly pass the state without assignedBy when
+    state is 'enabled' or 'disabled', and incorrectly attempts to access assignedBy property (which doesn't exist
+    in the union type) when state is 'inherit', leading to runtime TypeScript errors and incorrect database operations.
+    When users try to enable/disable a feature, the assignedBy tracking will be lost, and when they set it to inherit,
+    the code will crash trying to access a non-existent property.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/14
+  category_confidence: keyword
+- id: q3
+  file: packages/trpc/server/routers/viewer/featureOptIn/_router.ts
+  start_line: 103
+  end_line: 108
+  title: Missing await in setUserState mutation causes race condition
+  description: The await keyword was removed from the featureOptInService.setUserFeatureState call in the tRPC mutation
+    handler. This causes the mutation to return success immediately without waiting for the database operation to
+    complete, creating a race condition where the response is sent before the state is actually persisted. Users
+    will receive success responses even if the underlying operation fails, and subsequent reads might not reflect
+    the changes they just made, leading to inconsistent UI state and data integrity issues.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/14
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: packages/features/feature-opt-in/services/FeatureOptInService.ts
+  start_line: 187
+  end_line: 207
+  title: Inverted filter logic in listFeaturesForUser returns disabled features instead of enabled
+  description: The filter condition in listFeaturesForUser was changed from `filter((state) => state.globalEnabled)`
+    to `filter((state) => !state.globalEnabled)`, inverting the logic. This causes the method to return only globally
+    disabled features instead of enabled ones. Users will see an empty or incorrect list of available features in
+    their settings UI, as only features that are globally disabled (which should be hidden) will be shown, while
+    actually available features will be filtered out. This breaks the entire feature opt-in UI for users.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/14
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: packages/trpc/server/routers/viewer/featureOptIn/_router.ts
+  start_line: 72
+  end_line: 72
+  rule: 'Rule 3: Use Biome for Code Formatting with Standardized Configuration'
+  title: Line exceeds 110-character limit
+  description: This newly added line appears to exceed the 110 character line-width requirement enforced by Biome
+    formatting rules.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/14
+- id: q6
+  agent: conventions
+  file: packages/features/feature-opt-in/services/IFeatureOptInService.ts
+  start_line: 45
+  end_line: 45
+  rule: 'Rule 3: Use Biome for Code Formatting with Standardized Configuration'
+  title: Line exceeds 110-character limit
+  description: This union member type definition is written on a single line and exceeds the 110 character limit
+    required by the repository's Biome formatting rules.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/14
+- id: q7
+  agent: conventions
+  file: packages/features/feature-opt-in/services/FeatureOptInService.ts
+  start_line: 268
+  end_line: 268
+  rule: 'Rule 3: Use Biome for Code Formatting with Standardized Configuration'
+  title: Line exceeds 110-character limit
+  description: This newly added union member type definition is on a single line and exceeds the 110 character line-width
+    limit mandated by Biome configuration.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/14
+- id: q8
+  agent: conventions
+  file: packages/features/feature-opt-in/services/FeatureOptInService.test.ts
+  start_line: 84
+  end_line: 84
+  rule: 'Rule 3: Use Biome for Code Formatting with Standardized Configuration'
+  title: Line exceeds 110-character limit
+  description: This added array literal is on a single line and exceeds the 110 character line-width requirement
+    enforced by Biome formatting rules.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/14
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

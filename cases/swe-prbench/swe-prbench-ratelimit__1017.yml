@@ -1,0 +1,37 @@
+id: swe-prbench-ratelimit__1017
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/envoyproxy/ratelimit.git
+pr_url: https://github.com/envoyproxy/ratelimit/pull/1017
+base: 21e26555e68bd14e0d052f8cc1d6ea3ef19dc474
+head: e06479eeb2bdc3d3c00e2cfed491b4012089bb4c
+language: Go
+title: '[ISSUE] Fix: Wildcard Stats Key Behavior Changes'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/config/config_impl.go
+  start_line: 557
+  end_line: 557
+  title: Remove these codes because each time `this.statsManager.NewStats` is called, logger prints debug log "Creating
+    stats..."
+  description: "Remove these codes because each time `this.statsManager.NewStats` is called, logger prints debug\
+    \ log \"Creating stats...\" once. As a result, with current code, each request makes logger log that twice.\r\
+    \n\r\nFullKey is automatically assigned to stat.string when rateLimit is initialized; as a result, remove the\
+    \ assignment (redundant). "
+  evidence_url: https://github.com/envoyproxy/ratelimit/pull/1017
+  category_confidence: keyword
+- id: c_2
+  file: src/config/config_impl.go
+  start_line: 406
+  end_line: 406
+  title: "Refactor the logic to include value in stats. It's not necessary to repeat:\r"
+  description: "Refactor the logic to include value in stats. It's not necessary to repeat:\r\n```\r\nvalueToMetricFullKey.WriteString(entry.Key)\r\
+    \nvalueToMetricFullKey.WriteString(\"_\")\r\nvalueToMetricFullKey.WriteString(...)\r\n```\r\nseveral times in\
+    \ this logic"
+  evidence_url: https://github.com/envoyproxy/ratelimit/pull/1017
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

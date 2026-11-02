@@ -1,0 +1,73 @@
+id: swe-prbench-ratelimit__1018
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/envoyproxy/ratelimit.git
+pr_url: https://github.com/envoyproxy/ratelimit/pull/1018
+base: e4ac90e83cbd88d564fd5ea0fa4081388f1401cb
+head: 7c20f16c994bb3c1918394929c02e66c284cd557
+language: Go
+title: 'feat: Add Pool On-Empty Behavior Configuration for Redis Connections'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: infra
+  file: README.md
+  start_line: 65
+  end_line: 65
+  title: We should create a section related to the Pool settings including pool size, behavior, timeout
+  description: We should create a section related to the Pool settings including pool size, behavior, timeout
+  evidence_url: https://github.com/envoyproxy/ratelimit/pull/1018
+  category_confidence: keyword
+- id: c_2
+  file: src/redis/driver_impl.go
+  start_line: 115
+  end_line: 115
+  title: "```suggestion\r"
+  description: "```suggestion\r\n```\r\nWe simply want to control the behavior, not to prevent the connection storms\
+    \ in all cases"
+  evidence_url: https://github.com/envoyproxy/ratelimit/pull/1018
+  category_confidence: keyword
+- id: c_3
+  file: src/redis/driver_impl.go
+  start_line: 118
+  end_line: 118
+  title: Debug log?
+  description: Debug log?
+  evidence_url: https://github.com/envoyproxy/ratelimit/pull/1018
+  category_confidence: keyword
+- id: c_4
+  file: src/redis/driver_impl.go
+  start_line: 130
+  end_line: 130
+  title: Can we make the default behavior is CREATE and default wait time is 1s?
+  description: Can we make the default behavior is CREATE and default wait time is 1s?
+  evidence_url: https://github.com/envoyproxy/ratelimit/pull/1018
+  category_confidence: keyword
+- id: c_5
+  file: README.md
+  start_line: 1290
+  end_line: 1290
+  title: Which specified duration?
+  description: Which specified duration?
+  evidence_url: https://github.com/envoyproxy/ratelimit/pull/1018
+  category_confidence: keyword
+- id: c_6
+  file: README.md
+  start_line: 1291
+  end_line: 1291
+  title: So can we make this as default value?
+  description: So can we make this as default value?
+  evidence_url: https://github.com/envoyproxy/ratelimit/pull/1018
+  category_confidence: keyword
+- id: c_7
+  file: README.md
+  start_line: 1293
+  end_line: 1293
+  title: Which configured action?
+  description: Which configured action?
+  evidence_url: https://github.com/envoyproxy/ratelimit/pull/1018
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,74 @@
+id: swe-prbench-chia-blockchain__20235
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/Chia-Network/chia-blockchain.git
+pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20235
+base: 716a296fed8f84108e4c76046543454f429ef2e6
+head: 3466f7bdc5a6ab6aeafa89451f71d0d1966dea1b
+language: Python
+title: prev_tx_before_sp
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: chia/_tests/blockchain/test_blockchain.py
+  start_line: 158
+  end_line: 158
+  title: I don't understand why we need to monkeypatch this here. Isn't it safe to call `get_consecutive_blocks()`
+    without throwi
+  description: 'I don''t understand why we need to monkeypatch this here. Isn''t it safe to call `get_consecutive_blocks()`
+    without throwing?
+
+    I think it would be good for this comment to explain what''s special about this call.'
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20235
+  category_confidence: keyword
+- id: c_2
+  file: chia/consensus/get_block_challenge.py
+  start_line: 112
+  end_line: 112
+  title: '```suggestion'
+  description: "```suggestion\n    *,\n    prev_b_hash: bytes32,\n```\nDoes this make sense? It forces these parameters\
+    \ to be named. Is it overkill? I think the `bool` should be named at least."
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20235
+  category_confidence: keyword
+- id: c_3
+  file: chia/consensus/get_block_challenge.py
+  start_line: 115
+  end_line: 115
+  title: a doc-string explaining what this function does would be nice
+  description: a doc-string explaining what this function does would be nice
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20235
+  category_confidence: keyword
+- id: c_4
+  agent: blast-radius
+  file: chia/consensus/get_block_challenge.py
+  start_line: 118
+  end_line: 118
+  title: if `blocks` is an empty cache (`BlockCache`), this would throw, wouldn't it? I think this is a change in
+    behavior in som
+  description: if `blocks` is an empty cache (`BlockCache`), this would throw, wouldn't it? I think this is a change
+    in behavior in some call sites
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20235
+  category_confidence: keyword
+- id: c_5
+  file: chia/consensus/blockchain.py
+  start_line: 703
+  end_line: 703
+  title: the case where `prev_b` is `None` isn't handled in the new version of this. Here it returns `Err.INVALID_PREV_BLOCK_HASH
+  description: the case where `prev_b` is `None` isn't handled in the new version of this. Here it returns `Err.INVALID_PREV_BLOCK_HASH`,
+    in your new version it throws (I think)
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20235
+  category_confidence: keyword
+- id: c_6
+  agent: conventions
+  file: chia/full_node/weight_proof.py
+  start_line: 1250
+  end_line: 1250
+  title: this change looks unrelated. Could you add a comment to the code explaining why this should be `> 2`?
+  description: this change looks unrelated. Could you add a comment to the code explaining why this should be `>
+    2`?
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20235
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

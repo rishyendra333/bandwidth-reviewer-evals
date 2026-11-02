@@ -1,0 +1,59 @@
+id: qodo-redis-1
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/redis.git
+pr_url: https://github.com/agentic-review-benchmarks/redis/pull/1
+head: refs/pull/1/head
+title: redis
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/dict.c
+  start_line: 101
+  end_line: 108
+  rule: Test Functions Must Be Wrapped in REDIS_TEST Preprocessor Blocks
+  title: Test function missing REDIS_TEST wrapper
+  description: 'The rule requires that all test functions and test-specific code in source files must be enclosed
+    within #ifdef REDIS_TEST / #endif blocks, but the validateStoredKeyConversion function is a test/validation
+    function that exists without the required preprocessor wrapper'
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/1
+- id: q2
+  file: src/defrag.c
+  start_line: 280
+  end_line: 281
+  title: Stored-key used for lookup instead of extracted key in defragmentation
+  description: In activeDefragHfieldAndUpdateRef, the code extracts the lookup key from the stored-key (Entry*)
+    using dictStoredKey2Key but then passes the original stored-key pointer to dictFindLink. After the API refactoring,
+    dictFindLink expects a lookup key, not a stored-key. This will cause hash mismatches and comparison failures,
+    leading to dictFindLink returning NULL when it should find the entry. The serverAssert on the next line will
+    then trigger, crashing the server during active defragmentation of hash fields.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/1
+  category_confidence: keyword
+- id: q3
+  agent: tests
+  file: src/dict.c
+  start_line: 913
+  end_line: 915
+  title: Wrong stored-key pointer used for dict lookup after keyDup
+  description: In dictSetKeyAtLink when newItem is 0 and *link is NULL, the function attempts to find the link by
+    calling dictFindLink with addedKey. However, addedKey is the result of keyDup (if keyDup is configured) or the
+    original stored-key, and dictFindLink expects a lookup key. Additionally, after keyDup, addedKey may point to
+    a newly allocated object with a different address than the original key in the dict, causing the lookup to fail
+    even with pointer comparison. This will cause the assertion to fail, or worse, result in corrupted dict state
+    if the assertion is disabled.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/1
+  category_confidence: keyword
+- id: q4
+  agent: conventions
+  file: src/defrag.c
+  start_line: 280
+  end_line: 281
+  rule: 'Rule 4: Build Must Compile Without Warnings When -Werror is Enabled'
+  title: Unused local variable triggers -Werror build failure
+  description: A new local variable `key` is introduced but never used. This will typically produce an `-Wunused-variable`
+    warning, which becomes a build error under `-Werror`, violating the requirement that the build compiles cleanly
+    with warnings treated as errors.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/1
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

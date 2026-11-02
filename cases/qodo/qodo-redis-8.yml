@@ -1,0 +1,67 @@
+id: qodo-redis-8
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/redis.git
+pr_url: https://github.com/agentic-review-benchmarks/redis/pull/8
+head: refs/pull/8/head
+title: redis
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/t_hash.c
+  start_line: 2235
+  end_line: 2244
+  rule: Build Must Compile Without Warnings When -Werror is Enabled
+  title: Unused variable causes compilation warning
+  description: The code declares an unused variable 'unused_flag' that triggers a compilation warning, causing the
+    build to fail when -Werror flag is enabled
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/8
+- id: q2
+  agent: infra
+  file: src/t_hash.c
+  start_line: 2306
+  end_line: 2313
+  title: Buffer overflow in HPEXPIREAT propagation array
+  description: The argv array is declared with size 5 (robj *argv[5]) which allocates indices 0-4, but the code
+    attempts to access argv[5] which is out of bounds. This array is used to propagate the HPEXPIREAT command to
+    replicas and AOF when a field has expiration. The buffer overflow can cause memory corruption, crash the server,
+    or lead to undefined behavior during replication.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/8
+  category_confidence: keyword
+- id: q3
+  file: src/t_hash.c
+  start_line: 742
+  end_line: 743
+  title: Off-by-one error in field expiration comparison
+  description: The expiration check uses strict greater-than (>) instead of greater-than-or-equal (>=) when comparing
+    expiredAt with commandTimeSnapshot(). This causes fields that expire at exactly the current timestamp to be
+    incorrectly treated as expired. In high-frequency operations, this can lead to premature field expiration and
+    data loss, especially affecting the HINCRBYFLOAT operation's ability to preserve field TTL correctly.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/8
+  category_confidence: keyword
+- id: q4
+  agent: infra
+  file: src/t_hash.c
+  start_line: 2309
+  end_line: 2313
+  title: Memory leak in HPEXPIREAT propagation
+  description: The code creates a new string object via createStringObjectFromLongLong(expireat) and stores it in
+    argv[2], but fails to call decrRefCount(argv[2]) after propagating the command. This causes a memory leak every
+    time HINCRBYFLOAT is executed on a field with an expiration time. Over time, repeated calls will accumulate
+    leaked string objects, gradually consuming server memory and potentially leading to out-of-memory conditions.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/8
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: src/t_hash.c
+  start_line: 2299
+  end_line: 2308
+  rule: Build Must Compile Without Warnings When -Werror is Enabled
+  title: Out-of-bounds write to argv array may trigger -Warray-bounds (and is UB)
+  description: The code declares `robj *argv[5];` (valid indices 0..4) but then writes `argv[5]` and passes an argument
+    count of 6 to `alsoPropagate`. This is undefined behavior and can also trigger compiler diagnostics such as
+    `-Warray-bounds`, which will fail the build under `-Werror`.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/8
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

@@ -1,0 +1,23 @@
+id: mined-getsentry-sentry-128924-83cbaf1a
+source: mined
+label_quality: weak
+split: test
+repo: https://github.com/getsentry/sentry.git
+pr_url: https://github.com/getsentry/sentry/pull/128924
+base: 46fda157a8eb7a9e290fcf89921b4bd8ead31427
+head: 83cbaf1a04062cbeb0f32818067fdddf72e17eda
+title: 'feat(dashboards): Add trace metrics variants of the web vitals dashboards'
+expected:
+- id: c4429188949
+  file: static/app/views/dashboards/datasetConfig/utils/traceMetricsResponseTransforms.ts
+  start_line: 72
+  end_line: 72
+  title: This logic is copied over from the spans version path.
+  description: 'This logic is copied over from the spans version path.
+
+
+    Applies a weight to each web vital score series. The end result is that the "area" of all the series together
+    form the total score (maxed out at 100).'
+  evidence_url: https://github.com/getsentry/sentry/pull/128924#discussion_r4429188949
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

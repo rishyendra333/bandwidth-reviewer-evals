@@ -1,0 +1,56 @@
+id: qodo-prefect-3
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/prefect.git
+pr_url: https://github.com/agentic-review-benchmarks/prefect/pull/3
+head: refs/pull/3/head
+title: prefect
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: ui-v2/src/components/schemas/__tests__/schema-form-input-array-list.test.tsx
+  start_line: 1
+  end_line: 8
+  rule: React Component Test Files Must Be Co-Located
+  title: Test file separated from component
+  description: The rule requires that for every React component file component.tsx, the test file component.test.tsx
+    exists in the same directory. However, the test file schema-form-input-array-list.test.tsx was placed in a __tests__
+    subdirectory instead of being co-located with schema-form-input-array-list.tsx.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/3
+- id: q2
+  file: ui-v2/src/components/schemas/schema-form-input-array-list.tsx
+  start_line: 130
+  end_line: 145
+  title: Drag-and-drop reordering swaps source and target indices
+  description: The handleDragEnd function passes arguments to moveItem in the wrong order - it calls moveItem(newIndex,
+    oldIndex) instead of moveItem(oldIndex, newIndex). This causes drag-and-drop operations to place items in the
+    opposite position from where they're dropped. For example, dragging an item from index 2 to index 0 will incorrectly
+    move the item at index 0 to index 2 instead, creating confusing and incorrect reordering behavior for users.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/3
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: ui-v2/src/components/schemas/schema-form-input-array-list.tsx
+  start_line: 147
+  end_line: 148
+  title: Prefix items incorrectly included in sortable context
+  description: The sortableKeys array is constructed from all localKeyedValues instead of excluding prefix items.
+    The code removed the .slice(prefixItemsCount) operation, meaning prefix items (which should have fixed positions
+    and not be draggable) are now included in the SortableContext. This allows prefix items to be moved via drag-and-drop,
+    violating the constraint that prefix items must remain in their fixed positions and breaking the schema's structural
+    requirements.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/3
+  category_confidence: keyword
+- id: q4
+  agent: conventions
+  file: ui-v2/src/components/schemas/schema-form-input-array-list.tsx
+  start_line: 42
+  end_line: 45
+  rule: Unused Imports Must Be Automatically Removed
+  title: Unused local variable `prefixItemsCount` added
+  description: '`prefixItemsCount` is introduced but never referenced anywhere in the component. This leaves unused
+    code in the codebase, violating the rule requiring unused items to be removed.'
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/3
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

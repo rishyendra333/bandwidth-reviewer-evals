@@ -1,0 +1,39 @@
+id: swe-prbench-stylelint__8987
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/stylelint/stylelint.git
+pr_url: https://github.com/stylelint/stylelint/pull/8987
+base: 86d90ec437585ece71af6a4573635d7f196632ce
+head: 6dc25a02fbe0abcf62d221ab98452ef4c3253078
+language: JavaScript
+title: Fix `lightness-notation` false negatives for relative colors
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: lib/rules/lightness-notation/index.mjs
+  start_line: 164
+  end_line: 164
+  title: "```suggestion\r"
+  description: "```suggestion\r\n\tconst args = nodes.filter(({ type }) => type === 'word' || type === 'function');\r\
+    \n\tconst isRelativeColor = args[0]?.value.toLowerCase() === 'from';\r\n\r\n\treturn isRelativeColor ? args[2]\
+    \ : args[0];\r\n```\r\n\r\nLet's refactor to be self-documenting and precise in our language."
+  evidence_url: https://github.com/stylelint/stylelint/pull/8987
+  category_confidence: keyword
+- id: c_2
+  file: .changeset/selfish-eyes-battle.md
+  start_line: 5
+  end_line: 5
+  title: '```suggestion'
+  description: '```suggestion
+
+    Fixed: `lightness-notation` false negatives for relative colors
+
+    ```
+
+
+    Missing `:`'
+  evidence_url: https://github.com/stylelint/stylelint/pull/8987
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

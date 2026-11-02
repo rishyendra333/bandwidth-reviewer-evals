@@ -1,0 +1,25 @@
+id: swe-prbench-lucene__15223
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/apache/lucene.git
+pr_url: https://github.com/apache/lucene/pull/15223
+base: d04c5e3530a2b0a0d02bc8db45adaa677ee58577
+head: 3dd2def21d4758bc2310cae431ae27051b569a92
+language: Java
+title: Move legacy scalar formats to backwards_codecs
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: lucene/core/src/java/org/apache/lucene/codecs/lucene104/Lucene104ScalarQuantizedVectorsReader.java
+  start_line: 61
+  end_line: 61
+  title: What is the purpose of implementing this interface? It gives access to the raw vector bytes but not enough
+    information t
+  description: What is the purpose of implementing this interface? It gives access to the raw vector bytes but not
+    enough information to interpret them.
+  evidence_url: https://github.com/apache/lucene/pull/15223
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

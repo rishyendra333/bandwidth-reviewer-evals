@@ -1,0 +1,91 @@
+id: qodo-tauri-2
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/tauri.git
+pr_url: https://github.com/agentic-review-benchmarks/tauri/pull/2
+head: refs/pull/2/head
+title: tauri
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: crates/tauri-bundler/src/bundle/linux/appimage/mod.rs
+  start_line: 285
+  end_line: 307
+  rule: Error Types Must Use thiserror for Structured Error Handling
+  title: Manual error trait implementation used
+  description: 'The rule requires all custom error types to use #[derive(thiserror::Error)] with appropriate #[error(...)]
+    attributes for descriptive error messages, but FileWriteError manually implements Display and Error traits instead'
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/2
+- id: q2
+  agent: blast-radius
+  file: crates/tauri-bundler/src/bundle/linux/appimage/mod.rs
+  start_line: 242
+  end_line: 246
+  title: Inverted existence check prevents GTK plugin installation
+  description: The condition for writing the GTK plugin script was changed from `if !gtk.exists()` to `if gtk.exists()`,
+    inverting the logic. This causes the plugin to only be written when it already exists, and to be skipped when
+    it doesn't exist - the opposite of the intended behavior. Applications using GTK will fail to bundle correctly
+    on systems where the plugin hasn't been previously cached, as the required linuxdeploy-plugin-gtk.sh script
+    won't be created. This breaks the PR's main purpose of inlining the GTK plugin to avoid download failures.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/2
+  category_confidence: keyword
+- id: q3
+  agent: security
+  file: crates/tauri-bundler/src/bundle/linux/appimage/mod.rs
+  start_line: 309
+  end_line: 316
+  title: File permissions set before file creation causes failure
+  description: In the `write_and_make_executable` function, the order of operations was reversed - `fs::set_permissions`
+    is now called before `fs::write`. This attempts to set Unix permissions on a file that doesn't exist yet, which
+    will fail with a "file not found" error. Every call to this function will fail, breaking the entire bundling
+    process for AppImage. All tools (AppRun, linuxdeploy, GTK plugin, GStreamer plugin) that rely on this function
+    to be written and made executable will fail to be prepared, making AppImage bundling completely non-functional.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/2
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: crates/tauri-bundler/src/bundle/linux/appimage/mod.rs
+  start_line: 235
+  end_line: 240
+  title: Architecture mapping bypassed in linuxdeploy download URL
+  description: The download URL for linuxdeploy now uses the raw `arch` variable instead of `linuxdeploy_arch`,
+    bypassing the critical i686→i383 architecture translation that happens on line 235. When building for i686 architecture,
+    the code will attempt to download from a URL containing "i686" instead of "i383", which will fail because the
+    binary is not available at that URL. This breaks AppImage bundling specifically for 32-bit x86 systems, an architecture
+    that requires special handling in the tauri-apps binary releases repository.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/2
+  category_confidence: keyword
+- id: q5
+  agent: blast-radius
+  title: Missing From<FileWriteError> implementation causes compilation failure
+  description: 'The write_and_make_executable function now returns Result<(), FileWriteError> instead of std::io::Result<()>,
+    but there is no From<FileWriteError> implementation for the crate::Error type. All five call sites in prepare_tools
+    use the ? operator which requires this conversion. The crate''s Error enum has #[from] for io::Error but not
+    for FileWriteError. This will cause compilation to fail with ''the trait From<FileWriteError> is not implemented
+    for Error'' at lines 232, 239, 245, 251, and 259, making the entire AppImage bundling functionality fail to
+    compile.'
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/2
+  category_confidence: keyword
+- id: q6
+  agent: conventions
+  file: crates/tauri-bundler/src/bundle/linux/appimage/linuxdeploy-plugin-gstreamer.sh
+  start_line: 7
+  end_line: 10
+  rule: 'Rule 6: All Source Files Must Follow EditorConfig Standards'
+  title: New shell script does not follow 2-space indentation (EditorConfig)
+  description: EditorConfig requires 2-space indentation across source files, but this newly added script uses 4-space
+    indentation (e.g., inside conditionals and case arms).
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/2
+- id: q7
+  agent: conventions
+  file: crates/tauri-bundler/src/bundle/linux/appimage/linuxdeploy-plugin-gtk.sh
+  start_line: 11
+  end_line: 15
+  rule: 'Rule 6: All Source Files Must Follow EditorConfig Standards'
+  title: New shell script does not follow 2-space indentation (EditorConfig)
+  description: EditorConfig requires 2-space indentation across source files, but this newly added script uses 4-space
+    indentation in multiple blocks (e.g., the DEBUG conditional, functions, loops, and case arms).
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/2
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

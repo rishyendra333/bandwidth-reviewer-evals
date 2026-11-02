@@ -1,0 +1,82 @@
+id: swe-prbench-prowler__9606
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/prowler-cloud/prowler.git
+pr_url: https://github.com/prowler-cloud/prowler/pull/9606
+base: 0719e31b586ee56de14d453eb27a6029e7c49937
+head: 22ebf4500efd9a817c16b4c0e4af5db3abf0a225
+language: Python
+title: 'feat(bedrock): API pagination'
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: api/docs/findings-metadata-optimization-security-review.md
+  title: I think this file is out of the PR's scope as it mentions another one. Please review it when you get a
+    chance. Thanks!
+  description: I think this file is out of the PR's scope as it mentions another one. Please review it when you
+    get a chance. Thanks!
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9606
+  category_confidence: keyword
+- id: c_2
+  file: api/docs/findings-metadata-optimization.md
+  title: I think this file is out of the PR's scope as it mentions another one. Please review it when you get a
+    chance. Thanks!
+  description: I think this file is out of the PR's scope as it mentions another one. Please review it when you
+    get a chance. Thanks!
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9606
+  category_confidence: keyword
+- id: c_3
+  agent: infra
+  file: prowler/providers/aws/services/bedrock/bedrock_service.py
+  start_line: 63
+  end_line: 63
+  title: That's great. While checking boto3 documentation I see there is a paginator for this API call. Did you
+    discarded for som
+  description: 'That''s great. While checking boto3 documentation I see there is a paginator for this API call.
+    Did you discarded for some reason?
+
+
+    See https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/bedrock/paginator/ListGuardrails.html'
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9606
+  category_confidence: keyword
+- id: c_4
+  agent: infra
+  file: prowler/providers/aws/services/bedrock/bedrock_service.py
+  start_line: 155
+  end_line: 155
+  title: That's great. While checking boto3 documentation I see there is a paginator for this API call. Did you
+    discarded for som
+  description: 'That''s great. While checking boto3 documentation I see there is a paginator for this API call.
+    Did you discarded for some reason?
+
+
+    See https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/bedrock-agent/paginator/ListAgents.html
+
+
+
+    '
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9606
+  category_confidence: keyword
+- id: c_5
+  file: stop-prowler.sh
+  title: I think this file also is out of the PR scope. Please review it when you get a chance.
+  description: I think this file also is out of the PR scope. Please review it when you get a chance.
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9606
+  category_confidence: keyword
+- id: c_6
+  file: start-prowler.sh
+  title: I think this file also is out of the PR scope. Please review it when you get a chance.
+  description: I think this file also is out of the PR scope. Please review it when you get a chance.
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9606
+  category_confidence: keyword
+- id: c_7
+  agent: tests
+  file: tests/providers/aws/services/bedrock/bedrock_service_pagination_test.py
+  title: Can you merge this file with the current bedrock tests?
+  description: Can you merge this file with the current bedrock tests?
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9606
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

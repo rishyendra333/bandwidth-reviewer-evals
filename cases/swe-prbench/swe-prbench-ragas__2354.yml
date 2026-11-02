@@ -1,0 +1,41 @@
+id: swe-prbench-ragas__2354
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/vibrantlabsai/ragas.git
+pr_url: https://github.com/vibrantlabsai/ragas/pull/2354
+base: 8b190e16b49b2e3f4d31af70426536fb59beec6f
+head: bfdbaa30d8276ed0310a5793ca431e5bc136d0ea
+language: Python
+title: 'feat: add bypass_n option to LangchainLLMWrapper for n-completion control'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/ragas/llms/base.py
+  start_line: 231
+  end_line: 231
+  title: '```suggestion'
+  description: "```suggestion\n        if is_multiple_completion_supported(self.langchain_llm) and not self.bypass_n:\n\
+    ```"
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2354
+  category_confidence: keyword
+- id: c_2
+  file: src/ragas/llms/base.py
+  start_line: 162
+  end_line: 162
+  title: '```suggestion'
+  description: "```suggestion\n        # Certain reasoning LLMs (e.g., OpenAI o1 series) do not support n parameter\
+    \ for\n   multiple completions\n```"
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2354
+  category_confidence: keyword
+- id: c_3
+  file: tests/unit/llms/test_llm.py
+  start_line: 13
+  end_line: 13
+  title: 'I guess this is redundant now that you''ve added in line 8 above. Or was that not needed? '
+  description: 'I guess this is redundant now that you''ve added in line 8 above. Or was that not needed? '
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2354
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

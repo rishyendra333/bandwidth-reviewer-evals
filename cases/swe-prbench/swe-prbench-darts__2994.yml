@@ -1,0 +1,70 @@
+id: swe-prbench-darts__2994
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/unit8co/darts.git
+pr_url: https://github.com/unit8co/darts/pull/2994
+base: f4438430ba406c7c1c6f1f39dbfd5e463e2c5c51
+head: 0c0d03bce956b97413c153602d13071fd7add271
+language: Python
+title: Feat/autc score metric
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: darts/utils/statistics.py
+  start_line: 1154
+  end_line: 1154
+  title: To maintain consistency with the other `plot_*` functions in `statistics.py` you could remove the "Examples"
+    and incompl
+  description: To maintain consistency with the other `plot_*` functions in `statistics.py` you could remove the
+    "Examples" and incomplete "Raises" sections. Also, if there is a relevant external source for this consider
+    adding a References section to match our standard format.
+  evidence_url: https://github.com/unit8co/darts/pull/2994
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: darts/metrics/metrics.py
+  start_line: 2471
+  end_line: 2471
+  title: Wouldn't "half-range" instead of "range" be more correct here based on the implementation and the description
+    at the top
+  description: Wouldn't "half-range" instead of "range" be more correct here based on the implementation and the
+    description at the top of the docstring?
+  evidence_url: https://github.com/unit8co/darts/pull/2994
+  category_confidence: keyword
+- id: c_3
+  agent: conventions
+  file: darts/utils/statistics.py
+  start_line: 1160
+  end_line: 1160
+  title: Is there a specific reason for this inline import here? Otherwise consider moving to top-level imports
+    for consistency.
+  description: Is there a specific reason for this inline import here? Otherwise consider moving to top-level imports
+    for consistency.
+  evidence_url: https://github.com/unit8co/darts/pull/2994
+  category_confidence: keyword
+- id: c_4
+  file: darts/utils/statistics.py
+  start_line: 1211
+  end_line: 1211
+  title: '```suggestion'
+  description: "```suggestion\n        fig, axis = plt.subplots(figsize=fig_size)\n```\nAs we use `axis.set_xlabel`\
+    \ further down this currently results in an `AttributeError: module 'matplotlib.pyplot' has no attribute 'set_xlabel'`.\
+    \ This modification should fix it."
+  evidence_url: https://github.com/unit8co/darts/pull/2994
+  category_confidence: keyword
+- id: c_5
+  file: darts/metrics/utils.py
+  start_line: 1083
+  end_line: 1083
+  title: "```suggestion\r"
+  description: "```suggestion\r\n    tolerances = np.linspace(min_tolerance, max_tolerance, num_steps)\r\n```\r\n\
+    Suggestion: Use `np.linspace` for better robustness against numerical instability. `np.arange` often has unpredictable\
+    \ endpoint inclusion when working with floats; for example, `np.arange(1.0, 1.2+0.1, 0.1)` results in `[1.0,\
+    \ 1.1, 1.2, 1.3]` due to floating-point drift. Switching to `np.linspace` with a defined `num_steps` is much\
+    \ more predictable and ensures the endpoints are strictly respected."
+  evidence_url: https://github.com/unit8co/darts/pull/2994
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

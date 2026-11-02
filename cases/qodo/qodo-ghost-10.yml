@@ -1,0 +1,84 @@
+id: qodo-ghost-10
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/Ghost.git
+pr_url: https://github.com/agentic-review-benchmarks/Ghost/pull/10
+head: refs/pull/10/head
+title: Ghost
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: apps/activitypub/tsconfig.json
+  start_line: 18
+  end_line: 18
+  rule: TypeScript Files Must Enable Strict Type Checking
+  title: Strict mode disabled in TypeScript config
+  description: The rule requires TypeScript configuration files to have 'strict' set to true in compilerOptions,
+    but it was set to false
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/10
+- id: q2
+  agent: infra
+  file: apps/activitypub/src/views/Preferences/components/BlueskySharing.tsx
+  start_line: 48
+  end_line: 55
+  title: Missing error handling in Bluesky enable function leaves UI in perpetual loading state
+  description: The handleEnable function removes the try-catch block that was wrapping the enableBlueskyMutation
+    call. When the API call fails (network error, server error, etc.), the loading state is never reset to false,
+    leaving the user stuck with a spinning loader and no way to retry. This is inconsistent with the handleDisable
+    function which properly handles errors. The bug causes a poor user experience where users must refresh the page
+    to recover from any API failure.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/10
+  category_confidence: keyword
+- id: q3
+  agent: infra
+  file: apps/activitypub/src/views/Preferences/components/BlueskySharing.tsx
+  start_line: 103
+  end_line: 117
+  title: Polling logic performs one extra retry attempt beyond configured maximum
+  description: The confirmation polling interval increments the retry counter after checking if the limit is reached,
+    combined with changing the condition from `>` to `>=`. This creates an off-by-one error where the system will
+    actually make 13 API calls (retries 0-12) instead of the intended 12 calls defined by MAX_CONFIRMATION_RETRIES.
+    The counter starts at 0, gets incremented to 12, makes a call, then on the next iteration checks if 12 >= 12
+    and only then stops. This wastes API resources and delays the timeout error message by one additional polling
+    interval (5 seconds).
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/10
+  category_confidence: keyword
+- id: q4
+  agent: infra
+  file: apps/activitypub/src/hooks/use-activity-pub-queries.ts
+  start_line: 2820
+  end_line: 2834
+  title: Missing query invalidation after Bluesky handle confirmation causes stale following list
+  description: The confirmBlueskyHandle mutation successfully updates the account cache but fails to invalidate
+    the accountFollows query. When Bluesky is enabled via Bridgy Fed, the account automatically follows the brid.gy
+    account. Both enableBluesky and disableBluesky mutations properly invalidate QUERY_KEYS.accountFollows('index',
+    'following') to refresh this list, but confirmBlueskyHandle does not. This means after the handle is confirmed,
+    the UI won't show the brid.gy follow relationship until the user manually refreshes the page or navigates away
+    and back. This is inconsistent with the established pattern in the codebase and creates a confusing user experience
+    where the integration appears incomplete.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/10
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: apps/activitypub/src/hooks/use-activity-pub-queries.ts
+  start_line: 2722
+  end_line: 2732
+  rule: 'Rule 19: Code Must Always Use Semicolons'
+  title: Missing semicolon after type alias declaration
+  description: The `BlueskyDetails` type alias declaration is not terminated with a semicolon, relying on ASI. The
+    codebase rule requires explicit semicolons at the end of statements.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/10
+- id: q6
+  agent: conventions
+  file: apps/activitypub/src/views/Preferences/components/BlueskySharing.tsx
+  start_line: 176
+  end_line: 176
+  rule: 'Rule 18: Code Must Use Single Quotes for Strings'
+  title: JSX attribute uses double-quoted string literals
+  description: In this TSX file, the JSX attribute values for `className`, `href`, `rel`, and `target` are written
+    using double quotes, violating the rule requiring single quotes for string literals in JS/TS files.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/10
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

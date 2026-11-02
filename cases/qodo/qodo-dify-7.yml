@@ -1,0 +1,64 @@
+id: qodo-dify-7
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/dify.git
+pr_url: https://github.com/agentic-review-benchmarks/dify/pull/7
+head: refs/pull/7/head
+title: dify
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: web/test/i18n-mock.ts
+  start_line: 4
+  end_line: 4
+  rule: TypeScript Must Use Type Definitions Instead of Interfaces
+  title: Interface used instead of type
+  description: The rule requires using 'type' keyword for type declarations, but the code uses 'interface' declaration
+    instead
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/7
+- id: q2
+  agent: blast-radius
+  file: web/test/i18n-mock.ts
+  start_line: 39
+  end_line: 48
+  title: Missing defaultNs parameter in useTranslation mock breaks namespace support
+  description: 'The `createUseTranslationMock` function''s `useTranslation` hook no longer accepts or uses the `defaultNs`
+    parameter that was passed to it. In the original implementation, `useTranslation(defaultNs?: string)` would
+    pass this parameter to `createTFunction`, enabling proper namespace handling for components that call `useTranslation(''pluginNamespace'')`.
+    Without this parameter propagation, any component or test that relies on a default namespace will have all translations
+    fall back to keys without the namespace prefix, breaking translation lookups and causing tests to fail or display
+    incorrect translation keys.'
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/7
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: web/test/i18n-mock.ts
+  start_line: 10
+  end_line: 28
+  title: Incorrect translation lookup order breaks backward compatibility with simple key translations
+  description: 'The `createTFunction` implementation now checks `translations[fullKey]` (with namespace prefix)
+    before `translations[key]` (without namespace). This inverts the original lookup order documented in the function
+    comment. When tests provide translations like `{ ''operation.copy'': ''Copy'' }` and components use `useTranslation(''common'')`,
+    the function will first look for `''common.operation.copy''`, fail to find it, then check `''operation.copy''`
+    and find it. However, if no match is found with namespace and the key doesn''t exist without namespace either,
+    it returns the namespaced fallback string. This breaks tests that previously worked by matching keys without
+    namespaces first, particularly affecting tests in files like `input-with-copy/index.spec.tsx` that provide simple
+    key translations.'
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/7
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  title: Missing returnObjects support breaks production components and tests
+  description: 'The new `createTFunction` implementation in `web/test/i18n-mock.ts` does not handle the `returnObjects`
+    option that was supported in the original global mock. The original implementation in `vitest.setup.ts` returned
+    an array when `options?.returnObjects` was true, but the new implementation ignores this option entirely. This
+    breaks production components like `web/app/components/billing/pricing/plans/self-hosted-plan-item/list/index.tsx`
+    which uses `t(''plans.${plan}.features'', { ns: ''billing'', returnObjects: true }) as string[]` and then calls
+    `.map()` on the result, expecting an array. Without this support, the function returns a string instead of an
+    array, causing runtime errors when the code attempts to iterate over the features. While some tests have local
+    mocks that handle this, any test relying on the global mock''s `returnObjects` behavior will fail.'
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/7
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

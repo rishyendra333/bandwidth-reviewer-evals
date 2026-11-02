@@ -1,0 +1,200 @@
+id: swe-prbench-chia-blockchain__20351
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/Chia-Network/chia-blockchain.git
+pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20351
+base: 428e26cf5bcb8e7fbb6744a2eae070e7ee2755c9
+head: d261984476ff9bd7c4b6792538c3a85437d06557
+language: Python
+title: CHIA-3856 Use an adapted version of deficit round robin algorithm in TransactionQueue's pop
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 94
+  end_line: 94
+  title: isn't `_queue_dict` also a map of the same peer IDs?
+  description: 'isn''t `_queue_dict` also a map of the same peer IDs?
+
+    It would seem cheaper and simpler to stick this `int` in that dict instead. Am I missing something?'
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20351
+  category_confidence: keyword
+- id: c_2
+  agent: infra
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 157
+  end_line: 157
+  title: I think this deserves a comment explaining the idea behind this behavior. that we want to service transactions
+    fairly be
+  description: I think this deserves a comment explaining the idea behind this behavior. that we want to service
+    transactions fairly between peers, based on cost.
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20351
+  category_confidence: keyword
+- id: c_3
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 172
+  end_line: 172
+  title: I don't think you need the `_list_cursor` anymore, now that you look at every peer every time you pop.
+    There's a risk it
+  description: 'I don''t think you need the `_list_cursor` anymore, now that you look at every peer every time you
+    pop. There''s a risk it might not be very efficient though.
+
+    It might be OK for a first version. A heap might be a more efficient choice'
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20351
+  category_confidence: keyword
+- id: c_4
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 97
+  end_line: 97
+  title: I don't think you need `_index_to_peer_map` anymore, just like you don''t need `_list_cursor` anymore.
+    You visit every p
+  description: I don't think you need `_index_to_peer_map` anymore, just like you don''t need `_list_cursor` anymore.
+    You visit every peer every time you `pop()`, so there's no need to keep any cursor position in between calls
+    to `pop()`.
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20351
+  category_confidence: keyword
+- id: c_5
+  agent: infra
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 178
+  end_line: 178
+  title: I think this case warrants a comment. This is where we don't know the cost (or fee) for a transaction,
+    so we want to ass
+  description: "I think this case warrants a comment. This is where we don't know the cost (or fee) for a transaction,\
+    \ so we want to assume a very high cost. I don't think we should search `peer_with_tx`, we should just assume\
+    \ it has a really high cost. This is just for backwards compatibility, right?\n\n\n```suggestion\n         \
+    \       top_tx_advertised_cost = self._max_tx_clvm_cost if tx_info is None else tx_info.advertised_cost\n```"
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20351
+  category_confidence: keyword
+- id: c_6
+  agent: infra
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 79
+  end_line: 79
+  title: I think `deficit` warrants a comment. the unit is `CLVM cost` for instance
+  description: I think `deficit` warrants a comment. the unit is `CLVM cost` for instance
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20351
+  category_confidence: keyword
+- id: c_7
+  agent: infra
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 78
+  end_line: 78
+  title: I think this member also warrants a comment. I imagine that `float` is fee per cost, or is it cost per
+    fee? Or maybe neg
+  description: I think this member also warrants a comment. I imagine that `float` is fee per cost, or is it cost
+    per fee? Or maybe negative fee-per-cost.
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20351
+  category_confidence: keyword
+- id: c_8
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 105
+  end_line: 105
+  title: why did you need to add deferred cleanup?
+  description: why did you need to add deferred cleanup?
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20351
+  category_confidence: keyword
+- id: c_9
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 120
+  end_line: 120
+  title: 'If you add:'
+  description: 'If you add:
+
+    ```
+
+    self._queue_length.release()
+
+    return
+
+    ```
+
+    here, you can de-indent the else-block'
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20351
+  category_confidence: keyword
+- id: c_10
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 120
+  end_line: 120
+  title: if you invert this check and throw, the rest of the code can be de-indented
+  description: if you invert this check and throw, the rest of the code can be de-indented
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20351
+  category_confidence: keyword
+- id: c_11
+  agent: infra
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 144
+  end_line: 144
+  title: was there no cleanup earlier? Was this a memory leak?
+  description: was there no cleanup earlier? Was this a memory leak?
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20351
+  category_confidence: keyword
+- id: c_12
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 103
+  end_line: 103
+  title: "this new field is not obvious to me. Why do you need it?\r"
+  description: "this new field is not obvious to me. Why do you need it?\r\nI think it should be documented in the\
+    \ code. Can you require this to be initialized by a named parameter in the constructor?"
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20351
+  category_confidence: keyword
+- id: c_13
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 77
+  end_line: 77
+  title: "this name seems a bit questionable to me. It's a `TransactionPriorityQueue` perhaps?\r"
+  description: "this name seems a bit questionable to me. It's a `TransactionPriorityQueue` perhaps?\r\n\"normal\"\
+    \ doesn't really help explain what it does."
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20351
+  category_confidence: keyword
+- id: c_14
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 152
+  end_line: 152
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        for idx, peer_id in enumerate(self._index_to_peer_map):\r\n           \
+    \ if self._normal_priority_queues[peer_id].priority_queue.empty():\r\n                self._normal_priority_queues.pop(peer_id,\
+    \ None)\r\n                if idx <= self._list_cursor:\r\n                    self._list_cursor -= 1\r\n  \
+    \          else:\r\n                new_peer_map.append(peer_id)\r\n```"
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20351
+  category_confidence: keyword
+- id: c_15
+  agent: blast-radius
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 172
+  end_line: 172
+  title: you must have meant `break` or `return` here, no?
+  description: 'you must have meant `break` or `return` here, no?
+
+    This will make it an infinite loop'
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20351
+  category_confidence: keyword
+- id: c_16
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 209
+  end_line: 209
+  title: this also seems risky, are you sure you can't get stuck spinning infinitely here?
+  description: this also seems risky, are you sure you can't get stuck spinning infinitely here?
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20351
+  category_confidence: keyword
+- id: c_17
+  agent: tests
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 172
+  end_line: 172
+  title: '```suggestion'
+  description: "```suggestion\n            assert num_peers != 0\n```"
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20351
+  category_confidence: keyword
+- id: c_18
+  agent: tests
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 209
+  end_line: 209
+  title: '```suggestion'
+  description: "```suggestion\n            assert len(top_txs_advertised_costs) != 0\n```"
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20351
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

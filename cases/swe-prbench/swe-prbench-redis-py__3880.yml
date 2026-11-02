@@ -1,0 +1,55 @@
+id: swe-prbench-redis-py__3880
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/redis/redis-py.git
+pr_url: https://github.com/redis/redis-py/pull/3880
+base: 12c9a38154c71bd95c89161cf50eaabc3c976cf7
+head: 791de9b0056bf484519a975edadde6ba0fef5782
+language: Python
+title: Add DriverInfo class for upstream driver tracking
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: redis/client.py
+  start_line: 290
+  end_line: 290
+  title: The current implementation causes to have lib_name to be ignored - it will be valuable addition to the
+    details in the do
+  description: 'The current implementation causes to have lib_name to be ignored - it will be valuable addition
+    to the details in the docstrings. '
+  evidence_url: https://github.com/redis/redis-py/pull/3880
+  category_confidence: keyword
+- id: c_2
+  agent: blast-radius
+  file: redis/asyncio/client.py
+  start_line: 318
+  end_line: 318
+  title: "The same fallback logic is repeated in 4 places: \r"
+  description: "The same fallback logic is repeated in 4 places: \r\nclient.py ,  asyncio/client.py, connection.py,\
+    \ asyncio/connection.py \r\n\r\n```\r\n  if driver_info is not None:\r\n      computed_driver_info = driver_info\r\
+    \n  else:\r\n      name = lib_name if lib_name is not None else \"redis-py\"\r\n      version = lib_version\
+    \ if lib_version is not None else get_lib_version()\r\n      computed_driver_info = DriverInfo(name=name, lib_version=version)\r\
+    \n```\r\nYou could add a helper in `driver_info.py`  - then each call site becomes a one-liner."
+  evidence_url: https://github.com/redis/redis-py/pull/3880
+  category_confidence: keyword
+- id: c_3
+  file: redis/asyncio/connection.py
+  start_line: 1230
+  end_line: 1230
+  title: Where do you use that? When a new connection is created only the connection_kwargs are provided as init
+    arguments.
+  description: Where do you use that? When a new connection is created only the connection_kwargs are provided as
+    init arguments.
+  evidence_url: https://github.com/redis/redis-py/pull/3880
+  category_confidence: keyword
+- id: c_4
+  file: redis/connection.py
+  start_line: 2513
+  end_line: 2513
+  title: Same as for the async pool - I think we don't need to have this property stored for the pool object.
+  description: Same as for the async pool - I think we don't need to have this property stored for the pool object.
+  evidence_url: https://github.com/redis/redis-py/pull/3880
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

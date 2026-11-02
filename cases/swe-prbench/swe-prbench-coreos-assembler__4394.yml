@@ -1,0 +1,35 @@
+id: swe-prbench-coreos-assembler__4394
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/coreos/coreos-assembler.git
+pr_url: https://github.com/coreos/coreos-assembler/pull/4394
+base: 81ddb30804c75b4b70a8af265a3f281a43e732b5
+head: b934d3ad34be0625bb34c31e67e296852d825189
+language: Go
+title: 'osubild: drop backport patch for setting xfs agcount'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: build.sh
+  start_line: 209
+  end_line: 209
+  title: '![medium](https://www.gstatic.com/codereviewagent/medium-priority.svg)'
+  description: "![medium](https://www.gstatic.com/codereviewagent/medium-priority.svg)\n\nSince only one patch file\
+    \ is being applied now, you can simplify this by using input redirection instead of `cat` and a pipe. This is\
+    \ more efficient as it avoids spawning an extra `cat` process.\n\n```suggestion\n    patch -d /usr/lib/osbuild\
+    \ -p1 < /usr/lib/coreos-assembler/0002-stages-extend-to-find-EFI-under-usr-lib-efi.patch\n```"
+  evidence_url: https://github.com/coreos/coreos-assembler/pull/4394
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: build.sh
+  start_line: 205
+  end_line: 205
+  title: do we need to remove the comment about the patch here?
+  description: do we need to remove the comment about the patch here?
+  evidence_url: https://github.com/coreos/coreos-assembler/pull/4394
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

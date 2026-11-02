@@ -1,0 +1,56 @@
+id: swe-prbench-vitest__9204
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/vitest-dev/vitest.git
+pr_url: https://github.com/vitest-dev/vitest/pull/9204
+base: 4b480aaedb53287062ee4805e6a69540f2e87423
+head: 8ad6ba7c7cf7bfc3d4a4a938a59e182c091da951
+language: TypeScript
+title: 'feat(coverage): support `ignore start/stop` ignore hints'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: packages/coverage-istanbul/src/provider.ts
+  start_line: 55
+  end_line: 55
+  title: https://github.com/istanbuljs/istanbuljs/pull/835
+  description: https://github.com/istanbuljs/istanbuljs/pull/835
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9204
+  category_confidence: keyword
+- id: c_2
+  file: packages/coverage-v8/package.json
+  start_line: 59
+  end_line: 59
+  title: https://github.com/AriPerkkio/ast-v8-to-istanbul/pull/109
+  description: https://github.com/AriPerkkio/ast-v8-to-istanbul/pull/109
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9204
+  category_confidence: keyword
+- id: c_3
+  file: packages/coverage-istanbul/rollup.config.js
+  start_line: 24
+  end_line: 24
+  title: Bundling babel seemed tricky. Let's leave it external as we only care about `istanbul-lib-instrument`.
+  description: Bundling babel seemed tricky. Let's leave it external as we only care about `istanbul-lib-instrument`.
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9204
+  category_confidence: keyword
+- id: c_4
+  file: packages/coverage-istanbul/rollup.config.js
+  start_line: 35
+  end_line: 35
+  title: '```suggestion'
+  description: "```suggestion\n    // \"istanbul-lib-source-maps > @jridgewell/trace-mapping\" is not CJS\n    //\
+    \ \"istanbul-lib-instrument > @jridgewell/trace-mapping\" is not CJS\n```"
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9204
+  category_confidence: keyword
+- id: c_5
+  file: test/coverage-test/test/results-snapshot.test.ts
+  start_line: 8
+  end_line: 8
+  title: '```suggestion'
+  description: "```suggestion\n      reporter: 'json',\n```"
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9204
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

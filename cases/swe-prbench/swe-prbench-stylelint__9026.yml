@@ -1,0 +1,29 @@
+id: swe-prbench-stylelint__9026
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/stylelint/stylelint.git
+pr_url: https://github.com/stylelint/stylelint/pull/9026
+base: 587b578b898bc88498189bb27b5a210fc7fd77d3
+head: ab63f0570e95467fa5897dba2a8ec475eb0b1f33
+language: JavaScript
+title: Fix `no-invalid-position-at-import-rule` false negatives for layers with blocks
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: .changeset/gentle-moles-refuse.md
+  start_line: 5
+  end_line: 5
+  title: '```suggestion'
+  description: '```suggestion
+
+    Fixed: `no-invalid-position-at-import-rule` false negatives for layers with blocks
+
+    ```
+
+
+    We typically include a "for ..." bit to help users understand what specific false positives/negatives were fixed.'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9026
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

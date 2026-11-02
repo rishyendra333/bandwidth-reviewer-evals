@@ -1,0 +1,57 @@
+id: swe-prbench-spyder__25544
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/spyder-ide/spyder.git
+pr_url: https://github.com/spyder-ide/spyder/pull/25544
+base: 1f711833692fefb9d88e202cbd2d283096ba8fc9
+head: 1640dbe863004518006381dd76b521b30f837dd7
+language: Python
+title: 'PR: Fix several errors when connection credentials are wrong (Remote client)'
+tags:
+- bug_fix
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: spyder/api/asyncdispatcher.py
+  start_line: 277
+  end_line: 277
+  title: Imo the error `SpyderKernelError` hould be handled where applicable. As this is a base api for other plug-ins
+    and should
+  description: Imo the error `SpyderKernelError` hould be handled where applicable. As this is a base api for other
+    plug-ins and shouldn't include plugin specific code.
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25544
+  category_confidence: keyword
+- id: c_2
+  agent: security
+  file: spyder/plugins/remoteclient/api/manager/ssh.py
+  start_line: 355
+  end_line: 355
+  title: A try except here suppressing permission denied will prevent the users knowing what type of error is happening.
+    The only
+  description: A try except here suppressing permission denied will prevent the users knowing what type of error
+    is happening. The only thing they'll see is that it failed to connect, no?
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25544
+  category_confidence: keyword
+- id: c_3
+  file: spyder/plugins/remoteclient/api/manager/jupyterhub.py
+  start_line: 234
+  end_line: 234
+  title: This should be redundant as the `_create_new_connection` errors are always handled by the manager. IMO
+    errors logged her
+  description: This should be redundant as the `_create_new_connection` errors are always handled by the manager.
+    IMO errors logged here should be specific to the jupyterhub connections.
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25544
+  category_confidence: keyword
+- id: c_4
+  file: spyder/plugins/ipythonconsole/widgets/client.py
+  start_line: 1043
+  end_line: 1043
+  title: The error handling with `show_kernel_error` should be done directly on the slot instead on the async method,
+    as it's run
+  description: The error handling with `show_kernel_error` should be done directly on the slot instead on the async
+    method, as it's running on a non-qt thread. The `.result()` raises any errors that happened on the dispatched
+    async calls. Then there won't need any raising specific errors, unless you would like to raise this specific
+    error to catch it later.
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25544
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

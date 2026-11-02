@@ -1,0 +1,31 @@
+id: swe-prbench-pyodide__6033
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pyodide/pyodide.git
+pr_url: https://github.com/pyodide/pyodide/pull/6033
+base: 6b75989dde4af6d6773cb190f1258bfd25457d55
+head: 4d11f44e2d4ec8fb249ca1553af0b0b89a343165
+language: Python
+title: Re-vendor stdlibs
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: cpython/Setup.local
+  start_line: 21
+  end_line: 21
+  title: Shouldn't ssl and hashlib stay disabled?
+  description: Shouldn't ssl and hashlib stay disabled?
+  evidence_url: https://github.com/pyodide/pyodide/pull/6033
+  category_confidence: keyword
+- id: c_2
+  file: docs/usage/wasm-constraints.md
+  start_line: 36
+  end_line: 36
+  title: Seems like it would be harmless to keep these...
+  description: Seems like it would be harmless to keep these...
+  evidence_url: https://github.com/pyodide/pyodide/pull/6033
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

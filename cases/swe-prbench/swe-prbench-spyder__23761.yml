@@ -1,0 +1,40 @@
+id: swe-prbench-spyder__23761
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/spyder-ide/spyder.git
+pr_url: https://github.com/spyder-ide/spyder/pull/23761
+base: a64184aaddcd85d126415f2cffab21a5604faa3f
+head: 7c578391ce072a62120b0fb78c3acedb9ccdc46d
+language: Python
+title: 'PR: Make user environment variables take precedence for kernel (IPython Console)'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: spyder/plugins/ipythonconsole/utils/kernelspec.py
+  start_line: 262
+  end_line: 262
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        # User variables supersede system variables\r\n```\r\n\r\nTypo."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/23761
+  category_confidence: keyword
+- id: c_2
+  file: spyder/plugins/pythonpath/widgets/tests/test_pathmanager.py
+  start_line: 120
+  end_line: 120
+  title: Why is `s2` part of this list now if it's unchecked in line **118**?
+  description: Why is `s2` part of this list now if it's unchecked in line **118**?
+  evidence_url: https://github.com/spyder-ide/spyder/pull/23761
+  category_confidence: keyword
+- id: c_3
+  agent: tests
+  file: spyder/plugins/pythonpath/widgets/tests/test_pathmanager.py
+  start_line: 116
+  end_line: 116
+  title: "```suggestion\r"
+  description: "```suggestion\r\n    # Uncheck 's2' and assert that it is retained in PYTHONPATH when it\r\n```"
+  evidence_url: https://github.com/spyder-ide/spyder/pull/23761
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

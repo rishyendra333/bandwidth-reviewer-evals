@@ -1,0 +1,133 @@
+id: qodo-dify-10
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/dify.git
+pr_url: https://github.com/agentic-review-benchmarks/dify/pull/10
+head: refs/pull/10/head
+title: dify
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: api/services/billing_service.py
+  start_line: 22
+  end_line: 30
+  rule: Python Code Must Not Override Dunder Methods Unnecessarily
+  title: __str__ without complementary __repr__
+  description: The SubscriptionPlan class overrides __str__ without implementing the complementary __repr__ method,
+    violating the requirement that special methods should be properly implemented with their relevant complementary
+    methods
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/10
+- id: q2
+  agent: infra
+  file: api/services/billing_service.py
+  start_line: 370
+  end_line: 378
+  title: Wrong dictionary used in Redis cache pipeline loop
+  description: In the get_plan_bulk_with_cache method, when caching new tenant plans to Redis, the code iterates
+    over `bulk_plans.items()` instead of `plans_to_cache.items()`. This is problematic because `bulk_plans` may
+    contain tenant plans that had None values from validation failures in get_plan_bulk (when results[tenant_id]
+    = None is set on exception). The code will attempt to cache these None values or invalid entries, leading to
+    corrupted cache data. Additionally, if bulk_plans contains more entries than plans_to_cache due to any filtering
+    logic, the logging statement will report an incorrect count of cached items.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/10
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: api/services/billing_service.py
+  start_line: 284
+  end_line: 292
+  title: Type contract violation in get_plan_bulk return value
+  description: In the get_plan_bulk method, when subscription plan validation fails for a tenant, the code sets
+    `results[tenant_id] = None` instead of skipping that tenant with `continue`. This violates the method's return
+    type contract of `dict[str, SubscriptionPlan]` by inserting None values. Downstream consumers expecting valid
+    SubscriptionPlan objects will encounter AttributeError or TypeError when attempting to access plan fields like
+    `subscription_plan['plan']` or `subscription_plan['expiration_date']`. This bug can cascade through the caching
+    layer in get_plan_bulk_with_cache, potentially storing None values in Redis.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/10
+  category_confidence: keyword
+- id: q4
+  agent: infra
+  file: api/services/billing_service.py
+  start_line: 380
+  end_line: 383
+  title: Incorrect cache count in observability logging
+  description: In the get_plan_bulk_with_cache method, the logging statement reports `len(bulk_plans)` as the number
+    of cached items instead of `len(plans_to_cache)`. This creates misleading observability metrics. When some tenant
+    plans fail validation or are filtered out, bulk_plans will contain more entries than plans_to_cache, causing
+    the log to report an inflated count of successfully cached items. This makes it difficult to diagnose caching
+    issues and can mask problems where fewer plans are actually cached than expected.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/10
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: api/services/billing_service.py
+  start_line: 316
+  end_line: 320
+  rule: Backend Errors Must Use Domain-Specific Exceptions
+  title: Raising generic Exception instead of domain-specific exception
+  description: New code raises a generic `Exception` from a service method. Per the rule, backend services should
+    raise domain-specific exceptions (e.g., from `services/errors` or `core/errors`) to provide clearer context
+    and allow consistent translation to HTTP responses.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/10
+- id: q6
+  agent: conventions
+  file: api/tests/test_containers_integration_tests/services/test_billing_service.py
+  start_line: 23
+  end_line: 26
+  rule: Python Functions Must Include Type Annotations
+  title: Fixture function missing parameter and return type annotations
+  description: The fixture `setup_redis_cleanup` lacks type annotations for `flask_app_with_containers` and has
+    no return type annotation. The rule requires explicit type hints for all parameters and return values.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/10
+- id: q7
+  agent: conventions
+  file: api/tests/test_containers_integration_tests/services/test_billing_service.py
+  start_line: 37
+  end_line: 40
+  rule: Python Functions Must Include Type Annotations
+  title: Helper function missing return type annotation
+  description: '`_create_test_plan_data` is missing an explicit return type annotation.'
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/10
+- id: q8
+  agent: conventions
+  file: api/tests/test_containers_integration_tests/services/test_billing_service.py
+  start_line: 42
+  end_line: 44
+  rule: Python Functions Must Include Type Annotations
+  title: Helper function missing return type annotation (and uses unparameterized dict)
+  description: '`_set_cache` has no return type annotation. (Additionally, `plan_data: dict` is unparameterized;
+    while still an annotation, the rule requires complete type hints for maintainability.)'
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/10
+- id: q9
+  agent: conventions
+  file: api/tests/test_containers_integration_tests/services/test_billing_service.py
+  start_line: 48
+  end_line: 50
+  rule: Python Functions Must Include Type Annotations
+  title: Helper function missing return type annotation
+  description: '`_get_cache` is missing a return type annotation (it appears to return `str | None`).'
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/10
+- id: q10
+  agent: conventions
+  file: api/tests/test_containers_integration_tests/services/test_billing_service.py
+  start_line: 60
+  end_line: 61
+  rule: Python Functions Must Include Type Annotations
+  title: Test function missing parameter and return type annotations
+  description: This new test function lacks a type annotation for `flask_app_with_containers` and has no return
+    type annotation (typically `-> None`). Rule requires type hints for all parameters and return values. (Same
+    issue applies to the other newly added `test_get_plan_bulk_with_cache_*` functions in this file.)
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/10
+- id: q11
+  agent: conventions
+  file: api/tests/unit_tests/services/test_billing_service.py
+  start_line: 1297
+  end_line: 1298
+  rule: Python Functions Must Include Type Annotations
+  title: Unit test missing parameter and return type annotations
+  description: The newly added unit test method lacks a type annotation for `mock_send_request` and has no return
+    type annotation (typically `-> None`).
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/10
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

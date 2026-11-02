@@ -1,0 +1,50 @@
+id: qodo-redis-9
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/redis.git
+pr_url: https://github.com/agentic-review-benchmarks/redis/pull/9
+head: refs/pull/9/head
+title: redis
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/t_hash.c
+  start_line: 2576
+  end_line: 2597
+  rule: Internal Helper Functions Must Be Declared Static
+  title: Helper function missing static keyword
+  description: The rule requires that helper functions used only within a single source file should be declared
+    with the 'static' keyword to limit their visibility to that compilation unit. The function addHashFieldToReply
+    is only used within t_hash.c but is declared without 'static', making it unnecessarily visible to other compilation
+    units.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/9
+- id: q2
+  agent: tests
+  file: src/t_hash.c
+  start_line: 2559
+  end_line: 2559
+  title: HINCRBYFLOAT removes field expiration time locally on master
+  description: The hincrbyfloatCommand function is missing the HASH_SET_KEEP_TTL flag when calling hashTypeSet.
+    While the replication command correctly uses KEEPTTL to preserve field TTL for replicas and AOF, the local execution
+    on the master immediately removes any existing field expiration time. This creates an inconsistency where the
+    field loses its TTL on the master but the replicated HSETEX command attempts to keep it. The test at line 1987
+    expects field f1 to retain its TTL after HINCRBYFLOAT, but this bug causes the TTL to be cleared locally.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/9
+  category_confidence: keyword
+- id: q3
+  agent: tests
+  file: src/t_hash.c
+  start_line: 2571
+  end_line: 2572
+  title: Incorrect argument count in rewriteClientCommandVector causes malformed replication
+  description: The rewriteClientCommandVector call passes 6 as the argument count, but actually provides 7 arguments
+    (HSETEX, key, KEEPTTL, FIELDS, 1, field, value). This mismatch causes the replication command to be truncated,
+    omitting the final argument (the new field value). Replicas and AOF will receive an incomplete HSETEX command
+    missing the field value, leading to command execution failures on replicas, replication inconsistencies, and
+    potential data corruption. The test expects the replication stream to contain a complete HSETEX command with
+    all arguments.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/9
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

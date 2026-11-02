@@ -1,0 +1,25 @@
+id: swe-prbench-numba__10390
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/numba/numba.git
+pr_url: https://github.com/numba/numba/pull/10390
+base: 2888b02baa5475ccb95a354c1523e6578ef3bd2e
+head: 24e10d0dda4aa02e5571e3706caefb8cd8ff4c32
+language: Python
+title: 'Fix #10357 `np.asfortranarray` mutability'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: docs/upcoming_changes/10390.bug_fix.rst
+  start_line: 7
+  end_line: 7
+  title: "```suggestion\r"
+  description: "```suggestion\r\n```\r\n\r\nIIRC the snippet does not need to reference itself. That is inserted\
+    \ automatically with Towncrier?\r\n\r\n\r\n<img width=\"857\" height=\"251\" alt=\"Screenshot 2026-01-14 at\
+    \ 15 31 19\" src=\"https://github.com/user-attachments/assets/aeffcdc1-cac9-411d-bee5-80e7296bf9a5\" />\r\n"
+  evidence_url: https://github.com/numba/numba/pull/10390
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

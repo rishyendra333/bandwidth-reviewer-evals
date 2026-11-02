@@ -1,0 +1,66 @@
+id: swe-prbench-spyder__25481
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/spyder-ide/spyder.git
+pr_url: https://github.com/spyder-ide/spyder/pull/25481
+base: e956b1fc036e1659dca36bf6cd4568f399fca8fe
+head: 3f1ee716b484bbe9bba9cabe647da7a2c86e8d59
+language: Python
+title: 'PR: Set the `AppUserModelID` to be the same as that used by our menuinst shortcut'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: spyder/utils/windows.py
+  start_line: 48
+  end_line: 48
+  title: "```suggestion\r"
+  description: "```suggestion\r\n    Make sure the correct icon is used on Windows taskbar by setting the\r\n  \
+    \  AppUserModelID identical to that used by our menuinst shortcuts.\r\n```\r\n\r\nImprove text a bit."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25481
+  category_confidence: keyword
+- id: c_2
+  file: spyder/utils/windows.py
+  start_line: 11
+  end_line: 11
+  title: "```suggestion\r"
+  description: "```suggestion\r\n```\r\n\r\n`packaging` is not in the standard library so we need to create a new\
+    \ section for it (see below)."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25481
+  category_confidence: keyword
+- id: c_3
+  file: spyder/utils/windows.py
+  start_line: 12
+  end_line: 12
+  title: "```suggestion\r"
+  description: "```suggestion\r\nimport sys\r\n\r\n# Third-party imports\r\nfrom packaging.version import parse\r\
+    \n```"
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25481
+  category_confidence: keyword
+- id: c_4
+  file: spyder/utils/windows.py
+  start_line: 54
+  end_line: 54
+  title: Gave a check to this by patching an installer installation and also a conda env installation and seems
+    like in both case
+  description: "Gave a check to this by patching an installer installation and also a conda env installation and\
+    \ seems like in both cases the id needs the env name (in the case of the installer it is `spyder-runtime`) so\
+    \ I think this should be something like:\r\n\r\n```suggestion\r\n    spy_ver = parse(__version__)\r\n    env_name\
+    \ = osp.basename(osp.dirname(sys.executable))\r\n    app_user_model_id = f\"spyder-ide.Spyder-{spy_ver.major}.{env_name}\"\
+    \r\n```"
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25481
+  category_confidence: keyword
+- id: c_5
+  file: spyder/utils/windows.py
+  start_line: 17
+  end_line: 17
+  title: '```suggestion'
+  description: '```suggestion
+
+    ```
+
+    Consequence of @dalthviz''s suggestion, this function does not need to be imported.'
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25481
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

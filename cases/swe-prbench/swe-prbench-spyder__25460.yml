@@ -1,0 +1,155 @@
+id: swe-prbench-spyder__25460
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/spyder-ide/spyder.git
+pr_url: https://github.com/spyder-ide/spyder/pull/25460
+base: 31da5c3ee278864277c89e82d5c734d9e03bc980
+head: 667aad6fcf5da51c461ddb98b0c3229794c050d1
+language: Python
+title: 'PR: Elevate User Account Control on Windows if Spyder is installed for all users (Installers)'
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: spyder/plugins/updatemanager/widgets/update.py
+  start_line: 657
+  end_line: 657
+  title: "Is Powershell always available? Or are there Windows systems in which it is not?\r"
+  description: "Is Powershell always available? Or are there Windows systems in which it is not?\r\n\r\nIf the second\
+    \ case is true, we should account for that here."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25460
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: spyder/plugins/updatemanager/widgets/update.py
+  start_line: 629
+  end_line: 629
+  title: "```suggestion\r"
+  description: "```suggestion\r\n                \"-FilePath\",\r\n                f'\"{updater_path}\"',\r\n  \
+    \              \"-ArgumentList\",\r\n                \",\".join([f\"'{a}'\" for a in cmd[1:]]),\r\n        \
+    \        \"-WindowStyle\",\r\n                \"Hidden\",\r\n                \"-Verb\",\r\n                \"\
+    RunAs\",\r\n```\r\n\r\nFormat this list as Black/Ruff would do it."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25460
+  category_confidence: keyword
+- id: c_3
+  agent: conventions
+  file: spyder/plugins/updatemanager/workers.py
+  start_line: 581
+  end_line: 581
+  title: My comment about Powershell above also applies here.
+  description: My comment about Powershell above also applies here.
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25460
+  category_confidence: keyword
+- id: c_4
+  agent: conventions
+  file: spyder/plugins/updatemanager/workers.py
+  start_line: 584
+  end_line: 584
+  title: "```suggestion\r"
+  description: "```suggestion\r\n                \"-FilePath\",\r\n                f'\"{updater_script}\"',\r\n\
+    \                \"-ArgumentList\",\r\n                \",\".join([f\"'{a}'\" for a in cmd[1:]]),\r\n      \
+    \          \"-Wait\",\r\n                \"-WindowStyle\",\r\n                \"Hidden\",\r\n```\r\n\r\nBlack\
+    \ formatting."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25460
+  category_confidence: keyword
+- id: c_5
+  file: spyder/plugins/updatemanager/workers.py
+  start_line: 609
+  end_line: 609
+  title: 'Instead of raising an error (which would display our error report dialog and prompt users to post the
+    problem on Github '
+  description: "Instead of raising an error (which would display our error report dialog and prompt users to post\
+    \ the problem on Github again), what if we show a QMessageBox with the error, similar to the one in PR #24781?\r\
+    \n\r\nThat way only users interested in seeing the problem solved would post to Github, whereas the rest could\
+    \ ignore it (if we add a `Don't show again` checkbox to the dialog as well)."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25460
+  category_confidence: keyword
+- id: c_6
+  agent: conventions
+  file: spyder/plugins/updatemanager/widgets/update.py
+  start_line: 21
+  end_line: 21
+  title: "```suggestion\r"
+  description: "```suggestion\r\n    QGridLayout,\r\n    QMessageBox,\r\n    QProgressBar,\r\n    QPushButton,\r\
+    \n    QTextEdit,\r\n    QWidget,\r\n```\r\n\r\nBlack formatting and organize imports in alphabetical order."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25460
+  category_confidence: keyword
+- id: c_7
+  agent: blast-radius
+  file: spyder/plugins/updatemanager/widgets/update.py
+  start_line: 688
+  end_line: 688
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        Override setDetailedText.\r\n\r\n        Note: It is critical that QGridLayout.setRowStretch\
+    \ is called after\r\n        QMessageBox.setDetailedText in order for the stretch behavior to work\r\n     \
+    \   properly. That is the primary reason for overriding setDetailedText.\r\n```\r\n\r\nI think `override` is\
+    \ the right technical term for redefining a class method (at least that's the one we use in several other places)."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25460
+  category_confidence: keyword
+- id: c_8
+  file: spyder/plugins/updatemanager/widgets/update.py
+  start_line: 709
+  end_line: 709
+  title: Please use a more meaningful variable name here because I don't understand what `res` stands for.
+  description: Please use a more meaningful variable name here because I don't understand what `res` stands for.
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25460
+  category_confidence: keyword
+- id: c_9
+  agent: conventions
+  file: spyder/plugins/updatemanager/workers.py
+  start_line: 34
+  end_line: 34
+  title: "```suggestion\r"
+  description: "```suggestion\r\n    is_conda_based_app,\r\n    is_installed_all_users,\r\n    running_in_ci\r\n\
+    ```\r\n\r\nBlack formatting."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25460
+  category_confidence: keyword
+- id: c_10
+  file: spyder/plugins/updatemanager/workers.py
+  start_line: 629
+  end_line: 629
+  title: I think calls to `logger.error` show our error report dialog, so we should use `logger.debug` instead.
+  description: I think calls to `logger.error` show our error report dialog, so we should use `logger.debug` instead.
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25460
+  category_confidence: keyword
+- id: c_11
+  file: spyder/plugins/updatemanager/widgets/update.py
+  start_line: 716
+  end_line: 716
+  title: "```suggestion\r"
+  description: "```suggestion\r\n                result = super().event(event)\r\n            else:\r\n        \
+    \        result = False\r\n            if self.details is not None:\r\n                self.details.setMaximumSize(10000,\
+    \ 10000)\r\n                self.setMaximumSize(10000, 10000)\r\n\r\n            return result\r\n```"
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25460
+  category_confidence: keyword
+- id: c_12
+  file: spyder/plugins/updatemanager/workers.py
+  start_line: 629
+  end_line: 629
+  title: "```suggestion\r"
+  description: "```suggestion\r\n            logger.debug(err, exc_info=err)\r\n```"
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25460
+  category_confidence: keyword
+- id: c_13
+  file: spyder/plugins/updatemanager/widgets/update.py
+  start_line: 713
+  end_line: 713
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        \"\"\"Override to allow resizing the dialog when details are visible.\"\
+    \"\"\r\n        if event.type() in (event.LayoutRequest, event.Resize):\r\n            # Don't allow to resize\
+    \ the dialog if details is available or visible.\r\n            if not self.details or (\r\n               \
+    \ self.details and not self.details.isVisible()\r\n            ):\r\n                return False\r\n```\r\n\
+    \r\nAdd dosctring to this method and prevent resizing when details are not visible."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25460
+  category_confidence: keyword
+- id: c_14
+  file: spyder/plugins/updatemanager/widgets/update.py
+  start_line: 717
+  end_line: 717
+  title: "```suggestion\r"
+  description: "```suggestion\r\n            \r\n            # Allow resize only if details is available and visible.\r\
+    \n            if self.details and self.details.isVisible():\r\n```\r\nslight improvement, see above as well"
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25460
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

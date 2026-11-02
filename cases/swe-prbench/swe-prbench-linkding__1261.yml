@@ -1,0 +1,33 @@
+id: swe-prbench-linkding__1261
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/sissbruecker/linkding.git
+pr_url: https://github.com/sissbruecker/linkding/pull/1261
+base: 7dfb8126c4b72f69931aa013b52b763fd20aa366
+head: 5c71dd2da424820e61b93b6b42d1f518f119b988
+language: Python
+title: Remove absolute URIs from settings page
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  agent: blast-radius
+  file: bookmarks/api/serializers.py
+  start_line: 110
+  end_line: 110
+  title: 'There''s two issues here:'
+  description: 'There''s two issues here:
+
+    - This will result in a relative URL that on its own will not resolve to the favicon, which makes it less useful.
+
+    - It''s a breaking change. Any client that displays fav icons would now have to be changed to prepend some base
+    URL. That alone makes it a no go for me.
+
+
+    I''m not sure what a proper fix would be but it would probably involve passing a specific header to linkding
+    or configuring some environment variable. Django uses this to determine the host name, so maybe that gives some
+    pointers: https://github.com/django/django/blob/d6ae2ed868e43671afc4d433c3d8f4d27f7eb555/django/http/request.py#L167-L183'
+  evidence_url: https://github.com/sissbruecker/linkding/pull/1261
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

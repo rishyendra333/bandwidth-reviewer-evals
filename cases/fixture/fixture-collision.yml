@@ -1,0 +1,25 @@
+id: fixture-collision
+source: fixture
+label_quality: confirmed
+repo: ../blast-radius-demo
+base: main
+head: fixture/collision
+title: sms.send returns True instead of a message ID. notify.py uses the ID; digest.py calls a different `send`
+  (email).
+tags:
+- planted
+- blast-radius
+max_inline: 1
+expected:
+- id: e1
+  agent: blast-radius
+  file: app/sms.py
+  symbol: app/sms.py:send
+  affected:
+  - app/notify.py:notify_low_balance
+  title: behavior
+must_not_flag:
+- file: app/email.py
+  symbol: app/email.py:send
+notes: sms.send returns True instead of a message ID. notify.py uses the ID; digest.py calls a different `send`
+  (email).

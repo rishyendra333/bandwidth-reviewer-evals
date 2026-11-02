@@ -1,0 +1,76 @@
+id: swe-prbench-agents__4099
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/livekit/agents.git
+pr_url: https://github.com/livekit/agents/pull/4099
+base: 5cfaf56b3361268dd2edd770567cf153a62a46bb
+head: 800a9054fd91bd1169041e780a9537e68ab8eba8
+language: Python
+title: Fallback API for Inference
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: livekit-agents/livekit/agents/inference/stt.py
+  start_line: 95
+  end_line: 95
+  title: "to be consistent\r"
+  description: "to be consistent\r\n```suggestion\r\n    extra_kwargs: dict[str, Any] | None = None\r\n```"
+  evidence_url: https://github.com/livekit/agents/pull/4099
+  category_confidence: keyword
+- id: c_2
+  file: livekit-agents/livekit/agents/inference/tts.py
+  start_line: 85
+  end_line: 85
+  title: Can the voice be None? Is this different than omitting it (removing the Required flag)
+  description: Can the voice be None? Is this different than omitting it (removing the Required flag)
+  evidence_url: https://github.com/livekit/agents/pull/4099
+  category_confidence: keyword
+- id: c_3
+  file: livekit-agents/livekit/agents/inference/tts.py
+  start_line: 102
+  end_line: 102
+  title: "I'm wondering if this class is really useful. \r"
+  description: "I'm wondering if this class is really useful. \r\n\r\nMaybe the argument inside the TTS/STT can\
+    \ directly accept a Sequence of FallbackModelType and the ConnectionOptions can directly be inside the constructor?\
+    \ \r\n\r\nProbably nitpicking but maybe we can also re-use https://github.com/livekit/agents/blob/f7e42af4732a73d855c6a16365cdb4095d107b95/livekit-agents/livekit/agents/types.py#L54?\r\
+    \n\r\nI'm not 100% sure, wdyt? "
+  evidence_url: https://github.com/livekit/agents/pull/4099
+  category_confidence: keyword
+- id: c_4
+  agent: conventions
+  file: livekit-agents/livekit/agents/inference/tts.py
+  start_line: 156
+  end_line: 156
+  title: On the other parts of the framework, it's named `conn_options`. I think we should be consistent
+  description: On the other parts of the framework, it's named `conn_options`. I think we should be consistent
+  evidence_url: https://github.com/livekit/agents/pull/4099
+  category_confidence: keyword
+- id: c_5
+  file: livekit-agents/livekit/agents/inference/tts.py
+  start_line: 175
+  end_line: 175
+  title: 'Nice! It''s much cleaner to have the conn_options outside of the old Fallback dict '
+  description: 'Nice! It''s much cleaner to have the conn_options outside of the old Fallback dict '
+  evidence_url: https://github.com/livekit/agents/pull/4099
+  category_confidence: keyword
+- id: c_6
+  file: livekit-agents/livekit/agents/inference/stt.py
+  start_line: 73
+  end_line: 73
+  title: could you add some docs for this?
+  description: could you add some docs for this?
+  evidence_url: https://github.com/livekit/agents/pull/4099
+  category_confidence: keyword
+- id: c_7
+  file: tests/test_inference_stt_fallback.py
+  start_line: 137
+  end_line: 137
+  title: 'Q: isn''t deepgram moving from keywords to keyterms? https://developers.deepgram.com/docs/keyterm'
+  description: 'Q: isn''t deepgram moving from keywords to keyterms? https://developers.deepgram.com/docs/keyterm'
+  evidence_url: https://github.com/livekit/agents/pull/4099
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

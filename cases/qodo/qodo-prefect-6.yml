@@ -1,0 +1,81 @@
+id: qodo-prefect-6
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/prefect.git
+pr_url: https://github.com/agentic-review-benchmarks/prefect/pull/6
+head: refs/pull/6/head
+title: prefect
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/prefect/deployments/flow_runs.py
+  start_line: 240
+  end_line: 241
+  rule: Async Functions Must Have Sync Compatibility Wrappers Where Public
+  title: Missing sync wrapper for async function
+  description: The public API function run_deployment is now just an alias to the async-only arun_deployment function,
+    lacking a proper sync compatibility wrapper. This forces users to always use asyncio.run() or similar async
+    context managers in synchronous code.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/6
+- id: q2
+  agent: blast-radius
+  file: src/prefect/deployments/flow_runs.py
+  start_line: 148
+  end_line: 150
+  title: Missing await on async function call in task input collection
+  description: The `collect_task_run_inputs` function is an async function that must be awaited, but in line 149
+    it's being called without `await` in a dictionary comprehension. This will result in the `task_inputs` dictionary
+    containing coroutine objects instead of the actual collected task run input sets. When this dictionary is passed
+    to `client.create_task_run()` on line 191, it will cause a type error since the API expects properly resolved
+    input sets, not coroutine objects. This breaks the subflow linking functionality when `arun_deployment` is called
+    from within a parent flow or task.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/6
+  category_confidence: keyword
+- id: q3
+  file: src/prefect/deployments/flow_runs.py
+  start_line: 211
+  end_line: 222
+  title: Wrong variable used for deployment ID in flow run creation
+  description: On line 212, the function passes `deployment_id` to `create_flow_run_from_deployment()`, but this
+    variable can be `None` when the deployment is looked up by name (line 138). In that case, only the `deployment`
+    object has the actual ID via `deployment.id`. The API method requires a valid UUID, so passing `None` will cause
+    an API error. The correct usage is `deployment.id` (as shown in the original PR), which is guaranteed to have
+    a value after the deployment lookup succeeds.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/6
+  category_confidence: keyword
+- id: q4
+  agent: infra
+  file: src/prefect/deployments/flow_runs.py
+  start_line: 229
+  end_line: 235
+  title: Poll interval delay happens before first status check in timeout loop
+  description: The polling loop on lines 229-235 was changed to sleep *before* checking the flow run status, rather
+    than after. This means when `timeout` is very short (e.g., just above 0), the function will sleep for `poll_interval`
+    seconds first, potentially causing the timeout to expire before even the first status check occurs. This wastes
+    valuable timeout time and changes the behavior - the original code would check status immediately, then sleep
+    between subsequent checks. For quick-running flows, this could mean missing their completion state entirely
+    due to the initial unnecessary delay.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/6
+  category_confidence: keyword
+- id: q5
+  agent: infra
+  title: Missing required `from __future__ import annotations` import
+  description: 'The modified file src/prefect/deployments/flow_runs.py contains type annotations but lacks the required
+    `from __future__ import annotations` import statement. According to AGENTS.md Rule #1, every Python file in
+    src/ with type annotations must include this import as the first import statement to enable forward reference
+    resolution and improve type checking performance. This is an explicit compliance rule violation.'
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/6
+  category_confidence: keyword
+- id: q6
+  agent: conventions
+  file: src/prefect/deployments/flow_runs.py
+  start_line: 16
+  end_line: 16
+  rule: Unused Imports Must Be Automatically Removed
+  title: Unused import added (dynamic_key_for_task_run)
+  description: The PR adds an import for `dynamic_key_for_task_run` but no usage of this symbol is present in the
+    diff. This violates the rule requiring unused imports to be removed.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/6
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

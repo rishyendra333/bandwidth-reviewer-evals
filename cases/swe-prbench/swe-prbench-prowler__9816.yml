@@ -1,0 +1,23 @@
+id: swe-prbench-prowler__9816
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/prowler-cloud/prowler.git
+pr_url: https://github.com/prowler-cloud/prowler/pull/9816
+base: a0166aede761ee3d97703ed98c0390f1f97586da
+head: f78b72a41283793fa0ab84df2bca0edee2e6fffa
+language: Python
+title: 'chore(security): update filelock dep to solve vulnerability 82754'
+tags:
+- security
+- Type1_Direct
+expected:
+- id: c_1
+  file: api/pyproject.toml
+  start_line: 76
+  end_line: 76
+  title: Pin the specific version please. Also review this if you can https://github.com/prowler-cloud/prowler/pull/9789
+  description: Pin the specific version please. Also review this if you can https://github.com/prowler-cloud/prowler/pull/9789
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9816
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

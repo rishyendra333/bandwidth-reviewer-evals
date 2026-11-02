@@ -1,0 +1,164 @@
+id: qodo-aspnetcore-4
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/aspnetcore.git
+pr_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/4
+head: refs/pull/4/head
+title: aspnetcore
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/Components/Web/src/Forms/DisplayName.cs
+  start_line: 8
+  end_line: 67
+  rule: Use File-Scoped Namespace Declarations
+  title: Traditional namespace declaration used
+  description: The rule requires C# files to use file-scoped namespace declarations (ending with semicolon without
+    braces), but this file uses traditional namespace declarations with opening and closing braces.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/4
+- id: q2
+  agent: infra
+  file: src/Components/Web/src/Forms/DisplayName.cs
+  start_line: 46
+  end_line: 54
+  title: Unnecessary re-rendering on every parameter update with same display name
+  description: The DisplayName component removed the check that prevents re-rendering when the display name hasn't
+    changed (line 50-51). This means that every time SetParametersAsync is called with a changed expression (even
+    if it results in the same display name), the component will trigger a render. This causes performance degradation
+    in scenarios with frequent parameter updates, such as forms with dynamic field expressions, leading to unnecessary
+    DOM updates and potential flickering in the UI.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/4
+  category_confidence: keyword
+- id: q3
+  agent: infra
+  file: src/Components/Web/src/Forms/ExpressionMemberAccessor.cs
+  start_line: 53
+  end_line: 74
+  title: Missing display name caching causes performance degradation
+  description: The GetDisplayName(MemberInfo) method in ExpressionMemberAccessor no longer uses the _displayNameCache
+    dictionary to cache display names (lines 53-74). Instead, it performs reflection operations (GetCustomAttribute)
+    on every call. Since this method is called frequently during component rendering and the DisplayName component
+    can be used extensively throughout forms, this creates a significant performance bottleneck. The cache was specifically
+    designed to avoid repeated reflection calls, and its removal will cause measurable slowdowns in forms with many
+    DisplayName components.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/4
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: src/Components/Web/src/Forms/ExpressionMemberAccessor.cs
+  start_line: 84
+  end_line: 86
+  title: Incomplete cache clearing during hot reload causes stale display names
+  description: The ClearCache method only clears _memberInfoCache but fails to clear _displayNameCache (line 85).
+    During hot reload scenarios when metadata updates occur, the HotReloadManager triggers ClearCache to ensure
+    fresh metadata is loaded. However, with _displayNameCache not being cleared, the component will continue to
+    display stale display names from cached MemberInfo objects even after the attributes have been modified in code.
+    This breaks the hot reload functionality for DisplayAttribute and DisplayNameAttribute changes, requiring developers
+    to restart the application to see attribute changes take effect.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/4
+  category_confidence: keyword
+- id: q5
+  agent: tests
+  title: Test method missing required AAA pattern comments
+  description: The test method 'SupportsLocalizationWithResourceType' violates AGENTS.md Rule 6 which requires all
+    test methods to include explicit '// Arrange', '// Act', and '// Assert' comments. This rule was explicitly
+    defined in the AGENTS.md file added in this same PR. All other test methods in DisplayNameTest.cs correctly
+    follow this pattern with proper AAA comments, but this test method has none of the required comments, making
+    it inconsistent with repository standards and harder to maintain.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/4
+  category_confidence: keyword
+- id: q6
+  agent: conventions
+  file: src/Components/Web/test/Forms/DisplayNameTest.cs
+  start_line: 145
+  end_line: 164
+  rule: 'Rule 6: Test Methods Must Use Arrange-Act-Assert Pattern with Comments'
+  title: Test method missing Arrange/Act/Assert comments
+  description: This test method does not include the required '// Arrange', '// Act', and '// Assert' (or '// Act
+    & Assert') comments to delineate phases.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/4
+- id: q7
+  agent: conventions
+  file: src/Components/Web/test/Forms/DisplayNameTest.cs
+  start_line: 13
+  end_line: 13
+  rule: 'Rule 8: Async Methods Must Be Named with Async Suffix'
+  title: Async test method name missing Async suffix
+  description: This method returns Task but its name does not end with 'Async' as required.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/4
+- id: q8
+  agent: conventions
+  file: src/Components/Web/test/Forms/DisplayNameTest.cs
+  start_line: 38
+  end_line: 38
+  rule: 'Rule 8: Async Methods Must Be Named with Async Suffix'
+  title: Async test method name missing Async suffix
+  description: This method returns Task but its name does not end with 'Async' as required.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/4
+- id: q9
+  agent: conventions
+  file: src/Components/Web/test/Forms/DisplayNameTest.cs
+  start_line: 64
+  end_line: 64
+  rule: 'Rule 8: Async Methods Must Be Named with Async Suffix'
+  title: Async test method name missing Async suffix
+  description: This method returns Task but its name does not end with 'Async' as required.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/4
+- id: q10
+  agent: conventions
+  file: src/Components/Web/test/Forms/DisplayNameTest.cs
+  start_line: 90
+  end_line: 90
+  rule: 'Rule 8: Async Methods Must Be Named with Async Suffix'
+  title: Async test method name missing Async suffix
+  description: This method returns Task but its name does not end with 'Async' as required.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/4
+- id: q11
+  agent: conventions
+  file: src/Components/Web/test/Forms/DisplayNameTest.cs
+  start_line: 116
+  end_line: 116
+  rule: 'Rule 8: Async Methods Must Be Named with Async Suffix'
+  title: Async test method name missing Async suffix
+  description: This method returns Task but its name does not end with 'Async' as required.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/4
+- id: q12
+  agent: conventions
+  file: src/Components/Web/test/Forms/DisplayNameTest.cs
+  start_line: 143
+  end_line: 143
+  rule: 'Rule 8: Async Methods Must Be Named with Async Suffix'
+  title: Async test method name missing Async suffix
+  description: This method returns Task but its name does not end with 'Async' as required.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/4
+- id: q13
+  agent: conventions
+  file: src/Components/Web/test/Forms/DisplayNameTest.cs
+  start_line: 145
+  end_line: 145
+  rule: 'Rule 8: Async Methods Must Be Named with Async Suffix'
+  title: Async test method name missing Async suffix
+  description: This method returns Task but its name does not end with 'Async' as required.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/4
+- id: q14
+  agent: conventions
+  file: src/Components/Web/test/Forms/DisplayNameTest.cs
+  start_line: 166
+  end_line: 166
+  rule: 'Rule 8: Async Methods Must Be Named with Async Suffix'
+  title: Async helper method name missing Async suffix
+  description: This helper returns Task<string> but its name does not end with 'Async' as required.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/4
+- id: q15
+  agent: conventions
+  file: src/Components/test/E2ETest/Tests/FormsTest.cs
+  start_line: 560
+  end_line: 586
+  rule: 'Rule 6: Test Methods Must Use Arrange-Act-Assert Pattern with Comments'
+  title: E2E test method missing Arrange/Act/Assert comments
+  description: This test method does not include the required '// Arrange', '// Act', and '// Assert' (or '// Act
+    & Assert') comments to delineate phases.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/4
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

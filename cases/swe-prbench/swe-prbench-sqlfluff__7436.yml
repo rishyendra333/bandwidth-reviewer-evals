@@ -1,0 +1,39 @@
+id: swe-prbench-sqlfluff__7436
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/sqlfluff/sqlfluff.git
+pr_url: https://github.com/sqlfluff/sqlfluff/pull/7436
+base: 67f1bccf089502a828d38181f9e236bd965c6421
+head: 4dbfdbe44e17856af5ce7828cc2acd1259b457d8
+language: Python
+title: 'Snowflake: Enhance create dynamic table statement parsing'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: src/sqlfluff/dialects/dialect_snowflake.py
+  start_line: 4982
+  end_line: 4982
+  title: 'I don''t think that is an optimal solution for multiple reasons:'
+  description: 'I don''t think that is an optimal solution for multiple reasons:
+
+    * COMMENT should be part of the ColumnDefinitionSegment
+
+    * COMMENT should be optional
+
+    * The current grammar would work for `Col1 COMMENT ....`, but I believe it would fail for `Col1 <col_type> COMMENT
+    ....`'
+  evidence_url: https://github.com/sqlfluff/sqlfluff/pull/7436
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: test/fixtures/dialects/snowflake/create_dynamic_table.sql
+  start_line: 57
+  end_line: 57
+  title: 'add more example with/without col type, with/without comment etc '
+  description: 'add more example with/without col type, with/without comment etc '
+  evidence_url: https://github.com/sqlfluff/sqlfluff/pull/7436
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

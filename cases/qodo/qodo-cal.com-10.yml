@@ -1,0 +1,83 @@
+id: qodo-cal.com-10
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/cal.com.git
+pr_url: https://github.com/agentic-review-benchmarks/cal.com/pull/10
+head: refs/pull/10/head
+title: cal.com
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: packages/features/booking-audit/lib/actions/RejectedAuditActionService.ts
+  start_line: 37
+  end_line: 37
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Line exceeds 110 character width
+  description: The rule requires all TypeScript/JavaScript files to use a maximum line width of 110 characters,
+    but this type declaration exceeds this limit at 172 characters
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/10
+- id: q2
+  file: packages/features/bookings/lib/handleConfirmation.ts
+  start_line: 411
+  end_line: 415
+  title: Incorrect booking status in audit trail for single booking acceptance
+  description: When accepting a single (non-recurring) booking, the audit log incorrectly records the previous status
+    as ACCEPTED instead of the actual original status (typically PENDING). This occurs because the acceptedBookings
+    array is populated with BookingStatus.ACCEPTED as the oldStatus instead of booking.status. As a result, audit
+    logs will show incorrect status transitions like ACCEPTED→ACCEPTED rather than the correct PENDING→ACCEPTED,
+    making it impossible to track the actual booking lifecycle and potentially causing compliance issues with audit
+    requirements.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/10
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: packages/trpc/server/routers/viewer/bookings/confirm.handler.ts
+  start_line: 432
+  end_line: 447
+  title: Audit trail captures wrong previous status for rejected recurring bookings
+  description: When rejecting recurring bookings, the system queries the booking status AFTER updating them to REJECTED
+    rather than BEFORE. This causes the audit trail to incorrectly show the previous status as REJECTED instead
+    of PENDING. The bug occurs because updatedRecurringBookings is queried after the updateMany operation completes,
+    so all bookings already have status REJECTED. This results in audit logs showing nonsensical transitions like
+    REJECTED→REJECTED, breaking the audit trail and making it impossible to determine the actual state change that
+    occurred during rejection.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/10
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: packages/features/bookings/lib/handleConfirmation.ts
+  start_line: 268
+  end_line: 285
+  title: Race condition in recurring booking acceptance audit logging
+  description: For recurring bookings, the fireBookingAcceptedEvent function is called BEFORE the database updates
+    the booking statuses to ACCEPTED. This creates a timing issue where the audit system may attempt to record or
+    query booking information before the database transaction completes. The audit logs could reference bookings
+    that are still in PENDING state, or in extreme cases the audit consumer might fail to find consistent booking
+    data. This race condition can lead to inconsistent audit trails, failed audit log creation, or audit records
+    that don't accurately reflect the database state at the time of acceptance.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/10
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: packages/app-store/_utils/getAppActor.ts
+  start_line: 4
+  end_line: 6
+  rule: Prevent Circular Dependencies Between Core Packages
+  title: app-store imports from features package
+  description: Rule 2 forbids the app-store package from importing from features. This new utility file in packages/app-store
+    imports multiple modules from @calcom/features/booking-audit, violating the dependency hierarchy.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/10
+- id: q6
+  agent: conventions
+  file: packages/features/booking-audit/lib/service/BookingAuditTaskerProducerService.ts
+  start_line: 404
+  end_line: 418
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Indentation uses 4 spaces instead of 2
+  description: Rule 3 requires 2-space indentation. The newly added method `queueBulkRejectedAudit` is indented
+    with 4 spaces throughout the block, deviating from the standardized Biome formatting configuration.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/10
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

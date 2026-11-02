@@ -1,0 +1,129 @@
+id: swe-prbench-chia-blockchain__20282
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/Chia-Network/chia-blockchain.git
+pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20282
+base: 8eba5d84904229b5990f6cae6f33c7a4c56434e3
+head: 299dd2dc791b2a0102501880c01965fc398e1643
+language: Python
+title: CHIA-3810 In TransactionQueue, prioritize peer queue transactions by fee per cost
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  agent: infra
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 114
+  end_line: 114
+  title: we want to service high fee per cost first, right? If the priority queue sort low values first, I think
+    it would be easi
+  description: we want to service high fee per cost first, right? If the priority queue sort low values first, I
+    think it would be easier to just use cost per fee as the key. Either way, I think it warrants a comment. Intuitively,
+    high priority comes first.
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20282
+  category_confidence: keyword
+- id: c_2
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 88
+  end_line: 88
+  title: I don't think we want an async queue
+  description: I don't think we want an async queue
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20282
+  category_confidence: keyword
+- id: c_3
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 111
+  end_line: 111
+  title: why would `tx_info` ever be `None` here? In what scenario would that happen?
+  description: why would `tx_info` ever be `None` here? In what scenario would that happen?
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20282
+  category_confidence: keyword
+- id: c_4
+  agent: infra
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 122
+  end_line: 122
+  title: This else-block seems suspicious. Don't we always know the cost and fee of a transaction? At least we should
+    know what t
+  description: This else-block seems suspicious. Don't we always know the cost and fee of a transaction? At least
+    we should know what the peer advertized it as, even if it's wrong.
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20282
+  category_confidence: keyword
+- id: c_5
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 104
+  end_line: 104
+  title: is the high-priority case when we receive a transaction via the RPC? `pushtx`?
+  description: is the high-priority case when we receive a transaction via the RPC? `pushtx`?
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20282
+  category_confidence: keyword
+- id: c_6
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 136
+  end_line: 136
+  title: I don't think we want this queue to be `async`
+  description: I don't think we want this queue to be `async`
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20282
+  category_confidence: keyword
+- id: c_7
+  file: chia/_tests/core/full_node/test_tx_processing_queue.py
+  start_line: 170
+  end_line: 170
+  title: what's the type error we're ignoring here?
+  description: what's the type error we're ignoring here?
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20282
+  category_confidence: keyword
+- id: c_8
+  agent: tests
+  file: chia/_tests/core/full_node/test_tx_processing_queue.py
+  start_line: 194
+  end_line: 194
+  title: this is only testing that two items with the same spend name are *equal*, not that < or > comparisons work
+    as we expect
+  description: this is only testing that two items with the same spend name are *equal*, not that < or > comparisons
+    work as we expect
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20282
+  category_confidence: keyword
+- id: c_9
+  agent: blast-radius
+  file: chia/_tests/core/full_node/test_tx_processing_queue.py
+  start_line: 234
+  end_line: 234
+  title: what type error is ignore here? It would probably be a good idea to add a comment here, justifying the
+    ignore-statement.
+  description: what type error is ignore here? It would probably be a good idea to add a comment here, justifying
+    the ignore-statement. Same in the other places where you ignore mypy errors
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20282
+  category_confidence: keyword
+- id: c_10
+  file: chia/_tests/core/full_node/test_tx_processing_queue.py
+  start_line: 234
+  end_line: 234
+  title: you can't really compare floating points with `==`
+  description: you can't really compare floating points with `==`
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20282
+  category_confidence: keyword
+- id: c_11
+  file: chia/_tests/core/full_node/test_tx_processing_queue.py
+  start_line: 238
+  end_line: 238
+  title: this looks even more suspicious. Is it really safe to perform `==` comparison against `inf`?
+  description: this looks even more suspicious. Is it really safe to perform `==` comparison against `inf`?
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20282
+  category_confidence: keyword
+- id: c_12
+  file: chia/full_node/tx_processing_queue.py
+  start_line: 123
+  end_line: 123
+  title: 'here too. It seems more appropriate to set:'
+  description: 'here too. It seems more appropriate to set:
+
+    ```
+
+    priority = tx_info.advertised_cost / tx_info.advertised_fee
+
+    ```'
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20282
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

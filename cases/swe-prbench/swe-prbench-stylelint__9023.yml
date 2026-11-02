@@ -1,0 +1,169 @@
+id: swe-prbench-stylelint__9023
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/stylelint/stylelint.git
+pr_url: https://github.com/stylelint/stylelint/pull/9023
+base: a5048123d8132cb05f1a8fad870113e36e2ca4cc
+head: 51a6e4916a161ccf4c873ed063c3c44b858407a2
+language: JavaScript
+title: Fix performance of config override matching
+tags:
+- bug_fix
+- Type2_Contextual
+expected:
+- id: c_1
+  file: lib/augmentConfig.mjs
+  start_line: 480
+  end_line: 480
+  title: "nitpick\r"
+  description: "nitpick\r\n\r\n```suggestion\r\n\t\tconst fileList = typeof files === 'string' ? [files] : files;\r\
+    \n```"
+  evidence_url: https://github.com/stylelint/stylelint/pull/9023
+  category_confidence: keyword
+- id: c_2
+  file: lib/augmentConfig.mjs
+  title: "question\r"
+  description: "question\r\n\r\nHave you tried [`picomatch`](https://github.com/micromatch/picomatch)?\r\nIt might\
+    \ be faster if you don't need brace expansion."
+  evidence_url: https://github.com/stylelint/stylelint/pull/9023
+  category_confidence: keyword
+- id: c_3
+  agent: conventions
+  file: lib/augmentConfig.mjs
+  start_line: 23
+  end_line: 23
+  title: '[suggestion] Optional. It''s a good chance to change to double quotes to be consistent with other error
+    messages:'
+  description: "[suggestion] Optional. It's a good chance to change to double quotes to be consistent with other\
+    \ error messages:\n \n```suggestion\n\t'Every object in the \"overrides\" configuration property should have\
+    \ a \"files\" property with globs, e.g. { \"overrides\": [{ \"files\": \"*.css\", \"rules\": {} }] }.';\n```\n\
+    \nRef:\n\nhttps://github.com/stylelint/stylelint/blob/a5048123d8132cb05f1a8fad870113e36e2ca4cc/lib/utils/report.mjs#L56-L58"
+  evidence_url: https://github.com/stylelint/stylelint/pull/9023
+  category_confidence: keyword
+- id: c_4
+  file: lib/augmentConfig.mjs
+  start_line: 16
+  end_line: 16
+  title: '[suggestion] I''ve confirmed this casting has no problems, since `micromatch.matcher` can receive a string
+    array. It''s a '
+  description: '[suggestion] I''ve confirmed this casting has no problems, since `micromatch.matcher` can receive
+    a string array. It''s a document and type issue. Ref:
+
+    - https://github.com/micromatch/micromatch/pull/234
+
+
+    To keep this in mind, can you add the PR link?
+
+
+    ```suggestion
+
+    // reflect this. Remove the cast and func when and if upstream types are fixed.
+
+    // Ref: https://github.com/micromatch/micromatch/pull/234
+
+    ```'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9023
+  category_confidence: keyword
+- id: c_5
+  agent: conventions
+  file: lib/augmentConfig.mjs
+  start_line: 483
+  end_line: 483
+  title: '[suggestion] Minor. Just curious, does it make sense to introduce a constant for the function? If it''s
+    not efficient and'
+  description: "[suggestion] Minor. Just curious, does it make sense to introduce a constant for the function? If\
+    \ it's not efficient and makes the code less readable, the change isn't required.\n\n```js\nconst DEFAULT_BASENAME_MATCHER\
+    \ = () => false;\n```\n\n```suggestion\n\t\t\t\t: DEFAULT_BASENAME_MATCHER;\n```"
+  evidence_url: https://github.com/stylelint/stylelint/pull/9023
+  category_confidence: keyword
+- id: c_6
+  file: lib/augmentConfig.mjs
+  start_line: 502
+  end_line: 502
+  title: '[suggestion] The casting seems unnecessary here:'
+  description: "[suggestion] The casting seems unnecessary here:\n\n\n```suggestion\n\t\t\tmatches: (filePath) =>\
+    \ absoluteMatcher(filePath) || basenameMatcher(filePath),\n\t\t};\n```"
+  evidence_url: https://github.com/stylelint/stylelint/pull/9023
+  category_confidence: keyword
+- id: c_7
+  agent: conventions
+  file: lib/augmentConfig.mjs
+  start_line: 467
+  end_line: 467
+  title: '[suggestion] Let''s use the same pattern consistently:'
+  description: "[suggestion] Let's use the same pattern consistently:\n\n```suggestion\n\t\tconst fileList = [files].flat();\n\
+    ```\n\nRef:\n\nhttps://github.com/stylelint/stylelint/blob/085c36c0a9727c946dc64fd041bbaed4c60e33dd/lib/augmentConfig.mjs#L559"
+  evidence_url: https://github.com/stylelint/stylelint/pull/9023
+  category_confidence: keyword
+- id: c_8
+  file: lib/augmentConfig.mjs
+  start_line: 457
+  end_line: 457
+  title: '[suggestion] The `compileOverrideMatchers()` is similar to the existing part:'
+  description: '[suggestion] The `compileOverrideMatchers()` is similar to the existing part:
+
+
+    https://github.com/stylelint/stylelint/blob/085c36c0a9727c946dc64fd041bbaed4c60e33dd/lib/augmentConfig.mjs#L552-L569
+
+
+    Can you refactor the code to avoid the duplication?'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9023
+  category_confidence: keyword
+- id: c_9
+  file: lib/augmentConfig.mjs
+  start_line: 23
+  end_line: 23
+  title: '[suggestion] `OVERRIDE_MISSING_FILES_ERROR` is now used only by one line. Can you inline it?'
+  description: '[suggestion] `OVERRIDE_MISSING_FILES_ERROR` is now used only by one line. Can you inline it?'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9023
+  category_confidence: keyword
+- id: c_10
+  file: lib/augmentConfig.mjs
+  start_line: 514
+  end_line: 514
+  title: '[suggestion] `applyCompiledOverrides()` is now only used by one function and contains the simple code,
+    so can you inline'
+  description: '[suggestion] `applyCompiledOverrides()` is now only used by one function and contains the simple
+    code, so can you inline it?'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9023
+  category_confidence: keyword
+- id: c_11
+  agent: tests
+  file: lib/augmentConfig.mjs
+  start_line: 79
+  end_line: 79
+  title: '[suggestion] I think creating `compiledOverrides` code should be put in `applyOverrides()`, since `applyOverrides()`
+    che'
+  description: '[suggestion] I think creating `compiledOverrides` code should be put in `applyOverrides()`, since
+    `applyOverrides()` checks if the `overrides` property is present.
+
+
+    `applyOverrides()` is actually a private function, which is used only by `applyOverrides.test.mjs`. So, we don''t
+    mind changing its interface.'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9023
+  category_confidence: keyword
+- id: c_12
+  file: lib/augmentConfig.mjs
+  start_line: 465
+  end_line: 465
+  title: '[suggestion] I suggest assuming `overrides` is an array, since it''s already checked in `applyOverrides()`.'
+  description: "[suggestion] I suggest assuming `overrides` is an array, since it's already checked in `applyOverrides()`.\n\
+    \n```suggestion\n * @param {NonNullable<StylelintConfig['overrides']>} overrides\n```\n\nBy doing so, we can\
+    \ omit the duplicate check `if (!overrides || !Array.isArray(overrides))`."
+  evidence_url: https://github.com/stylelint/stylelint/pull/9023
+  category_confidence: keyword
+- id: c_13
+  file: lib/augmentConfig.mjs
+  start_line: 134
+  end_line: 134
+  title: '[suggestion] Optional. I noticed `filePath` and `filepath` are very confusing. This is caused by the original
+    code:'
+  description: "[suggestion] Optional. I noticed `filePath` and `filepath` are very confusing. This is caused by\
+    \ the original code:\n\nhttps://github.com/stylelint/stylelint/blob/ab85da11717f96f32380c029904f0bb321926383/lib/augmentConfig.mjs#L107\n\
+    \nSo, can you change to `cosmiconfigResult.filepath` to avoid confusion?\n\n```suggestion\n\t\tcosmiconfigResult.filepath,\n\
+    ```\n\nAdditionally, if you don't mind it, can you please inline the `filepath` variable in this PR? Of course,\
+    \ we can refactor it later if you want to minimize this PR diff.\n\n```diff\n-const filepath = cosmiconfigResult.filepath\n\
+    ```\n"
+  evidence_url: https://github.com/stylelint/stylelint/pull/9023
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

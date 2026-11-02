@@ -1,0 +1,51 @@
+id: swe-prbench-autogluon__5586
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/autogluon/autogluon.git
+pr_url: https://github.com/autogluon/autogluon/pull/5586
+base: 58be6b5819418a787dbc206583cc23feb79a059e
+head: 9d674ecf95d12d5e244385b51b47d2665a678dd3
+language: Python
+title: '[CI] Fix mmengine failure'
+tags:
+- bug_fix
+- Type2_Contextual
+expected:
+- id: c_1
+  agent: conventions
+  file: .github/workflow_scripts/env_setup.sh
+  start_line: 89
+  end_line: 89
+  title: add reasoning for version limit as a comment in this file
+  description: add reasoning for version limit as a comment in this file
+  evidence_url: https://github.com/autogluon/autogluon/pull/5586
+  category_confidence: keyword
+- id: c_2
+  agent: tests
+  file: .github/workflow_scripts/setup_mmcv.sh
+  start_line: 12
+  end_line: 12
+  title: '@prateekdesai04 @Innixma investigated an alternative that avoids pinning setuptools entirely. Since mmdet
+    3.3.0 supports'
+  description: '@prateekdesai04 @Innixma investigated an alternative that avoids pinning setuptools entirely. Since
+    mmdet 3.3.0 supports mmengine>=0.7.1, <1.0.0, we can upgrade the full stack:
+
+
+    ```bash
+
+    python3 -m pip install "mmengine==0.11.0rc2"
+
+    python3 -m pip install "mmcv==2.1.0" --no-build-isolation --timeout 60
+
+    python3 -m pip install "mmdet==3.3.0"
+
+    ```
+
+    mmengine 0.11.0rc2 replaces pkg_resources with importlib natively ([open-mmlab/mmengine#1676](https://github.com/open-mmlab/mmengine/pull/1676)),
+    so no setuptools<82 pin needed at all.
+
+    Worth testing — if it passes CI, the only follow-up would be updating the AutoGluon docs which currently reference
+    mmdet==3.2.0.'
+  evidence_url: https://github.com/autogluon/autogluon/pull/5586
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,30 @@
+id: swe-prbench-cupy__9496
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/cupy/cupy.git
+pr_url: https://github.com/cupy/cupy/pull/9496
+base: 4d9486da2976ac89f10c69efdc3f09765349b4bf
+head: 8064317c6454a99bf7a424a91de85d410c7b5672
+language: Python
+title: Update to CCCL v3.1.2
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: cupy/_core/core.pyx
+  start_line: 2359
+  end_line: 2359
+  title: Changes look all straight-forward and good to me, nice!
+  description: 'Changes look all straight-forward and good to me, nice!
+
+
+    The comment seems like temporary note?
+
+    ```suggestion
+
+    ```'
+  evidence_url: https://github.com/cupy/cupy/pull/9496
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

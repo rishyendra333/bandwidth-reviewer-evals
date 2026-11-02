@@ -1,0 +1,30 @@
+id: mined-getsentry-sentry-42248-6bf777d0
+source: mined
+label_quality: weak
+split: test
+repo: https://github.com/getsentry/sentry.git
+pr_url: https://github.com/getsentry/sentry/pull/42248
+base: 6586845237a975aa841c4dee0788dc568da23165
+head: 6bf777d0e3d58b4c637baddd3a9d508ec0e9ddbe
+title: 'feat(contexts): Add Memory Info to known Sentry''s contexts  - [TET-546]'
+expected:
+- id: c1045755117
+  agent: infra
+  file: static/app/components/events/contexts/chunk.tsx
+  start_line: 103
+  end_line: 103
+  title: '@mattjohnsonpint I noticed that the ''memory info'' context always comes as "Memory Info" in the event.
+    Do you think we ca'
+  description: '@mattjohnsonpint I noticed that the ''memory info'' context always comes as "Memory Info" in the
+    event. Do you think we can update it to be "memory_info" by default?'
+  evidence_url: https://github.com/getsentry/sentry/pull/42248#discussion_r1045755117
+  category_confidence: keyword
+- id: c1045755646
+  file: static/app/types/event.tsx
+  start_line: 507
+  end_line: 507
+  title: 'as soon as we merge this, the documentation will be updated '
+  description: 'as soon as we merge this, the documentation will be updated '
+  evidence_url: https://github.com/getsentry/sentry/pull/42248#discussion_r1045755646
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

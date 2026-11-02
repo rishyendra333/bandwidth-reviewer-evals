@@ -1,0 +1,52 @@
+id: swe-prbench-agents__4494
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/livekit/agents.git
+pr_url: https://github.com/livekit/agents/pull/4494
+base: 373bae43dc97916808e712ba9fbd8574dbfa38c2
+head: 1cfd7bd6755f349782c6d811de37eb929cdf4582
+language: Python
+title: update examples to use LK Inference
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: examples/voice_agents/basic_agent.py
+  start_line: 90
+  end_line: 90
+  title: do we prefer `inference.LLM("openai/gpt-4.1-mini")` than `"openai/gpt-4.1-mini"`?
+  description: do we prefer `inference.LLM("openai/gpt-4.1-mini")` than `"openai/gpt-4.1-mini"`?
+  evidence_url: https://github.com/livekit/agents/pull/4494
+  category_confidence: keyword
+- id: c_2
+  file: livekit-agents/livekit/agents/tts/tts.py
+  start_line: 375
+  end_line: 375
+  title: why it needs a custom `__init__` method?
+  description: why it needs a custom `__init__` method?
+  evidence_url: https://github.com/livekit/agents/pull/4494
+  category_confidence: keyword
+- id: c_3
+  agent: infra
+  file: livekit-agents/livekit/agents/tts/tts.py
+  start_line: 399
+  end_line: 399
+  title: do we really need to directly forward the events? Use the `_run` method will make the implementation simpler
+  description: "do we really need to directly forward the events? Use the `_run` method will make the implementation\
+    \ simpler\n```python\nclass ChunkedStreamFromStreaming(ChunkedStream):\n    _tts_request_span_name: ClassVar[str]\
+    \ = \"tts_synthesize_from_streaming\"\n\n    def __init__(self, *, tts: TTS, input_text: str, conn_options:\
+    \ APIConnectOptions) -> None:\n        super().__init__(tts=tts, input_text=input_text, conn_options=conn_options)\n\
+    \        if not self._tts.capabilities.streaming:\n            raise ValueError(\"TTS does not support streaming\"\
+    )\n\n    async def _run(self, output_emitter: AudioEmitter) -> None:\n        output_emitter.initialize(\n \
+    \           request_id=shortuuid(),\n            sample_rate=self._tts.sample_rate,\n            num_channels=self._tts.num_channels,\n\
+    \            mime_type=\"audio/pcm\",\n            stream=False\n        )\n        async with self._tts.stream(\n\
+    \            conn_options=APIConnectOptions(max_retry=0, timeout=self._conn_options.timeout)\n        ) as stream:\n\
+    \            stream.push_text(self._input_text)\n            stream.end_input()\n            async for ev in\
+    \ stream:\n                output_emitter.push(ev.frame.data.tobytes())\n                if timed_transcripts\
+    \ := ev.frame.userdata.get(USERDATA_TIMED_TRANSCRIPT):\n                    output_emitter.push_timed_transcript(timed_transcripts)\n\
+    \n        output_emitter.flush()\n```"
+  evidence_url: https://github.com/livekit/agents/pull/4494
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

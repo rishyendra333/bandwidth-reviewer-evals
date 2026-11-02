@@ -1,0 +1,13 @@
+id: mined-getsentry-sentry-129495-clean
+source: mined
+label_quality: weak
+split: test
+repo: https://github.com/getsentry/sentry.git
+pr_url: https://github.com/getsentry/sentry/pull/129495
+base: c4111789633630ef019fc71383d5c8cdf2de2195
+head: 7448cfda0d60943c97bf1c80b7f0db7f7b3d17b6
+title: 'ref(explore): Drop trace from noop autocomplete test'
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

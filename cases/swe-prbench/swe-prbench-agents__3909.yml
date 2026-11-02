@@ -1,0 +1,59 @@
+id: swe-prbench-agents__3909
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/livekit/agents.git
+pr_url: https://github.com/livekit/agents/pull/3909
+base: 1a6bd41477c29f38f9619cf4c33006d88f9a66f5
+head: 002c864503977c4375cfe199d23dba40bd5a8aa6
+language: Python
+title: 'feat(elevenlabs): add STTv2 with streaming support for Scribe v2'
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: livekit-plugins/livekit-plugins-elevenlabs/livekit/plugins/elevenlabs/stt_v2.py
+  start_line: 344
+  end_line: 344
+  title: can you emit this as interim transcripts?
+  description: can you emit this as interim transcripts?
+  evidence_url: https://github.com/livekit/agents/pull/3909
+  category_confidence: keyword
+- id: c_2
+  file: livekit-plugins/livekit-plugins-elevenlabs/livekit/plugins/elevenlabs/stt_v2.py
+  start_line: 356
+  end_line: 356
+  title: what is the `on_committed_transcript` callback and the `_max_tokens_to_recompute`?
+  description: what is the `on_committed_transcript` callback and the `_max_tokens_to_recompute`?
+  evidence_url: https://github.com/livekit/agents/pull/3909
+  category_confidence: keyword
+- id: c_3
+  agent: infra
+  file: livekit-plugins/livekit-plugins-elevenlabs/livekit/plugins/elevenlabs/stt_v2.py
+  start_line: 409
+  end_line: 409
+  title: for unrecoverable errors, we need also raise an `APIConnectionError` to enable retry and fallback adapters.
+  description: for unrecoverable errors, we need also raise an `APIConnectionError` to enable retry and fallback
+    adapters.
+  evidence_url: https://github.com/livekit/agents/pull/3909
+  category_confidence: keyword
+- id: c_4
+  file: examples/voice_agents/realtime_scribe_v2.py
+  start_line: 37
+  end_line: 37
+  title: '```suggestion'
+  description: "```suggestion\n    session = AgentSession(\n        allow_interruptions=True,\n        vad=ctx.proc.userdata[\"\
+    vad\"],\n        stt=stt,\n        llm=openai.LLM(model=\"gpt-4.1-mini\"),\n        tts=elevenlabs.TTS(model=\"\
+    eleven_turbo_v2_5\"),\n    )\n```"
+  evidence_url: https://github.com/livekit/agents/pull/3909
+  category_confidence: keyword
+- id: c_5
+  file: examples/other/realtime_scribe_v2.py
+  start_line: 14
+  end_line: 14
+  title: can you move this example to [examples/other](https://github.com/livekit/agents/tree/main/examples/other)
+  description: can you move this example to [examples/other](https://github.com/livekit/agents/tree/main/examples/other)
+  evidence_url: https://github.com/livekit/agents/pull/3909
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

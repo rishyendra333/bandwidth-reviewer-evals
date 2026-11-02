@@ -1,0 +1,81 @@
+id: qodo-firefox-ios-2
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/firefox-ios.git
+pr_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/2
+head: refs/pull/2/head
+title: firefox-ios
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: firefox-ios/firefox-ios-tests/Tests/XCUITests/A11yUtils.swift
+  start_line: 1
+  end_line: 1
+  rule: All Swift Files Must Include Mozilla Public License Header
+  title: Missing Mozilla Public License header
+  description: The rule requires that every Swift file must begin with the exact Mozilla Public License header comment
+    block. This file is missing the required license header at the top.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/2
+- id: q2
+  agent: blast-radius
+  file: firefox-ios/firefox-ios-tests/Tests/XCUITests/BaseTestCase.swift
+  start_line: 508
+  end_line: 513
+  title: Missing try keyword in async throws method call
+  description: The IpadOnlyTestCase.setUp() method is marked as 'async throws' but calls 'await super.setUp()' without
+    the 'try' keyword. Since BaseTestCase.setUp() is declared as 'async throws', this means any errors thrown by
+    the parent setUp will not be properly propagated and will instead cause a compilation error or runtime crash.
+    This breaks the error handling contract for all iPad-specific test cases that inherit from IpadOnlyTestCase,
+    potentially causing test suite failures or silent test skips.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/2
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: firefox-ios/firefox-ios-tests/Tests/XCUITests/FeatureFlaggedTestBase.swift
+  start_line: 46
+  end_line: 52
+  title: Incorrect initialization order in test setup
+  description: In FeatureFlaggedTestSuite.setUp(), the method calls setUpApp() before setUpExperimentVariables().
+    However, setUpApp() (line 42-44) directly uses jsonFileName and featureName properties that are initialized
+    by setUpExperimentVariables(). This means setUpApp() will be called with nil or uninitialized values, causing
+    addLaunchArgument() to receive invalid parameters. This breaks the experiment/feature flag configuration for
+    all tests inheriting from FeatureFlaggedTestSuite, resulting in tests running with incorrect or missing feature
+    flags.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/2
+  category_confidence: keyword
+- id: q4
+  agent: tests
+  file: firefox-ios/firefox-ios-tests/Tests/XCUITests/ScreenGraphTest.swift
+  start_line: 51
+  end_line: 56
+  title: Expectation reference dropped causing test synchronization failure
+  description: The wait(forElement:timeout:) method creates an expectation but doesn't capture it in a variable,
+    then calls waitForExpectations(timeout:) which waits for ALL expectations in the test case. The original code
+    stored the expectation and waited only for that specific one using wait(for:timeout:). This bug causes the method
+    to wait for all pending expectations from the entire test case rather than just the element existence expectation,
+    leading to incorrect test timing, race conditions, or test timeouts when other unrelated expectations are pending.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/2
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: firefox-ios/firefox-ios-tests/Tests/XCUITests/TodayWidgetTests.swift
+  start_line: 15
+  end_line: 22
+  rule: Properties and Methods Must Have Appropriate Access Control
+  title: Top-level variables lack explicit access control modifiers
+  description: Rule 11 requires explicit access control modifiers on properties/methods. These top-level vars rely
+    on the default (internal) access level and do not declare an explicit modifier (e.g., `private`, `internal`).
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/2
+- id: q6
+  agent: conventions
+  file: firefox-ios/firefox-ios-tests/Tests/XCUITests/TodayWidgetTests.swift
+  start_line: 25
+  end_line: 38
+  rule: Properties and Methods Must Have Appropriate Access Control
+  title: Top-level constants lack explicit access control modifiers
+  description: Rule 11 requires explicit access control modifiers on properties/methods. These top-level constants
+    rely on the default (internal) access level and do not declare an explicit modifier (e.g., `private`, `internal`).
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/2
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

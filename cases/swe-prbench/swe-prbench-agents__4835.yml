@@ -1,0 +1,30 @@
+id: swe-prbench-agents__4835
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/livekit/agents.git
+pr_url: https://github.com/livekit/agents/pull/4835
+base: 1beb33f96c617885631b74bedd44fe66c40d7725
+head: 6e77073d8d3055cf1bf6353821008e2e4792e6ed
+language: Python
+title: 'fix: STT fallback does not skip main_stream when recovering streams fail'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: livekit-agents/livekit/agents/stt/fallback_adapter.py
+  start_line: 300
+  end_line: 300
+  title: Should we also catch `Exception` here for `ChanClosed` or `ChanFull` exceptions?
+  description: Should we also catch `Exception` here for `ChanClosed` or `ChanFull` exceptions?
+  evidence_url: https://github.com/livekit/agents/pull/4835
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: tests/test_stt_fallback.py
+  title: we should rename the two`tts` occurrences too.
+  description: we should rename the two`tts` occurrences too.
+  evidence_url: https://github.com/livekit/agents/pull/4835
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,95 @@
+id: qodo-cal.com-4
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/cal.com.git
+pr_url: https://github.com/agentic-review-benchmarks/cal.com/pull/4
+head: refs/pull/4/head
+title: cal.com
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: packages/platform/types/bookings/2024-08-13/outputs/booking.output.ts
+  start_line: 59
+  end_line: 62
+  rule: Schema and Handler Files Must Be Separated with Type-Safe Patterns
+  title: Handler logic mixed in schema file
+  description: The rule requires that schema and handler logic are separated into different files. However, the
+    schema file `booking.output.ts` now contains a handler method `cleanEmailForDisplay()` that performs email validation
+    and transformation logic, mixing schema definition with handler logic in the same file.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/4
+- id: q2
+  agent: blast-radius
+  file: apps/api/v2/src/ee/bookings/2024-08-13/services/output.service.ts
+  start_line: 167
+  end_line: 174
+  title: Lost `this` context in displayGuests mapping causes runtime error
+  description: 'In the `getOutputBooking` method at line 171, the code passes `this.getDisplayEmail` directly to
+    the `map` function without binding the `this` context. This causes a runtime error because when `getDisplayEmail`
+    is invoked inside the `map` callback, `this` will be `undefined`, resulting in "Cannot read property ''replace''
+    of undefined" or similar errors. The arrow function `(guest: string) => this.getDisplayEmail(guest)` was removed,
+    which was necessary to preserve the `this` binding. This will break all bookings that have guests.'
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/4
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: apps/api/v2/src/ee/bookings/2024-08-13/services/output.service.ts
+  start_line: 411
+  end_line: 425
+  title: Recurring seated bookings returned in wrong order
+  description: In the `getOutputRecurringSeatedBookings` method at line 424, the sort operation that orders bookings
+    chronologically by start time has been removed. The original code sorted bookings with `.sort((a, b) => new
+    Date(a.start).getTime() - new Date(b.start).getTime())` to ensure they are returned in chronological order.
+    Without this sorting, recurring bookings will be returned in an arbitrary order (based on how they were stored
+    in the database or map), which breaks the expected API contract and will confuse clients expecting chronological
+    ordering of recurring events.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/4
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: apps/api/v2/src/ee/bookings/2024-08-13/services/output.service.ts
+  start_line: 213
+  end_line: 222
+  title: Unnecessary regex processing on literal "unknown" string
+  description: 'In the `getHost` method at line 219, when the user is null/unknown, the code now calls `this.getDisplayEmail("unknown")`
+    instead of directly setting `displayEmail: "unknown"`. This causes unnecessary regex processing on the literal
+    string "unknown" which has no CUID suffix to remove. While this doesn''t break functionality, it adds unnecessary
+    computational overhead and is semantically incorrect - the getDisplayEmail method is designed to strip CUID
+    suffixes from actual email addresses, not process placeholder strings. This represents a performance issue and
+    code smell that violates the principle of only processing data when necessary.'
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/4
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: apps/api/v2/src/ee/bookings/2024-08-13/services/output.service.ts
+  start_line: 1
+  end_line: 1
+  rule: 'Rule 1: Repository and Service Classes Must Follow Naming Conventions'
+  title: Service file uses disallowed '.service.ts' suffix / naming convention violation
+  description: Rule 1 disallows dot-suffix service filenames like '.service.ts' and requires service files to be
+    named '<Entity>Service.ts' with matching PascalCase. This PR modifies a service located at 'services/output.service.ts',
+    which violates the naming convention.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/4
+- id: q6
+  agent: conventions
+  file: apps/api/v2/src/ee/bookings/2024-08-13/services/output.service.ts
+  start_line: 167
+  end_line: 169
+  rule: 'Rule 3: Use Biome for Code Formatting with Standardized Configuration'
+  title: Line(s) exceed the 110 character line width requirement
+  description: The added assignment line is longer than the 110 character limit required by the Biome formatting
+    rules for TS/JS files.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/4
+- id: q7
+  agent: conventions
+  file: docs/api-reference/v2/openapi.json
+  start_line: 31718
+  end_line: 31727
+  rule: 'Rule 6: Lint Staged Files Before Commit with Error-on-Warnings Enforcement'
+  title: JSON formatting deviates from expected formatter output (indentation removed)
+  description: The PR introduces improperly indented JSON (the 'required' key is moved to column 1). This indicates
+    the JSON was not kept formatted per the repository’s formatting/lint-staged expectations (Biome format for JSON).
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/4
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

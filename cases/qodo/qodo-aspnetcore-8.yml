@@ -1,0 +1,112 @@
+id: qodo-aspnetcore-8
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/aspnetcore.git
+pr_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/8
+head: refs/pull/8/head
+title: aspnetcore
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/OpenApi/gen/XmlCommentGenerator.Emitter.cs
+  start_line: 1
+  end_line: 1
+  rule: All C# Source Files Must Include MIT License Header
+  title: Missing MIT license header
+  description: 'The rule requires that every C# source file must start with the exact two-line MIT license header
+    comment: ''// Licensed to the .NET Foundation under one or more agreements.'' followed by ''// The .NET Foundation
+    licenses this file to you under the MIT license.'' This file is missing the required license header at the start.'
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/8
+- id: q2
+  agent: conventions
+  file: src/OpenApi/gen/XmlCommentGenerator.Emitter.cs
+  start_line: 380
+  end_line: 383
+  title: Remarks overwrite Summary instead of Description in XML comment transformation
+  description: When XML remarks are present, they are incorrectly assigned to operation.Summary instead of operation.Description.
+    This causes the remarks to overwrite the summary that was set earlier in the code (line 374). The XML documentation
+    model distinguishes between summary (brief description) and remarks (detailed notes), and they should map to
+    different OpenAPI fields. This bug causes the loss of the summary information when remarks are present, resulting
+    in incorrect OpenAPI documentation where remarks replace the intended summary.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/8
+  category_confidence: keyword
+- id: q3
+  agent: conventions
+  file: src/OpenApi/gen/XmlCommentGenerator.Emitter.cs
+  start_line: 449
+  end_line: 452
+  title: Parameter lookup uses wrong identifier causing documentation mismatch
+  description: The code searches for operation parameters using propertyName instead of metadata.Name, which causes
+    a mismatch when the property name differs from the parameter name in the API metadata. The metadata.Name represents
+    how the parameter is actually named in the OpenAPI operation, while propertyName is the original C# property
+    name. Using propertyName will fail to find the correct parameter in cases where parameter naming conventions
+    differ (e.g., camelCase in API vs PascalCase in C#), resulting in parameter descriptions not being applied correctly
+    to the OpenAPI documentation.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/8
+  category_confidence: keyword
+- id: q4
+  file: src/OpenApi/gen/XmlCommentGenerator.Emitter.cs
+  start_line: 464
+  end_line: 479
+  title: RequestBody description set after iteration may use stale or modified description value
+  description: The operation.RequestBody.Description is now set after iterating through media types and parsing
+    examples, instead of before. This reordering creates a potential race condition or state dependency issue where
+    the description variable could be modified or cleared during the example parsing logic. Additionally, if parsing
+    throws an exception or causes early termination, the description will never be set. The original code correctly
+    set the description first to ensure it's always applied before potentially failing example operations. This
+    bug can result in missing or incorrect request body descriptions in the OpenAPI specification.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/8
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: src/OpenApi/test/Microsoft.AspNetCore.OpenApi.SourceGenerators.Tests/OperationTests.Controllers.cs
+  start_line: 99
+  end_line: 143
+  rule: Test Methods Must Use Arrange-Act-Assert Pattern with Comments
+  title: Test method missing Arrange/Act/Assert comments
+  description: The new test method does not include the required '// Arrange', '// Act', and '// Assert' (or '//
+    Act & Assert') comments to delineate phases per the AAA pattern.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/8
+- id: q6
+  agent: conventions
+  file: src/OpenApi/test/Microsoft.AspNetCore.OpenApi.SourceGenerators.Tests/OperationTests.Controllers.cs
+  start_line: 100
+  end_line: 100
+  rule: Async Methods Must Be Named with Async Suffix
+  title: Async test method missing Async suffix
+  description: This method returns Task and is marked async, but its name does not end with the required 'Async'
+    suffix.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/8
+- id: q7
+  agent: conventions
+  file: src/OpenApi/test/Microsoft.AspNetCore.OpenApi.SourceGenerators.Tests/snapshots/OperationTests.SupportsRouteParametersFromControllers#OpenApiXmlCommentSupport.generated.verified.cs
+  start_line: 1
+  end_line: 9
+  rule: All C# Source Files Must Include MIT License Header
+  title: New snapshot C# file missing MIT license header
+  description: Rule requires every .cs file to start with the exact two-line .NET Foundation MIT license header.
+    This newly added snapshot file begins with an auto-generated header instead.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/8
+- id: q8
+  agent: conventions
+  file: src/OpenApi/test/Microsoft.AspNetCore.OpenApi.SourceGenerators.Tests/snapshots/OperationTests.SupportsRouteParametersFromControllers#OpenApiXmlCommentSupport.generated.verified.cs
+  start_line: 13
+  end_line: 44
+  rule: Use File-Scoped Namespace Declarations
+  title: New snapshot uses block-scoped namespaces instead of file-scoped
+  description: The file declares namespaces using block-scoped syntax with braces, violating the requirement to
+    use file-scoped namespace declarations (ending with ';').
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/8
+- id: q9
+  agent: conventions
+  file: src/OpenApi/test/Microsoft.AspNetCore.OpenApi.SourceGenerators.Tests/snapshots/OperationTests.SupportsRouteParametersFromControllers#OpenApiXmlCommentSupport.generated.verified.cs
+  start_line: 80
+  end_line: 89
+  rule: Use ArgumentNullException Throw Helpers for Parameter Validation
+  title: Manual null-check throws instead of using throw helper
+  description: Null parameter validation is performed via an explicit null check and throw. The rule requires using
+    throw helpers such as ArgumentNullException.ThrowIfNull(type).
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/8
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

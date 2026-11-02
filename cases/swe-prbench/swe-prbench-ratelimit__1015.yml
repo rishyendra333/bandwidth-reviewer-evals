@@ -1,0 +1,161 @@
+id: swe-prbench-ratelimit__1015
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/envoyproxy/ratelimit.git
+pr_url: https://github.com/envoyproxy/ratelimit/pull/1015
+base: fc446700d2734ca68fb8fcf2972c90ff976a9215
+head: 6dc495d40afa41aadbe8bd921e7863673def4b5f
+language: Go
+title: 'fix: apply TLS and auth config to Redis Sentinel connections'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: security
+  file: test/redis/driver_impl_test.go
+  start_line: 179
+  end_line: 179
+  title: "Could we update to include unit tests?\r"
+  description: "Could we update to include unit tests?\r\n\r\n`package redis_test\r\n\r\nimport (\r\n\t\"fmt\"\r\
+    \n\t\"strings\"\r\n\t\"testing\"\r\n\t\"time\"\r\n\r\n\t\"github.com/alicebob/miniredis/v2\"\r\n\tstats \"github.com/lyft/gostats\"\
+    \r\n\t\"github.com/stretchr/testify/assert\"\r\n\r\n\t\"github.com/envoyproxy/ratelimit/src/redis\"\r\n)\r\n\
+    \r\nfunc mustNewRedisServer() *miniredis.Miniredis {\r\n\tsrv, err := miniredis.Run()\r\n\tif err != nil {\r\
+    \n\t\tpanic(err)\r\n\t}\r\n\r\n\treturn srv\r\n}\r\n\r\nfunc expectPanicError(t *testing.T, f assert.PanicTestFunc)\
+    \ (result error) {\r\n\tt.Helper()\r\n\tdefer func() {\r\n\t\tpanicResult := recover()\r\n\t\tassert.NotNil(t,\
+    \ panicResult, \"Expected a panic\")\r\n\t\tresult = panicResult.(error)\r\n\t}()\r\n\tf()\r\n\treturn\r\n}\r\
+    \n\r\nfunc testNewClientImpl(t *testing.T, pipelineWindow time.Duration, pipelineLimit int) func(t *testing.T)\
+    \ {\r\n\treturn func(t *testing.T) {\r\n\t\tredisAuth := \"123\"\r\n\t\tstatsStore := stats.NewStore(stats.NewNullSink(),\
+    \ false)\r\n\r\n\t\tmkRedisClient := func(auth, addr string) redis.Client {\r\n\t\t\treturn redis.NewClientImpl(statsStore,\
+    \ false, auth, \"tcp\", \"single\", addr, 1, pipelineWindow, pipelineLimit, nil, false, nil, 10*time.Second,\
+    \ \"\")\r\n\t\t}\r\n\r\n\t\tt.Run(\"connection refused\", func(t *testing.T) {\r\n\t\t\t// It's possible there\
+    \ is a redis server listening on 6379 in ci environment, so\r\n\t\t\t// use a random port.\r\n\t\t\tpanicErr\
+    \ := expectPanicError(t, func() { mkRedisClient(\"\", \"localhost:12345\") })\r\n\t\t\tassert.Contains(t, panicErr.Error(),\
+    \ \"connection refused\")\r\n\t\t})\r\n\r\n\t\tt.Run(\"ok\", func(t *testing.T) {\r\n\t\t\tredisSrv := mustNewRedisServer()\r\
+    \n\t\t\tdefer redisSrv.Close()\r\n\r\n\t\t\tvar client redis.Client\r\n\t\t\tassert.NotPanics(t, func() {\r\n\
+    \t\t\t\tclient = mkRedisClient(\"\", redisSrv.Addr())\r\n\t\t\t})\r\n\t\t\tassert.NotNil(t, client)\r\n\t\t\
+    })\r\n\r\n\t\tt.Run(\"auth fail\", func(t *testing.T) {\r\n\t\t\tredisSrv := mustNewRedisServer()\r\n\t\t\t\
+    defer redisSrv.Close()\r\n\r\n\t\t\tredisSrv.RequireAuth(redisAuth)\r\n\r\n\t\t\tassert.PanicsWithError(t, \"\
+    NOAUTH Authentication required.\", func() {\r\n\t\t\t\tmkRedisClient(\"\", redisSrv.Addr())\r\n\t\t\t})\r\n\t\
+    \t})\r\n\r\n\t\tt.Run(\"auth pass\", func(t *testing.T) {\r\n\t\t\tredisSrv := mustNewRedisServer()\r\n\t\t\t\
+    defer redisSrv.Close()\r\n\r\n\t\t\tredisSrv.RequireAuth(redisAuth)\r\n\r\n\t\t\tassert.NotPanics(t, func()\
+    \ {\r\n\t\t\t\tmkRedisClient(redisAuth, redisSrv.Addr())\r\n\t\t\t})\r\n\t\t})\r\n\r\n\t\tt.Run(\"auth user\
+    \ pass\", func(t *testing.T) {\r\n\t\t\tredisSrv := mustNewRedisServer()\r\n\t\t\tdefer redisSrv.Close()\r\n\
+    \r\n\t\t\tuser, pass := \"test-user\", \"test-pass\"\r\n\t\t\tredisSrv.RequireUserAuth(user, pass)\r\n\r\n\t\
+    \t\tredisAuth := fmt.Sprintf(\"%s:%s\", user, pass)\r\n\t\t\tassert.NotPanics(t, func() {\r\n\t\t\t\tmkRedisClient(redisAuth,\
+    \ redisSrv.Addr())\r\n\t\t\t})\r\n\t\t})\r\n\r\n\t\tt.Run(\"auth user pass fail\", func(t *testing.T) {\r\n\t\
+    \t\tredisSrv := mustNewRedisServer()\r\n\t\t\tdefer redisSrv.Close()\r\n\r\n\t\t\tuser, pass := \"test-user\"\
+    , \"test-pass\"\r\n\t\t\tredisSrv.RequireUserAuth(user, pass)\r\n\r\n\t\t\tredisAuth := fmt.Sprintf(\"%s:invalid-password\"\
+    , user)\r\n\t\t\tassert.PanicsWithError(t, \"WRONGPASS invalid username-password pair\", func() {\r\n\t\t\t\t\
+    mkRedisClient(redisAuth, redisSrv.Addr())\r\n\t\t\t})\r\n\t\t})\r\n\r\n\t\tt.Run(\"ImplicitPipeliningEnabled()\
+    \ return expected value\", func(t *testing.T) {\r\n\t\t\tredisSrv := mustNewRedisServer()\r\n\t\t\tdefer redisSrv.Close()\r\
+    \n\r\n\t\t\tclient := mkRedisClient(\"\", redisSrv.Addr())\r\n\r\n\t\t\tif pipelineWindow == 0 && pipelineLimit\
+    \ == 0 {\r\n\t\t\t\tassert.False(t, client.ImplicitPipeliningEnabled())\r\n\t\t\t} else {\r\n\t\t\t\tassert.True(t,\
+    \ client.ImplicitPipeliningEnabled())\r\n\t\t\t}\r\n\t\t})\r\n\t}\r\n}\r\n\r\nfunc TestNewClientImpl(t *testing.T)\
+    \ {\r\n\tt.Run(\"ImplicitPipeliningEnabled\", testNewClientImpl(t, 2*time.Millisecond, 2))\r\n\tt.Run(\"ImplicitPipeliningDisabled\"\
+    , testNewClientImpl(t, 0, 0))\r\n}\r\n\r\nfunc TestDoCmd(t *testing.T) {\r\n\tstatsStore := stats.NewStore(stats.NewNullSink(),\
+    \ false)\r\n\r\n\tmkRedisClient := func(addr string) redis.Client {\r\n\t\treturn redis.NewClientImpl(statsStore,\
+    \ false, \"\", \"tcp\", \"single\", addr, 1, 0, 0, nil, false, nil, 10*time.Second, \"\")\r\n\t}\r\n\r\n\tt.Run(\"\
+    SETGET ok\", func(t *testing.T) {\r\n\t\tredisSrv := mustNewRedisServer()\r\n\t\tdefer redisSrv.Close()\r\n\r\
+    \n\t\tclient := mkRedisClient(redisSrv.Addr())\r\n\t\tvar res string\r\n\r\n\t\tassert.Nil(t, client.DoCmd(nil,\
+    \ \"SET\", \"foo\", \"bar\"))\r\n\t\tassert.Nil(t, client.DoCmd(&res, \"GET\", \"foo\"))\r\n\t\tassert.Equal(t,\
+    \ \"bar\", res)\r\n\t})\r\n\r\n\tt.Run(\"INCRBY ok\", func(t *testing.T) {\r\n\t\tredisSrv := mustNewRedisServer()\r\
+    \n\t\tdefer redisSrv.Close()\r\n\r\n\t\tclient := mkRedisClient(redisSrv.Addr())\r\n\t\tvar res uint32\r\n\t\
+    \thits := uint32(1)\r\n\r\n\t\tassert.Nil(t, client.DoCmd(&res, \"INCRBY\", \"a\", hits))\r\n\t\tassert.Equal(t,\
+    \ hits, res)\r\n\t\tassert.Nil(t, client.DoCmd(&res, \"INCRBY\", \"a\", hits))\r\n\t\tassert.Equal(t, uint32(2),\
+    \ res)\r\n\t})\r\n\r\n\tt.Run(\"connection broken\", func(t *testing.T) {\r\n\t\tredisSrv := mustNewRedisServer()\r\
+    \n\t\tclient := mkRedisClient(redisSrv.Addr())\r\n\r\n\t\tassert.Nil(t, client.DoCmd(nil, \"SET\", \"foo\",\
+    \ \"bar\"))\r\n\r\n\t\tredisSrv.Close()\r\n\t\tassert.EqualError(t, client.DoCmd(nil, \"GET\", \"foo\"), \"\
+    EOF\")\r\n\t})\r\n}\r\n\r\nfunc testPipeDo(t *testing.T, pipelineWindow time.Duration, pipelineLimit int) func(t\
+    \ *testing.T) {\r\n\treturn func(t *testing.T) {\r\n\t\tstatsStore := stats.NewStore(stats.NewNullSink(), false)\r\
+    \n\r\n\t\tmkRedisClient := func(addr string) redis.Client {\r\n\t\t\treturn redis.NewClientImpl(statsStore,\
+    \ false, \"\", \"tcp\", \"single\", addr, 1, pipelineWindow, pipelineLimit, nil, false, nil, 10*time.Second,\
+    \ \"\")\r\n\t\t}\r\n\r\n\t\tt.Run(\"SETGET ok\", func(t *testing.T) {\r\n\t\t\tredisSrv := mustNewRedisServer()\r\
+    \n\t\t\tdefer redisSrv.Close()\r\n\r\n\t\t\tclient := mkRedisClient(redisSrv.Addr())\r\n\t\t\tvar res string\r\
+    \n\r\n\t\t\tpipeline := redis.Pipeline{}\r\n\t\t\tpipeline = client.PipeAppend(pipeline, nil, \"SET\", \"foo\"\
+    , \"bar\")\r\n\t\t\tpipeline = client.PipeAppend(pipeline, &res, \"GET\", \"foo\")\r\n\r\n\t\t\tassert.Nil(t,\
+    \ client.PipeDo(pipeline))\r\n\t\t\tassert.Equal(t, \"bar\", res)\r\n\t\t})\r\n\r\n\t\tt.Run(\"INCRBY ok\",\
+    \ func(t *testing.T) {\r\n\t\t\tredisSrv := mustNewRedisServer()\r\n\t\t\tdefer redisSrv.Close()\r\n\r\n\t\t\
+    \tclient := mkRedisClient(redisSrv.Addr())\r\n\t\t\tvar res uint32\r\n\t\t\thits := uint32(1)\r\n\r\n\t\t\t\
+    assert.Nil(t, client.PipeDo(client.PipeAppend(redis.Pipeline{}, &res, \"INCRBY\", \"a\", hits)))\r\n\t\t\tassert.Equal(t,\
+    \ hits, res)\r\n\r\n\t\t\tassert.Nil(t, client.PipeDo(client.PipeAppend(redis.Pipeline{}, &res, \"INCRBY\",\
+    \ \"a\", hits)))\r\n\t\t\tassert.Equal(t, uint32(2), res)\r\n\t\t})\r\n\r\n\t\tt.Run(\"connection broken\",\
+    \ func(t *testing.T) {\r\n\t\t\tredisSrv := mustNewRedisServer()\r\n\t\t\tclient := mkRedisClient(redisSrv.Addr())\r\
+    \n\r\n\t\t\tassert.Nil(t, nil, client.PipeDo(client.PipeAppend(redis.Pipeline{}, nil, \"SET\", \"foo\", \"bar\"\
+    )))\r\n\r\n\t\t\tredisSrv.Close()\r\n\r\n\t\t\texpectErrContainEOF := func(t *testing.T, err error) {\r\n\t\t\
+    \t\tassert.NotNil(t, err)\r\n\t\t\t\tassert.Contains(t, err.Error(), \"EOF\")\r\n\t\t\t}\r\n\r\n\t\t\texpectErrContainEOF(t,\
+    \ client.PipeDo(client.PipeAppend(redis.Pipeline{}, nil, \"GET\", \"foo\")))\r\n\t\t})\r\n\t}\r\n}\r\n\r\nfunc\
+    \ TestPipeDo(t *testing.T) {\r\n\tt.Run(\"ImplicitPipeliningEnabled\", testPipeDo(t, 10*time.Millisecond, 2))\r\
+    \n\tt.Run(\"ImplicitPipeliningDisabled\", testPipeDo(t, 0, 0))\r\n}\r\n\r\nfunc TestNewClientImplSentinel(t\
+    \ *testing.T) {\r\n\tstatsStore := stats.NewStore(stats.NewNullSink(), false)\r\n\r\n\tmkSentinelClient := func(auth,\
+    \ sentinelAuth, url string, useTls bool, timeout time.Duration) redis.Client {\r\n\t\t// Pass nil for tlsConfig\
+    \ - we can't test TLS without a real TLS server,\r\n\t\t// but we can verify the code path is executed (logs\
+    \ will show TLS is enabled)\r\n\t\treturn redis.NewClientImpl(statsStore, useTls, auth, \"tcp\", \"sentinel\"\
+    , url, 1, 0, 0, nil, false, nil, timeout, sentinelAuth)\r\n\t}\r\n\r\n\tt.Run(\"invalid url format - missing\
+    \ sentinel addresses\", func(t *testing.T) {\r\n\t\tpanicErr := expectPanicError(t, func() {\r\n\t\t\tmkSentinelClient(\"\
+    \", \"\", \"mymaster\", false, 10*time.Second)\r\n\t\t})\r\n\t\tassert.Contains(t, panicErr.Error(), \"Expected\
+    \ master name and a list of urls for the sentinels\")\r\n\t})\r\n\r\n\tt.Run(\"invalid url format - only master\
+    \ name\", func(t *testing.T) {\r\n\t\tpanicErr := expectPanicError(t, func() {\r\n\t\t\tmkSentinelClient(\"\"\
+    , \"\", \"mymaster,\", false, 10*time.Second)\r\n\t\t})\r\n\t\t// Empty sentinel address causes \"missing address\"\
+    \ error from radix\r\n\t\tassert.True(t,\r\n\t\t\tcontainsAny(panicErr.Error(), []string{\"Expected master name\"\
+    , \"missing address\"}),\r\n\t\t\t\"Expected format validation error, got: %s\", panicErr.Error())\r\n\t})\r\
+    \n\r\n\tt.Run(\"connection refused - sentinel not available\", func(t *testing.T) {\r\n\t\t// Use a port that's\
+    \ unlikely to have a sentinel running\r\n\t\turl := \"mymaster,localhost:12345\"\r\n\t\tpanicErr := expectPanicError(t,\
+    \ func() {\r\n\t\t\tmkSentinelClient(\"\", \"\", url, false, 1*time.Second)\r\n\t\t})\r\n\t\t// Should fail\
+    \ with connection error or timeout\r\n\t\tassert.NotNil(t, panicErr)\r\n\t\tassert.True(t,\r\n\t\t\tcontainsAny(panicErr.Error(),\
+    \ []string{\"connection refused\", \"timeout\", \"no such host\", \"connect\"}),\r\n\t\t\t\"Expected connection\
+    \ error, got: %s\", panicErr.Error())\r\n\t})\r\n\r\n\tt.Run(\"sentinel auth password only\", func(t *testing.T)\
+    \ {\r\n\t\t// This will fail to connect, but we're testing that sentinelAuth parameter is accepted\r\n\t\t//\
+    \ The log output will show \"enabling authentication to redis sentinel\" which confirms the code path\r\n\t\t\
+    url := \"mymaster,localhost:12345\"\r\n\t\tpanicErr := expectPanicError(t, func() {\r\n\t\t\tmkSentinelClient(\"\
+    \", \"sentinel-password\", url, false, 1*time.Second)\r\n\t\t})\r\n\t\t// Should fail with connection error,\
+    \ not auth error (since we can't connect)\r\n\t\tassert.NotNil(t, panicErr)\r\n\t\tassert.True(t,\r\n\t\t\t\
+    containsAny(panicErr.Error(), []string{\"connection refused\", \"timeout\", \"no such host\", \"connect\"}),\r\
+    \n\t\t\t\"Expected connection error, got: %s\", panicErr.Error())\r\n\t})\r\n\r\n\tt.Run(\"sentinel auth user:password\"\
+    , func(t *testing.T) {\r\n\t\t// This will fail to connect, but we're testing that sentinelAuth parameter with\
+    \ user:password format is accepted\r\n\t\t// The log output will show \"enabling authentication to redis sentinel\
+    \ on ... with user sentinel-user\"\r\n\t\turl := \"mymaster,localhost:12345\"\r\n\t\tpanicErr := expectPanicError(t,\
+    \ func() {\r\n\t\t\tmkSentinelClient(\"\", \"sentinel-user:sentinel-pass\", url, false, 1*time.Second)\r\n\t\
+    \t})\r\n\t\t// Should fail with connection error, not auth error (since we can't connect)\r\n\t\tassert.NotNil(t,\
+    \ panicErr)\r\n\t\tassert.True(t,\r\n\t\t\tcontainsAny(panicErr.Error(), []string{\"connection refused\", \"\
+    timeout\", \"no such host\", \"connect\"}),\r\n\t\t\t\"Expected connection error, got: %s\", panicErr.Error())\r\
+    \n\t})\r\n\r\n\tt.Run(\"sentinel with timeout\", func(t *testing.T) {\r\n\t\t// Test that timeout parameter\
+    \ is used\r\n\t\turl := \"mymaster,localhost:12345\"\r\n\t\tstart := time.Now()\r\n\t\tpanicErr := expectPanicError(t,\
+    \ func() {\r\n\t\t\tmkSentinelClient(\"\", \"\", url, false, 500*time.Millisecond)\r\n\t\t})\r\n\t\tduration\
+    \ := time.Since(start)\r\n\t\tassert.NotNil(t, panicErr)\r\n\t\t// Timeout should be respected (with some tolerance)\r\
+    \n\t\tassert.True(t, duration < 2*time.Second, \"Timeout should be respected, took %v\", duration)\r\n\t})\r\
+    \n\r\n\tt.Run(\"sentinel with multiple addresses\", func(t *testing.T) {\r\n\t\t// Test that multiple sentinel\
+    \ addresses are accepted in URL format\r\n\t\turl := \"mymaster,localhost:12345,localhost:12346,localhost:12347\"\
+    \r\n\t\tpanicErr := expectPanicError(t, func() {\r\n\t\t\tmkSentinelClient(\"\", \"\", url, false, 1*time.Second)\r\
+    \n\t\t})\r\n\t\t// Should fail with connection error, not format error\r\n\t\tassert.NotNil(t, panicErr)\r\n\
+    \t\tassert.NotContains(t, panicErr.Error(), \"Expected master name\")\r\n\t\tassert.True(t,\r\n\t\t\tcontainsAny(panicErr.Error(),\
+    \ []string{\"connection refused\", \"timeout\", \"no such host\", \"connect\"}),\r\n\t\t\t\"Expected connection\
+    \ error, got: %s\", panicErr.Error())\r\n\t})\r\n\r\n\tt.Run(\"sentinel with redis auth but no sentinel auth\"\
+    , func(t *testing.T) {\r\n\t\t// Test that redis auth and sentinel auth are separate\r\n\t\t// redisAuth is\
+    \ for master/replica, sentinelAuth is for sentinel nodes\r\n\t\turl := \"mymaster,localhost:12345\"\r\n\t\t\
+    panicErr := expectPanicError(t, func() {\r\n\t\t\tmkSentinelClient(\"redis-password\", \"\", url, false, 1*time.Second)\r\
+    \n\t\t})\r\n\t\t// Should fail with connection error (can't test auth without real sentinel)\r\n\t\tassert.NotNil(t,\
+    \ panicErr)\r\n\t\tassert.True(t,\r\n\t\t\tcontainsAny(panicErr.Error(), []string{\"connection refused\", \"\
+    timeout\", \"no such host\", \"connect\"}),\r\n\t\t\t\"Expected connection error, got: %s\", panicErr.Error())\r\
+    \n\t})\r\n\r\n\tt.Run(\"sentinel with TLS enabled\", func(t *testing.T) {\r\n\t\t// Test that TLS configuration\
+    \ is accepted (will fail to connect without real TLS server)\r\n\t\t// The log output will show \"enabling TLS\
+    \ to redis sentinel\" which confirms the code path\r\n\t\turl := \"mymaster,localhost:12345\"\r\n\t\tpanicErr\
+    \ := expectPanicError(t, func() {\r\n\t\t\tmkSentinelClient(\"\", \"\", url, true, 1*time.Second)\r\n\t\t})\r\
+    \n\t\t// Should fail with connection/TLS error (can't test TLS without real TLS server)\r\n\t\tassert.NotNil(t,\
+    \ panicErr)\r\n\t\t// Error could be connection refused, TLS handshake failure, or timeout\r\n\t\tassert.True(t,\r\
+    \n\t\t\tcontainsAny(panicErr.Error(), []string{\"connection refused\", \"timeout\", \"no such host\", \"connect\"\
+    , \"tls\", \"handshake\"}),\r\n\t\t\t\"Expected connection/TLS error, got: %s\", panicErr.Error())\r\n\t})\r\
+    \n\r\n\tt.Run(\"sentinel with TLS and sentinel auth\", func(t *testing.T) {\r\n\t\t// Test that both TLS and\
+    \ sentinel auth can be configured together\r\n\t\t// The log output will show both TLS and auth messages\r\n\
+    \t\turl := \"mymaster,localhost:12345\"\r\n\t\tpanicErr := expectPanicError(t, func() {\r\n\t\t\tmkSentinelClient(\"\
+    redis-password\", \"sentinel-password\", url, true, 1*time.Second)\r\n\t\t})\r\n\t\t// Should fail with connection/TLS\
+    \ error (can't test without real servers)\r\n\t\tassert.NotNil(t, panicErr)\r\n\t\tassert.True(t,\r\n\t\t\t\
+    containsAny(panicErr.Error(), []string{\"connection refused\", \"timeout\", \"no such host\", \"connect\", \"\
+    tls\", \"handshake\"}),\r\n\t\t\t\"Expected connection/TLS error, got: %s\", panicErr.Error())\r\n\t})\r\n}\r\
+    \n\r\n// Helper function to check if error message contains any of the given strings\r\nfunc containsAny(s string,\
+    \ substrs []string) bool {\r\n\tfor _, substr := range substrs {\r\n\t\tif strings.Contains(strings.ToLower(s),\
+    \ strings.ToLower(substr)) {\r\n\t\t\treturn true\r\n\t\t}\r\n\t}\r\n\treturn false\r\n}\r\n`"
+  evidence_url: https://github.com/envoyproxy/ratelimit/pull/1015
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

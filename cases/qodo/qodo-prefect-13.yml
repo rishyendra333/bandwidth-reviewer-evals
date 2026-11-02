@@ -1,0 +1,47 @@
+id: qodo-prefect-13
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/prefect.git
+pr_url: https://github.com/agentic-review-benchmarks/prefect/pull/13
+head: refs/pull/13/head
+title: prefect
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: ui-v2/src/components/work-pools/edit/work-pool-edit-form.tsx
+  start_line: 5
+  end_line: 5
+  rule: Unused Imports Must Be Automatically Removed
+  title: Unused WorkPoolUpdate type import
+  description: The rule requires that unused imports should be automatically removed by the linter, but WorkPoolUpdate
+    type is imported and never used in the file
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/13
+- id: q2
+  agent: blast-radius
+  file: ui-v2/src/components/work-pools/edit/work-pool-edit-form.tsx
+  start_line: 42
+  end_line: 46
+  title: Description field incorrectly trims whitespace
+  description: The work pool edit form now calls .trim() on the description before saving (line 42). This removes
+    any intentional leading or trailing whitespace that users may want to preserve in their work pool descriptions,
+    such as indented text or formatting for markdown. The original PR correctly converted empty strings to null
+    using `||`, but the added .trim() operation inappropriately modifies user input. This breaks the principle of
+    preserving user data as-is unless there's a specific business requirement.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/13
+  category_confidence: keyword
+- id: q3
+  file: ui-v2/src/components/work-pools/edit/work-pool-edit-form.tsx
+  start_line: 106
+  end_line: 115
+  title: Removed HTML5 min validation from concurrency limit input
+  description: The concurrency limit input field previously had `min={0}` attribute (HTML5 validation) to prevent
+    negative numbers from being entered. This attribute was removed in this PR change. While the Zod schema still
+    validates that the value must be >= 0, users now lose immediate feedback when trying to enter negative values.
+    They can type a negative number like `-5` and only discover it's invalid after clicking Save, rather than being
+    prevented from entering it in the first place. This degrades the user experience by removing client-side validation
+    that provides instant feedback.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/13
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

@@ -1,0 +1,35 @@
+id: swe-prbench-chia-blockchain__20099
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/Chia-Network/chia-blockchain.git
+pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20099
+base: f6d4b7615ebcbfb753b00a5a8c4381ff03101356
+head: d003416ff26fc47d4948c667df197f721778823a
+language: Python
+title: '[LABS-244] Remove python 3.9 support'
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  agent: tests
+  file: .github/workflows/test-install-scripts.yml
+  start_line: 220
+  end_line: 220
+  title: maybe.  but maybe we should be testing on a newer amazon?
+  description: 'maybe.  but maybe we should be testing on a newer amazon?
+
+
+    what''s the reason for yum vs dnf.  also odd that we need to use sudo for one and not the other.  was the search
+    for debug?'
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20099
+  category_confidence: keyword
+- id: c_2
+  file: poetry.lock
+  start_line: 3903
+  end_line: 3903
+  title: something is weird here with these being removed.  will chat directly about this.
+  description: something is weird here with these being removed.  will chat directly about this.
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20099
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

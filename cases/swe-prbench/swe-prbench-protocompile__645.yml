@@ -1,0 +1,53 @@
+id: swe-prbench-protocompile__645
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/bufbuild/protocompile.git
+pr_url: https://github.com/bufbuild/protocompile/pull/645
+base: db46c1b9d34ebf3bfc590b83b23539840b807383
+head: 97864322570a150744276fca8b8ab0494b1b5a4c
+language: Go
+title: Add zero test for `ir` package
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: experimental/ir/zero_test.go
+  start_line: 66
+  end_line: 66
+  title: Wasn't sure if it's entirely necessary to enforce `id.Node`s in this way.
+  description: 'Wasn''t sure if it''s entirely necessary to enforce `id.Node`s in this way.
+
+    Similarly, I''m not sure if it is necessary to enforce `zeroable` either, since `*ir.File` for example would
+    not conform.'
+  evidence_url: https://github.com/bufbuild/protocompile/pull/645
+  category_confidence: keyword
+- id: c_2
+  agent: tests
+  file: experimental/ir/zero_test.go
+  start_line: 33
+  end_line: 33
+  title: 'Related to the question below, this currently doesn''t test `ir.Ref[T]` for `*ir.File` and `ir.Import`.
+    If we don''t need '
+  description: Related to the question below, this currently doesn't test `ir.Ref[T]` for `*ir.File` and `ir.Import`.
+    If we don't need to enforce the `IsZero` interface, and these are valid values for `ir.Ref`, then I can simplify
+    this.
+  evidence_url: https://github.com/bufbuild/protocompile/pull/645
+  category_confidence: keyword
+- id: c_3
+  file: experimental/ir/ir_value.go
+  start_line: 580
+  end_line: 580
+  title: Want to make sure this behaviour is reasonable.
+  description: Want to make sure this behaviour is reasonable.
+  evidence_url: https://github.com/bufbuild/protocompile/pull/645
+  category_confidence: keyword
+- id: c_4
+  file: experimental/ast/zero_test.go
+  start_line: 107
+  end_line: 107
+  title: 'no this is tight, this is to print #0, #1, etc :P'
+  description: 'no this is tight, this is to print #0, #1, etc :P'
+  evidence_url: https://github.com/bufbuild/protocompile/pull/645
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

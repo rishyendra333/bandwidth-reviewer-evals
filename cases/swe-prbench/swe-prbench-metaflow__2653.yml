@@ -1,0 +1,42 @@
+id: swe-prbench-metaflow__2653
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/Netflix/metaflow.git
+pr_url: https://github.com/Netflix/metaflow/pull/2653
+base: 4076854c9f57df3031a3bd8b6a2a66d9eabe06a6
+head: d946e027d1cccae80fc79e1f600b7503c5d78586
+language: Python
+title: Fix json decode error
+tags:
+- bug_fix
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: metaflow/plugins/aws/step_functions/step_functions_cli.py
+  start_line: 194
+  end_line: 194
+  title: why is this needed? wouldn't f.close() already take care of this?
+  description: why is this needed? wouldn't f.close() already take care of this?
+  evidence_url: https://github.com/Netflix/metaflow/pull/2653
+  category_confidence: keyword
+- id: c_2
+  file: metaflow/runner/utils.py
+  start_line: 149
+  end_line: 149
+  title: When does this happen? So we got some event (like file close?) and no data?
+  description: When does this happen? So we got some event (like file close?) and no data?
+  evidence_url: https://github.com/Netflix/metaflow/pull/2653
+  category_confidence: keyword
+- id: c_3
+  agent: tests
+  file: metaflow/runner/utils.py
+  start_line: 147
+  end_line: 147
+  title: "This is a very unit-testable chunk of code. Can we add unit test to:\r"
+  description: "This is a very unit-testable chunk of code. Can we add unit test to:\r\n1. To trigger the scenario\
+    \ that caused the error.\r\n2. Verify the unit test fails before this code change.\r\n3. Verify the unit test\
+    \ passes after this fix."
+  evidence_url: https://github.com/Netflix/metaflow/pull/2653
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

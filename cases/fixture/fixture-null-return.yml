@@ -1,0 +1,23 @@
+id: fixture-null-return
+source: fixture
+label_quality: confirmed
+repo: ../blast-radius-demo
+base: main
+head: fixture/null-return
+title: get_customer returns None for unknown or inactive customers instead of raising; callers use .plan and .balance.
+tags:
+- planted
+- blast-radius
+max_inline: 2
+expected:
+- id: e1
+  agent: blast-radius
+  file: app/customers.py
+  symbol: app/customers.py:get_customer
+  affected:
+  - app/bulk_send.py:estimate_cost
+  - app/bulk_send.py:send_bulk
+  - app/api.py:customer_handler
+  - app/billing.py:monthly_summary
+  title: behavior
+notes: get_customer returns None for unknown or inactive customers instead of raising; callers use .plan and .balance.

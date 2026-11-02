@@ -1,0 +1,22 @@
+id: swe-prbench-serverless-application-model__3856
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/aws/serverless-application-model.git
+pr_url: https://github.com/aws/serverless-application-model/pull/3856
+base: 72b56116d11d1aa728f1845437ea1c11e762643b
+head: 5ef1573d954b7571b2ba3cb9708132e50faade80
+language: Python
+title: 'fix(lmi): exclude None values from CapacityProvider ScalingConfig and InstanceRequirements'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: samtranslator/model/sam_resources.py
+  start_line: 1507
+  end_line: 1507
+  title: What does the `exclude_none` do here?
+  description: What does the `exclude_none` do here?
+  evidence_url: https://github.com/aws/serverless-application-model/pull/3856
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

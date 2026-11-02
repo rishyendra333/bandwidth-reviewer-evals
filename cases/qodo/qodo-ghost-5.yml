@@ -1,0 +1,70 @@
+id: qodo-ghost-5
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/Ghost.git
+pr_url: https://github.com/agentic-review-benchmarks/Ghost/pull/5
+head: refs/pull/5/head
+title: Ghost
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: apps/signup-form/src/utils/helpers.tsx
+  start_line: 20
+  end_line: 20
+  rule: Code Must Use Single Quotes for Strings
+  title: Double quotes used for string literal
+  description: The rule requires string literals to use single quotes, but this code uses double quotes for the
+    STORAGE_KEY constant without justified reason (no interpolation needed).
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/5
+- id: q2
+  agent: blast-radius
+  file: apps/signup-form/src/utils/helpers.tsx
+  start_line: 40
+  end_line: 46
+  title: Potential undefined return value breaks type contract
+  description: The getUrlHistory() function can now return undefined when the form is embedded on the same host
+    and getDefaultUrlHistory() returns undefined (e.g., when sessionStorage is empty or invalid). This violates
+    the URLHistory return type contract and will cause a runtime error when the API tries to use the history in
+    sendMagicLink(), as it expects an array. The original code properly handled this by checking 'if (history)'
+    before returning, ensuring a fallback to the constructed history array.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/5
+  category_confidence: keyword
+- id: q3
+  file: apps/signup-form/src/components/pages/form-page.tsx
+  start_line: 27
+  end_line: 30
+  title: Loading state not reset in minimal mode success case
+  description: When the form is in minimal mode and successfully sends a magic link, the loading state is set to
+    true but never reset to false. This causes the submit button to remain disabled with a loading spinner showing
+    indefinitely, preventing users from resubmitting. The non-minimal mode correctly resets loading through setPage(),
+    but minimal mode now lacks the setLoading(false) call that was removed, creating an inconsistent and broken
+    user experience.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/5
+  category_confidence: keyword
+- id: q4
+  file: apps/signup-form/src/components/pages/form-view.tsx
+  start_line: 54
+  end_line: 56
+  title: Email trimming creates validation and display inconsistency
+  description: The form now trims the email on submission but validates and displays the untrimmed version. If a
+    user enters ' user@example.com ' (with spaces), the validator checks the untrimmed email which passes validation
+    (spaces don't invalidate the regex), but the API receives 'user@example.com' (trimmed). This creates confusion
+    where the displayed email in the UI doesn't match what was actually submitted, and could cause issues if the
+    user needs to verify what they signed up with. The trim should either be applied before validation and reflected
+    in the display, or not applied at all.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/5
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: apps/signup-form/.storybook/preview.tsx
+  start_line: 4
+  end_line: 4
+  rule: Code Must Use Single Quotes for Strings
+  title: Double quotes used in import specifier
+  description: String literals in JavaScript/TypeScript must use single quotes. This import uses double quotes around
+    the module specifier.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/5
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

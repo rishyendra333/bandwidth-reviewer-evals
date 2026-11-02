@@ -1,0 +1,25 @@
+id: swe-prbench-sktime__9042
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/sktime/sktime.git
+pr_url: https://github.com/sktime/sktime/pull/9042
+base: f131a1c132c0ea663ad958ca7901eaf36cd07cc5
+head: 3cf3c86b7ae4aa2963a8246eb704679ec47d78f7
+language: Python
+title: '[ENH] torch based MLP classifier'
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: sktime/networks/mlp/_mlp_tf.py
+  start_line: 87
+  end_line: 87
+  title: "Lines 65 to 78 hardcode\r"
+  description: "Lines 65 to 78 hardcode\r\n- number of hidden layers in the network,\r\n- number of neurons in each\
+    \ hidden layer,\r\n- presence of dropout and dropout rate in hidden layers,\r\n- presence of dropout and dropout\
+    \ rate in the output layer.\r\n\r\nUsually, all of these are exposed to end users via parameters.\r\nI haven't\
+    \ seen such enforcement in any other network so far. Is there a specific reason for this? @fkiraly "
+  evidence_url: https://github.com/sktime/sktime/pull/9042
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

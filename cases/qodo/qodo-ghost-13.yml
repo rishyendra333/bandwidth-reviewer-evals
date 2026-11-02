@@ -1,0 +1,61 @@
+id: qodo-ghost-13
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/Ghost.git
+pr_url: https://github.com/agentic-review-benchmarks/Ghost/pull/13
+head: refs/pull/13/head
+title: Ghost
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: apps/admin-x-framework/src/providers/framework-provider.tsx
+  start_line: 90
+  end_line: 90
+  rule: React Components Must Sort JSX Props in Standard Order
+  title: JSX props ordered incorrectly
+  description: The rule requires JSX props to be ordered with regular props before the children prop. In the FrameworkContext.Provider
+    component, the children prop appears before the value prop, violating the standard ordering convention where
+    regular props should come before children.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/13
+- id: q2
+  agent: conventions
+  file: apps/admin-x-framework/src/utils/stats-config.ts
+  start_line: 17
+  end_line: 18
+  title: Incorrect version suffix order in endpoint URL construction
+  description: The frontend code constructs Tinybird endpoint URLs with the version prefix in reverse order compared
+    to the backend. The frontend builds URLs as `v2_api_kpis` (version first) while the backend expects `api_kpis_v2`
+    (version last). This mismatch causes the frontend to call non-existent endpoints when the version config is
+    set, resulting in failed API calls and missing analytics data. The comment correctly describes the pattern as
+    'api_kpis_v2' but the implementation reverses this to `${config.version}_${endpointName}`.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/13
+  category_confidence: keyword
+- id: q3
+  agent: conventions
+  file: ghost/core/core/server/services/stats/ContentStatsService.js
+  start_line: 100
+  end_line: 105
+  title: Missing source parameter in Tinybird API request
+  description: The fetchRawTopContentData method removes the critical logic that passes the `source` filter parameter
+    to the Tinybird API. While the method still handles `options.source` validation (including empty strings for
+    'Direct' traffic) at lines 105-108 in the comment, it no longer assigns it to `tinybirdOptions.source`. This
+    means source-based filtering will silently fail—the API endpoint will be called without the source parameter,
+    returning unfiltered results instead of data filtered by the requested traffic source.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/13
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  title: Version suffix applied in local development mode, breaking local Tinybird instances
+  description: The PR removes the critical `!localEnabled` check that previously prevented version suffixes from
+    being applied when running against local Tinybird instances. The old code only applied versioning in production
+    (`options.tbVersion && !localEnabled`), but the new code always applies versioning when configured (`statsConfig?.version`),
+    regardless of whether local mode is enabled. This breaks local development because local Tinybird instances
+    typically only have base endpoint versions (e.g., `api_kpis`), not the v2 variants (e.g., `api_kpis_v2`), causing
+    404 errors when developers try to use local Tinybird for testing. The corresponding test 'ignores tbVersion
+    when local is enabled' was also removed, confirming this behavior change was intentional but problematic.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/13
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

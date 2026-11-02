@@ -1,0 +1,102 @@
+id: qodo-cal.com-6
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/cal.com.git
+pr_url: https://github.com/agentic-review-benchmarks/cal.com/pull/6
+head: refs/pull/6/head
+title: cal.com
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: apps/api/v2/src/modules/teams/invite/controllers/teams-invite.controller.ts
+  start_line: 21
+  end_line: 21
+  rule: Prevent Circular Dependencies Between Core Packages
+  title: Direct import from features package
+  description: The rule requires apps/api/v2 to import from @calcom/platform-libraries instead of directly from
+    @calcom/features, but the code imports TeamService directly from @calcom/features/ee/teams/services/teamService
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/6
+- id: q2
+  agent: security
+  file: apps/api/v2/src/modules/teams/invite/controllers/teams-invite.controller.ts
+  start_line: 31
+  end_line: 32
+  title: Insufficient authorization - regular members can create invite links
+  description: The endpoint uses @Roles('TEAM_MEMBER') which allows any team member to create invite links, but
+    the business logic requires admin permissions for this sensitive operation. The e2e tests verify that only admins
+    should be able to create invites (returning 403 for regular members), but this permission check is too permissive.
+    This security issue allows unauthorized users to generate invite tokens that could be used to add members to
+    teams without proper authorization.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/6
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: packages/features/ee/teams/services/teamService.ts
+  start_line: 104
+  end_line: 112
+  title: Inverted logic causes wrong invite URLs for organizations vs teams
+  description: The condition `if (isOrgContext)` returns the team invite link format when it should return the organization
+    signup format, and vice versa. Organization invites need to direct users to the signup flow with callback to
+    getting-started, but will incorrectly receive the teams URL. Regular team invites need the teams URL but will
+    incorrectly receive the signup URL with callback. This breaks the entire invite flow by sending users to the
+    wrong destination based on whether they're joining an organization or a regular team.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/6
+  category_confidence: keyword
+- id: q4
+  agent: security
+  file: packages/features/ee/teams/services/teamService.ts
+  start_line: 87
+  end_line: 101
+  title: Wrong token value returned breaks invite link functionality
+  description: The method returns `newToken.identifier` which contains the database identifier string 'invite-link-for-teamId-{teamId}'
+    instead of returning the actual random hex token that was generated. This means the invite link will embed this
+    identifier string in the URL instead of the actual verification token. When users attempt to use the invite
+    link, the token lookup will fail because the identifier is not a valid token value, completely breaking the
+    invite acceptance flow.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/6
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: packages/features/ee/teams/services/teamService.ts
+  start_line: 1
+  end_line: 1
+  rule: Repository and Service Classes Must Follow Naming Conventions
+  title: Service filename does not match PascalCase class name
+  description: Rule requires service filenames to match the exported class name exactly in PascalCase (e.g., TeamService.ts).
+    This service class is `TeamService` but the file is named `teamService.ts` (camelCase), violating the naming
+    convention.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/6
+- id: q6
+  agent: conventions
+  file: packages/features/ee/teams/services/teamService.ts
+  start_line: 564
+  end_line: 564
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Missing newline at end of file
+  description: Biome formatting expects standard LF line endings and a terminating newline. The diff explicitly
+    indicates the file has no newline at end of file.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/6
+- id: q7
+  agent: conventions
+  file: apps/api/v2/src/modules/teams/invite/controllers/teams-invite.controller.e2e-spec.ts
+  start_line: 75
+  end_line: 75
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Line exceeds Biome configured line width
+  description: The codebase formatting rule specifies a 110 character line width. This added line is clearly longer
+    than 110 characters (chained call with long template literal), violating the configured formatting constraints.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/6
+- id: q8
+  agent: conventions
+  file: apps/api/v2/src/modules/teams/invite/outputs/invite.output.ts
+  start_line: 13
+  end_line: 13
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Line exceeds Biome configured line width
+  description: The codebase formatting rule specifies a 110 character line width. This `example` string line is
+    longer than 110 characters, violating the formatting constraints.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/6
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

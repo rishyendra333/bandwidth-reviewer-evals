@@ -1,0 +1,85 @@
+id: qodo-ghost-11
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/Ghost.git
+pr_url: https://github.com/agentic-review-benchmarks/Ghost/pull/11
+head: refs/pull/11/head
+title: Ghost
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: apps/shade/src/components/ui/filters.tsx
+  start_line: 1123
+  end_line: 1133
+  rule: Code Must Use let or const Instead of var
+  title: var used instead of const
+  description: The rule requires that all variable declarations use let or const instead of var, but var was used
+    to declare the newValues variable
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/11
+- id: q2
+  file: apps/shade/src/components/ui/filters.tsx
+  start_line: 1049
+  end_line: 1053
+  title: 'Race condition: search input cleared synchronously causes visual glitch'
+  description: The handleClose function was modified to clear the search input synchronously using setSearchInput('')
+    instead of the debounced setTimeout(() => setSearchInput(''), 200). This creates a race condition where the
+    search input is cleared while the popover closing animation is still running, causing a visible flash where
+    the filtered results disappear before the popover closes. The original implementation used a 200ms delay to
+    allow the popover animation to complete before clearing the search state, preventing visual artifacts. This
+    bug affects user experience by showing jarring UI state changes during the transition.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/11
+  category_confidence: keyword
+- id: q3
+  file: apps/shade/src/components/ui/filters.tsx
+  start_line: 1275
+  end_line: 1278
+  title: Missing handleClose call in single-select mode prevents search input cleanup
+  description: In the unselected options section for single-select mode, the code calls setOpen(false) but fails
+    to call handleClose(), unlike the multiselect path which properly calls handleClose() when autoCloseOnSelect
+    is enabled. This means when a user selects a single option, the popover closes but the search input state is
+    never cleared, causing the next time the popover opens to show stale search results and filtered options from
+    the previous interaction. The handleClose() function is responsible for clearing the search input and triggering
+    the onClose callback, both of which are now skipped in single-select scenarios.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/11
+  category_confidence: keyword
+- id: q4
+  agent: infra
+  file: apps/shade/src/components/ui/filters.tsx
+  start_line: 2098
+  end_line: 2101
+  title: 'Memory leak: temporary selected values not cleared on filter popover close'
+  description: The onClose handler in the SelectOptionsPopover component was modified to remove the setTempSelectedValues([])
+    cleanup call. This causes a memory leak where tempSelectedValues state persists after the popover closes. When
+    a user opens the add filter popover, selects a field that supports options, starts selecting values, then closes
+    the popover without confirming, those temporary values remain in state. If the user then opens a different field's
+    options, they may see incorrect pre-selected values carried over from the previous interaction. The original
+    PR correctly added this cleanup in line 2102 to ensure temporary state is cleared, but this bug removes it causing
+    state pollution across different filter field selections.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/11
+  category_confidence: keyword
+- id: q5
+  agent: blast-radius
+  title: autoCloseOnSelect fails to close popover in non-inline multiselect mode
+  description: The autoCloseOnSelect feature was implemented inconsistently across inline and non-inline modes.
+    In non-inline Popover mode (line 1135-1137), when a multiselect option is selected with autoCloseOnSelect enabled,
+    the code only calls onClose?.() without calling setOpen(false). Since SelectOptionsPopover can be instantiated
+    without an onClose prop (line 1598), the optional chaining results in a no-op, leaving the popover open despite
+    user selection. This breaks the intended UX where the dropdown should close immediately after selection when
+    autoCloseOnSelect is configured. The inline mode implementation (line 1272-1273) correctly calls handleClose()
+    which performs both operations.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/11
+  category_confidence: keyword
+- id: q6
+  agent: conventions
+  file: apps/shade/src/components/ui/filters.tsx
+  start_line: 943
+  end_line: 943
+  rule: Code Must Use Single Quotes for Strings
+  title: Double-quoted string literal used in JSX attribute
+  description: Rule requires single quotes for string literals. The updated JSX uses a double-quoted string for
+    the className attribute in the modified line.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/11
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

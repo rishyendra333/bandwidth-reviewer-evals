@@ -1,0 +1,64 @@
+id: swe-prbench-prowler__9718
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/prowler-cloud/prowler.git
+pr_url: https://github.com/prowler-cloud/prowler/pull/9718
+base: b7f83da012b4c0213df3965182b1a93cd27e8622
+head: 8ee45977992e60c4b5041b2564ea5f0f49443a35
+language: Python
+title: 'feat(gcp): add check to ensure Compute Engine disk images are not publicly shared'
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: prowler/providers/gcp/services/compute/compute_image_publicly_shared/compute_image_publicly_shared.metadata.json
+  start_line: 3
+  end_line: 3
+  title: '```suggestion'
+  description: "```suggestion\n  \"CheckID\": \"compute_image_not_publicly_shared\",\n```\nPlease remember to name\
+    \ checks after the compliant scenario."
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9718
+  category_confidence: keyword
+- id: c_2
+  file: prowler/providers/gcp/services/compute/compute_image_publicly_shared/compute_image_publicly_shared.metadata.json
+  start_line: 28
+  end_line: 28
+  title: '```suggestion'
+  description: "```suggestion\n      \"Url\": \"https://hub.prowler.com/check/compute_image_not_publicly_shared\"\
+    \n```"
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9718
+  category_confidence: keyword
+- id: c_3
+  file: prowler/providers/gcp/services/compute/compute_service.py
+  start_line: 560
+  end_line: 560
+  title: 'Since we only check for `allAuthenticatedUsers`, I believe we can simplify this:'
+  description: "Since we only check for `allAuthenticatedUsers`, I believe we can simplify this:\n```suggestion\n\
+    \                                if member \"allAuthenticatedUsers\" in binding.get(\"members\", []):\n    \
+    \                                # allUsers cannot be assigned to Compute Engine images (API restriction).\n\
+    \                                    # Only allAuthenticatedUsers can be set, which is the security risk.\n\
+    \                                    publicly_shared=True, \n```"
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9718
+  category_confidence: keyword
+- id: c_4
+  file: prowler/providers/gcp/services/compute/compute_service.py
+  start_line: 681
+  end_line: 681
+  title: '```suggestion'
+  description: "```suggestion\n    publicly_shared: bool = True\n```"
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9718
+  category_confidence: keyword
+- id: c_5
+  agent: infra
+  file: prowler/providers/gcp/services/compute/compute_service.py
+  start_line: 576
+  end_line: 576
+  title: This is the call that generates an infinite loop on actions, causing the run abort. Add images to the fixtures
+    file to a
+  description: This is the call that generates an infinite loop on actions, causing the run abort. Add images to
+    the fixtures file to avoid it.
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9718
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

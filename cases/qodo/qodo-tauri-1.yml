@@ -1,0 +1,105 @@
+id: qodo-tauri-1
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/tauri.git
+pr_url: https://github.com/agentic-review-benchmarks/tauri/pull/1
+head: refs/pull/1/head
+title: tauri
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: crates/tauri-cli/src/mobile/android/mod.rs
+  start_line: 625
+  end_line: 629
+  rule: Platform-Specific Code Must Use Appropriate Conditional Compilation
+  title: Android function missing target_os guard
+  description: 'The rule requires platform-specific APIs to use #[cfg(target_os = "...")] or similar conditional
+    compilation attributes. The generate_tauri_properties function is Android-specific but lacks proper conditional
+    compilation guards, causing it to be compiled on all platforms where it may fail.'
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/1
+- id: q2
+  file: crates/tauri-cli/src/mobile/android/mod.rs
+  start_line: 635
+  end_line: 646
+  title: Auto-increment version code incorrectly applied in dev mode
+  description: The auto-increment version code feature is now active during development builds, which violates the
+    design intention stated in the config schema documentation. The condition `if tauri_config.bundle.android.auto_increment_version_code
+    && !dev` has been changed to remove the `&& !dev` check (line 635). This means dev builds will now increment
+    and persist the version code to tauri.properties, causing version code drift during development and potentially
+    exhausting the version code space prematurely. The feature should only increment during production builds to
+    avoid polluting the version history with development iterations.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/1
+  category_confidence: keyword
+- id: q3
+  file: crates/tauri-cli/src/mobile/android/mod.rs
+  start_line: 649
+  end_line: 667
+  title: Version code validation occurs before dev mode clamping causing build failures
+  description: The order of operations for version code validation and dev mode clamping has been reversed, causing
+    validation to fail for valid semver versions in development mode. Previously, the code clamped the version_code
+    in dev mode BEFORE validation (line 652-654 originally), but now validation happens first (lines 652-661) and
+    clamping occurs after (lines 663-665). This means that if a semver version produces a version_code greater than
+    2100000000, the build will fail with an error even in dev mode where it should be clamped to a valid range.
+    For example, a version like "3.0.0" produces version_code 3000000000, which will now throw an error in dev builds
+    instead of being safely clamped.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/1
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: crates/tauri-cli/src/mobile/android/mod.rs
+  start_line: 676
+  end_line: 682
+  title: File comparison logic always evaluates to not-equal due to operand order
+  description: The file content comparison has a subtle logical error where the operands are reversed in the inequality
+    check at line 677. The code reads the existing file content into variable `o` and checks `app_tauri_properties_content
+    != o` instead of `o != app_tauri_properties_content`. While mathematically equivalent for inequality, this changes
+    the semantic meaning in Rust's comparison evaluation and may cause unnecessary file writes. More critically,
+    this breaks the optimization that prevents redundant writes when content hasn't changed, potentially causing
+    unnecessary build triggers and file system churn on every build even when the properties haven't actually changed.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/1
+  category_confidence: keyword
+- id: q5
+  title: Auto-increment version code lacks maximum value validation
+  description: The auto-increment feature increments the version code using saturating_add(1) without validating
+    against Android's maximum version code limit of 2,100,000,000. When auto-increment is enabled and the version
+    code approaches or exceeds this limit through repeated builds, it will produce invalid version codes that violate
+    Android platform constraints. This causes silent corruption of the version code until it eventually triggers
+    build failures. The semver-derived path has proper validation (lines 652-661), but the auto-increment path bypasses
+    all validation checks.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/1
+  category_confidence: keyword
+- id: q6
+  agent: conventions
+  file: crates/tauri-cli/src/mobile/android/mod.rs
+  start_line: 624
+  end_line: 628
+  rule: Public APIs Must Include Documentation Comments
+  title: Public function added without documentation
+  description: A new public API (`pub fn generate_tauri_properties`) was introduced without any `///` documentation
+    comments explaining purpose/params/behavior, violating the requirement that public APIs must be documented.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/1
+- id: q7
+  agent: conventions
+  file: crates/tauri-cli/src/mobile/android/build.rs
+  start_line: 182
+  end_line: 187
+  rule: Functions Should Return Result Types for Fallible Operations
+  title: Use of unwrap() on lock/as_ref in fallible path
+  description: The added code uses `.unwrap()` twice (`tauri_config.lock().unwrap().as_ref().unwrap()`), which can
+    panic and violates the rule to avoid unwrap/expect for fallible operations in favor of returning/propagating
+    a `Result`.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/1
+- id: q8
+  agent: conventions
+  file: crates/tauri-cli/src/mobile/android/dev.rs
+  start_line: 273
+  end_line: 273
+  rule: Functions Should Return Result Types for Fallible Operations
+  title: Use of unwrap() on lock/as_ref in fallible path
+  description: The added code uses `.unwrap()` twice (`tauri_config.lock().unwrap().as_ref().unwrap()`), which can
+    panic and violates the rule to avoid unwrap/expect for fallible operations in favor of returning/propagating
+    a `Result`.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/1
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

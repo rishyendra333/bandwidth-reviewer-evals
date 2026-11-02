@@ -1,0 +1,99 @@
+id: qodo-firefox-ios-7
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/firefox-ios.git
+pr_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/7
+head: refs/pull/7/head
+title: firefox-ios
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: firefox-ios/Client/Application/WebServer.swift
+  start_line: 18
+  end_line: 18
+  rule: Classes That Should Not Be Subclassed Must Be Marked Final
+  title: WebServer class missing final keyword
+  description: The WebServer class is not designed for subclassing (it implements a singleton pattern with sharedInstance)
+    but lacks the 'final' keyword, allowing unintended inheritance and missing compiler optimization opportunities
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/7
+- id: q2
+  file: firefox-ios/Client/Frontend/Browser/BrowserViewController/Extensions/BrowserViewController+WebViewDelegates.swift
+  start_line: 1329
+  end_line: 1352
+  title: Thread safety violation calling @MainActor completion handler from background thread
+  description: In the handleServerTrust method, when SSL/TLS certificate validation fails (guard else clause), the
+    @MainActor-isolated completionHandler is called directly from the background dispatchQueue without using ensureMainThread
+    wrapper. This violates Swift Concurrency's actor isolation and can cause runtime crashes or data races. The
+    success path correctly wraps the completion call in ensureMainThread, but the failure path at line 1343 does
+    not, creating inconsistent thread safety behavior.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/7
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: BrowserKit/Sources/Common/Utilities/DispatchQueueHelper.swift
+  start_line: 22
+  end_line: 33
+  title: ensureMainThread generic function loses return value when dispatched asynchronously
+  description: 'The generic ensureMainThread<T> function was modified to return T? but has a critical flaw: when
+    not on the main thread, it dispatches the work asynchronously to main queue and immediately returns nil, discarding
+    the actual computation result. This breaks any caller that depends on the return value, as they will always
+    receive nil when called from background threads. The function''s contract promises to return the work result
+    but fails to do so in the async dispatch path.'
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/7
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: firefox-ios/Client/Utils/MainThreadThrottler.swift
+  start_line: 25
+  end_line: 29
+  title: MainThreadThrottler timing logic inverted causing throttling to never execute
+  description: In the throttle method, lastExecutionTime is updated to Date() BEFORE checking the threshold guard
+    condition. This means timeIntervalSinceNow will always be approximately 0 (since it was just set), which will
+    never be less than -threshold (a negative value). The guard condition will always fail, preventing the completion
+    from ever executing. This completely breaks the throttling mechanism, causing any code depending on throttled
+    callbacks to never receive them.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/7
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: BrowserKit/Sources/Common/Utilities/DispatchQueueHelper.swift
+  start_line: 19
+  end_line: 19
+  rule: 'Rule 14: Public APIs Must Have Documentation Comments'
+  title: Public ensureMainThread<T> lacks documentation comment
+  description: A new/modified public API was introduced/changed without an accompanying triple-slash documentation
+    comment describing its purpose/parameters/return value.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/7
+- id: q6
+  agent: conventions
+  file: firefox-ios/Client/Frontend/Browser/RelayController.swift
+  start_line: 7
+  end_line: 7
+  rule: 'Rule 2: Code Must Pass All Enabled SwiftLint Rules'
+  title: 'SwiftLint violation: multiple consecutive spaces'
+  description: The modified line contains two spaces between '@MainActor' and '(' which typically violates SwiftLint's
+    whitespace rules (e.g., multiple_spaces).
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/7
+- id: q7
+  agent: conventions
+  file: firefox-ios/Client/Frontend/Browser/RelayController.swift
+  start_line: 7
+  end_line: 7
+  rule: 'Rule 11: Properties and Methods Must Have Appropriate Access Control'
+  title: Modified typealias missing explicit access control
+  description: This typealias was modified in the diff but still lacks an explicit access control modifier (e.g.,
+    'private', 'internal', 'public'), violating the requirement for explicit access control on declarations.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/7
+- id: q8
+  agent: conventions
+  file: firefox-ios/Client/Frontend/Browser/SearchEngines/SearchEngineProvider.swift
+  start_line: 5
+  end_line: 5
+  rule: 'Rule 11: Properties and Methods Must Have Appropriate Access Control'
+  title: Modified typealias missing explicit access control
+  description: This typealias was modified in the diff but still lacks an explicit access control modifier (e.g.,
+    'private', 'internal', 'public'), violating the requirement for explicit access control on declarations.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/7
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

@@ -1,0 +1,62 @@
+id: qodo-firefox-ios-13
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/firefox-ios.git
+pr_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/13
+head: refs/pull/13/head
+title: firefox-ios
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: firefox-ios/firefox-ios-tests/Tests/XCUITests/ShareLongPressTests.swift
+  start_line: 47
+  end_line: 59
+  rule: Test Classes Must Use XCTest Framework with Proper Structure
+  title: Test method missing test prefix
+  description: The rule requires test methods to start with 'test' prefix, but the method 'verifyBookmarksShareNormalWebsiteReminders'
+    does not follow this naming convention
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/13
+- id: q2
+  agent: tests
+  file: firefox-ios/firefox-ios-tests/Tests/XCUITests/OnboardingTests.swift
+  start_line: 27
+  end_line: 35
+  title: Incorrect logical operator in tearDown causing theme reset to be skipped for all iPad tests
+  description: The tearDown method uses OR (||) instead of AND (&&) when checking if the test should skip theme
+    reset. This causes the theme reset to be skipped for ALL tests running on iPad devices, not just the testSelectBottomPlacement
+    test. The original intent was to skip theme reset only when BOTH conditions are true (the test is testSelectBottomPlacement
+    AND it's running on iPad), but the current code skips it when EITHER condition is true. This will leave the
+    theme in Dark mode after any test runs on iPad, potentially affecting subsequent tests that expect Light theme.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/13
+  category_confidence: keyword
+- id: q3
+  agent: security
+  file: firefox-ios/firefox-ios-tests/Tests/XCUITests/BaseTestCase.swift
+  start_line: 468
+  end_line: 473
+  title: Insufficient timeout for paste permission dialog causing test flakiness
+  description: The timeout for the 'Allow Paste' permission dialog button was reduced from 1.5 seconds to 0.5 seconds.
+    This is too short for the iOS permission dialog to appear and be interactable, especially on slower devices
+    or under load. The tapIfExists method waits for the element to exist within the specified timeout before attempting
+    to tap it. A 0.5 second timeout may cause the test to miss the permission dialog entirely, preventing the paste
+    action from completing and causing subsequent assertions to fail when the URL is not populated in the address
+    bar.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/13
+  category_confidence: keyword
+- id: q4
+  agent: tests
+  file: firefox-ios/firefox-ios-tests/Tests/XCUITests/ShareLongPressTests.swift
+  start_line: 243
+  end_line: 249
+  title: Long-press duration too short to trigger context menu in bookmark sharing test
+  description: The pressWithRetry duration was reduced from 1.5 seconds to 0.5 seconds for the long-press gesture
+    on the bookmark item. According to the pressWithRetry implementation, the method performs a long press and expects
+    the specified element (contextMenu) to appear. A 0.5 second press duration is typically insufficient for iOS
+    to recognize a long-press gesture and display the context menu - iOS generally requires at least 1.0-1.5 seconds
+    for long-press recognition. This will cause the context menu to fail to appear, making the subsequent call to
+    tap the share button fail since the contextMenu element won't exist.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/13
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

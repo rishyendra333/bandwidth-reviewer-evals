@@ -1,0 +1,73 @@
+id: swe-prbench-vitest__9401
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/vitest-dev/vitest.git
+pr_url: https://github.com/vitest-dev/vitest/pull/9401
+base: 8ce1fc550a6ef7fc2845f48490a53e6f8bdf29f5
+head: 9372508bf53969a935a2b474f1e0ba66c4d4a145
+language: TypeScript
+title: 'feat(experimental): add `importDurations: { limit, print }` options'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: packages/vitest/src/runtime/runners/test.ts
+  start_line: 240
+  end_line: 240
+  title: I don't think this makes sense, to be honest. If there is a limit, then there is a limit. Maybe remove
+    "show more" in UI
+  description: I don't think this makes sense, to be honest. If there is a limit, then there is a limit. Maybe remove
+    "show more" in UI
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9401
+  category_confidence: keyword
+- id: c_2
+  agent: blast-radius
+  file: packages/vitest/src/node/config/resolveConfig.ts
+  start_line: 828
+  end_line: 828
+  title: Shouldn't it be 0 by default then
+  description: 'Shouldn''t it be 0 by default then
+
+
+    I think we can just say "enable this option to see import breakdown" in the current popup'
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9401
+  category_confidence: keyword
+- id: c_3
+  file: packages/vitest/src/runtime/runners/test.ts
+  start_line: 247
+  end_line: 247
+  title: I am so incredibly confused by the logic. By default, we _always_ collect it since limit is set to 10 in
+    the config, but
+  description: 'I am so incredibly confused by the logic. By default, we _always_ collect it since limit is set
+    to 10 in the config, but never show it? (Including UI)
+
+
+    Why do we need this "set to 0 to disable" note everywhere? just use `.enabled` and throw an error on `limit:
+    0` to remove any ambiguity '
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9401
+  category_confidence: keyword
+- id: c_4
+  file: docs/config/experimental.md
+  start_line: 179
+  end_line: 179
+  title: "```suggestion\r"
+  description: "```suggestion\r\n## experimental.importDurations <Version type=\"experimental\">4.1.0</Version>\
+    \ {#experimental-importdurations}\r\n```"
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9401
+  category_confidence: keyword
+- id: c_5
+  file: packages/vitest/src/node/config/resolveConfig.ts
+  start_line: 839
+  end_line: 839
+  title: Shouldn't it be 0 by default? Why are we collecting and not displaying? I thought the consensus after the
+    reporter issue
+  description: 'Shouldn''t it be 0 by default? Why are we collecting and not displaying? I thought the consensus
+    after the reporter issue was that it''s a waste of space to do that, and we should let the tool configure it.
+
+
+    We can have 10 by default if `print` is enabled, maybe.'
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9401
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

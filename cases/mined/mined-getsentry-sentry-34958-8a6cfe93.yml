@@ -1,0 +1,22 @@
+id: mined-getsentry-sentry-34958-8a6cfe93
+source: mined
+label_quality: weak
+split: test
+repo: https://github.com/getsentry/sentry.git
+pr_url: https://github.com/getsentry/sentry/pull/34958
+base: 4384c47cf490378e0754360864f4ac1eeca33f1c
+head: 8a6cfe93e71dd147b25d5cba6cf28165bb487de1
+title: 'ref(screenshots): Add design updates - [TET-116]'
+expected:
+- id: c881732923
+  agent: tests
+  file: tests/js/spec/components/events/eventTagsAndScreenshot.spec.tsx
+  start_line: 302
+  end_line: 302
+  title: 'Would this test closer resemble the way this feature is used if we asserted that some text from the modal
+    is visible on '
+  description: Would this test closer resemble the way this feature is used if we asserted that some text from the
+    modal is visible on screen instead of asserting that some internal function for opening the modal was called?
+  evidence_url: https://github.com/getsentry/sentry/pull/34958#discussion_r881732923
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

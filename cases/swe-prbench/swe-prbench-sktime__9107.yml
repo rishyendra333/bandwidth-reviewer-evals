@@ -1,0 +1,72 @@
+id: swe-prbench-sktime__9107
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/sktime/sktime.git
+pr_url: https://github.com/sktime/sktime/pull/9107
+base: c2daca3490edbfe16a5b86676de57acd9ab8ce61
+head: 4f2af64ef937b4cd790406b9ed4e79fe8168af1e
+language: Python
+title: '[ENH] `tsfeatures` feature extraction transformer'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: tests
+  file: sktime/transformations/panel/tsfeatures.py
+  start_line: 383
+  end_line: 383
+  title: "Need suggestions from maintainers on following:\r"
+  description: "Need suggestions from maintainers on following:\r\n\r\nIn `tsfeatures_wide` follwoing columns are\
+    \ required `[\"unique_id\", \"seasonality\", \"y\"]`, so I'm raising Error if not found within `_transform`.\r\
+    \nBut, this results in Failures in `check_estimators` contracts, as the `X` being used for those conformance\
+    \ testing are not having these required columns.\r\n\r\nthere are a total of around 7-8 test functions like\
+    \ `test_fit_idempotent` that are having this issue.\r\nSuggestions needed on following:\r\n- Is there a way\
+    \ to tell check_estimator that it should include these columns ( I dont think so this is possible, listed just\
+    \ in case)\r\n- I tried avoiding some of those tests run using `tests:skip_by_name` tag, but It does'nt seem\
+    \ to work:\r\n```python\r\n self.set_tags(\r\n            **{\r\n                \"X_inner_mtype\": \"pd.DataFrame\"\
+    ,\r\n                \"capability:categorical_in_X\": True,\r\n                \"tests:skip_by_name\": [\r\n\
+    \                    \"test_fit_idempotent\",\r\n                    \"test_methods_have_no_side_effects\",\r\
+    \n                    \"test_non_state_changing_method_contract\",\r\n                    \"test_persistence_via_pickle\"\
+    ,\r\n                    \"test_save_estimators_to_file\",\r\n                    \"test_categorical_y_raises_error\"\
+    ,\r\n                    \"test_categorical_X_passes\",\r\n                    \"test_fit_transform_output\"\
+    ,\r\n                ],\r\n            }\r\n        )\r\n```\r\n- Is it not allowed in general to raise error\
+    \ in `_transform` ? I can remove this raising of ValueError, but in my case it will still be raised from `tsfeatures_wide`\
+    \ itself."
+  evidence_url: https://github.com/sktime/sktime/pull/9107
+  category_confidence: keyword
+- id: c_2
+  file: sktime/transformations/panel/tsfeatures.py
+  start_line: 34
+  end_line: 34
+  title: "for this to render properly, you need:\r"
+  description: "for this to render properly, you need:\r\n\r\n* newline before the bullet points\r\n* one less indentation\r\
+    \n\r\nhave a look in the \"readthedocs build\" CI job to see how it renders"
+  evidence_url: https://github.com/sktime/sktime/pull/9107
+  category_confidence: keyword
+- id: c_3
+  file: sktime/transformations/panel/tsfeatures.py
+  start_line: 38
+  end_line: 38
+  title: I would also make the feature names appear in code fond, i.e., enclose on double-backtick
+  description: I would also make the feature names appear in code fond, i.e., enclose on double-backtick
+  evidence_url: https://github.com/sktime/sktime/pull/9107
+  category_confidence: keyword
+- id: c_4
+  file: sktime/transformations/panel/tsfeatures.py
+  start_line: 63
+  end_line: 63
+  title: "a list of all possible features would be useful - are there more than above, or are these all?\r"
+  description: "a list of all possible features would be useful - are there more than above, or are these all?\r\
+    \n\r\nIf there are more, I would suggest to list them here, and also list which ones are included in the default."
+  evidence_url: https://github.com/sktime/sktime/pull/9107
+  category_confidence: keyword
+- id: c_5
+  file: sktime/transformations/panel/tsfeatures.py
+  start_line: 107
+  end_line: 107
+  title: should this have the `fit_is_empty` tag, too?
+  description: should this have the `fit_is_empty` tag, too?
+  evidence_url: https://github.com/sktime/sktime/pull/9107
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

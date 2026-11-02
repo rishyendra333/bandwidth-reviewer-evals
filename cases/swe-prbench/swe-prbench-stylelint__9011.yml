@@ -1,0 +1,176 @@
+id: swe-prbench-stylelint__9011
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/stylelint/stylelint.git
+pr_url: https://github.com/stylelint/stylelint/pull/9011
+base: ab85da11717f96f32380c029904f0bb321926383
+head: c3d5e136f09f1531cce1dee05065e2f8c027c6d9
+language: JavaScript
+title: Fix `declaration-property-value-no-unknown` false negatives for math functions
+tags:
+- bug_fix
+- Type2_Contextual
+expected:
+- id: c_1
+  file: lib/rules/declaration-property-value-no-unknown/index.mjs
+  start_line: 41
+  end_line: 41
+  title: '[question] Can we reuse `mathFunctions` here?'
+  description: '[question] Can we reuse `mathFunctions` here?
+
+
+    https://github.com/stylelint/stylelint/blob/f673be9a8d284fccd8f841584e9053fb68e26300/lib/reference/functions.mjs#L47'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9011
+  category_confidence: keyword
+- id: c_2
+  file: lib/rules/declaration-property-value-no-unknown/index.mjs
+  start_line: 41
+  end_line: 41
+  title: '[suggestion] Please move `MATH_FUNCTIONS` after `const SYNTAX_DESCRIPTOR`.'
+  description: '[suggestion] Please move `MATH_FUNCTIONS` after `const SYNTAX_DESCRIPTOR`.'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9011
+  category_confidence: keyword
+- id: c_3
+  file: lib/rules/declaration-property-value-no-unknown/index.mjs
+  start_line: 403
+  end_line: 403
+  title: '[suggestion] Any reasons for the unused parameter `_decl`? If not, can you remove it?'
+  description: '[suggestion] Any reasons for the unused parameter `_decl`? If not, can you remove it?'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9011
+  category_confidence: keyword
+- id: c_4
+  file: lib/rules/declaration-property-value-no-unknown/index.mjs
+  start_line: 72
+  end_line: 72
+  title: '[suggestion] Can you add `rejectedMath` to the type?'
+  description: '[suggestion] Can you add `rejectedMath` to the type?
+
+
+    https://github.com/stylelint/stylelint/blob/f673be9a8d284fccd8f841584e9053fb68e26300/types/stylelint/index.d.ts#L656-L658'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9011
+  category_confidence: keyword
+- id: c_5
+  file: lib/rules/declaration-property-value-no-unknown/index.mjs
+  start_line: 292
+  end_line: 292
+  title: '[suggestion] The original name `containsUnsupportedFunction` seems reasonable. Can you revert the name
+    and refactor the '
+  description: "[suggestion] The original name `containsUnsupportedFunction` seems reasonable. Can you revert the\
+    \ name and refactor the function body?\n\n```js\nconst UNSUPPORTED_FUNCTIONS = new Set(['env']);\n\nfunction\
+    \ containsUnsupportedFunction(cssTreeNode) {\n\treturn Boolean(find(cssTreeNode, (node) => node.type === 'Function'\
+    \ && UNSUPPORTED_FUNCTIONS.has(node.name.toLowerCase())));\n}\n```"
+  evidence_url: https://github.com/stylelint/stylelint/pull/9011
+  category_confidence: keyword
+- id: c_6
+  file: lib/rules/declaration-property-value-no-unknown/index.mjs
+  start_line: 400
+  end_line: 400
+  title: '[question] Is this check for `var()` and `env()` necessary? '
+  description: "[question] Is this check for `var()` and `env()` necessary? \n`containsOnlyEnvFunction()` seems\
+    \ to check beforehand."
+  evidence_url: https://github.com/stylelint/stylelint/pull/9011
+  category_confidence: keyword
+- id: c_7
+  file: lib/rules/declaration-property-value-no-unknown/index.mjs
+  start_line: 561
+  end_line: 561
+  title: '[suggestion] Can you simplify the code like this?'
+  description: "[suggestion] Can you simplify the code like this?\n\n```suggestion\n\treturn nodes.some((node) =>\
+    \ isFunctionNode(node) && checkFunctionForTypeMix(node));\n```"
+  evidence_url: https://github.com/stylelint/stylelint/pull/9011
+  category_confidence: keyword
+- id: c_8
+  file: lib/rules/declaration-property-value-no-unknown/index.mjs
+  start_line: 498
+  end_line: 498
+  title: '[suggestion] The `node` property seems unused. Can we simplify the `operands` array?'
+  description: "[suggestion] The `node` property seems unused. Can we simplify the `operands` array?\n\n```suggestion\n\
+    \t\t/** @type {Array<'number' | 'dimension' | 'percentage' | 'other'>} */\n```"
+  evidence_url: https://github.com/stylelint/stylelint/pull/9011
+  category_confidence: keyword
+- id: c_9
+  file: .changeset/twelve-islands-help.md
+  start_line: 5
+  end_line: 5
+  title: '```suggestion'
+  description: '```suggestion
+
+    Fixed: `declaration-property-value-no-unknown` false negatives for math functions
+
+    ```
+
+
+    Would be more inline with how we''ve described this type of change in other rules.'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9011
+  category_confidence: keyword
+- id: c_10
+  agent: conventions
+  file: lib/rules/declaration-property-value-no-unknown/index.mjs
+  start_line: 48
+  end_line: 48
+  title: '```suggestion'
+  description: "```suggestion\n\t\t`Unexpected invalid math expression \"${expression}\" for property \"${property}\"\
+    `,\n```\n\nFor consistency with [our conventions](https://stylelint.io/developer-guide/rules#add-problem-messages)."
+  evidence_url: https://github.com/stylelint/stylelint/pull/9011
+  category_confidence: keyword
+- id: c_11
+  agent: tests
+  file: lib/rules/declaration-property-value-no-unknown/__tests__/index.mjs
+  start_line: 792
+  end_line: 792
+  title: '[suggestion] Thanks for adding test cases in the second `testRule()`. The coverage has been much improved.
+    👍🏼 '
+  description: "[suggestion] Thanks for adding test cases in the second `testRule()`. The coverage has been much\
+    \ improved. \U0001F44D\U0001F3FC \n\nIn addition, if you don't have any special reason, can you merge the second\
+    \ `testRule()` into the existing first `testRule()`? \U0001F64F\U0001F3FC \nThe two `testRule()` with the same\
+    \ `config: true` might confuse maintainers in the future."
+  evidence_url: https://github.com/stylelint/stylelint/pull/9011
+  category_confidence: keyword
+- id: c_12
+  agent: security
+  file: lib/rules/declaration-property-value-no-unknown/index.mjs
+  start_line: 1
+  end_line: 1
+  title: '```js'
+  description: "```js\nimport { find, fork, parse, string } from 'css-tree';\nimport {\n\tisFunctionNode,\n\tisTokenNode,\n\
+    \tparseListOfComponentValues,\n} from '@csstools/css-parser-algorithms';\nimport {\n\tisTokenDelim,\n\tisTokenDimension,\n\
+    \tisTokenNumber,\n\tisTokenPercentage,\n\ttokenize,\n} from '@csstools/css-tokenizer';\nimport { calc } from\
+    \ '@csstools/css-calc';\nimport syntaxPatchesJson from '@csstools/css-syntax-patches-for-csstree' with { type:\
+    \ 'json' };\n\nimport { isRegExp, isString } from '../../utils/validateTypes.mjs';\nimport { atRuleRegexes }\
+    \ from '../../utils/regexes.mjs';\nimport { declarationValueIndex } from '../../utils/nodeFieldIndices.mjs';\n\
+    import getDeclarationValue from '../../utils/getDeclarationValue.mjs';\nimport isCustomProperty from '../../utils/isCustomProperty.mjs';\n\
+    import { isDeclaration } from '../../utils/typeGuards.mjs';\nimport isDescriptorDeclaration from '../../utils/isDescriptorDeclaration.mjs';\n\
+    import isStandardSyntaxDeclaration from '../../utils/isStandardSyntaxDeclaration.mjs';\nimport isStandardSyntaxProperty\
+    \ from '../../utils/isStandardSyntaxProperty.mjs';\nimport isStandardSyntaxValue from '../../utils/isStandardSyntaxValue.mjs';\n\
+    import matchesStringOrRegExp from '../../utils/matchesStringOrRegExp.mjs';\nimport { mathFunctions } from '../../reference/functions.mjs';\n\
+    import mergeSyntaxDefinitions from '../../utils/mergeSyntaxDefinitions.mjs';\nimport report from '../../utils/report.mjs';\n\
+    import ruleMessages from '../../utils/ruleMessages.mjs';\nimport validateObjectWithArrayProps from '../../utils/validateObjectWithArrayProps.mjs';\n\
+    import validateObjectWithProps from '../../utils/validateObjectWithProps.mjs';\nimport validateOptions from\
+    \ '../../utils/validateOptions.mjs';\n```\n\ncode style nit: external and internal import groups, ordered alphabetically"
+  evidence_url: https://github.com/stylelint/stylelint/pull/9011
+  category_confidence: keyword
+- id: c_13
+  file: lib/rules/declaration-property-value-no-unknown/index.mjs
+  start_line: 37
+  end_line: 37
+  title: '```suggestion'
+  description: '```suggestion
+
+
+    const HAS_MATH_FUNCTION = new RegExp(`\\b(?:${[...mathFunctions.values()].join(''|'')})\\(`, ''i'');
+
+
+    ```'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9011
+  category_confidence: keyword
+- id: c_14
+  agent: security
+  file: lib/rules/declaration-property-value-no-unknown/index.mjs
+  start_line: 357
+  end_line: 357
+  title: "```suggestion\t"
+  description: "```suggestion\t\n\tif (!HAS_MATH_FUNCTION.test(value)) return false;\n\t\n\tconst tokens = tokenize({\
+    \ css: value });\n```\n\nLet's do a cheap check before tokenising."
+  evidence_url: https://github.com/stylelint/stylelint/pull/9011
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

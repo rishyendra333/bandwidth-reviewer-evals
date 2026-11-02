@@ -1,0 +1,119 @@
+id: swe-prbench-spyder__25451
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/spyder-ide/spyder.git
+pr_url: https://github.com/spyder-ide/spyder/pull/25451
+base: fea9ec961ebc6d462bba9351300de3e6291f46c0
+head: 31797ae5632d75def16cf07ac2d4b054419fea31
+language: Python
+title: 'PR: Add & revise docstrings in the `spyder.api.config` module'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: blast-radius
+  file: spyder/api/config/decorators.py
+  start_line: 60
+  end_line: 60
+  title: "```suggestion\r"
+  description: "```suggestion\r\n    when observing a single value or the whole section, and\r\n```\r\n\r\nto break\
+    \ this sentence and make it a bit easier to read."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25451
+  category_confidence: keyword
+- id: c_2
+  file: spyder/api/config/decorators.py
+  start_line: 74
+  end_line: 74
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        Name of the configuration section to observe for changes.\r\n```\r\n\r\n\
+    `whose` seems unnecessary and changing `option` for `section` because it's what we need to mention here."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25451
+  category_confidence: keyword
+- id: c_3
+  agent: conventions
+  file: spyder/api/config/mixins.py
+  start_line: 250
+  end_line: 250
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        \"\"\"Get previous version of the Spyder configuration system.\r\n```\r\
+    \n\r\nTypo."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25451
+  category_confidence: keyword
+- id: c_4
+  agent: conventions
+  file: spyder/api/config/mixins.py
+  start_line: 264
+  end_line: 264
+  title: "```suggestion\r"
+  description: "```suggestion\r\n    Methods to receive and respond to changes in Spyder's configuration.\r\n```\r\
+    \n\r\nTypo."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25451
+  category_confidence: keyword
+- id: c_5
+  file: spyder/api/config/mixins.py
+  start_line: 268
+  end_line: 268
+  title: "```suggestion\r"
+  description: "```suggestion\r\n```\r\n\r\nThis is an implementation detail that we shouldn't mention in our public\
+    \ docs."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25451
+  category_confidence: keyword
+- id: c_6
+  file: spyder/api/config/mixins.py
+  start_line: 345
+  end_line: 345
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        \"\"\"\r\n        Replace observers whose section is ``None`` with ``CONF_SECTION``.\r\
+    \n        \"\"\"\r\n```\r\n\r\nI think this is a bit clearer."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25451
+  category_confidence: keyword
+- id: c_7
+  file: spyder/api/config/mixins.py
+  start_line: 373
+  end_line: 373
+  title: "```suggestion\r"
+  description: "```suggestion\r\n            Name/tuple path of the configuration option to observe.\r\n```\r\n\r\
+    \nThis can be a tuple, so it's not only a name."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25451
+  category_confidence: keyword
+- id: c_8
+  file: spyder/api/config/mixins.py
+  start_line: 396
+  end_line: 396
+  title: "```suggestion\r"
+  description: "```suggestion\r\n            Name/tuple path of the configuration option that changed.\r\n```\r\n\
+    \r\n`option` can be a tuple."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25451
+  category_confidence: keyword
+- id: c_9
+  file: spyder/api/config/mixins.py
+  start_line: 431
+  end_line: 431
+  title: "```suggestion\r"
+  description: "```suggestion\r\n            Name/tuple path of the configuration option to observe.\r\n```\r\n\r\
+    \n`option` can be a tuple."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25451
+  category_confidence: keyword
+- id: c_10
+  agent: tests
+  file: spyder/api/config/mixins.py
+  start_line: 107
+  end_line: 107
+  title: Just want to make sure here, but as far as I could tell from the code and actually testing it in Spyder,
+    the original do
+  description: Just want to make sure here, but as far as I could tell from the code and actually testing it in
+    Spyder, the original docstring was flat-out wrong--it was describing this function as returning all the config
+    _values_ in a given section, when in reality it returns all the config _keys_.
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25451
+  category_confidence: keyword
+- id: c_11
+  file: spyder/api/config/mixins.py
+  start_line: 269
+  end_line: 269
+  title: "```suggestion\r"
+  description: "```suggestion\r\n    Methods to receive and respond to changes in Spyder's configuration.\r\n\r\n\
+    \    This mixin enables a class to receive configuration updates seamlessly,\r\n```"
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25451
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

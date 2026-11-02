@@ -1,0 +1,61 @@
+id: swe-prbench-coreos-assembler__4359
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/coreos/coreos-assembler.git
+pr_url: https://github.com/coreos/coreos-assembler/pull/4359
+base: d4327a4c70d09f23e51f7bf8e3d45268b8a18dff
+head: 089b1bb44d4f0efce336ba3da6d354328654ca81
+language: Go
+title: 'tests: add `multipath.single-disk` to verify that multipath can be reduced to one path'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: tests
+  file: mantle/kola/tests/misc/multipath.go
+  start_line: 251
+  end_line: 251
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: "![high](https://www.gstatic.com/codereviewagent/high-priority.svg)\n\nThe output from `c.MustSSH`\
+    \ and `c.MustSSHf` can contain leading/trailing whitespace, including newlines. `strconv.Atoi` will fail to\
+    \ parse a string like `\"2\\n\"`, causing the test to fail incorrectly. Also, `sudo multipath -l -v 1` might\
+    \ not find any device and return an empty string, which would lead to an incorrect `lsblk` command. It's safer\
+    \ to trim the output from shell commands before parsing and to add a check for an empty device name.\n\n```go\n\
+    \tdevice := strings.TrimSpace(string(c.MustSSH(m, \"sudo multipath -l -v 1\")))\n\tif device == \"\" {\n\t\t\
+    c.Fatalf(\"Failed to find multipath device\")\n\t}\n\toutput := string(c.MustSSHf(m, \"lsblk --pairs --paths\
+    \ --inverse --output NAME /dev/mapper/%s | grep -v /dev/mapper | wc -l\", device))\n\tcount, err := strconv.Atoi(strings.TrimSpace(output))\n\
+    \tif err != nil {\n\t\tc.Fatalf(\"Failed to parse device count: %v\", err)\n\t}\n```"
+  evidence_url: https://github.com/coreos/coreos-assembler/pull/4359
+  category_confidence: keyword
+- id: c_2
+  agent: blast-radius
+  file: mantle/platform/qemu.go
+  start_line: 475
+  end_line: 475
+  title: '![medium](https://www.gstatic.com/codereviewagent/medium-priority.svg)'
+  description: "![medium](https://www.gstatic.com/codereviewagent/medium-priority.svg)\n\nThe indentation in this\
+    \ new function uses spaces, while the rest of the file and Go standard practice is to use tabs. Please use tabs\
+    \ for indentation for consistency.\n\n```go\nfunc (inst *QemuInstance) RemoveBlockDeviceForMultipath() error\
+    \ {\n\tconst targetDevice = \"mpath11\"\n\n\tblkdevs, err := inst.listBlkDevices()\n\tif err != nil {\n\t\t\
+    return errors.Wrapf(err, \"Could not list block devices through qmp\")\n\t}\n\n\tvar deviceRemove string\n\t\
+    for _, dev := range blkdevs.Return {\n\t\tif dev.Device == targetDevice {\n\t\t\tdeviceRemove = dev.DevicePath\n\
+    \t\t\tbreak\n\t\t}\n\t}\n\n\tif deviceRemove == \"\" {\n\t\treturn fmt.Errorf(\"Target device %q not found in\
+    \ block device list\", targetDevice)\n\t}\n\n\tif err = inst.deleteBlockDevice(deviceRemove); err != nil {\n\
+    \t\treturn errors.Wrapf(err, \"Could not delete device %v\", deviceRemove)\n\t}\n\n\treturn nil\n}\n```"
+  evidence_url: https://github.com/coreos/coreos-assembler/pull/4359
+  category_confidence: keyword
+- id: c_3
+  file: mantle/kola/tests/misc/multipath.go
+  start_line: 273
+  end_line: 273
+  title: "Let's add more info here, if someone see this issue it has a tip to where to look at, \r"
+  description: "Let's add more info here, if someone see this issue it has a tip to where to look at, \r\nmaybe\
+    \ we can also do something like it what you are doing with the  `c.RunCmdSync(m, \"grep mpath.wwid= /proc/cmdline\"\
+    )`\r\n\r\nc.Fatalf(\r\n    \"Reboot failed: %v. Likely caused by multipath not booting with only one remaining\
+    \ path. \"+\r\n    \"Verify that the kernel cmdline includes 'mpath.wwid=' and that dracut has support for wwid.\"\
+    ,\r\n    err,\r\n)\r\n\r\n"
+  evidence_url: https://github.com/coreos/coreos-assembler/pull/4359
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

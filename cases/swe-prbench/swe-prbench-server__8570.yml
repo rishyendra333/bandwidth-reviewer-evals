@@ -1,0 +1,48 @@
+id: swe-prbench-server__8570
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/triton-inference-server/server.git
+pr_url: https://github.com/triton-inference-server/server/pull/8570
+base: dd2fc4fed64a29ef15d1c7d3e9e8ab8f18c7692e
+head: a2b5cd9685e11495f0ad8bdec8700864672d1950
+language: Python
+title: 'fix: Set memory decompression limit'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/data_compressor.h
+  start_line: 322
+  end_line: 322
+  title: 'this sentence ends in ": ", is that correct?'
+  description: 'this sentence ends in ": ", is that correct?'
+  evidence_url: https://github.com/triton-inference-server/server/pull/8570
+  category_confidence: keyword
+- id: c_2
+  file: src/data_compressor.h
+  start_line: 241
+  end_line: 241
+  title: why "current" and not "remaining"?
+  description: why "current" and not "remaining"?
+  evidence_url: https://github.com/triton-inference-server/server/pull/8570
+  category_confidence: keyword
+- id: c_3
+  agent: conventions
+  file: src/data_compressor.h
+  start_line: 181
+  end_line: 181
+  title: Please comment with the purpose/rationale behind.
+  description: Please comment with the purpose/rationale behind.
+  evidence_url: https://github.com/triton-inference-server/server/pull/8570
+  category_confidence: keyword
+- id: c_4
+  agent: tests
+  file: qa/L0_http/test.sh
+  start_line: 778
+  end_line: 778
+  title: Why renaming tests here?
+  description: Why renaming tests here?
+  evidence_url: https://github.com/triton-inference-server/server/pull/8570
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

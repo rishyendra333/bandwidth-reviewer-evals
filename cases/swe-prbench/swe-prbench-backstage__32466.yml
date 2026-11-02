@@ -1,0 +1,37 @@
+id: swe-prbench-backstage__32466
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/backstage/backstage.git
+pr_url: https://github.com/backstage/backstage/pull/32466
+base: 24eb7d793358f95b027164ec739e6cd1ff8b0a69
+head: f2612c20e5b8b994621d11e771a386d9bee17a4e
+language: TypeScript
+title: 'fix(devtools): improve permission feedback in ScheduledTasksContent'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: security
+  file: .changeset/small-jars-lick.md
+  start_line: 5
+  end_line: 5
+  title: '```suggestion'
+  description: '```suggestion
+
+    Fixes an issue where a user lacking permission to schedule tasks can now easily see the issue through a custom
+    icon + tooltip.
+
+    ```
+
+    or such?'
+  evidence_url: https://github.com/backstage/backstage/pull/32466
+  category_confidence: keyword
+- id: c_2
+  file: plugins/devtools/src/components/Content/ScheduledTasksContent/ScheduledTasksContent.tsx
+  title: Is the import ordering update here intentional? If we can, let's keep the ordering as it was before.
+  description: Is the import ordering update here intentional? If we can, let's keep the ordering as it was before.
+  evidence_url: https://github.com/backstage/backstage/pull/32466
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

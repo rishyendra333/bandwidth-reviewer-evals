@@ -1,0 +1,79 @@
+id: swe-prbench-deepchem__4561
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/deepchem/deepchem.git
+pr_url: https://github.com/deepchem/deepchem/pull/4561
+base: d6f0999fcf23a8c751038a0786dea53b82e4069a
+head: e2abe9e7d3abc343813d30c74b274c18100bd0b8
+language: Python
+title: Tutorial for Lagrangian Neural Network
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: examples/tutorials/Introduction_to_Lagrangian_Neural_Network.ipynb
+  start_line: 1
+  end_line: 1
+  title: <p>There is a keyboard interrupt, can you pls fix it.</p>
+  description: "<p>There is a keyboard interrupt, can you pls fix it.</p>\n<br/>\n\n _Reply via <a href='https://app.reviewnb.com/deepchem/deepchem/pull/4561/discussion/#comment-2511842603'>ReviewNB</a>_\
+    \ <div id='ReviewNBCommentContext-DoNotDelete' style='display:none' data-state='OPEN' data-cellIndex='8'/>"
+  evidence_url: https://github.com/deepchem/deepchem/pull/4561
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: examples/tutorials/Introduction_to_Lagrangian_Neural_Network.ipynb
+  start_line: 1
+  end_line: 1
+  title: '<p><code>UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.</code></p'
+  description: "<p><code>UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected\
+    \ behavior.</code></p><p>There is a warning informing about detach not being used can you fix it. </p>\n<br/>\n\
+    \n _Reply via <a href='https://app.reviewnb.com/deepchem/deepchem/pull/4561/discussion/#comment-2511842617'>ReviewNB</a>_\
+    \ <div id='ReviewNBCommentContext-DoNotDelete' style='display:none' data-state='OPEN' data-cellIndex='10'/>"
+  evidence_url: https://github.com/deepchem/deepchem/pull/4561
+  category_confidence: keyword
+- id: c_3
+  agent: conventions
+  file: examples/tutorials/Introduction_to_Lagrangian_Neural_Network.ipynb
+  start_line: 1
+  end_line: 1
+  title: <p>We usually keep this sections title as <code>Reference</code>.</p><p>And can you follow the same citation
+    style which
+  description: "<p>We usually keep this sections title as <code>Reference</code>.</p><p>And can you follow the same\
+    \ citation style which is in other older tutorials.</p><p> </p>\n<br/>\n\n _Reply via <a href='https://app.reviewnb.com/deepchem/deepchem/pull/4561/discussion/#comment-2511842626'>ReviewNB</a>_\
+    \ <div id='ReviewNBCommentContext-DoNotDelete' style='display:none' data-state='OPEN' data-cellIndex='16'/>"
+  evidence_url: https://github.com/deepchem/deepchem/pull/4561
+  category_confidence: keyword
+- id: c_4
+  agent: conventions
+  file: examples/tutorials/Introduction_to_Lagrangian_Neural_Network.ipynb
+  start_line: 1
+  end_line: 1
+  title: <p>Pls put the full url</p>
+  description: "<p>Pls put the full url</p>\n<br/>\n\n _Reply via <a href='https://app.reviewnb.com/deepchem/deepchem/pull/4561/discussion/#comment-2511842633'>ReviewNB</a>_\
+    \ <div id='ReviewNBCommentContext-DoNotDelete' style='display:none' data-state='OPEN' data-cellIndex='17'/>"
+  evidence_url: https://github.com/deepchem/deepchem/pull/4561
+  category_confidence: keyword
+- id: c_5
+  agent: conventions
+  file: examples/tutorials/Introduction_to_Lagrangian_Neural_Network.ipynb
+  start_line: 1
+  end_line: 1
+  title: <p>please add citations</p>
+  description: "<p>please add citations</p>\n<br/>\n\n _Reply via <a href='https://app.reviewnb.com/deepchem/deepchem/pull/4561/discussion/#comment-2518378528'>ReviewNB</a>_\
+    \ <div id='ReviewNBCommentContext-DoNotDelete' style='display:none' data-state='OPEN' data-cellIndex='0'/>"
+  evidence_url: https://github.com/deepchem/deepchem/pull/4561
+  category_confidence: keyword
+- id: c_6
+  agent: conventions
+  file: examples/tutorials/Introduction_to_Lagrangian_Neural_Network.ipynb
+  start_line: 1
+  end_line: 1
+  description: "\n\n<pre class=\"ql-syntax\" spellcheck=\"false\">Line #3.    from scipy.integrate import odeint\n\
+    </pre><p>Please check <code>deepchem.utils</code> module. I believe DeepChem provides a utility function for\
+    \ solving differential equations using numerical methods.</p>\n<br/>\n\n _Reply via <a href='https://app.reviewnb.com/deepchem/deepchem/pull/4561/discussion/#comment-2518378542'>ReviewNB</a>_\
+    \ <div id='ReviewNBCommentContext-DoNotDelete' style='display:none' data-state='OPEN' data-cellIndex='4'/>"
+  evidence_url: https://github.com/deepchem/deepchem/pull/4561
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

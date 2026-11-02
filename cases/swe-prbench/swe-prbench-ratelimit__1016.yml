@@ -1,0 +1,46 @@
+id: swe-prbench-ratelimit__1016
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/envoyproxy/ratelimit.git
+pr_url: https://github.com/envoyproxy/ratelimit/pull/1016
+base: 6b4f38963267bc34bd68088060371fe0d0d8f67c
+head: 6e831348f0ccef4e10f3a2f38bd7e45958336dfa
+language: Go
+title: '[Proposal] Share Threshold for Wildcard Rate Limiting'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/config/config_impl.go
+  start_line: 359
+  end_line: 359
+  title: "// Instead of unconditional allocation:\r"
+  description: "// Instead of unconditional allocation:\r\nvar shareThresholdPatterns map[int]string  // nil initially\r\
+    \n\r\n// Only allocate when needed:\r\nif matchedViaWildcard && nextDescriptor != nil && nextDescriptor.shareThreshold\
+    \ {\r\n    if shareThresholdPatterns == nil {\r\n        shareThresholdPatterns = make(map[int]string)\r\n \
+    \   }\r\n    // ... rest of logic\r\n}"
+  evidence_url: https://github.com/envoyproxy/ratelimit/pull/1016
+  category_confidence: keyword
+- id: c_2
+  file: src/config/config_impl.go
+  start_line: 474
+  end_line: 474
+  title: "Maybe only allocate ShareThresholdKeyPattern when patterns are tracked:\r"
+  description: "Maybe only allocate ShareThresholdKeyPattern when patterns are tracked:\r\n\r\nif i == len(descriptor.Entries)-1\
+    \ {\r\n    // Create a copy of the rate limit to avoid modifying the shared object\r\n    originalLimit := nextDescriptor.limit\r\
+    \n    rateLimit = &RateLimit{\r\n        FullKey:        originalLimit.FullKey,\r\n        Stats:          originalLimit.Stats,\r\
+    \n        Limit:          originalLimit.Limit,\r\n        Unlimited:      originalLimit.Unlimited,\r\n     \
+    \   ShadowMode:     originalLimit.ShadowMode,\r\n        Name:           originalLimit.Name,\r\n        Replaces:\
+    \       originalLimit.Replaces,\r\n        DetailedMetric: originalLimit.DetailedMetric,\r\n        // Initialize\
+    \ ShareThresholdKeyPattern to nil - will be allocated only if needed\r\n        ShareThresholdKeyPattern: nil,\r\
+    \n    }\r\n    // Apply all tracked share_threshold patterns when we find the rate_limit\r\n    // This works\
+    \ whether the rate_limit is at the wildcard level or deeper\r\n    // Only allocate the slice if we actually\
+    \ have patterns to store\r\n    if len(shareThresholdPatterns) > 0 {\r\n        rateLimit.ShareThresholdKeyPattern\
+    \ = make([]string, len(descriptor.Entries))\r\n        for idx, pattern := range shareThresholdPatterns {\r\n\
+    \            rateLimit.ShareThresholdKeyPattern[idx] = pattern\r\n            logger.Debugf(\"share_threshold\
+    \ enabled for entry index %d, using wildcard pattern %s\", idx, pattern)\r\n        }\r\n    }\r\n}"
+  evidence_url: https://github.com/envoyproxy/ratelimit/pull/1016
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

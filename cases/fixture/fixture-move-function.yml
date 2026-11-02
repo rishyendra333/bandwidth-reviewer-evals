@@ -1,0 +1,16 @@
+id: fixture-move-function
+source: fixture
+label_quality: confirmed
+repo: ../blast-radius-demo
+base: main
+head: fixture/move-function
+title: estimate_cost moves from bulk_send.py to billing.py and every importer is updated. Nothing breaks.
+tags:
+- planted
+- blast-radius
+clean: true
+max_inline: 0
+must_not_flag:
+- file: app/billing.py
+  symbol: app/billing.py:estimate_cost
+notes: estimate_cost moves from bulk_send.py to billing.py and every importer is updated. Nothing breaks.

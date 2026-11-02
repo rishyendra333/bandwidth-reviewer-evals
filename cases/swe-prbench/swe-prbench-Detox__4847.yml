@@ -1,0 +1,155 @@
+id: swe-prbench-Detox__4847
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/wix/Detox.git
+pr_url: https://github.com/wix/Detox/pull/4847
+base: b7fac19fe7bb0dbb4330c6d0c9f088ba26017fbd
+head: 49c1123076f2477d07a551de25a1f720dee2763f
+language: JavaScript
+title: React Native 0.81 support
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: .buildkite/pipeline_common.sh
+  start_line: 5
+  end_line: 5
+  title: '```suggestion'
+  description: '```suggestion
+
+    ```
+
+    (this is the demo app)'
+  evidence_url: https://github.com/wix/Detox/pull/4847
+  category_confidence: keyword
+- id: c_2
+  file: detox/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/animations/AnimatedModuleIdlingResource.kt
+  start_line: 113
+  end_line: 113
+  title: '🚀 '
+  description: '🚀 '
+  evidence_url: https://github.com/wix/Detox/pull/4847
+  category_confidence: keyword
+- id: c_3
+  file: detox/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/timers/JavaTimersReflected.kt
+  start_line: 29
+  end_line: 29
+  title: '`> 80` - But this is the .81 upgrade 😕'
+  description: '`> 80` - But this is the .81 upgrade 😕'
+  evidence_url: https://github.com/wix/Detox/pull/4847
+  category_confidence: keyword
+- id: c_4
+  file: detox/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/animations/AnimatedModuleIdlingResource.kt
+  start_line: 80
+  end_line: 80
+  title: Apply `KotlinReflectUtils` here too
+  description: Apply `KotlinReflectUtils` here too
+  evidence_url: https://github.com/wix/Detox/pull/4847
+  category_confidence: keyword
+- id: c_5
+  file: detox/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/animations/AnimatedModuleIdlingResource.kt
+  start_line: 87
+  end_line: 87
+  title: Apply `KotlinReflectUtils` here too
+  description: Apply `KotlinReflectUtils` here too
+  evidence_url: https://github.com/wix/Detox/pull/4847
+  category_confidence: keyword
+- id: c_6
+  file: detox/android/detox/src/full/java/com/wix/detox/common/KotlinReflectUtils.kt
+  start_line: 16
+  end_line: 16
+  title: '```suggestion'
+  description: '```suggestion
+
+    ```
+
+
+    AI fluff'
+  evidence_url: https://github.com/wix/Detox/pull/4847
+  category_confidence: keyword
+- id: c_7
+  file: .buildkite/jobs/pipeline.android_demo_app_rn_81.yml
+  start_line: 7
+  end_line: 7
+  title: This actually needed tho? (same for the other files)
+  description: This actually needed tho? (same for the other files)
+  evidence_url: https://github.com/wix/Detox/pull/4847
+  category_confidence: keyword
+- id: c_8
+  file: .buildkite/jobs/pipeline.android_demo_app_rn_81.yml
+  start_line: 8
+  end_line: 8
+  title: should be removed from the older-version pipelines, then
+  description: should be removed from the older-version pipelines, then
+  evidence_url: https://github.com/wix/Detox/pull/4847
+  category_confidence: keyword
+- id: c_9
+  file: detox/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/uimodule/fabric/FabricUIManagerIdlingResources.kt
+  start_line: 71
+  end_line: 71
+  title: how about turning all of those to a one-liner? it's a bit messy all around
+  description: how about turning all of those to a one-liner? it's a bit messy all around
+  evidence_url: https://github.com/wix/Detox/pull/4847
+  category_confidence: keyword
+- id: c_10
+  file: detox/test/android/gradle.properties
+  start_line: 31
+  end_line: 31
+  title: Does this actually work?
+  description: Does this actually work?
+  evidence_url: https://github.com/wix/Detox/pull/4847
+  category_confidence: keyword
+- id: c_11
+  agent: tests
+  file: detox/test/e2e/04.assertions.test.js
+  start_line: 45
+  end_line: 45
+  title: no no no, this is a bug, not a test issue. let's discuss f2f.
+  description: no no no, this is a bug, not a test issue. let's discuss f2f.
+  evidence_url: https://github.com/wix/Detox/pull/4847
+  category_confidence: keyword
+- id: c_12
+  file: detox/test/e2e/33.attributes.test.js
+  start_line: 94
+  end_line: 94
+  title: discuss f2f
+  description: discuss f2f
+  evidence_url: https://github.com/wix/Detox/pull/4847
+  category_confidence: keyword
+- id: c_13
+  agent: conventions
+  file: detox/test/metro.config.js
+  start_line: 11
+  end_line: 11
+  title: typo?
+  description: "typo?\n\n```suggestion\n    blackList: [/detox\\/node_modules\\/react-native\\/.*/],\n```\n"
+  evidence_url: https://github.com/wix/Detox/pull/4847
+  category_confidence: keyword
+- id: c_14
+  agent: conventions
+  file: examples/demo-react-native-detox-instruments/metro.config.js
+  start_line: 9
+  end_line: 9
+  title: typo?
+  description: typo?
+  evidence_url: https://github.com/wix/Detox/pull/4847
+  category_confidence: keyword
+- id: c_15
+  agent: conventions
+  file: examples/demo-react-native/metro.config.js
+  start_line: 11
+  end_line: 11
+  title: typo?
+  description: typo?
+  evidence_url: https://github.com/wix/Detox/pull/4847
+  category_confidence: keyword
+- id: c_16
+  file: examples/demo-react-native/package.json
+  start_line: 49
+  end_line: 49
+  title: why not leave the caret - ^?
+  description: why not leave the caret - ^?
+  evidence_url: https://github.com/wix/Detox/pull/4847
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

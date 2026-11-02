@@ -1,0 +1,81 @@
+id: qodo-tauri-11
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/tauri.git
+pr_url: https://github.com/agentic-review-benchmarks/tauri/pull/11
+head: refs/pull/11/head
+title: tauri
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: crates/tauri-bundler/src/utils/http_utils.rs
+  start_line: 73
+  end_line: 73
+  rule: Rust Code Must Pass Clippy Linting with Warnings Denied
+  title: Needless return statement in function
+  description: The rule requires all Rust code to pass 'cargo clippy --all-targets --all-features -- -D warnings'
+    without any warnings. The code contains an unnecessary explicit return statement that Clippy will flag with
+    the needless_return lint.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/11
+- id: q2
+  file: crates/tauri-bundler/src/utils/http_utils.rs
+  start_line: 33
+  end_line: 40
+  title: GitHub mirror URL construction missing path component
+  description: The generate_github_mirror_url_from_base function is supposed to construct a mirror URL by combining
+    the base CDN URL with the GitHub asset path. However, the code removed the cdn.set_path(github_url) call, meaning
+    the mirror URL will only return the base CDN URL without the asset path. This causes downloads from configured
+    GitHub mirrors to fail because they'll request the wrong URL. When users configure TAURI_BUNDLER_TOOLS_GITHUB_MIRROR
+    to use a mirror server, all downloads will fail with 404 errors since the asset path is missing from the constructed
+    URL.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/11
+  category_confidence: keyword
+- id: q3
+  agent: security
+  file: crates/tauri-bundler/src/bundle/windows/util.rs
+  start_line: 65
+  end_line: 68
+  title: WebView2 offline installer bypasses platform certificate verification
+  description: The download_webview2_offline_installer function was modified to use ureq::get() directly instead
+    of calling the download() helper function. This bypasses the new platform certificate verification feature introduced
+    in this PR. While webview2_guid_path correctly uses base_ureq_agent() which includes platform cert verification,
+    the actual file download in lines 65-68 uses the default ureq::get which doesn't respect platform certificates.
+    This inconsistency means WebView2 downloads will fail on systems that require custom certificate authorities
+    (corporate environments, China, etc.) defeating the purpose of this PR.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/11
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: crates/tauri-cli/src/helpers/cargo_manifest.rs
+  start_line: 194
+  end_line: 204
+  title: Inverted condition prevents lock version display for multiple crate versions
+  description: The condition on line 194 checks if lock exists AND packages are NOT empty, but this logic is backwards.
+    The code should handle the case where multiple versions exist in the lock file (when crate_lock_packages.len()
+    != 1 as per line 170). The correct behavior is to show lock versions when the lock exists but no single matching
+    package was found earlier. By inverting the is_empty check, the code now only executes when packages DO exist,
+    which is the opposite of the intended scenario. This breaks the display of version information when there are
+    dependency conflicts or multiple versions of the same crate.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/11
+  category_confidence: keyword
+- id: q5
+  title: crate_latest_version missing proxy configuration with platform-certs
+  description: The crate_latest_version function's platform-certs implementation is missing .proxy(ureq::Proxy::try_from_env())
+    configuration on line 128. This is inconsistent with the base_ureq_agent() pattern used elsewhere in the PR.
+    Users behind corporate proxies or in restricted network environments will be unable to check for crate updates
+    when the platform-certs feature is enabled, as the HTTP requests will fail to respect proxy environment variables.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/11
+  category_confidence: keyword
+- id: q6
+  agent: security
+  title: GitHub mirror downloads bypass platform certificate verification
+  description: When TAURI_BUNDLER_TOOLS_GITHUB_MIRROR or TAURI_BUNDLER_TOOLS_GITHUB_MIRROR_TEMPLATE environment
+    variables are configured, the generate_github_alternative_url function returns ureq::agent() instead of base_ureq_agent().
+    This bypasses the new platform certificate verification feature introduced in this PR. Downloads from configured
+    GitHub mirrors will fail on systems requiring custom certificate authorities (corporate environments, restricted
+    regions like China), completely defeating the purpose of this PR for mirror configurations.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/11
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

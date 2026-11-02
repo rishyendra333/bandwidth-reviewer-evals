@@ -1,0 +1,112 @@
+id: swe-prbench-darts__3000
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/unit8co/darts.git
+pr_url: https://github.com/unit8co/darts/pull/3000
+base: d92bf9332f13e2940077871f755b65532b004985
+head: 23f928116577cbb8930acf97c5c7976a8d6fc292
+language: Python
+title: Feat/add to group dataframe() function
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: darts/timeseries.py
+  start_line: 1881
+  end_line: 1881
+  title: 'while this works for deterministic timeseries as columns will be a pd.Index, in the stochastic branch
+    columns is set to '
+  description: while this works for deterministic timeseries as columns will be a pd.Index, in the stochastic branch
+    columns is set to a list. since .append returns None this will fail. I suggest removing this line since i don't
+    see use for it, and if possible normalizing columns to always be a list
+  evidence_url: https://github.com/unit8co/darts/pull/3000
+  category_confidence: keyword
+- id: c_2
+  file: darts/timeseries.py
+  start_line: 1905
+  end_line: 1905
+  title: same case as above, should be save to remove
+  description: same case as above, should be save to remove
+  evidence_url: https://github.com/unit8co/darts/pull/3000
+  category_confidence: keyword
+- id: c_3
+  file: darts/timeseries.py
+  start_line: 1897
+  end_line: 1897
+  title: would be nice to also add some validation whether the static covariate names provided by user as a list
+    exist in the tim
+  description: would be nice to also add some validation whether the static covariate names provided by user as
+    a list exist in the timeseries and provide an explanation error message
+  evidence_url: https://github.com/unit8co/darts/pull/3000
+  category_confidence: keyword
+- id: c_4
+  file: darts/timeseries.py
+  start_line: 1929
+  end_line: 1929
+  title: same case with input validation as in the static covariates block
+  description: same case with input validation as in the static covariates block
+  evidence_url: https://github.com/unit8co/darts/pull/3000
+  category_confidence: keyword
+- id: c_5
+  agent: conventions
+  file: darts/timeseries.py
+  start_line: 1870
+  end_line: 1870
+  title: just typo in 'list' casing its whatever
+  description: "just typo in 'list' casing its whatever\n```suggestion\n                    ValueError(\"add_static_cov\
+    \ must be of type bool, str or list[str]\"),\n                    logger=logger,\n```"
+  evidence_url: https://github.com/unit8co/darts/pull/3000
+  category_confidence: keyword
+- id: c_6
+  file: darts/timeseries.py
+  start_line: 6181
+  end_line: 6181
+  title: can get rid of enumerate here
+  description: "can get rid of enumerate here\n```suggestion\n    for serie in series:\n```"
+  evidence_url: https://github.com/unit8co/darts/pull/3000
+  category_confidence: keyword
+- id: c_7
+  file: darts/timeseries.py
+  start_line: 6195
+  end_line: 6195
+  title: since we also accept Implementation we should normalise here as Implementation.PANDAS will not pass this
+    check, although
+  description: "since we also accept Implementation we should normalise here as Implementation.PANDAS will not pass\
+    \ this check, although it should.\nmaybe we can do\n```\nbackend = Implementation.from_backend(backend)\n```\n\
+    at the top since it accepts both Implementations and strings and will handle it on their side.\n```suggestion\n\
+    \    if backend.is_pandas() and not time_as_index:\n```"
+  evidence_url: https://github.com/unit8co/darts/pull/3000
+  category_confidence: keyword
+- id: c_8
+  file: darts/timeseries.py
+  start_line: 6189
+  end_line: 6189
+  title: personal preference/nitpick, but nice to have these be keyword arguments instead of positional
+  description: "personal preference/nitpick, but nice to have these be keyword arguments instead of positional\n\
+    ```suggestion\n        _df = serie.to_dataframe(\n            copy=copy,\n            backend=backend,\n   \
+    \         time_as_index=time_as_index,\n            suppress_warnings=suppress_warnings,\n            add_static_cov=add_static_cov,\n\
+    \            add_metadata=add_metadata,\n        )\n```"
+  evidence_url: https://github.com/unit8co/darts/pull/3000
+  category_confidence: keyword
+- id: c_9
+  agent: conventions
+  file: darts/timeseries.py
+  start_line: 1940
+  end_line: 1940
+  title: typo :)
+  description: "typo :)\n\n```suggestion\n                            f\"Available metadata are: {list(metadata.keys())}\"\
+    \n```"
+  evidence_url: https://github.com/unit8co/darts/pull/3000
+  category_confidence: keyword
+- id: c_10
+  agent: tests
+  file: darts/timeseries.py
+  start_line: 6232
+  end_line: 6232
+  title: based on the implementation and my testing the group numbering starts from 0 (0 to N-1)
+  description: "based on the implementation and my testing the group numbering starts from 0 (0 to N-1)\n```suggestion\n\
+    \        from 0 to the number of time series minus 1 in the input list\n\n```"
+  evidence_url: https://github.com/unit8co/darts/pull/3000
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

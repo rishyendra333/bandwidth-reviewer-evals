@@ -1,0 +1,105 @@
+id: swe-prbench-pipecat__2612
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/2612
+base: 89fed57af23a3495db77e49cda723d2639bac440
+head: 11bc4ea8542be2af88f0a4215461d3f420a56e48
+language: Python
+title: Integrating the new Deepgram model (Flux) with Pipecat
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  agent: conventions
+  file: src/pipecat/services/deepgram/flux/stt.py
+  start_line: 99
+  end_line: 99
+  title: 'NOTE: Flux currently is English-only. We''ve also centralized our language/model specification into the
+    `model` param I.e'
+  description: 'NOTE: Flux currently is English-only. We''ve also centralized our language/model specification into
+    the `model` param I.e. `model=flux-general-en` rather than Nova-3 style `model=nova-3&language=en`'
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2612
+  category_confidence: keyword
+- id: c_2
+  file: src/pipecat/services/deepgram/flux/stt.py
+  start_line: 102
+  end_line: 102
+  title: as I mentioned in slack, we've decided to turn Preflight/SpeechResumed off by default. to enable, set preflight_threshol
+  description: "as I mentioned in slack, we've decided to turn Preflight/SpeechResumed off by default. to enable,\
+    \ set preflight_threshold to a valid value.\r\n"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2612
+  category_confidence: keyword
+- id: c_3
+  file: src/pipecat/services/deepgram/flux/stt.py
+  start_line: 108
+  end_line: 108
+  title: we are updating default to 5000 here
+  description: we are updating default to 5000 here
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2612
+  category_confidence: keyword
+- id: c_4
+  file: src/pipecat/services/deepgram/flux/stt.py
+  start_line: 130
+  end_line: 130
+  title: 'NOTE: WS url will change to `wss://api.deepgram.com/v2/listen` for GA'
+  description: 'NOTE: WS url will change to `wss://api.deepgram.com/v2/listen` for GA'
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2612
+  category_confidence: keyword
+- id: c_5
+  file: src/pipecat/services/deepgram/flux/stt.py
+  start_line: 642
+  end_line: 642
+  title: "The first update in a stream is not guaranteed to be an `Update` message. The start of a stream will look\
+    \ as follows:\r"
+  description: "The first update in a stream is not guaranteed to be an `Update` message. The start of a stream\
+    \ will look as follows:\r\n\r\n- Websocket is opened to the server\r\n- Client receives a `Connected` message\
+    \ from the server.\r\n- Client receives a `TurnInfo` message from the server, which will be either an `Update`\
+    \ *or* `StartOfTurn` message. "
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2612
+  category_confidence: keyword
+- id: c_6
+  file: src/pipecat/services/deepgram/flux/stt.py
+  start_line: 537
+  end_line: 537
+  title: A `StartOfTurn` message can include the first few words of user speech. Do we want to pass the `transcript`
+    into this fu
+  description: A `StartOfTurn` message can include the first few words of user speech. Do we want to pass the `transcript`
+    into this function for `trace` logging, similar to what we do for the `Update` message?
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2612
+  category_confidence: keyword
+- id: c_7
+  agent: tests
+  file: src/pipecat/services/deepgram/flux/stt.py
+  start_line: 51
+  end_line: 51
+  title: "```suggestion\r"
+  description: "```suggestion\r\n    RECEIVE_CONNECTED = \"Connected\"\r\n    RECEIVE_FATAL_ERROR = \"Error\"\r\n\
+    \    TURN_INFO = \"TurnInfo\"\r\n```\r\n\r\nIf I'm reading this right, these values should match the `type`\
+    \ field on these message types from the API spec :smile: "
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2612
+  category_confidence: keyword
+- id: c_8
+  file: src/pipecat/services/deepgram/flux/stt.py
+  start_line: 282
+  end_line: 282
+  title: "@bd-g, @nkaimakis, one more question about the docs.\r"
+  description: "@bd-g, @nkaimakis, one more question about the docs.\r\n\r\nHere: https://developers.deepgram.com/flux-early-access#connection-parameters\r\
+    \n, the parameter is described as \"tags\".\r\n\r\nBut in the API reference: https://deepgram-preview-ade746fd-c854-4268-8be6-81f95f55ded3.docs.buildwithfern.com/reference/flux-early-access/flux-early-access#request.query.tag\r\
+    \n, it’s described as \"tag\".\r\n\r\nI’ve been following the API Reference, but it seems like something worth\
+    \ clarifying or fixing. Also, it’s not entirely clear from the docs whether multiple tags can be passed. \r\n\
+    \r\nFor \"keyterm\" you explicitly mention: “Pass multiple keyterm query parameters to boost multiple keyterms,”\
+    \ which makes it clearer."
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2612
+  category_confidence: keyword
+- id: c_9
+  file: src/pipecat/services/deepgram/flux/stt.py
+  start_line: 101
+  end_line: 101
+  title: are you intentionally enabling the EagerEndOfTurn workflow by default with this on your side?
+  description: are you intentionally enabling the EagerEndOfTurn workflow by default with this on your side?
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2612
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

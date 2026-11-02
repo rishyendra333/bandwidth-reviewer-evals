@@ -1,0 +1,31 @@
+id: swe-prbench-litgpt__2134
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/Lightning-AI/litgpt.git
+pr_url: https://github.com/Lightning-AI/litgpt/pull/2134
+base: 062fff2f96f27416cc866eefb32352955234a332
+head: 16eb87bb11a6744b8cfd3ce09227753d09382759
+language: Python
+title: '[FEAT] Add Grouped Topk Routing to  LLaMAMoE (Based on DeepseekV3MoE)'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: litgpt/config.py
+  start_line: 89
+  end_line: 89
+  title: "```suggestion\r"
+  description: "```suggestion\r\n    n_shared_experts: Optional[int] = None\r\n```"
+  evidence_url: https://github.com/Lightning-AI/litgpt/pull/2134
+  category_confidence: keyword
+- id: c_2
+  agent: tests
+  file: tests/test_deepseek_moe.py
+  start_line: 16
+  end_line: 16
+  title: "```suggestion\r"
+  description: "```suggestion\r\n    \"\"\"Test MOE litgpt vs hf\"\"\"\r\n```"
+  evidence_url: https://github.com/Lightning-AI/litgpt/pull/2134
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

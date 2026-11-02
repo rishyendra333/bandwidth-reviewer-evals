@@ -1,0 +1,23 @@
+id: swe-prbench-agents__4713
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/livekit/agents.git
+pr_url: https://github.com/livekit/agents/pull/4713
+base: 7d394f55c23fe8c497bc53cbadded6700325c25a
+head: 0cc5ed06823de2133155ede872f9113a4d6616d9
+language: Python
+title: use ChatMessage.messages() where applicable
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: livekit-agents/livekit/agents/beta/workflows/warm_transfer.py
+  start_line: 133
+  end_line: 133
+  title: should we allow a filter parameter here like `chat_ctx.messages(roles=["user", "assistant"])`
+  description: should we allow a filter parameter here like `chat_ctx.messages(roles=["user", "assistant"])`
+  evidence_url: https://github.com/livekit/agents/pull/4713
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

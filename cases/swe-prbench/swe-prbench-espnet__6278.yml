@@ -1,0 +1,78 @@
+id: swe-prbench-espnet__6278
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/espnet/espnet.git
+pr_url: https://github.com/espnet/espnet/pull/6278
+base: 0a9cf53a9d754f52c2ad8ec6bbc439b0276565ff
+head: 5bbc8c7f82a627a3516435b15b3877e9b901b359
+language: Python
+title: '[SpeechLM] Deepspeed trainer'
+tags:
+- performance
+- Type2_Contextual
+expected:
+- id: c_1
+  agent: infra
+  file: espnet2/speechlm/trainer/deepspeed_trainer.py
+  start_line: 225
+  end_line: 225
+  title: '![critical](https://www.gstatic.com/codereviewagent/critical.svg)'
+  description: "![critical](https://www.gstatic.com/codereviewagent/critical.svg)\n\nThe validation metrics are\
+    \ calculated incorrectly in a distributed setting. The current implementation computes the average statistics\
+    \ on each rank independently, based only on its local shard of the validation data. The results are not aggregated\
+    \ across all ranks. This means the logged validation metrics are based on a fraction of the full validation\
+    \ set, which is incorrect and misleading. You should aggregate the statistics (e.g., sums and counts) from all\
+    \ ranks before computing the final average on rank 0.\n\n```python\n            from collections import defaultdict\n\
+    \n            # Collect sums and counts for each metric on the local rank\n            local_stats_sum = defaultdict(float)\n\
+    \            local_stats_count = defaultdict(int)\n\n            with torch.no_grad():\n                for\
+    \ batch in iterator:\n                    batch = to_device(batch, \"cuda\", dtype=self.dtype)\n           \
+    \         out = self.model_engine(**batch)\n\n                    stats = {k: v.item() for k, v in out[\"stats\"\
+    ].items()}\n                    for key, value in stats.items():\n                        local_stats_sum[key]\
+    \ += value\n                        local_stats_count[key] += 1\n\n            stat_keys = sorted(local_stats_sum.keys())\n\
+    \            if not stat_keys:\n                continue\n\n            # Aggregate stats across all GPUs\n\
+    \            local_sums = torch.tensor(\n                [local_stats_sum[k] for k in stat_keys], device=\"\
+    cuda\"\n            )\n            local_counts = torch.tensor(\n                [local_stats_count[k] for k\
+    \ in stat_keys],\n                device=\"cuda\",\n                dtype=torch.long,\n            )\n\n   \
+    \         torch.distributed.all_reduce(local_sums, op=torch.distributed.ReduceOp.SUM)\n            torch.distributed.all_reduce(\n\
+    \                local_counts, op=torch.distributed.ReduceOp.SUM\n            )\n\n            if torch.distributed.get_rank()\
+    \ == 0:\n                final_stats = {}\n                for i, key in enumerate(stat_keys):\n           \
+    \         total_sum = local_sums[i].item()\n                    total_count = local_counts[i].item()\n     \
+    \               if total_count > 0:\n                        final_stats[f\"val/{name}/{key}\"] = total_sum\
+    \ / total_count\n                if final_stats:\n                    wandb.log(final_stats, step=self.global_step)\n\
+    ```"
+  evidence_url: https://github.com/espnet/espnet/pull/6278
+  category_confidence: keyword
+- id: c_2
+  file: espnet2/speechlm/trainer/deepspeed_trainer.py
+  start_line: 156
+  end_line: 156
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: "![high](https://www.gstatic.com/codereviewagent/high-priority.svg)\n\nThe training statistics are\
+    \ not aggregated across all distributed processes before being logged. Currently, each process logs its local\
+    \ statistics, but since `wandb` is only active on rank 0, only the statistics from rank 0's data shard are being\
+    \ recorded. This can lead to noisy and unrepresentative metrics. The statistics should be averaged across all\
+    \ ranks before logging.\n\n```suggestion\n            stats = out[\"stats\"]\n            for stat_tensor in\
+    \ stats.values():\n                if torch.is_tensor(stat_tensor):\n                    torch.distributed.all_reduce(stat_tensor,\
+    \ op=torch.distributed.ReduceOp.AVG)\n\n            stats = {k: float(v) for k, v in stats.items()}\n      \
+    \      stats = {f\"train/{key}\": value for key, value in stats.items()}\n            wandb.log(stats, step=self.global_step)\n\
+    ```"
+  evidence_url: https://github.com/espnet/espnet/pull/6278
+  category_confidence: keyword
+- id: c_3
+  file: espnet2/speechlm/bin/train.py
+  start_line: 18
+  end_line: 18
+  title: Do we have this package? When I tried to check this, I couldn't find it..?
+  description: Do we have this package? When I tried to check this, I couldn't find it..?
+  evidence_url: https://github.com/espnet/espnet/pull/6278
+  category_confidence: keyword
+- id: c_4
+  file: espnet2/speechlm/trainer/deepspeed_trainer.py
+  start_line: 172
+  end_line: 172
+  title: Can we change this to `build_iter`? Also I think it's good to inherite espnet2.iterators.abs_iter_factory.AbsIterFactory
+  description: "Can we change this to `build_iter`? Also I think it's good to inherite espnet2.iterators.abs_iter_factory.AbsIterFactory\r\
+    \nESPnet-3 is based on the espnet2's AbsIterFactory, so fixing this part will also nice for espnet-3!"
+  evidence_url: https://github.com/espnet/espnet/pull/6278
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

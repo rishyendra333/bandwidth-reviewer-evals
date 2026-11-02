@@ -1,0 +1,75 @@
+id: qodo-ghost-12
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/Ghost.git
+pr_url: https://github.com/agentic-review-benchmarks/Ghost/pull/12
+head: refs/pull/12/head
+title: Ghost
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: ghost/core/core/server/services/tinybird/TinybirdService.js
+  start_line: 61
+  end_line: 67
+  rule: Package Manager Must Be Yarn v1
+  title: Documentation references npm instead of yarn
+  description: The rule requires all package management commands to use yarn, but the code documentation references
+    npm commands for installing and running Tinybird tools
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/12
+- id: q2
+  agent: security
+  file: ghost/core/core/server/services/tinybird/TinybirdService.js
+  start_line: 97
+  end_line: 99
+  title: Token caching stores entire object instead of token string
+  description: 'In the getToken method, when caching the JWT token, the code now stores the entire tokenData object
+    (containing both ''token'' and ''exp'' properties) instead of just extracting the token string. This causes
+    the returned token structure to be malformed as {token: {token: string, exp: number}, exp: number} instead of
+    the expected {token: string, exp: number}. This will break any consumers of the Tinybird API (like the /api/tinybird/token
+    endpoint and stats/tinybird.js) that expect a string token value, causing authentication failures when making
+    requests to Tinybird pipes.'
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/12
+  category_confidence: keyword
+- id: q3
+  agent: security
+  file: ghost/core/core/server/services/tinybird/TinybirdService.js
+  start_line: 162
+  end_line: 170
+  title: JWT signature validation bypassed in token expiration check
+  description: The _isJWTExpired method now uses jwt.decode() instead of jwt.verify() to check token expiration.
+    While jwt.verify() validates the token's signature and ensures it hasn't been tampered with, jwt.decode() only
+    decodes the token without any cryptographic validation. This creates a security vulnerability where expired,
+    tampered, or forged tokens could be accepted as valid. An attacker could potentially modify token claims (like
+    extending expiration or changing site_uuid in scopes) and the system would accept the malicious token, bypassing
+    authentication controls for Tinybird API access.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/12
+  category_confidence: keyword
+- id: q4
+  agent: security
+  file: ghost/core/core/server/services/tinybird/TinybirdService.js
+  start_line: 147
+  end_line: 147
+  title: JWT token structure changed by removing noTimestamp option
+  description: 'The _generateToken method previously created JWT tokens with {noTimestamp: true} to exclude the
+    ''iat'' (issued at) claim from the token payload. This option has been removed, causing the JWT library to automatically
+    include the ''iat'' timestamp in the token. This changes the token structure that Tinybird expects and may cause
+    authentication failures if Tinybird''s API validates or expects a specific token payload structure without the
+    ''iat'' claim. The changed token format could also affect token caching behavior and invalidate existing token
+    validation logic.'
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/12
+  category_confidence: keyword
+- id: q5
+  agent: security
+  title: Type mismatch in _isJWTExpired call after token caching change
+  description: 'The _isJWTExpired method expects a string token parameter, but after line 98 changes this._serverToken
+    from storing just the token string to storing the entire tokenData object, line 96 now passes an object {token:
+    string, exp: number} to _isJWTExpired instead of a string. This causes jwt.decode() at line 164 to fail when
+    trying to decode an object instead of a JWT string. The method will always return true (treating the token as
+    expired) on subsequent calls, forcing unnecessary token regeneration on every request and breaking the token
+    caching mechanism entirely.'
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/12
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

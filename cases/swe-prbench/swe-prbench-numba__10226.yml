@@ -1,0 +1,59 @@
+id: swe-prbench-numba__10226
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/numba/numba.git
+pr_url: https://github.com/numba/numba/pull/10226
+base: 4c37ce138ef7ecbf04474cc706885a6d4312b279
+head: c720a4db6632da98ccb0608e9f32581badfd0f75
+language: Python
+title: Initial code support for free-threading.
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: docs/upcoming_changes/10226.new_feature.rst
+  start_line: 10
+  end_line: 10
+  title: "```suggestion\r"
+  description: "```suggestion\r\nFurther, note that the deprecated ``numba.pycc`` module does not support the\r\n\
+    ```"
+  evidence_url: https://github.com/numba/numba/pull/10226
+  category_confidence: keyword
+- id: c_2
+  file: numba/core/typeconv/_typeconv.cpp
+  start_line: 44
+  end_line: 44
+  title: Isn't this redundant? `MOD_DEF` already calls `MOD_NOGIL`?
+  description: Isn't this redundant? `MOD_DEF` already calls `MOD_NOGIL`?
+  evidence_url: https://github.com/numba/numba/pull/10226
+  category_confidence: keyword
+- id: c_3
+  agent: tests
+  file: numba/tests/test_support.py
+  start_line: 319
+  end_line: 319
+  title: 'FYI: float constants are interned and immortalized in the free threaded build, so if you want something
+    that you can tes'
+  description: "FYI: float constants are interned and immortalized in the free threaded build, so if you want something\
+    \ that you can test reference counting with use `object()`:\r\n\r\n```python\r\nx = object()\r\ny = object()\r\
+    \n...\r\n```"
+  evidence_url: https://github.com/numba/numba/pull/10226
+  category_confidence: keyword
+- id: c_4
+  agent: tests
+  file: numba/tests/test_closure.py
+  start_line: 96
+  end_line: 96
+  title: For this one, you need a `gc.collect()` in `run_jit_inner_function`. A few types of objects, such as classes
+    and code ob
+  description: "For this one, you need a `gc.collect()` in `run_jit_inner_function`. A few types of objects, such\
+    \ as classes and code objects, are only collected during GC in the free threaded build. So:\r\n\r\n```python\r\
+    \n        with self.assertRefCount(c_do_math, c_mult_10):\r\n            self.assertEqual(c_do_math(1), 50)\r\
+    \n```\r\n\r\nshould become\r\n\r\n```python\r\n        import gc\r\n        ...\r\n        gc.collect()\r\n\
+    \        with self.assertRefCount(c_do_math, c_mult_10):\r\n            self.assertEqual(c_do_math(1), 50)\r\
+    \n            gc.collect()  # not necessary for test to pass, but seems like a good idea\r\n```"
+  evidence_url: https://github.com/numba/numba/pull/10226
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

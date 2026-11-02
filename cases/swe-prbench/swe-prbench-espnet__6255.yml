@@ -1,0 +1,72 @@
+id: swe-prbench-espnet__6255
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/espnet/espnet.git
+pr_url: https://github.com/espnet/espnet/pull/6255
+base: 7bbb72f431362361d490f63a4418d60516f14ad8
+head: 7c0bd1ea07314160da7edbfa6c1dc30491991114
+language: Python
+title: Fix default batch sampler fallback for category iterator
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: blast-radius
+  file: espnet2/tasks/abs_task.py
+  start_line: 1978
+  end_line: 1978
+  title: '![critical](https://www.gstatic.com/codereviewagent/critical.svg)'
+  description: "![critical](https://www.gstatic.com/codereviewagent/critical.svg)\n\nUsing `raise Warning(...)`\
+    \ will raise an exception and terminate the program, which prevents the intended backward-compatibility behavior\
+    \ from being applied. To issue a non-fatal warning and allow execution to continue, you should use `logging.warning()`\
+    \ instead, as `logging` is already imported in this file.\n\n```suggestion\n                logging.warning(\n\
+    \                    \"Detected iterator_type='category' with batch_type='folded'. \"\n                    \"\
+    In older ESPnet versions (< 202509), when iterator_type was \"\n                    \"set to 'category', the\
+    \ batch_type would default to 'folded' as\"\n                    \"the older design does not require the batch_type\
+    \ to be specified, \"\n                    \"but the intended behavior was to use category-balanced sampling\
+    \ \"\n                    \"(catbel batch sampler). We map 'folded' to 'catbel' to maintain \"\n           \
+    \         \"this behavior. If you actually want to use the folded batch sampler, \"\n                    \"\
+    please set iterator_type='sequence' and batch_type='folded' instead.\"\n                )\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6255
+  category_confidence: keyword
+- id: c_2
+  agent: infra
+  file: espnet2/tasks/abs_task.py
+  start_line: 2020
+  end_line: 2020
+  title: '![critical](https://www.gstatic.com/codereviewagent/critical.svg)'
+  description: "![critical](https://www.gstatic.com/codereviewagent/critical.svg)\n\nSimilar to the previous comment,\
+    \ `raise Warning(...)` will cause the program to crash with an exception. This prevents the intended fallback\
+    \ to `build_sequence_iter_factory` from ever being executed. To correctly display a warning message and then\
+    \ proceed with the fallback logic, please use `logging.warning()`.\n\n```suggestion\n            logging.warning(\n\
+    \                f\"The batch type {iter_options.batch_type} is not compatible\"\n                f\"with iterator_type=category.\
+    \ Please use a category batch type.\"\n                f\"Available category batch types: {CATEGORY_BATCH_TYPES.keys()}\"\
+    \n                f\"Here we fallback to treat it as a sequence iterator.\"\n            )\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6255
+  category_confidence: keyword
+- id: c_3
+  file: espnet2/spk/pooling/chn_attn_stat_pooling.py
+  start_line: 67
+  end_line: 67
+  title: Might be better to set the min value to 1 as `feat_lengths` is of long type.
+  description: Might be better to set the min value to 1 as `feat_lengths` is of long type.
+  evidence_url: https://github.com/espnet/espnet/pull/6255
+  category_confidence: keyword
+- id: c_4
+  file: espnet2/spk/pooling/chn_attn_stat_pooling.py
+  start_line: 71
+  end_line: 71
+  title: '`1e-4` seems not so small. How about using `torch.finfo(var.dtype).eps`?'
+  description: '`1e-4` seems not so small. How about using `torch.finfo(var.dtype).eps`?'
+  evidence_url: https://github.com/espnet/espnet/pull/6255
+  category_confidence: keyword
+- id: c_5
+  file: espnet2/spk/pooling/stat_pooling.py
+  start_line: 58
+  end_line: 58
+  title: ditto
+  description: ditto
+  evidence_url: https://github.com/espnet/espnet/pull/6255
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,22 @@
+id: swe-prbench-altair__3936
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/vega/altair.git
+pr_url: https://github.com/vega/altair/pull/3936
+base: 846f091b5363c5bdeb9dba6d6a533600f80bf2ad
+head: 2862eec5ec4c653bdce44f8b0a75e3fd70c92b9f
+language: Python
+title: 'fix: type issues with Chart mark methods.'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: altair/vegalite/v6/api.py
+  start_line: 5315
+  end_line: 5315
+  title: Ref https://github.com/vega/altair/pull/3936#issuecomment-3765042428
+  description: Ref https://github.com/vega/altair/pull/3936#issuecomment-3765042428
+  evidence_url: https://github.com/vega/altair/pull/3936
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

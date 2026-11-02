@@ -1,0 +1,26 @@
+id: swe-prbench-metaflow__2441
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/Netflix/metaflow.git
+pr_url: https://github.com/Netflix/metaflow/pull/2441
+base: a7e34cbc95bb6055e9f10d97c1d646bca37ac5fa
+head: dab31a7ccf2cb64b46970713ec4c70fbce49c462
+language: Python
+title: fix s3 list_recursive to exclude sibling directories with shared prefixes
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: infra
+  file: metaflow/plugins/datatools/s3/s3op.py
+  start_line: 592
+  end_line: 592
+  title: This filters out an object with key exactly equal to `ABC/` when listing prefix `ABC/`. In S3 key names
+    can actually con
+  description: "This filters out an object with key exactly equal to `ABC/` when listing prefix `ABC/`. In S3 key\
+    \ names can actually contain `/` so someone could create a file called `ABC/` (it's weird but valid)\r\n\r\n"
+  evidence_url: https://github.com/Netflix/metaflow/pull/2441
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

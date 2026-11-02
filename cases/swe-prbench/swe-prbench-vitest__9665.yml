@@ -1,0 +1,35 @@
+id: swe-prbench-vitest__9665
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/vitest-dev/vitest.git
+pr_url: https://github.com/vitest-dev/vitest/pull/9665
+base: 4ec6cb3054ac0fa0218837f96847632470346358
+head: b226b1d015c0e40a7accbbcfae4ad36c5c7b8bc5
+language: TypeScript
+title: 'fix: deprecate `toBe*` spy assertions in favor of `toHaveBeen*` (and `toThrowError`)'
+tags:
+- bug_fix
+- Type2_Contextual
+expected:
+- id: c_1
+  agent: tests
+  file: packages/expect/src/types.ts
+  start_line: 505
+  end_line: 505
+  title: All of these are actually defined already in a `ChaiMockAssertion` type on L776
+  description: 'All of these are actually defined already in a `ChaiMockAssertion` type on L776
+
+
+    https://github.com/vitest-dev/vitest/blob/4ec6cb3054ac0fa0218837f96847632470346358/packages/expect/src/chai-style-assertions.ts#L63'
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9665
+  category_confidence: keyword
+- id: c_2
+  file: packages/expect/src/jest-expect.ts
+  start_line: 636
+  end_line: 636
+  title: Are these removed because they are already defined by chai and these are kept working?
+  description: Are these removed because they are already defined by chai and these are kept working?
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9665
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,54 @@
+id: swe-prbench-qutebrowser__8845
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/qutebrowser/qutebrowser.git
+pr_url: https://github.com/qutebrowser/qutebrowser/pull/8845
+base: e072257b83ae9764ec64bfd53a1d363ef1b58d23
+head: 195591b9810d9b4056e4099a22638a3f9d74af2e
+language: Python
+title: Add "quickmarks_reload" command
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: qutebrowser/browser/urlmarks.py
+  start_line: 113
+  end_line: 113
+  title: 'This should do a `self.changed.emit()` like the other methods do. Things *seem* to work correctly despite
+    of it missing '
+  description: This should do a `self.changed.emit()` like the other methods do. Things *seem* to work correctly
+    despite of it missing because e.g. the `:open` completion does currently always refresh the data using the quickmark
+    manager, but it missing seems like a footgun anyways.
+  evidence_url: https://github.com/qutebrowser/qutebrowser/pull/8845
+  category_confidence: keyword
+- id: c_2
+  agent: tests
+  file: tests/unit/browser/test_urlmarks.py
+  start_line: 122
+  end_line: 122
+  title: This isn't what you want to test for in this test, so you can leave that off.
+  description: This isn't what you want to test for in this test, so you can leave that off.
+  evidence_url: https://github.com/qutebrowser/qutebrowser/pull/8845
+  category_confidence: keyword
+- id: c_3
+  agent: tests
+  file: tests/unit/browser/test_urlmarks.py
+  start_line: 133
+  end_line: 133
+  title: This should have a `with qtbot.wait_signal(bm.changed):` around it (like in some other tests) to ensure
+    the signal is em
+  description: This should have a `with qtbot.wait_signal(bm.changed):` around it (like in some other tests) to
+    ensure the signal is emitted.
+  evidence_url: https://github.com/qutebrowser/qutebrowser/pull/8845
+  category_confidence: keyword
+- id: c_4
+  file: tests/unit/browser/test_urlmarks.py
+  start_line: 130
+  end_line: 130
+  title: Maybe use `.org` or so instead of `.com` here, to ensure existing marks are indeed cleared properly?
+  description: Maybe use `.org` or so instead of `.com` here, to ensure existing marks are indeed cleared properly?
+  evidence_url: https://github.com/qutebrowser/qutebrowser/pull/8845
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

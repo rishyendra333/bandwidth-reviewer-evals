@@ -1,0 +1,100 @@
+id: qodo-tauri-13
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/tauri.git
+pr_url: https://github.com/agentic-review-benchmarks/tauri/pull/13
+head: refs/pull/13/head
+title: tauri
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: crates/tauri-macos-sign/src/lib.rs
+  start_line: 20
+  end_line: 54
+  rule: Error Types Must Use thiserror for Structured Error Handling
+  title: Error enum doesn't use thiserror
+  description: 'The rule requires custom error enums to use #[derive(thiserror::Error)] with #[error(...)] attributes,
+    but this Error enum manually implements Display and Error traits instead of using thiserror'
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/13
+- id: q2
+  agent: blast-radius
+  file: crates/tauri-macos-sign/src/lib.rs
+  start_line: 80
+  end_line: 90
+  title: Missing error source for FailedToEncodeDER variant
+  description: The Error::source() implementation is missing a case for Error::FailedToEncodeDER, which wraps an
+    std::io::Error. This breaks error chain propagation when DER encoding fails. Callers using error context or
+    debugging tools that traverse the error chain will lose the underlying IO error information, making it difficult
+    to diagnose encoding failures. The original PR explicitly added source() support for this variant in the thiserror
+    migration, but this manual implementation omits it.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/13
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: crates/tauri-macos-sign/src/lib.rs
+  start_line: 168
+  end_line: 179
+  title: Swapped source and destination in ditto archive command
+  description: 'The arguments to the ditto command are reversed: zip_path appears before app_bundle_path, when ditto
+    expects the source (app_bundle_path) before the destination (zip_path). This will cause ditto to fail when attempting
+    to create the notarization archive, as it tries to compress a non-existent zip file into the app bundle directory.
+    The command format should be ''ditto -c -k --keepParent --sequesterRsrc <source> <destination>'', but the current
+    order attempts ''<destination> <source>'', breaking the entire notarization workflow.'
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/13
+  category_confidence: keyword
+- id: q4
+  file: crates/tauri-macos-sign/src/lib.rs
+  start_line: 232
+  end_line: 248
+  title: Inverted logic for non-blocking notarization success check
+  description: The condition 'submit_output.status.map_or(wait, |s| s == "Accepted")' has inverted logic for the
+    non-blocking case. When wait is false and status is None (pending submission), map_or returns false (the value
+    of wait), causing the function to incorrectly treat successful submissions as failures. The original logic was
+    'map_or(!wait, ...)' which correctly returns true for pending non-blocking submissions. This bug causes notarize_without_stapling
+    to fail immediately after successful submission, preventing users from receiving the submission ID and instructions
+    for checking status later.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/13
+  category_confidence: keyword
+- id: q5
+  agent: blast-radius
+  title: 'Public Error enum missing #[non_exhaustive] attribute'
+  description: 'The Error enum is public and should be marked with #[non_exhaustive] per repository Rule #9. This
+    attribute allows adding new error variants in future versions without breaking downstream code that matches
+    on the enum. Without it, adding any new error variant becomes a breaking change, as exhaustive pattern matches
+    in user code will fail to compile. This is especially critical since the PR explicitly mentions this is a ''potentially
+    breaking change'' and exports a custom Error enum.'
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/13
+  category_confidence: keyword
+- id: q6
+  agent: blast-radius
+  title: Missing error source for Plist variant breaks error chain
+  description: The Error::source() implementation is missing a case for Error::Plist, which wraps a plist::Error.
+    This breaks error chain propagation when plist parsing or writing fails. The Plist variant is used for reading
+    and writing application configuration files and provisioning profiles, making it one of the most commonly encountered
+    errors. Without proper error source propagation, debugging tools and error context mechanisms lose access to
+    the underlying plist parsing errors, making it difficult to diagnose configuration file issues.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/13
+  category_confidence: keyword
+- id: q7
+  agent: conventions
+  file: crates/tauri-macos-sign/src/lib.rs
+  start_line: 20
+  end_line: 22
+  rule: 'Rule 9: Public Error Enums Must Be Marked as Non-Exhaustive'
+  title: 'Public Error enum missing #[non_exhaustive]'
+  description: '`Error` is a public error enum but is not marked `#[non_exhaustive]`, which makes future additions
+    of variants a breaking change for downstream users.'
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/13
+- id: q8
+  agent: conventions
+  file: crates/tauri-macos-sign/src/lib.rs
+  start_line: 170
+  end_line: 178
+  rule: 'Rule 16: Functions Should Return Result Types for Fallible Operations'
+  title: Use of expect() for fallible PathBuf-to-str conversion
+  description: The code uses `.to_str().expect(...)`, which will panic on non-UTF8 paths. The rule requires fallible
+    operations to return/propagate `Result` instead of panicking via `expect`/`unwrap`.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/13
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

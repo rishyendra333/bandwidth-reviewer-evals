@@ -1,0 +1,41 @@
+id: swe-prbench-webpack-bundle-analyzer__699
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/webpack/webpack-bundle-analyzer.git
+pr_url: https://github.com/webpack/webpack-bundle-analyzer/pull/699
+base: 3017bb69930d28f92f108e8bc3c651e831d52c46
+head: 735458006df8af61a1e7b39da799a1989177ce56
+language: JavaScript
+title: Reduce extra deps more
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: client/components/Sidebar.css
+  start_line: 1
+  end_line: 1
+  title: No need to use `postcss-icss-values` for the only one value, if we want in future to have variables, better
+    to use CSS c
+  description: No need to use `postcss-icss-values` for the only one value, if we want in future to have variables,
+    better to use CSS custom properties
+  evidence_url: https://github.com/webpack/webpack-bundle-analyzer/pull/699
+  category_confidence: keyword
+- id: c_2
+  file: test/statsUtils.js
+  start_line: 3
+  end_line: 3
+  title: '`tinyglobby` has less deps'
+  description: '`tinyglobby` has less deps'
+  evidence_url: https://github.com/webpack/webpack-bundle-analyzer/pull/699
+  category_confidence: keyword
+- id: c_3
+  file: package.json
+  start_line: 72
+  end_line: 72
+  title: We don't use lodash at all right now, so we don't need outdated plugin
+  description: We don't use lodash at all right now, so we don't need outdated plugin
+  evidence_url: https://github.com/webpack/webpack-bundle-analyzer/pull/699
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

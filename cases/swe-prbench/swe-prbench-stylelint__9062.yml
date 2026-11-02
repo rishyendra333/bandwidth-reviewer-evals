@@ -1,0 +1,38 @@
+id: swe-prbench-stylelint__9062
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/stylelint/stylelint.git
+pr_url: https://github.com/stylelint/stylelint/pull/9062
+base: f3ba4abcabdb3db79241b94b559a47c0aaa8f19d
+head: 102e51810eb8a1700d950f4d53fbd2237be2d54c
+language: JavaScript
+title: Fix `declaration-property-value-no-unknown` performance
+tags:
+- bug_fix
+- Type2_Contextual
+expected:
+- id: c_1
+  file: lib/rules/declaration-property-value-no-unknown/index.mjs
+  start_line: 141
+  end_line: 141
+  title: '[question] `atrules: languageOptions?.syntax?.atRules` seems to be removed, but no problem?'
+  description: '[question] `atrules: languageOptions?.syntax?.atRules` seems to be removed, but no problem?'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9062
+  category_confidence: keyword
+- id: c_2
+  file: lib/rules/declaration-property-value-no-unknown/index.mjs
+  start_line: 146
+  end_line: 146
+  title: '[suggestion] Sorry that this suggestion is out of the scope of this PR.'
+  description: "[suggestion] Sorry that this suggestion is out of the scope of this PR.\n\nI think that `context.lexer`\
+    \ should be put in a more proper place, e.g., `result.stylelint.lexer`, because `context.lexer` is an internal\
+    \ property and should always be present.\n\nCurrently, it's in the `context` argument called by the public API\
+    \ [`checkAgainstRule()`](https://stylelint.io/developer-guide/plugins/#stylelintutilscheckagainstrule):\nhttps://github.com/stylelint/stylelint/blob/d750a6aeafb09973289f6a930a720d497720e8f0/lib/utils/checkAgainstRule.mjs#L16\n\
+    \nThen, we have to consider a case where the `context` might be absent, since users might pass an arbitrary\
+    \ `context`.\n\nIf we had `result.stylelint.lexer`, we could make some code unnecessary, e.g.,\n\n```ts\nimport\
+    \ type { Lexer as CSSTreeLexer } from 'css-tree';\n\n// ...\n\n/** @internal */\nexport type StylelintPostcssResult\
+    \ = {\n  // ...\n  lexer: CSSTreeLexer;\n};\n```\n\nIf anyone is concerned, I'll create a PR to implement the\
+    \ refactoring suggestion."
+  evidence_url: https://github.com/stylelint/stylelint/pull/9062
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

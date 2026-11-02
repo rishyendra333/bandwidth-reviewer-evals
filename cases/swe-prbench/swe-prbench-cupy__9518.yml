@@ -1,0 +1,51 @@
+id: swe-prbench-cupy__9518
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/cupy/cupy.git
+pr_url: https://github.com/cupy/cupy/pull/9518
+base: 6dc153dc0c03fd343d572fcc70a725c58edb10ab
+head: 20c62764e7fed4382579099016f2137422486325
+language: Python
+title: Fix CI (mini)
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: cupy/_core/_fusion_variable.pyx
+  start_line: 147
+  end_line: 147
+  title: 'Are these intentional here? Just a quick note either way, it''s `k: get_typename(v)` also below.  (I may
+    want to check th'
+  description: 'Are these intentional here? Just a quick note either way, it''s `k: get_typename(v)` also below.  (I
+    may want to check the generated C code once, to make sure the list isn''t there for Cython reasons.)'
+  evidence_url: https://github.com/cupy/cupy/pull/9518
+  category_confidence: keyword
+- id: c_2
+  file: cupy/_core/fusion.pyx
+  start_line: 935
+  end_line: 935
+  title: Feels a bit much for updating two values, but let's keep it.
+  description: Feels a bit much for updating two values, but let's keep it.
+  evidence_url: https://github.com/cupy/cupy/pull/9518
+  category_confidence: keyword
+- id: c_3
+  agent: conventions
+  file: cupy_backends/cuda/api/runtime.pyx
+  start_line: 224
+  end_line: 224
+  title: I guess these are only used in other `ELSE:` blocks and cython lint thinks it's possibly unused?
+  description: I guess these are only used in other `ELSE:` blocks and cython lint thinks it's possibly unused?
+  evidence_url: https://github.com/cupy/cupy/pull/9518
+  category_confidence: keyword
+- id: c_4
+  file: pyproject.toml
+  start_line: 135
+  end_line: 135
+  title: If someone confirms to me that `X | Y` has the same speed in this context in Cython, I wouldn't mind adopting
+    it. But, I
+  description: If someone confirms to me that `X | Y` has the same speed in this context in Cython, I wouldn't mind
+    adopting it. But, I guess that would be a lot of churn.
+  evidence_url: https://github.com/cupy/cupy/pull/9518
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

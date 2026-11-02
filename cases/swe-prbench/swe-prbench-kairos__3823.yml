@@ -1,0 +1,25 @@
+id: swe-prbench-kairos__3823
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/kairos-io/kairos.git
+pr_url: https://github.com/kairos-io/kairos/pull/3823
+base: ef5cd8b953d8c0945a7dd53b035087528efc10b2
+head: db3edbfcbb315b4232454e9f8e4a6f9c067915af
+language: Go
+title: 'feat: Update Kairos Init version and adjust tests'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: .github/workflows/image-master.yaml
+  start_line: 223
+  end_line: 223
+  title: 'I wonder if we can somehow set this once by using github action env variables. Alternatively, we can set
+    this somewhere '
+  description: I wonder if we can somehow set this once by using github action env variables. Alternatively, we
+    can set this somewhere on the repository, since all actions checkout the code anyway.
+  evidence_url: https://github.com/kairos-io/kairos/pull/3823
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

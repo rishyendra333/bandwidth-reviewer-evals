@@ -1,0 +1,35 @@
+id: swe-prbench-JSON-Schema-Test-Suite__791
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/json-schema-org/JSON-Schema-Test-Suite.git
+pr_url: https://github.com/json-schema-org/JSON-Schema-Test-Suite/pull/791
+base: 980e10529f4aba741403a8466cace29a97e67a22
+head: acaece38e8d5f2373052c77110159db5c11b63a9
+language: Python
+title: stop using the term "draft" to mean "version", and fix the remaining mentions of draft-next (now v1)
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: tests
+  file: README.md
+  start_line: 110
+  end_line: 110
+  title: 'I''m not sure why draft-next was included in this bullet. That doesn''t seem correct to me and I don''t
+    think it''s correct '
+  description: 'I''m not sure why draft-next was included in this bullet. That doesn''t seem correct to me and I
+    don''t think it''s correct for v1 either.
+
+
+
+    ```suggestion
+
+    * For draft-07 and earlier, and implementations unable to detect via `$schema`, implementations MUST be configured
+    to expect the version matching the test directory name
+
+    ```'
+  evidence_url: https://github.com/json-schema-org/JSON-Schema-Test-Suite/pull/791
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

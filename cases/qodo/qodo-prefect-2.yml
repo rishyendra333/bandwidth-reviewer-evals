@@ -1,0 +1,58 @@
+id: qodo-prefect-2
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/prefect.git
+pr_url: https://github.com/agentic-review-benchmarks/prefect/pull/2
+head: refs/pull/2/head
+title: prefect
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/prefect/server/events/schemas/automations.py
+  start_line: 772
+  end_line: 780
+  rule: Pydantic Models Must Use model_validator for Cross-Field Validation
+  title: Cross-field validation uses field validator
+  description: The rule requires cross-field validation to use @model_validator decorator, but the code uses @field_validator
+    which accesses unvalidated fields via info.data, causing order-dependent validation issues
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/2
+- id: q2
+  agent: blast-radius
+  file: src/prefect/server/events/triggers.py
+  start_line: 458
+  end_line: 471
+  title: Incorrect automation_triggered_event_id for state-specific actions
+  description: When actions_on_trigger or actions_on_resolve are executed, they should be linked to their specific
+    triggered_event.id or resolved_event.id respectively. However, the code incorrectly uses primary_state_change_event_id
+    (which always prefers Triggered over Resolved) for both types of actions. This breaks the tracing chain for
+    actions_on_resolve - they will reference the wrong event ID when only a Resolved state change occurs, making
+    it impossible to correctly trace the action back to the automation.resolved event that actually prompted it.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/2
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: src/prefect/server/events/actions.py
+  start_line: 197
+  end_line: 207
+  title: Missing related resources in action.triggered event on failure path
+  description: In the fail() method, the code builds related_resources list that includes both automation-triggered-event
+    and triggering-event references. However, when emitting the 'prefect.automation.action.triggered' event, it
+    incorrectly uses self._resulting_related_resources instead of the newly built related_resources list. This means
+    the action.triggered event will not include the automation-triggered-event or triggering-event links on the
+    failure path, breaking the traceability chain documented in the PR. Users won't be able to trace from failed
+    actions back to their source events.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/2
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  title: Validation incorrectly rejects proactive triggers with automation_triggered_event_id
+  description: The field_validator for automation_triggered_event_id prevents setting this field when triggering_event
+    is None. However, proactive triggers (which have no triggering_event) still create automation.triggered events
+    and need to link actions to them via automation_triggered_event_id. The code in triggers.py sets automation_triggered_event_id=primary_state_change_event_id
+    for all actions including proactive triggers, causing Pydantic validation to fail at runtime. This breaks all
+    proactive automations, which is a critical functional regression.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/2
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

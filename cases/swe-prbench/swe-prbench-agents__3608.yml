@@ -1,0 +1,44 @@
+id: swe-prbench-agents__3608
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/livekit/agents.git
+pr_url: https://github.com/livekit/agents/pull/3608
+base: 4a09684f97e770529a059f38e50b910d572564b9
+head: d67d9e2ff4db66f740d8734ed49cf48f86362c09
+language: Python
+title: 'fix(deepgram): send CloseStream message before closing TTS WebSocket'
+tags:
+- bug_fix
+- Type2_Contextual
+expected:
+- id: c_1
+  agent: infra
+  file: livekit-plugins/livekit-plugins-deepgram/livekit/plugins/deepgram/tts.py
+  start_line: 134
+  end_line: 134
+  title: is this necessary? the fixed constant here is a bit worrisome. if DG is expected to send an update, latency/processing
+    d
+  description: is this necessary? the fixed constant here is a bit worrisome. if DG is expected to send an update,
+    latency/processing delays could still make this an unreliable measure.
+  evidence_url: https://github.com/livekit/agents/pull/3608
+  category_confidence: keyword
+- id: c_2
+  agent: infra
+  file: livekit-plugins/livekit-plugins-deepgram/livekit/plugins/deepgram/tts.py
+  start_line: 240
+  end_line: 240
+  title: "Few Suggestions:\r"
+  description: "Few Suggestions:\r\n\r\n1) Correct control message (TTS):\r\n`await ws.send_str(json.dumps({\"type\"\
+    : \"Close\"}))  # not \"CloseStream\"`\r\n\r\n2) Flush before close (if any text was streamed):\r\n```\r\nawait\
+    \ ws.send_str(json.dumps({\"type\": \"Flush\"}))\r\nawait ws.send_str(json.dumps({\"type\": \"Close\"}))\r\n\
+    ```\r\n\r\n3) Avoid fixed sleep; wait briefly for server ack:\r\n```\r\ntry:\r\n    msg = await asyncio.wait_for(ws.receive(),\
+    \ timeout=1.0)\r\nexcept asyncio.TimeoutError:\r\n    pass\r\n```\r\n\r\n4) Drain one message, then close (prevents\
+    \ race conditions):\r\n```\r\ntry:\r\n    msg = await asyncio.wait_for(ws.receive(), timeout=1.0)\r\n    # optional:\
+    \ print(msg.type, msg.data)\r\nexcept asyncio.TimeoutError:\r\n    pass\r\nfinally:\r\n    await ws.close()\r\
+    \n```\r\n\r\nThese set of  tweaks should eliminate lingering TTS sessions and prevent projects from hitting\
+    \ concurrency caps (429 Too Many Requests).\r\n\r\nAlso, here is  a minimal example using the Deepgram Python\
+    \ SDK that demonstrates the proper “Flush + Close” sequence for TTS: https://github.com/deepgram/deepgram-python-sdk/blob/main/examples/speak/v1/connect/async.py"
+  evidence_url: https://github.com/livekit/agents/pull/3608
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,45 @@
+id: swe-prbench-kedro__5296
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/kedro-org/kedro.git
+pr_url: https://github.com/kedro-org/kedro/pull/5296
+base: 81ed2977b7289ee39108b857526f784f702b526b
+head: 5bfff28eafa62b9046eaf5fced308b0b8fd251e4
+language: Python
+title: add support for running multiple pipelines via --pipelines
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: kedro/framework/cli/project.py
+  start_line: 274
+  end_line: 274
+  title: thanks, @Mohmn , I like the idea to add `pipelines` without revoming `pipeline` tag. But I think it should
+    be one sessio
+  description: thanks, @Mohmn , I like the idea to add `pipelines` without revoming `pipeline` tag. But I think
+    it should be one session for all pipeline runs, not one session per one run, wdyt @ankatiyar , @ElenaKhaustova
+    ?
+  evidence_url: https://github.com/kedro-org/kedro/pull/5296
+  category_confidence: keyword
+- id: c_2
+  agent: blast-radius
+  file: kedro/framework/cli/project.py
+  start_line: 287
+  end_line: 287
+  title: Unfortunately, changing a name of an argument in public API is considered a breaking change. It would mean
+    that users th
+  description: 'Unfortunately, changing a name of an argument in public API is considered a breaking change. It
+    would mean that users that use Kedro as a library have to update their code when this is released. @DimedS or
+    @ankatiyar can you help come up with a solution for this that is not breaking? '
+  evidence_url: https://github.com/kedro-org/kedro/pull/5296
+  category_confidence: keyword
+- id: c_3
+  file: kedro/framework/cli/project.py
+  start_line: 263
+  end_line: 263
+  title: Can we raise `KedroCliError` here instead of `click.UsageError`
+  description: Can we raise `KedroCliError` here instead of `click.UsageError`
+  evidence_url: https://github.com/kedro-org/kedro/pull/5296
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,23 @@
+id: swe-prbench-spyder__25281
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/spyder-ide/spyder.git
+pr_url: https://github.com/spyder-ide/spyder/pull/25281
+base: ffd068a0983d4569209b17ef27212828dcc57058
+head: 73729ab5a9ed35a42c8a155e96666d71ee966623
+language: Python
+title: 'PR: Fix running code when entering the debugger (IPython console/Debugger)'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: spyder/plugins/ipythonconsole/widgets/debugging.py
+  start_line: 670
+  end_line: 670
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        start_line = self.get_conf(\r\n            'startup/pdb_run_lines', default='',\
+    \ section='debugger'\r\n        )\r\n```\r\n\r\nMake code fit in 79 columns."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25281
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

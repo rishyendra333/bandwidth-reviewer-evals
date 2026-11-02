@@ -1,0 +1,50 @@
+id: swe-prbench-Detox__4894
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/wix/Detox.git
+pr_url: https://github.com/wix/Detox/pull/4894
+base: 0613b81bc582ab2079f35ec82978f14e01f7e2ed
+head: b06daa76b4e9294c48acf06d49bb0b31c236dea3
+language: JavaScript
+title: iOS 26 compatibility
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: detox/test/e2e/06.device.test.js
+  start_line: 4
+  end_line: 4
+  title: What happened here? Is there a problem with synchronization?
+  description: What happened here? Is there a problem with synchronization?
+  evidence_url: https://github.com/wix/Detox/pull/4894
+  category_confidence: keyword
+- id: c_2
+  file: scripts/upload_artifact.sh
+  start_line: 47
+  end_line: 47
+  title: Perhaps, this one needs to be reverted.
+  description: Perhaps, this one needs to be reverted.
+  evidence_url: https://github.com/wix/Detox/pull/4894
+  category_confidence: keyword
+- id: c_3
+  file: detox/test/ios/AppDelegate.m
+  start_line: 130
+  end_line: 130
+  title: 'So, if now, the "Active" notification is not a problem, why did not you remove those "waitFor" workarounds?
+    🤔 '
+  description: 'So, if now, the "Active" notification is not a problem, why did not you remove those "waitFor" workarounds?
+    🤔 '
+  evidence_url: https://github.com/wix/Detox/pull/4894
+  category_confidence: keyword
+- id: c_4
+  file: scripts/upload_artifact.sh
+  start_line: 49
+  end_line: 49
+  title: Looks like a leftover (non-reverted something) from my previous attempts to help you with artifacts on
+    Buildkite.
+  description: Looks like a leftover (non-reverted something) from my previous attempts to help you with artifacts
+    on Buildkite.
+  evidence_url: https://github.com/wix/Detox/pull/4894
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

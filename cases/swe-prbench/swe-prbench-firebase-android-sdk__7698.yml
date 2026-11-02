@@ -1,0 +1,48 @@
+id: swe-prbench-firebase-android-sdk__7698
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/firebase/firebase-android-sdk.git
+pr_url: https://github.com/firebase/firebase-android-sdk/pull/7698
+base: d6f0126ba1823f5a247fcc318de3a6701e249d4b
+head: 7d76ee6347d67008a937aa1013724f39bc3ec11c
+language: Java
+title: '[Plugins] Add suport for product name formatting in changelog'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: plugins/src/main/java/com/google/firebase/gradle/plugins/MakeReleaseNotesTask.kt
+  start_line: 238
+  end_line: 238
+  title: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)'
+  description: "![low](https://www.gstatic.com/codereviewagent/low-priority.svg)\n\nThe comment for group 2 is slightly\
+    \ imprecise. The regex `([^(]|$)` can match the end of the string, in which case there is no following character.\
+    \ It would be more accurate to clarify that this group can be empty.\n\n```suggestion\n     * 2. The character\
+    \ following the closing bracket (or an empty string if at the end of the line)\n```"
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7698
+  category_confidence: keyword
+- id: c_2
+  agent: security
+  file: plugins/src/main/java/com/google/firebase/gradle/plugins/MakeReleaseNotesTask.kt
+  start_line: 240
+  end_line: 240
+  title: Triple quote strings in Kotlin do not have escaping, letting you represent a regex like `"\\[foo\\]"` as
+    `"""\[foo\]"""`
+  description: Triple quote strings in Kotlin do not have escaping, letting you represent a regex like `"\\[foo\\]"`
+    as `"""\[foo\]"""`, which is easier to read and edit, previous regex should also be modified.
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7698
+  category_confidence: keyword
+- id: c_3
+  agent: conventions
+  file: plugins/src/main/java/com/google/firebase/gradle/plugins/MakeReleaseNotesTask.kt
+  start_line: 173
+  end_line: 173
+  title: This regex captures both `[foo_bar]` and `foo-bar]`, do we want to coerce into a standardized formatting?
+    I'm not famili
+  description: This regex captures both `[foo_bar]` and `foo-bar]`, do we want to coerce into a standardized formatting?
+    I'm not familiar with the proper format for certain libraries and if it differs.
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7698
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

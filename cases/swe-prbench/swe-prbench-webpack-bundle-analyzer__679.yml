@@ -1,0 +1,59 @@
+id: swe-prbench-webpack-bundle-analyzer__679
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/webpack/webpack-bundle-analyzer.git
+pr_url: https://github.com/webpack/webpack-bundle-analyzer/pull/679
+base: 21caf9ce1f145ad8bb87c94129a7d4c35f0ca8a7
+head: d96bbfcdc56b2995e2eca94d640153fb085e5072
+language: JavaScript
+title: 'Fix: prevent TypeError when assets or modules are undefined in analyzer'
+tags:
+- bug_fix
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: test/real-world-stats.test.js
+  start_line: 20
+  end_line: 20
+  title: 'That is not true, but yes you can set `assets: false` and we will not have the field'
+  description: 'That is not true, but yes you can set `assets: false` and we will not have the field'
+  evidence_url: https://github.com/webpack/webpack-bundle-analyzer/pull/679
+  category_confidence: keyword
+- id: c_2
+  agent: tests
+  file: test/real-world-stats.test.js
+  start_line: 1
+  end_line: 1
+  title: Let's have this test use the same pattern we are using in https://github.com/webpack/webpack-bundle-analyzer/blob/main/t
+  description: 'Let''s have this test use the same pattern we are using in https://github.com/webpack/webpack-bundle-analyzer/blob/main/test/analyzer.js
+    which utilizes the `stats.json` files we have in https://github.com/webpack/webpack-bundle-analyzer/tree/main/test/stats.
+    So don''t create a new long test case for this but add one to the existing set we have.
+
+
+    For example this one:
+
+
+    https://github.com/webpack/webpack-bundle-analyzer/blob/18843c16aff7ade12a6671c8d1bdc190c2bb8e55/test/analyzer.js#L68-L74
+
+
+    The `stats.json` should be generated with some valid webpack configuration and you should let us know in the
+    PR how that `stats.json` was generated. Generating that file through AI directly is not OK but it should be
+    generated with some actual webpack config.
+
+
+    Such as the `assets: false` one that @alexander-akait said earlier.
+
+    '
+  evidence_url: https://github.com/webpack/webpack-bundle-analyzer/pull/679
+  category_confidence: keyword
+- id: c_3
+  agent: tests
+  file: test/analyzer.js
+  start_line: 98
+  end_line: 98
+  title: You need to use here json stats for tests
+  description: You need to use here json stats for tests
+  evidence_url: https://github.com/webpack/webpack-bundle-analyzer/pull/679
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

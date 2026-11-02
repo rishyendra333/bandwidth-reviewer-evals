@@ -1,0 +1,54 @@
+id: swe-prbench-espnet__6280
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/espnet/espnet.git
+pr_url: https://github.com/espnet/espnet/pull/6280
+base: 4ef8c81cdf716906b2298cd62691bec1540c3d48
+head: 8757ea7e950940f6e1d8bfa5134052335c1ef46e
+language: Python
+title: '[SpeechLM] Minor fix on data loading'
+tags:
+- bug_fix
+- Type2_Contextual
+expected:
+- id: c_1
+  file: espnet2/speechlm/dataloader/dataset.py
+  start_line: 191
+  end_line: 191
+  title: '![critical](https://www.gstatic.com/codereviewagent/critical.svg)'
+  description: "![critical](https://www.gstatic.com/codereviewagent/critical.svg)\n\nThe current implementation\
+    \ using `ProcessPoolExecutor` will raise a `ValueError` if `num_worker` is 0. This can occur, for instance,\
+    \ in `sequential_load` mode. It's also inefficient to create a process pool for a single worker. It would be\
+    \ more robust to handle the sequential case (`num_worker <= 1`) separately to prevent crashes and improve efficiency.\n\
+    \n```python\n        # Use ProcessPoolExecutor for parallel loading\n        max_workers = min(num_worker, len(dataset_paths))\n\
+    \        if max_workers > 1:\n            with ProcessPoolExecutor(max_workers=max_workers) as executor:\n \
+    \               # Submit all loading tasks\n                futures = [\n                    executor.submit(_load_dataset_worker,\
+    \ args) for args in worker_args\n                ]\n\n                # Collect results as they complete\n \
+    \               for future in as_completed(futures):\n                    try:\n                        dataset_name,\
+    \ dataset, dataset_len = future.result()\n                        self.datasets[dataset_name] = dataset\n  \
+    \                      logging.info(\n                            f\"Loaded dataset [{dataset_name}]. \"\n \
+    \                           f\"Local dataset size: [{dataset_len}].\"\n                        )\n         \
+    \           except Exception as e:\n                        raise RuntimeError(f\"Failed to load dataset: {e}\"\
+    ) from e\n        else:\n            # Load sequentially\n            for args in worker_args:\n           \
+    \     try:\n                    dataset_name, dataset, dataset_len = _load_dataset_worker(args)\n          \
+    \          self.datasets[dataset_name] = dataset\n                    logging.info(\n                      \
+    \  f\"Loaded dataset [{dataset_name}]. \"\n                        f\"Local dataset size: [{dataset_len}].\"\
+    \n                    )\n                except Exception as e:\n                    raise RuntimeError(f\"\
+    Failed to load dataset: {e}\") from e\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6280
+  category_confidence: keyword
+- id: c_2
+  file: espnet2/speechlm/utils/data.py
+  start_line: 92
+  end_line: 92
+  title: "Is this the same function as the existing to_device?\r"
+  description: "Is this the same function as the existing to_device?\r\n\r\nhttps://espnet.github.io/espnet/guide/espnet2/torch_utils/to_device.html"
+  evidence_url: https://github.com/espnet/espnet/pull/6280
+  category_confidence: keyword
+- id: c_3
+  file: espnet2/speechlm/dataloader/iterator.py
+  title: As mentioned in another PR, please consider inheriting from `AbsIterFactory`.
+  description: As mentioned in another PR, please consider inheriting from `AbsIterFactory`.
+  evidence_url: https://github.com/espnet/espnet/pull/6280
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

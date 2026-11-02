@@ -1,0 +1,36 @@
+id: swe-prbench-mycli__1436
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/dbcli/mycli.git
+pr_url: https://github.com/dbcli/mycli/pull/1436
+base: 82c7d92a16ad15906c46df14cc6e6ee0249609e6
+head: 02ecd6aaa90bb4002014e5498f7962916c29e896
+language: Python
+title: Feat/341/rework password logic
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: mycli/main.py
+  start_line: 1587
+  end_line: 1587
+  title: I am still not sure about this, and predict we will get some issues filed.  But we can try it.
+  description: I am still not sure about this, and predict we will get some issues filed.  But we can try it.
+  evidence_url: https://github.com/dbcli/mycli/pull/1436
+  category_confidence: keyword
+- id: c_2
+  agent: security
+  file: changelog.md
+  start_line: 6
+  end_line: 6
+  title: Can we reduce the changelog entry to a single line, please?  If documentation is needed there is a `doc`
+    directory.
+  description: 'Can we reduce the changelog entry to a single line, please?  If documentation is needed there is
+    a `doc` directory.
+
+
+    Something like: "Improve password startup performance and clarify password option hierarchy."'
+  evidence_url: https://github.com/dbcli/mycli/pull/1436
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

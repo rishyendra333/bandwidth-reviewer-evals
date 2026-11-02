@@ -1,0 +1,54 @@
+id: swe-prbench-node-postgres__3547
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/brianc/node-postgres.git
+pr_url: https://github.com/brianc/node-postgres/pull/3547
+base: 917478397b0cfbb95f0275e1974a72bb581b07a9
+head: 8d7ace86dd098c9a0b7a9e2244a0691c705d9c5f
+language: JavaScript
+title: 'Improve Deno compatibility: config-first and safe env access'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: packages/pg/lib/connection-parameters.js
+  start_line: 10
+  end_line: 10
+  title: 'Original expression used truthiness:'
+  description: "Original expression used truthiness:\n\n```suggestion\n  if (config[key]) {\n```"
+  evidence_url: https://github.com/brianc/node-postgres/pull/3547
+  category_confidence: keyword
+- id: c_2
+  file: packages/pg/lib/index.js
+  start_line: 44
+  end_line: 44
+  title: Or `require('./native')` failed. The `try` should only cover the `process.env` access (if we actually want
+    to do it this
+  description: Or `require('./native')` failed. The `try` should only cover the `process.env` access (if we actually
+    want to do it this way at all).
+  evidence_url: https://github.com/brianc/node-postgres/pull/3547
+  category_confidence: keyword
+- id: c_3
+  file: packages/pg/lib/index.js
+  start_line: 46
+  end_line: 46
+  title: 'If I am reading this right, if you are in a deno environment with no --allow-env, then the above will
+    always error, and '
+  description: If I am reading this right, if you are in a deno environment with no --allow-env, then the above
+    will always error, and forceNative will always remain in its default of false, and so it will be impossible
+    to use the native driver. I'm not sure how much of a dealbreaker this actually is (eg does the native driver
+    actually run in deno???).
+  evidence_url: https://github.com/brianc/node-postgres/pull/3547
+  category_confidence: keyword
+- id: c_4
+  file: packages/pg/lib/defaults.js
+  start_line: 3
+  end_line: 3
+  title: maybe say explicitly `let user = undefined`? I know they behave the same, but semantically this bare `let
+    user` (incorre
+  description: maybe say explicitly `let user = undefined`? I know they behave the same, but semantically this bare
+    `let user` (incorrectly) implies to me that we expect to always set it to a value.
+  evidence_url: https://github.com/brianc/node-postgres/pull/3547
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

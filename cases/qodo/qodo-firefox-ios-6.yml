@@ -1,0 +1,83 @@
+id: qodo-firefox-ios-6
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/firefox-ios.git
+pr_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/6
+head: refs/pull/6/head
+title: firefox-ios
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: firefox-ios/firefox-ios-tests/Tests/ClientTests/Helpers/NotificationManagerTests.swift
+  start_line: 25
+  end_line: 30
+  rule: Test Classes Must Use XCTest Framework with Proper Structure
+  title: Using assert instead of XCTAssert
+  description: The rule requires test methods to use assertions from the XCTest framework (XCTAssert family), but
+    standard Swift assert() functions were used instead of XCTAssertTrue()
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/6
+- id: q2
+  agent: tests
+  file: firefox-ios/firefox-ios-tests/Tests/ClientTests/Frontend/StoriesFeed/StoriesFeedDiffableDataSourceTests.swift
+  start_line: 28
+  end_line: 33
+  title: Incorrect tearDown order in StoriesFeedDiffableDataSourceTests
+  description: The tearDown method calls super.tearDown() before cleaning up test dependencies. In XCTest, super.tearDown()
+    should be called after cleaning up resources to ensure proper cleanup order. Calling super.tearDown() first
+    can cause issues when the parent class attempts to access or clean up resources that are about to be deallocated.
+    The DependencyHelperMock().reset() and collectionView/diffableDataSource cleanup should happen before calling
+    the parent's tearDown to prevent potential crashes or state inconsistencies between tests.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/6
+  category_confidence: keyword
+- id: q3
+  agent: tests
+  file: firefox-ios/firefox-ios-tests/Tests/ClientTests/Helpers/RatingPromptManagerTests.swift
+  start_line: 36
+  end_line: 45
+  title: Test state cleanup after super.tearDown in RatingPromptManagerTests
+  description: The tearDown method calls super.tearDown() before cleaning up test-specific state (prefs, subject,
+    userDefaults, etc.). This is problematic because XCTest's tearDown should clean up test-specific resources before
+    calling super.tearDown(). By calling super.tearDown() first, any state or resources that should be cleaned up
+    might leak into subsequent tests or cause undefined behavior. Specifically, calling prefs.clearAll() and subject.reset()
+    after super.tearDown() violates the expected tearDown lifecycle and can lead to test isolation issues where
+    one test's state affects another.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/6
+  category_confidence: keyword
+- id: q4
+  agent: tests
+  file: firefox-ios/firefox-ios-tests/Tests/ClientTests/Library/Bookmarks/EditBookmarkViewModelTests.swift
+  start_line: 11
+  end_line: 11
+  title: Missing @MainActor annotation in EditBookmarkViewModelTests
+  description: The EditBookmarkViewModelTests class is missing the @MainActor annotation that was added in the PR
+    for Swift 6 concurrency compliance. This test class uses UI components (UITableView) and interacts with MainActor-isolated
+    types. Without the @MainActor annotation, the tests may experience data races or undefined behavior when accessing
+    MainActor-isolated properties, particularly since the setUp and tearDown methods are now async and the test
+    methods interact with UI components. This violates Swift 6 concurrency requirements and can lead to runtime
+    crashes or unpredictable test behavior.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/6
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: firefox-ios/firefox-ios-tests/Tests/ClientTests/Frontend/SyncContentSettingsViewControllerTests.swift
+  start_line: 14
+  end_line: 21
+  rule: UI-Related Code Must Be Annotated with @MainActor
+  title: UI-related test lifecycle method not annotated with @MainActor
+  description: This test creates/configures a UIViewController in setUp, which is UI work. Rule 9 requires UI-related
+    code to be annotated with @MainActor (either on the class or the method). The modified setUp() signature is
+    not annotated and the class is not marked @MainActor in the diff.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/6
+- id: q6
+  agent: conventions
+  file: firefox-ios/firefox-ios-tests/Tests/ClientTests/Mocks/MockUserNotificationCenter.swift
+  start_line: 6
+  end_line: 6
+  rule: Classes That Should Not Be Subclassed Must Be Marked Final
+  title: Mock class not marked final
+  description: Per Rule 12, classes that are not intended for subclassing should be marked `final`. This mock type
+    appears to be a concrete test helper and is modified in this PR, but remains non-final.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/6
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

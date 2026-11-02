@@ -1,0 +1,50 @@
+id: swe-prbench-dagster__33336
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/dagster-io/dagster.git
+pr_url: https://github.com/dagster-io/dagster/pull/33336
+base: 6e8a71d50a44d89b343ab4453456a86fa9079f73
+head: 7bf377acbd4fd000e7c2c2234b672433ac82da9f
+language: Python
+title: '[pac] move to PartitionKeyFilter'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: python_modules/dagster/dagster/_core/event_api.py
+  start_line: 347
+  end_line: 347
+  title: for unpartitioned assets the only practical difference here between key=None and no filter would be filtering
+    out old ex
+  description: for unpartitioned assets the only practical difference here between key=None and no filter would
+    be filtering out old executions if it used to be partitioned or something right?
+  evidence_url: https://github.com/dagster-io/dagster/pull/33336
+  category_confidence: keyword
+- id: c_2
+  file: python_modules/dagster/dagster/_core/event_api.py
+  start_line: 352
+  end_line: 352
+  title: do you think we will ever want or allow multiple partitions simultaneously in a single query?
+  description: do you think we will ever want or allow multiple partitions simultaneously in a single query?
+  evidence_url: https://github.com/dagster-io/dagster/pull/33336
+  category_confidence: keyword
+- id: c_3
+  file: python_modules/dagster/dagster/_core/event_api.py
+  start_line: 347
+  end_line: 347
+  title: is this going to be part of the public API?
+  description: is this going to be part of the public API?
+  evidence_url: https://github.com/dagster-io/dagster/pull/33336
+  category_confidence: keyword
+- id: c_4
+  agent: conventions
+  file: python_modules/dagster/dagster/_core/storage/event_log/sql_event_log.py
+  start_line: 3121
+  end_line: 3121
+  title: nit maybe _get_asset_check_partition_filter_clause
+  description: nit maybe _get_asset_check_partition_filter_clause
+  evidence_url: https://github.com/dagster-io/dagster/pull/33336
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

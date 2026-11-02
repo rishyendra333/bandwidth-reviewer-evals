@@ -1,0 +1,159 @@
+id: swe-prbench-espnet__6295
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/espnet/espnet.git
+pr_url: https://github.com/espnet/espnet/pull/6295
+base: 2d139b9198f954b55444c6b359d814164bc70817
+head: 5d11eb43d902ff2ff90c11adc26a995be3b3a210
+language: Python
+title: Add kosp2e asr recipe (Bootcamp Project)
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  agent: blast-radius
+  file: egs2/kosp2e/asr1/setup_data.py
+  start_line: 135
+  end_line: 135
+  title: '![critical](https://www.gstatic.com/codereviewagent/critical.svg)'
+  description: "![critical](https://www.gstatic.com/codereviewagent/critical.svg)\n\nThis script has several critical\
+    \ correctness and efficiency issues that should be addressed.\n\n1.  **Incorrect `spk2utt` generation (Critical):**\
+    \ The logic for creating `spk2utt` is incorrect. It generates one line per utterance with the format `utt_id\
+    \ utt_id`, whereas the correct format is `spk_id utt_id1 utt_id2 ...`. This will cause downstream processing\
+    \ to fail. `spk2utt` should be generated from `utt2spk` after all utterances for a split have been processed.\n\
+    \n2.  **Incorrect `utt2spk` generation (Critical):** The script uses the utterance ID as the speaker ID (`spk_id\
+    \ = wav_name`). This is only correct for single-speaker datasets. Since kosp2e is a combination of multiple\
+    \ corpora, some of which are multi-speaker, you must use the actual speaker ID from the metadata. Please verify\
+    \ the column name for speaker ID in your metadata and use it.\n\n3.  **Data duplication on re-runs (High):**\
+    \ The script opens files in append mode (`\"a\"`). If the script is run more than once, it will append data\
+    \ to existing files, leading to duplicates. The files should be opened in write mode (`\"w\"`) to ensure a clean\
+    \ generation each time.\n\n4.  **Major inefficiency (High):**\n    *   The script iterates over all audio files\
+    \ four times, once for each output file. This can be done in a single pass.\n    *   The `check_data_train_val_test`\
+    \ function performs a linear search through the metadata for every single audio file, which is very inefficient.\
+    \ Pre-loading the utterance IDs for each split into sets will provide O(1) lookup time.\n    *   Repeatedly\
+    \ opening and closing files inside a loop is also inefficient.\n\n5.  **Hardcoded paths (High):** The paths\
+    \ to data directories are hardcoded. It's better practice to pass the dataset root as a command-line argument\
+    \ and construct paths dynamically, for example using `pathlib`.\n\nHere is a suggested refactoring that addresses\
+    \ these issues. Please adapt it to your specific metadata structure (e.g., the correct speaker ID column name).\
+    \ This script expects to be called from a `local/data.sh` script which passes the necessary paths.\n\n```python\n\
+    import os\nimport argparse\nfrom pathlib import Path\nfrom tqdm import tqdm\nimport pandas as pd\nfrom collections\
+    \ import defaultdict\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Prepare kosp2e data\
+    \ for ESPnet.\")\n    parser.add_argument(\"--kosp2e_root\", type=Path, required=True, help=\"Path to the root\
+    \ of the kosp2e dataset, containing wavs/ and downloads/metadata/.\")\n    parser.add_argument(\"--output_dir\"\
+    , type=Path, required=True, help=\"Path to the output data directory.\")\n    args = parser.parse_args()\n\n\
+    \    data_types = ['covid', 'kss', 'stylekqc', 'zeroth']\n    wavs_base_path = args.kosp2e_root / 'wavs'\n \
+    \   metadata_base_path = args.kosp2e_root / 'downloads/metadata'\n\n    # 1. Load all metadata and create lookup\
+    \ structures\n    metadata = {}\n    for dt in data_types:\n        try:\n            df_train = pd.read_excel(metadata_base_path\
+    \ / f\"{dt}_train.xlsx\").set_index('id')\n            df_dev = pd.read_excel(metadata_base_path / f\"{dt}_dev.xlsx\"\
+    ).set_index('id')\n            df_test = pd.read_excel(metadata_base_path / f\"{dt}_test.xlsx\").set_index('id')\n\
+    \            metadata[dt] = {'train': df_train, 'val': df_dev, 'test': df_test}\n        except FileNotFoundError\
+    \ as e:\n            print(f\"Warning: Metadata for {dt} not found, skipping: {e}\")\n\n    # 2. Process data\
+    \ in a single pass\n    file_contents = {\n        'train': defaultdict(list),\n        'val': defaultdict(list),\n\
+    \        'test': defaultdict(list),\n    }\n\n    for data_type in tqdm(data_types, desc=\"Processing data types\"\
+    ):\n        if data_type not in metadata:\n            continue\n        wav_dir = wavs_base_path / data_type\n\
+    \        if not wav_dir.is_dir():\n            print(f\"Warning: Directory not found for data_type {data_type},\
+    \ skipping.\")\n            continue\n\n        for wav_file in tqdm(sorted(os.listdir(wav_dir)), desc=f\"Processing\
+    \ {data_type}\"):\n            utt_id = wav_file.split('.')[0]\n            \n            split = None\n   \
+    \         meta_df = None\n            for s in ['train', 'val', 'test']:\n                if utt_id in metadata[data_type][s].index:\n\
+    \                    split = s\n                    meta_df = metadata[data_type][s]\n                    break\n\
+    \            \n            if split is None:\n                continue\n\n            # IMPORTANT: Replace 'speaker_id'\
+    \ with the actual column name for speaker ID in your metadata\n            # Using utt_id as spk_id is generally\
+    \ incorrect for multi-speaker data.\n            row = meta_df.loc[utt_id]\n            spk_id = row.get('speaker_id',\
+    \ utt_id) # Fallback to utt_id if no speaker_id column\n            transcription = row['sentence']\n      \
+    \      wav_path = f\"wavs/{data_type}/{wav_file}\"\n\n            file_contents[split]['text'].append(f\"{utt_id}\
+    \ {transcription}\\n\")\n            file_contents[split]['wav.scp'].append(f\"{utt_id} {wav_path}\\n\")\n \
+    \           file_contents[split]['utt2spk'].append(f\"{utt_id} {spk_id}\\n\")\n\n    # 3. Write all files\n\
+    \    for split in ['train', 'val', 'test']:\n        split_dir = args.output_dir / split\n        split_dir.mkdir(parents=True,\
+    \ exist_ok=True)\n        \n        for filename in ['text', 'wav.scp', 'utt2spk']:\n            lines = sorted(file_contents[split][filename])\n\
+    \            with open(split_dir / filename, \"w\", encoding=\"utf-8\") as f:\n                f.writelines(lines)\n\
+    \            print(f\"Wrote and sorted {split_dir / filename}\")\n\n        # 4. Generate spk2utt from utt2spk\n\
+    \        spk2utt = defaultdict(list)\n        for line in file_contents[split]['utt2spk']:\n            utt,\
+    \ spk = line.strip().split(maxsplit=1)\n            spk2utt[spk].append(utt)\n        \n        with open(split_dir\
+    \ / 'spk2utt', \"w\", encoding=\"utf-8\") as f:\n            for spk in sorted(spk2utt.keys()):\n          \
+    \      utts = \" \".join(sorted(spk2utt[spk]))\n                f.write(f\"{spk} {utts}\\n\")\n        print(f\"\
+    Wrote {split_dir / 'spk2utt'}\")\n\nif __name__ == \"__main__\":\n    main()\n\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6295
+  category_confidence: keyword
+- id: c_2
+  file: egs2/README.md
+  start_line: 103
+  end_line: 103
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)
+
+
+    The description for the `kosp2e` dataset, "Korean Speech to English Translation Corpus", appears to be incorrect.
+    According to the PR description, the recipe''s own README, and the linked paper, `kosp2e` stands for "Korean
+    Speech Perception and Production Experiment" and is a corpus for ASR, not speech translation (ST). This is misleading
+    for users browsing the available recipes. Please correct the description to accurately reflect the dataset''s
+    content.
+
+
+    ```suggestion
+
+    | kosp2e | Korean Speech Perception and Production Experiment | ASR                     | KOR                  |
+    https://github.com/warnikchow/kosp2e                                                                               |              |
+
+    ```'
+  evidence_url: https://github.com/espnet/espnet/pull/6295
+  category_confidence: keyword
+- id: c_3
+  agent: conventions
+  file: egs2/kosp2e/asr1/run.sh
+  start_line: 15
+  end_line: 15
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: "![high](https://www.gstatic.com/codereviewagent/high-priority.svg)\n\nStarting the recipe from `--stage\
+    \ 2` is unconventional and not user-friendly. It requires the user to manually prepare the data by running `setup_data.py`\
+    \ before executing `run.sh`. ESPnet recipes should ideally be self-contained and runnable from stage 1, where\
+    \ data preparation happens.\n\nI recommend the following changes to adhere to the standard recipe structure:\n\
+    1.  Create a `local/data.sh` script that handles the data preparation. This script would be responsible for\
+    \ calling `setup_data.py`.\n2.  Modify `setup_data.py` to accept command-line arguments for input and output\
+    \ directories instead of using hardcoded paths (as suggested in my other comment).\n3.  Change `--stage 2` to\
+    \ `--stage 1` in this `run.sh` script.\n\nThis will make the recipe consistent with other ESPnet examples and\
+    \ much easier for others to use.\n\n```suggestion\n    --stage 1 \\\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6295
+  category_confidence: keyword
+- id: c_4
+  file: egs2/kosp2e/asr1/run.sh
+  start_line: 10
+  end_line: 10
+  title: usually, we would set these as default by removing the setup in run.sh
+  description: usually, we would set these as default by removing the setup in run.sh
+  evidence_url: https://github.com/espnet/espnet/pull/6295
+  category_confidence: keyword
+- id: c_5
+  agent: infra
+  file: egs2/kosp2e/asr1/run.sh
+  start_line: 21
+  end_line: 21
+  title: To set batch size as 1 is a bit strange. May I if you can validate the setting?
+  description: To set batch size as 1 is a bit strange. May I if you can validate the setting?
+  evidence_url: https://github.com/espnet/espnet/pull/6295
+  category_confidence: keyword
+- id: c_6
+  file: egs2/kosp2e/asr1/setup.sh
+  start_line: 1
+  end_line: 1
+  title: This setup is for template purpose, so we can safely remove it
+  description: This setup is for template purpose, so we can safely remove it
+  evidence_url: https://github.com/espnet/espnet/pull/6295
+  category_confidence: keyword
+- id: c_7
+  file: egs2/kosp2e/asr1/README.md
+  start_line: 85
+  end_line: 85
+  title: Can you upload a model in HF and add a link?
+  description: 'Can you upload a model in HF and add a link?
+
+    Please also check the other recipe.'
+  evidence_url: https://github.com/espnet/espnet/pull/6295
+  category_confidence: keyword
+- id: c_8
+  file: egs2/kosp2e/asr1/setup_data.py
+  title: This should move to `/local`
+  description: This should move to `/local`
+  evidence_url: https://github.com/espnet/espnet/pull/6295
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

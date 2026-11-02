@@ -1,0 +1,27 @@
+id: swe-prbench-stylelint__9039
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/stylelint/stylelint.git
+pr_url: https://github.com/stylelint/stylelint/pull/9039
+base: 82dd4f17fdd2be55beb7e0dc379ad6f37f613d58
+head: 31d044c5379774db50d18ea5aadb321320f760cb
+language: JavaScript
+title: Fix `named-grid-areas-no-invalid` false positives for mix of tabs and spaces
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: .changeset/fix-8134.md
+  start_line: 5
+  end_line: 5
+  title: "```suggestion\r"
+  description: "```suggestion\r\nFixed: `named-grid-areas-no-invalid` false positives for mix of tabs and spaces\r\
+    \n```\r\n\r\nTo align with [our conventions](https://stylelint.io/maintainer-guide/issues#titles). We have a\
+    \ lot of entries in our [CHANGELOG](https://stylelint.io/CHANGELOG) and keeping things consistent helps users\
+    \ scan it and our release notes.  The positives/negatives bit helps us determine if it's a patch or minor change\
+    \ based on our [semver policy](https://stylelint.io/about/semantic-versioning/)."
+  evidence_url: https://github.com/stylelint/stylelint/pull/9039
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

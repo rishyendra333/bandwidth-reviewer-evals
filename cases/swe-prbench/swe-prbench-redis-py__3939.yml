@@ -1,0 +1,102 @@
+id: swe-prbench-redis-py__3939
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/redis/redis-py.git
+pr_url: https://github.com/redis/redis-py/pull/3939
+base: 2b2f2cf5416862d15399f422c3658c0e1d671a10
+head: 8378770048239a6cb6a9216ca480ea1e3b66f2d9
+language: Python
+title: Extending the tests to validate more supported scorers for hybrid search. Adding experimental_method annotation
+  to hybrid_search commands.
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  agent: blast-radius
+  file: redis/utils.py
+  start_line: 213
+  end_line: 213
+  title: '`stacklevel=4` here is likely to attribute the warning to the decorator internals rather than the user
+    call site (especi'
+  description: '`stacklevel=4` here is likely to attribute the warning to the decorator internals rather than the
+    user call site (especially after introducing `_check_deprecated_args` as an extra frame). If the goal is to
+    point warnings at the caller of the decorated function, consider re-evaluating the `stacklevel` now that the
+    call stack is deeper.
+
+
+    **Severity: low**
+
+
+
+
+    <details open>
+
+    <summary>Other Locations</summary>
+
+
+    - `redis/utils.py:455`
+
+    </details>
+
+
+    [![Fix This in Augment](https://public.augment-assets.com/code-review/fix-in-augment.svg "Fix This in Augment")](https://app.augmentcode.com/open-chat?mode=agent&prompt=%23%23%20Review%20Comment%20Fix%20Request%0A%0APlease%20help%20me%20address%20this%20specific%20review%20comment%20from%20PR%3A%20https%3A%2F%2Fgithub.com%2Fredis%2Fredis-py%2Fpull%2F3939%0A%0A%23%23%23%20Review%20Comment%20Details%3A%0A-%20%2A%2AFile%20Location%2A%2A%3A%20redis%2Futils.py%0A-%20%2A%2ALocation%2A%2A%3A%20Line%20213%0A-%20%2A%2AComment%2A%2A%3A%20%22%60stacklevel%3D4%60%20here%20is%20likely%20to%20attribute%20the%20warning%20to%20the%20decorator%20internals%20rather%20than%20the%20user%20call%20site%20%28especially%20after%20introducing%20%60_check_deprecated_args%60%20as%20an%20extra%20frame%29.%20If%20the%20goal%20is%20to%20point%20warnings%20at%20the%20caller%20of%20the%20decorated%20function%2C%20consider%20re-evaluating%20the%20%60stacklevel%60%20now%20that%20the%20call%20stack%20is%20deeper.%22%0A%0A%23%23%23%20Steps%20to%20Follow%3A%0A%0A1.%20%2A%2ADetermine%20Github%20Branch%2A%2A%3A%20Use%20%60git%20branch%20--show-current%60%20to%20get%20the%20current%20branch%2C%20then%20fetch%20PR%20details%20from%20the%20Github%20API%20to%20determine%20the%20correct%20branch%20for%20this%20PR%0A2.%20%2A%2ABranch%20Verification%2A%2A%3A%20Ask%20the%20user%20to%20switch%20branches%20if%20they%20are%20not%20on%20the%20correct%20branch%0A3.%20%2A%2AAddress%20Comment%2A%2A%3A%20Help%20me%20fix%20the%20issue%20described%20in%20the%20review%20comment%20above%0A%0APlease%20start%20by%20checking%20the%20current%20branch%20and%20PR%20details.)
+
+
+
+    <h2></h2>
+
+
+    <sub>🤖 Was this useful? React with 👍 or 👎, or 🚀 if it prevented an incident/outage.</sub>'
+  evidence_url: https://github.com/redis/redis-py/pull/3939
+  category_confidence: keyword
+- id: c_2
+  file: redis/utils.py
+  start_line: 450
+  end_line: 450
+  title: '`experimental_args()` defaults `args_to_warn` to `["*"]`, but `_check_experimental_args()` doesn''t treat
+    `"*"` specially'
+  description: '`experimental_args()` defaults `args_to_warn` to `["*"]`, but `_check_experimental_args()` doesn''t
+    treat `"*"` specially, so the default effectively never emits warnings. If `"*"` is intended to mean “warn on
+    any provided arg” (like `deprecated_args`), it likely needs explicit handling.
+
+
+    **Severity: medium**
+
+
+    [![Fix This in Augment](https://public.augment-assets.com/code-review/fix-in-augment.svg "Fix This in Augment")](https://app.augmentcode.com/open-chat?mode=agent&prompt=%23%23%20Review%20Comment%20Fix%20Request%0A%0APlease%20help%20me%20address%20this%20specific%20review%20comment%20from%20PR%3A%20https%3A%2F%2Fgithub.com%2Fredis%2Fredis-py%2Fpull%2F3939%0A%0A%23%23%23%20Review%20Comment%20Details%3A%0A-%20%2A%2AFile%20Location%2A%2A%3A%20redis%2Futils.py%0A-%20%2A%2ALocation%2A%2A%3A%20Line%20449%0A-%20%2A%2AComment%2A%2A%3A%20%22%60experimental_args%28%29%60%20defaults%20%60args_to_warn%60%20to%20%60%5B%22%2A%22%5D%60%2C%20but%20%60_check_experimental_args%28%29%60%20doesn%27t%20treat%20%60%22%2A%22%60%20specially%2C%20so%20the%20default%20effectively%20never%20emits%20warnings.%20If%20%60%22%2A%22%60%20is%20intended%20to%20mean%20%E2%80%9Cwarn%20on%20any%20provided%20arg%E2%80%9D%20%28like%20%60deprecated_args%60%29%2C%20it%20likely%20needs%20explicit%20handling.%22%0A%0A%23%23%23%20Steps%20to%20Follow%3A%0A%0A1.%20%2A%2ADetermine%20Github%20Branch%2A%2A%3A%20Use%20%60git%20branch%20--show-current%60%20to%20get%20the%20current%20branch%2C%20then%20fetch%20PR%20details%20from%20the%20Github%20API%20to%20determine%20the%20correct%20branch%20for%20this%20PR%0A2.%20%2A%2ABranch%20Verification%2A%2A%3A%20Ask%20the%20user%20to%20switch%20branches%20if%20they%20are%20not%20on%20the%20correct%20branch%0A3.%20%2A%2AAddress%20Comment%2A%2A%3A%20Help%20me%20fix%20the%20issue%20described%20in%20the%20review%20comment%20above%0A%0APlease%20start%20by%20checking%20the%20current%20branch%20and%20PR%20details.)
+
+
+
+    <h2></h2>
+
+
+    <sub>🤖 Was this useful? React with 👍 or 👎, or 🚀 if it prevented an incident/outage.</sub>'
+  evidence_url: https://github.com/redis/redis-py/pull/3939
+  category_confidence: keyword
+- id: c_3
+  agent: conventions
+  file: redis/commands/search/hybrid_query.py
+  start_line: 46
+  end_line: 46
+  title: The `scorer()` docstring was expanded to list additional supported scorers, but `HybridSearchQuery.__init__`
+    still docum
+  description: 'The `scorer()` docstring was expanded to list additional supported scorers, but `HybridSearchQuery.__init__`
+    still documents only "TFIDF"/"BM25". Consider updating the constructor doc to stay consistent with the updated
+    scorer documentation.
+
+
+    **Severity: low**
+
+
+    [![Fix This in Augment](https://public.augment-assets.com/code-review/fix-in-augment.svg "Fix This in Augment")](https://app.augmentcode.com/open-chat?mode=agent&prompt=%23%23%20Review%20Comment%20Fix%20Request%0A%0APlease%20help%20me%20address%20this%20specific%20review%20comment%20from%20PR%3A%20https%3A%2F%2Fgithub.com%2Fredis%2Fredis-py%2Fpull%2F3939%0A%0A%23%23%23%20Review%20Comment%20Details%3A%0A-%20%2A%2AFile%20Location%2A%2A%3A%20redis%2Fcommands%2Fsearch%2Fhybrid_query.py%0A-%20%2A%2ALocation%2A%2A%3A%20Line%2042%0A-%20%2A%2AComment%2A%2A%3A%20%22The%20%60scorer%28%29%60%20docstring%20was%20expanded%20to%20list%20additional%20supported%20scorers%2C%20but%20%60HybridSearchQuery.__init__%60%20still%20documents%20only%20%22TFIDF%22%2F%22BM25%22.%20Consider%20updating%20the%20constructor%20doc%20to%20stay%20consistent%20with%20the%20updated%20scorer%20documentation.%22%0A%0A%23%23%23%20Steps%20to%20Follow%3A%0A%0A1.%20%2A%2ADetermine%20Github%20Branch%2A%2A%3A%20Use%20%60git%20branch%20--show-current%60%20to%20get%20the%20current%20branch%2C%20then%20fetch%20PR%20details%20from%20the%20Github%20API%20to%20determine%20the%20correct%20branch%20for%20this%20PR%0A2.%20%2A%2ABranch%20Verification%2A%2A%3A%20Ask%20the%20user%20to%20switch%20branches%20if%20they%20are%20not%20on%20the%20correct%20branch%0A3.%20%2A%2AAddress%20Comment%2A%2A%3A%20Help%20me%20fix%20the%20issue%20described%20in%20the%20review%20comment%20above%0A%0APlease%20start%20by%20checking%20the%20current%20branch%20and%20PR%20details.)
+
+
+
+    <h2></h2>
+
+
+    <sub>🤖 Was this useful? React with 👍 or 👎, or 🚀 if it prevented an incident/outage.</sub>'
+  evidence_url: https://github.com/redis/redis-py/pull/3939
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

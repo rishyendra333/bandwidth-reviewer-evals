@@ -1,0 +1,71 @@
+id: qodo-prefect-5
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/prefect.git
+pr_url: https://github.com/agentic-review-benchmarks/prefect/pull/5
+head: refs/pull/5/head
+title: prefect
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/integrations/prefect-gcp/prefect_gcp/cloud_storage.py
+  start_line: 698
+  end_line: 713
+  rule: Pydantic Models Must Use model_validator for Cross-Field Validation
+  title: Cross-field validation using field_validator incorrectly
+  description: The validation logic checks both bucket_folder and bucket fields (cross-field validation) but uses
+    @field_validator instead of @model_validator, causing order-dependent validation issues and accessing potentially
+    unvalidated fields via info.data
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/5
+- id: q2
+  agent: blast-radius
+  file: src/integrations/prefect-gcp/prefect_gcp/cloud_storage.py
+  start_line: 734
+  end_line: 735
+  title: Incorrect string matching for path prefix detection causes false positives
+  description: 'The double-nesting prevention logic uses `self.bucket_folder in path` instead of `path.startswith(self.bucket_folder)`.
+    This causes false positives when bucket_folder appears anywhere in the path, not just as a prefix. For example,
+    if bucket_folder is ''results/'' and the path is ''my-results/file.txt'', the code incorrectly treats it as
+    already prefixed and returns it unchanged, skipping the necessary path resolution. This breaks the fix for issue
+    #20174 in edge cases where folder names contain the bucket_folder as a substring.'
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/5
+  category_confidence: keyword
+- id: q3
+  agent: security
+  file: src/integrations/prefect-gcp/tests/conftest.py
+  start_line: 19
+  end_line: 19
+  title: Incorrect parameter name prevents timeout configuration in test harness
+  description: The test fixture uses `server_timeout=60` when calling `prefect_test_harness()`, but the correct
+    parameter name is `server_startup_timeout`. This means the intended 60-second timeout is not actually applied,
+    leaving tests vulnerable to the same timeout issues in CI environments that the change was meant to fix. The
+    prefect_test_harness function will ignore the invalid parameter and use its default timeout value instead, potentially
+    causing intermittent test failures when multiple xdist workers start simultaneously in CI.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/5
+  category_confidence: keyword
+- id: q4
+  agent: tests
+  file: src/integrations/prefect-gcp/tests/test_cloud_storage.py
+  start_line: 158
+  end_line: 158
+  title: Test constructs invalid path with double slashes
+  description: 'The test constructs `already_prefixed_path = f"{bucket_folder}/abc123"` but bucket_folder always
+    ends with a trailing slash (enforced by the _bucket_folder_suffix validator). This creates paths like ''results//abc123''
+    with double slashes. While the double-nesting prevention logic should handle this, the test no longer accurately
+    simulates the actual scenario described in issue #20174 where paths are already correctly prefixed without double
+    slashes. This makes the test less effective at catching regressions in the double-nesting prevention logic.'
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/5
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: src/integrations/prefect-gcp/prefect_gcp/cloud_storage.py
+  start_line: 10
+  end_line: 10
+  rule: Unused Imports Must Be Automatically Removed
+  title: 'Unused import: model_validator'
+  description: '`model_validator` is imported but not used anywhere in the modified code (the cross-field validation
+    still uses `@field_validator`). This leaves an unused import in the module.'
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/5
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

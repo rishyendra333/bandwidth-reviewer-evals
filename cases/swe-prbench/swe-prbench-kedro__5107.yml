@@ -1,0 +1,209 @@
+id: swe-prbench-kedro__5107
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/kedro-org/kedro.git
+pr_url: https://github.com/kedro-org/kedro/pull/5107
+base: 0ea0e79fa51509213f0d231b33751df5f08d88b5
+head: 442a755cdbf1acfe6516f0c653805d9022a3ef1f
+language: Python
+title: Kedro MCP docs update
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: docs/develop/vibe_coding_with_mcp.md
+  start_line: 7
+  end_line: 7
+  title: somewhere here, may be it would be helpful to mention links for copilot and cursor installations. Like
+    VSCode copilot ba
+  description: 'somewhere here, may be it would be helpful to mention links for copilot and cursor installations.
+    Like VSCode copilot basic setup - https://code.visualstudio.com/docs/copilot/setup
+
+    Cursor - https://cursor.com/docs/get-started/quickstart'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5107
+  category_confidence: keyword
+- id: c_2
+  file: docs/develop/vibe_coding_with_mcp.md
+  start_line: 89
+  end_line: 89
+  title: May be adding some output snippets/screenshots could give more information. Like having an example conversion
+    screenshot
+  description: May be adding some output snippets/screenshots could give more information. Like having an example
+    conversion screenshots
+  evidence_url: https://github.com/kedro-org/kedro/pull/5107
+  category_confidence: keyword
+- id: c_3
+  file: docs/develop/vibe_coding_with_mcp.md
+  start_line: 106
+  end_line: 106
+  title: Same as above, some screenshots/example outputs can help
+  description: Same as above, some screenshots/example outputs can help
+  evidence_url: https://github.com/kedro-org/kedro/pull/5107
+  category_confidence: keyword
+- id: c_4
+  file: docs/develop/vibe_coding_with_mcp.md
+  start_line: 126
+  end_line: 126
+  title: Same as above, some screenshots/example outputs can help
+  description: Same as above, some screenshots/example outputs can help
+  evidence_url: https://github.com/kedro-org/kedro/pull/5107
+  category_confidence: keyword
+- id: c_5
+  agent: conventions
+  file: docs/develop/vibe_coding_with_mcp.md
+  start_line: 1
+  end_line: 1
+  title: '[Nit] The icons (rocket, thunders etc) are cool, but do we use them in our docs in general ? I am not
+    sure if we have an'
+  description: '[Nit] The icons (rocket, thunders etc) are cool, but do we use them in our docs in general ? I am
+    not sure if we have any guidelines for this. '
+  evidence_url: https://github.com/kedro-org/kedro/pull/5107
+  category_confidence: keyword
+- id: c_6
+  file: docs/develop/vibe_coding_with_mcp.md
+  start_line: 11
+  end_line: 11
+  title: '```suggestion'
+  description: '```suggestion
+
+    To enable Kedro MCP tools in your editor, **click one of the links below**.
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5107
+  category_confidence: keyword
+- id: c_7
+  file: docs/develop/vibe_coding_with_mcp.md
+  start_line: 12
+  end_line: 12
+  title: '```suggestion'
+  description: '```suggestion
+
+    Your editor (VS Code / Cursor) will open automatically and you need to press the **Install** button.
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5107
+  category_confidence: keyword
+- id: c_8
+  agent: conventions
+  file: docs/develop/vibe_coding_with_mcp.md
+  start_line: 20
+  end_line: 20
+  title: '```suggestion'
+  description: '```suggestion
+
+    Once installed, your AI assistant gains access to Kedro-specific MCP tools.
+
+    ```
+
+    [Nit]'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5107
+  category_confidence: keyword
+- id: c_9
+  file: docs/develop/vibe_coding_with_mcp.md
+  start_line: 37
+  end_line: 37
+  title: '```suggestion'
+  description: "```suggestion\n  \"args\": [\"kedro-mcp@latest\"],\n```"
+  evidence_url: https://github.com/kedro-org/kedro/pull/5107
+  category_confidence: keyword
+- id: c_10
+  file: docs/develop/vibe_coding_with_mcp.md
+  start_line: 50
+  end_line: 50
+  title: '```suggestion'
+  description: '```suggestion
+
+    After `kedro-mcp` installation, open **Copilot Chat Agent Mode** (in VS Code) or the **Chat panel** (in Cursor).
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5107
+  category_confidence: keyword
+- id: c_11
+  file: docs/develop/vibe_coding_with_mcp.md
+  start_line: 75
+  end_line: 75
+  title: This does not appear like a sub section in the docs build - https://kedro--5107.org.readthedocs.build/en/5107/develop/vi
+  description: This does not appear like a sub section in the docs build - https://kedro--5107.org.readthedocs.build/en/5107/develop/vibe_coding_with_mcp/#examples-of-usage
+  evidence_url: https://github.com/kedro-org/kedro/pull/5107
+  category_confidence: keyword
+- id: c_12
+  file: docs/develop/vibe_coding_with_mcp.md
+  start_line: 48
+  end_line: 48
+  title: More than examples, these seem like usecases or general Usage. So may be the title Usage should be good
+    ?
+  description: More than examples, these seem like usecases or general Usage. So may be the title Usage should be
+    good ?
+  evidence_url: https://github.com/kedro-org/kedro/pull/5107
+  category_confidence: keyword
+- id: c_13
+  file: docs/develop/vibe_coding_with_mcp.md
+  start_line: 53
+  end_line: 53
+  title: '```suggestion'
+  description: '```suggestion
+
+    ### Convert a Jupyter Notebook into a Kedro Project
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5107
+  category_confidence: keyword
+- id: c_14
+  file: docs/develop/vibe_coding_with_mcp.md
+  start_line: 89
+  end_line: 89
+  title: '```suggestion'
+  description: '```suggestion
+
+    ### Kedro Project Migration
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5107
+  category_confidence: keyword
+- id: c_15
+  file: docs/develop/vibe_coding_with_mcp.md
+  start_line: 107
+  end_line: 107
+  title: '```suggestion'
+  description: '```suggestion
+
+    ### General Kedro questions
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5107
+  category_confidence: keyword
+- id: c_16
+  file: docs/develop/vibe_coding_with_mcp.md
+  start_line: 99
+  end_line: 99
+  title: Does this work only for 0.19-1.0 or 0.18-1.0 and 0.18-0.19 as well ?
+  description: Does this work only for 0.19-1.0 or 0.18-1.0 and 0.18-0.19 as well ?
+  evidence_url: https://github.com/kedro-org/kedro/pull/5107
+  category_confidence: keyword
+- id: c_17
+  file: docs/develop/vibe_coding_with_mcp.md
+  start_line: 99
+  end_line: 99
+  title: '```suggestion'
+  description: '```suggestion
+
+    - **Step 1 — Plan:** It analyses your project and suggests a migration plan (e.g. 0.19 → 1.0). Waits for approval.
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5107
+  category_confidence: keyword
+- id: c_18
+  file: docs/develop/vibe_coding_with_mcp.md
+  start_line: 100
+  end_line: 100
+  title: '```suggestion'
+  description: '```suggestion
+
+    - **Step 2 — Build:** After approval, it ensures a virtual environment (venv) is active. If not, it creates
+    one. The assistant will install `Kedro` if missing and then follows the plan.
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5107
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

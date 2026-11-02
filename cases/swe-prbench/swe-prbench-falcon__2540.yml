@@ -1,0 +1,73 @@
+id: swe-prbench-falcon__2540
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/falconry/falcon.git
+pr_url: https://github.com/falconry/falcon/pull/2540
+base: a54317c7f8ec51a7fec8ce83df6b9f4852113253
+head: 74c00b25d64f3a0a4c2304a2cfbfdd8cc0c4bd10
+language: Python
+title: 'feat(request): add delimiter support to get_param_as_list'
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: docs/_newsfragments/2538.newandimproved.rst
+  start_line: 1
+  end_line: 1
+  title: "It would be nicer to actually link to the request method in question, probably the below could do (untested)\r"
+  description: "It would be nicer to actually link to the request method in question, probably the below could do\
+    \ (untested)\r\n```rst\r\n:meth:`falcon.Request.get_param_as_list`\r\n```"
+  evidence_url: https://github.com/falconry/falcon/pull/2540
+  category_confidence: keyword
+- id: c_2
+  agent: tests
+  file: falcon/request.py
+  start_line: 2033
+  end_line: 2033
+  title: 'It might be useful to link to the OpenAPI spec in the parentheses `(see also: ...)`.'
+  description: 'It might be useful to link to the OpenAPI spec in the parentheses `(see also: ...)`.'
+  evidence_url: https://github.com/falconry/falcon/pull/2540
+  category_confidence: keyword
+- id: c_3
+  agent: blast-radius
+  file: falcon/request.py
+  start_line: 2013
+  end_line: 2013
+  title: Let's add the _delimiter_ parameter last. We haven't enforced keyword-only arguments in this method yet
+    (maybe we should
+  description: Let's add the _delimiter_ parameter last. We haven't enforced keyword-only arguments in this method
+    yet (maybe we should :thinking:), so this could otherwise theoretically be perceived as a breaking change if
+    one passes everything as positional arguments.
+  evidence_url: https://github.com/falconry/falcon/pull/2540
+  category_confidence: keyword
+- id: c_4
+  agent: tests
+  file: falcon/request.py
+  start_line: 2081
+  end_line: 2081
+  title: "Let's only allow the delimiters from the OpenAPI spec in the first iteration, so `','`, `' '`, and `'|'`.\r"
+  description: "Let's only allow the delimiters from the OpenAPI spec in the first iteration, so `','`, `' '`, and\
+    \ `'|'`.\r\nThis will make this change easier to reason about in the terms of possible edge cases and side effects."
+  evidence_url: https://github.com/falconry/falcon/pull/2540
+  category_confidence: keyword
+- id: c_5
+  file: falcon/request.py
+  start_line: 2088
+  end_line: 2088
+  title: I don't think we want undocumented side effects like stripping whitespace, moreover, depending on the value
+    of the delim
+  description: I don't think we want undocumented side effects like stripping whitespace, moreover, depending on
+    the value of the delimiter.
+  evidence_url: https://github.com/falconry/falcon/pull/2540
+  category_confidence: keyword
+- id: c_6
+  agent: tests
+  file: tests/test_request_attrs.py
+  start_line: 1016
+  end_line: 1016
+  title: I think we already a fixture called asgi that automatically does true/false
+  description: I think we already a fixture called asgi that automatically does true/false
+  evidence_url: https://github.com/falconry/falcon/pull/2540
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

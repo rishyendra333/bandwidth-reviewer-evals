@@ -1,0 +1,24 @@
+id: swe-prbench-spyder__25595
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/spyder-ide/spyder.git
+pr_url: https://github.com/spyder-ide/spyder/pull/25595
+base: a99a81c964c04bbc8a6d61fcc99ddd01548093c9
+head: fa4836560d0a305e6be44ffd20bbeb2e7e72325d
+language: Python
+title: 'PR: Stop offering installer updates for regular installations (Update manager)'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: spyder/config/base.py
+  start_line: 665
+  end_line: 665
+  title: '`conda-based-app` is _only_ created by our `constructor`-based installer in `pre-install.[sh|bat]`. I''ll
+    investigate how'
+  description: '`conda-based-app` is _only_ created by our `constructor`-based installer in `pre-install.[sh|bat]`.
+    I''ll investigate how an Anaconda distribution could end up passing this `if` clause.'
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25595
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

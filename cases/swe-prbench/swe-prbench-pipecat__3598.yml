@@ -1,0 +1,42 @@
+id: swe-prbench-pipecat__3598
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/3598
+base: 7be2b8cc345ab5685c5b44ffe9ce9eb8dd044658
+head: e6b06414b3f745ce46b41b3462cdc14ab293bc80
+language: Python
+title: ASR and TTS v3 update
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/pipecat/services/sarvam/stt.py
+  start_line: 106
+  end_line: 106
+  title: 'Why is `mode` initialized in two places. I would recommend that it be removed from `__init__` and kept
+    in `InputParams` '
+  description: Why is `mode` initialized in two places. I would recommend that it be removed from `__init__` and
+    kept in `InputParams` only
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3598
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: src/pipecat/services/sarvam/stt.py
+  start_line: 122
+  end_line: 122
+  title: Remove `mode` from docstring if removing `mode` from `__init__`.
+  description: Remove `mode` from docstring if removing `mode` from `__init__`.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3598
+  category_confidence: keyword
+- id: c_3
+  file: src/pipecat/services/sarvam/stt.py
+  start_line: 329
+  end_line: 329
+  title: Is this an intentional removal?
+  description: Is this an intentional removal?
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3598
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

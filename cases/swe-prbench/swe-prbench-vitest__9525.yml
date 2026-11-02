@@ -1,0 +1,26 @@
+id: swe-prbench-vitest__9525
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/vitest-dev/vitest.git
+pr_url: https://github.com/vitest-dev/vitest/pull/9525
+base: b19165b3c12cbe7592b48697061caab4caf1531b
+head: 2bbac08c6b5f694c806cd97da98aff61ff4a8411
+language: TypeScript
+title: 'feat(browser): added `detailsPanelPosition` option and button'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: tests
+  file: packages/ui/client/composables/navigation.ts
+  start_line: 54
+  end_line: 54
+  title: "Is it a browser only setting? Or does it affect UI without the browser?\r"
+  description: "Is it a browser only setting? Or does it affect UI without the browser?\r\n\r\nlocal storage in\
+    \ browser tests will reset between sessions so there is not a lot of reason to use it there\r\n\r\nIf it's for\
+    \ UI, then the setting shouldn't be in `browser` config"
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9525
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

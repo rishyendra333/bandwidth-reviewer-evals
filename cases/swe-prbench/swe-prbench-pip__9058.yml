@@ -1,0 +1,158 @@
+id: swe-prbench-pip__9058
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/pypa/pip.git
+pr_url: https://github.com/pypa/pip/pull/9058
+base: c782c6ba3eb7a807f02dba3508c1ae77f6f41883
+head: 43c7566756238e08f8d1d668af109fb2ce3fdfcf
+language: Python
+title: Make `pip cache purge` and `pip cache remove` delete additional unneeded files.
+tags:
+- performance
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/pip/_internal/commands/cache.py
+  start_line: 188
+  end_line: 188
+  title: Should we have a verbose log here?
+  description: Should we have a verbose log here?
+  evidence_url: https://github.com/pypa/pip/pull/9058
+  category_confidence: keyword
+- id: c_2
+  file: src/pip/_internal/utils/filesystem.py
+  start_line: 190
+  end_line: 190
+  title: We can `yield from ...` here and avoid creating a list.
+  description: We can `yield from ...` here and avoid creating a list.
+  evidence_url: https://github.com/pypa/pip/pull/9058
+  category_confidence: keyword
+- id: c_3
+  agent: tests
+  file: src/pip/_internal/utils/filesystem.py
+  start_line: 231
+  end_line: 231
+  title: Do we want a couple of unit tests for this function ?
+  description: Do we want a couple of unit tests for this function ?
+  evidence_url: https://github.com/pypa/pip/pull/9058
+  category_confidence: keyword
+- id: c_4
+  file: src/pip/_internal/commands/cache.py
+  start_line: 193
+  end_line: 193
+  title: Use `itertools.chain` here
+  description: Use `itertools.chain` here
+  evidence_url: https://github.com/pypa/pip/pull/9058
+  category_confidence: keyword
+- id: c_5
+  agent: infra
+  file: src/pip/_internal/commands/cache.py
+  start_line: 191
+  end_line: 191
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        dirs = [*http_dirs, *wheel_dirs]\r\n```\r\n\r\nThis should reduce memory\
+    \ usage a bit it avoids building the intermediate lists."
+  evidence_url: https://github.com/pypa/pip/pull/9058
+  category_confidence: keyword
+- id: c_6
+  agent: conventions
+  file: src/pip/_internal/commands/cache.py
+  start_line: 206
+  end_line: 206
+  title: "`file.unlink(missing_ok=True)` can't raise a FileNotFoundError. Is this a typo?\r"
+  description: "`file.unlink(missing_ok=True)` can't raise a FileNotFoundError. Is this a typo?\r\n\r\n```suggestion\r\
+    \n            except FileNotFoundError:\r\n                # If the directory is already gone, that's fine.\r\
+    \n                pass\r\n```"
+  evidence_url: https://github.com/pypa/pip/pull/9058
+  category_confidence: keyword
+- id: c_7
+  agent: blast-radius
+  file: src/pip/_internal/utils/filesystem.py
+  start_line: 156
+  end_line: 156
+  title: 'I hate to break it to you, but this seems to be buggy still. The root of the problem is that when it discards
+    a subtree '
+  description: "I hate to break it to you, but this seems to be buggy still. The root of the problem is that when\
+    \ it discards a subtree because a file is present, we need to discard the entire _chain of parent directories_.\
+    \ This logic seems to instead discard (skip) the inner subdirectories of the non-empty directory. \r\n\r\nImagine\
+    \ we have this structure:\r\n\r\n```\r\nroot\r\n├── d\r\n│   ├── d\r\n│   │   └── 3\r\n│   │       └── uh.txt\r\
+    \n│   └── f\r\n│       └── d\r\n```\r\n\r\nWhen the code reaches `root/f/d/d` and discovers it's empty, it will\
+    \ return all of its parents, but we should only delete the `root/d/f/d` and `root/d/f` parents. `root` and `root/d`\
+    \ still contain a file (at `root/d/d/3/uh.txt`).\r\n\r\nI spent some working on an alternative implementation.\
+    \ I haven't thoroughly tested this, but it seems to be more robust:\r\n\r\n```python\r\ndef subdirs_without_files(path:\
+    \ str) -> Generator[Path]:\r\n    \"\"\"Yields every subdirectory of +path+ that has no files under it.\"\"\"\
+    \r\n\r\n    directories = []\r\n    non_empty = set()\r\n\r\n    for root, _, filenames in os.walk(path, topdown=False):\r\
+    \n        root_path = Path(root)\r\n        if filenames:\r\n            # This directory contains a file, mark\
+    \ it and its parent\r\n            # directories (but not \".\") as non empty.\r\n            non_empty.update(root_path.parents[:-1])\r\
+    \n            non_empty.add(root_path)\r\n\r\n        directories.append(root_path)\r\n\r\n    for d in directories:\r\
+    \n        if d not in non_empty:\r\n            yield d\r\n```\r\n\r\nThe gist is that we walk the entire directory\
+    \ structure looking for directories which contain a file, all while building a list of all directories. If a\
+    \ file is found, then the containing directory and its parents are marked as non-empty. Afterwards, we go through\
+    \ the directories and yield any we haven't marked earlier. And sine we're walking bottom-up, they will be naturally\
+    \ yielded in reverse order."
+  evidence_url: https://github.com/pypa/pip/pull/9058
+  category_confidence: keyword
+- id: c_8
+  file: tests/functional/test_cache.py
+  start_line: 503
+  end_line: 503
+  title: "```suggestion\r"
+  description: "```suggestion\r\n    dir_count = int(re.findall(r\"Directories removed: (\\d+)\", result.stdout)[0])\r\
+    \n```\r\n\r\nThis would also need an import of `re` above."
+  evidence_url: https://github.com/pypa/pip/pull/9058
+  category_confidence: keyword
+- id: c_9
+  agent: tests
+  file: tests/functional/test_cache.py
+  start_line: 529
+  end_line: 529
+  title: "```suggestion\r"
+  description: "```suggestion\r\n    files_removed = int(re.findall(r\"Files removed: (\\d+)\", result.stdout)[0])\r\
+    \n    assert files_removed == 4\r\n```"
+  evidence_url: https://github.com/pypa/pip/pull/9058
+  category_confidence: keyword
+- id: c_10
+  agent: infra
+  file: src/pip/_internal/utils/filesystem.py
+  start_line: 168
+  end_line: 168
+  title: "There is a fair bit of duplication. IMO, it'd nicer to extract the common logic into a generic helper\
+    \ function:\r"
+  description: "There is a fair bit of duplication. IMO, it'd nicer to extract the common logic into a generic helper\
+    \ function:\r\n\r\n```diff\r\ndiff --git a/src/pip/_internal/utils/filesystem.py b/src/pip/_internal/utils/filesystem.py\r\
+    \nindex 014d1a271..52eb78f42 100644\r\n--- a/src/pip/_internal/utils/filesystem.py\r\n+++ b/src/pip/_internal/utils/filesystem.py\r\
+    \n@@ -9,7 +9,7 @@ from collections.abc import Generator\r\n from contextlib import contextmanager\r\n from pathlib\
+    \ import Path\r\n from tempfile import NamedTemporaryFile\r\n-from typing import Any, BinaryIO, cast\r\n+from\
+    \ typing import Any, BinaryIO, Callable, cast\r\n \r\n from pip._internal.utils.compat import get_path_uid\r\
+    \n from pip._internal.utils.misc import format_size\r\n@@ -165,47 +165,39 @@ def copy_directory_permissions(directory:\
+    \ str, target_file: BinaryIO) -> None:\r\n         os.chmod(target_file.name, mode, follow_symlinks=False)\r\
+    \n \r\n \r\n-def subdirs_without_files(path: str) -> Generator[Path]:\r\n-    \"\"\"Yields every subdirectory\
+    \ of +path+ that has no files under it.\"\"\"\r\n+def _subdirs_without_generic(\r\n+    path: str, predicate:\
+    \ Callable[[str, list[str]], bool]\r\n+) -> Generator[Path]:\r\n+    \"\"\"Yields every subdirectory of +path+\
+    \ that has no files matching the\r\n+    predicate under it.\"\"\"\r\n \r\n     directories = []\r\n-    non_empty\
+    \ = set()\r\n+    excluded = set()\r\n \r\n     for root_str, _, filenames in os.walk(Path(path).resolve()):\r\
+    \n         root = Path(root_str)\r\n-        if filenames:\r\n-            # This directory contains a file,\
+    \ so mark it and all of its\r\n-            # parent directories as non-empty.\r\n+        if predicate(root_str,\
+    \ filenames):\r\n+            # This directory should be excluded, so exclude it and all of its\r\n+       \
+    \     # parent directories.\r\n             # The last item in root.parents is \".\", so we ignore it.\r\n \
+    \            #\r\n             # Wrapping this in `list()` is only needed for Python 3.9.\r\n-            non_empty.update(list(root.parents)[:-1])\r\
+    \n-            non_empty.add(root)\r\n+            excluded.update(list(root.parents)[:-1])\r\n+           \
+    \ excluded.add(root)\r\n         directories.append(root)\r\n \r\n     for d in sorted(directories, reverse=True):\r\
+    \n-        if d not in non_empty:\r\n+        if d not in excluded:\r\n             yield d\r\n \r\n \r\n-def\
+    \ subdirs_without_wheels(path: str) -> Generator[Path]:\r\n-    \"\"\"Yields every subdirectory of +path+ that\
+    \ has no .whl files under it.\"\"\"\r\n+def subdirs_without_files(path: str) -> Generator[Path]:\r\n+    \"\"\
+    \"Yields every subdirectory of +path+ that has no files under it.\"\"\"\r\n+    return _subdirs_without_generic(path,\
+    \ lambda root, filenames: len(filenames) > 0)\r\n \r\n-    directories = []\r\n-    has_wheels = set()\r\n \r\
+    \n-    for root_str, _, filenames in os.walk(Path(path).resolve()):\r\n-        root = Path(root_str)\r\n- \
+    \       if any(x.endswith(\".whl\") for x in filenames):\r\n-            # This directory contains a wheel file,\
+    \ so mark it and all of its\r\n-            # parent directories as has-wheel.\r\n-            # The last item\
+    \ in root.parents is \".\", so we ignore it.\r\n-            #\r\n-            # Wrapping this in `list()` is\
+    \ only needed for Python 3.9.\r\n-            has_wheels.update(list(root.parents)[:-1])\r\n-            has_wheels.add(root)\r\
+    \n-        directories.append(root)\r\n-\r\n-    for d in sorted(directories, reverse=True):\r\n-        if\
+    \ d not in has_wheels:\r\n-            yield d\r\n+def subdirs_without_wheels(path: str) -> Generator[Path]:\r\
+    \n+    \"\"\"Yields every subdirectory of +path+ that has no .whl files under it.\"\"\"\r\n+    return _subdirs_without_generic(\r\
+    \n+        path, lambda root, filenames: any(x.endswith(\".whl\") for x in filenames)\r\n+    )\r\n```\r\n\r\
+    \nThoughts?"
+  evidence_url: https://github.com/pypa/pip/pull/9058
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

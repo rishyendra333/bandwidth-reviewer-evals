@@ -1,0 +1,43 @@
+id: swe-prbench-agents__4145
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/livekit/agents.git
+pr_url: https://github.com/livekit/agents/pull/4145
+base: 068147d904cd76f0c094f5f7d98156370f3a66b9
+head: 799f872963f49583084ab2efee00f170325ed0e4
+language: Python
+title: Add support for audio frame processor
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: livekit-agents/livekit/agents/voice/room_io/_input.py
+  start_line: 248
+  end_line: 248
+  title: python sdk already handles the `noise_cancellation` if is a `FrameProcessor` in https://github.com/livekit/python-sdks/p
+  description: python sdk already handles the `noise_cancellation` if is a `FrameProcessor` in https://github.com/livekit/python-sdks/pull/533/files#diff-7e2485e8b1480ff233d810a2d222fe14cb1432d0837ce28a6e6182ae8b2422b6R112-R113,
+    here it's processed duplicately?
+  evidence_url: https://github.com/livekit/agents/pull/4145
+  category_confidence: keyword
+- id: c_2
+  agent: security
+  file: livekit-agents/livekit/agents/voice/room_io/_input.py
+  start_line: 223
+  end_line: 223
+  title: 'Do you think the livekit-rtc `package` should be responsible for directly updating the credentials? '
+  description: 'Do you think the livekit-rtc `package` should be responsible for directly updating the credentials? '
+  evidence_url: https://github.com/livekit/agents/pull/4145
+  category_confidence: keyword
+- id: c_3
+  agent: security
+  file: livekit-agents/livekit/agents/voice/room_io/_input.py
+  start_line: 53
+  end_line: 53
+  title: "nit,\r"
+  description: "nit,\r\nin line 127,  function aclose(self) -> None:\r\nadd \r\nself._room.off(\"token_refreshed\"\
+    , self._on_token_refreshed) ? \r\n"
+  evidence_url: https://github.com/livekit/agents/pull/4145
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

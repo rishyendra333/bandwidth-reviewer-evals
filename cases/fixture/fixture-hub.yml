@@ -1,0 +1,16 @@
+id: fixture-hub
+source: fixture
+label_quality: confirmed
+repo: ../blast-radius-demo
+base: main
+head: fixture/hub
+title: log_event (9 callers) gets an optional `level` parameter. Nothing breaks.
+tags:
+- planted
+- blast-radius
+clean: true
+max_inline: 0
+must_not_flag:
+- file: app/logging_util.py
+  symbol: app/logging_util.py:log_event
+notes: log_event (9 callers) gets an optional `level` parameter. Nothing breaks.

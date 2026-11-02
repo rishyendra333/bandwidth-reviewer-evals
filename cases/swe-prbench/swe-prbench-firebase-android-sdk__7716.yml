@@ -1,0 +1,126 @@
+id: swe-prbench-firebase-android-sdk__7716
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/firebase/firebase-android-sdk.git
+pr_url: https://github.com/firebase/firebase-android-sdk/pull/7716
+base: 132ee027c7604e26532a0ac3d600c1dd777f484f
+head: 765f57fe1054c71030ec275c1a45158f8c21536b
+language: Java
+title: 'dataconnect: caching public api added'
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: firebase-dataconnect/src/main/kotlin/com/google/firebase/dataconnect/core/QueryRefImpl.kt
+  start_line: 58
+  end_line: 58
+  title: '![critical](https://www.gstatic.com/codereviewagent/critical.svg)'
+  description: '![critical](https://www.gstatic.com/codereviewagent/critical.svg)
+
+
+    A public API method is left with a `TODO()` and is not implemented. This is a critical issue and must be addressed
+    before this pull request can be merged.'
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7716
+  category_confidence: keyword
+- id: c_2
+  agent: blast-radius
+  file: firebase-dataconnect/src/main/kotlin/com/google/firebase/dataconnect/DataConnectSettings.kt
+  start_line: 99
+  end_line: 99
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)
+
+
+    Having two `copy` functions with the same name creates an overload resolution ambiguity in Kotlin, which can
+    break builds when calling `copy` with named arguments. The `copy` function on lines 99-104 is a source-compatible
+    replacement for the old `copy` function due to its default parameter. This older `copy` function should be removed
+    to resolve the ambiguity.'
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7716
+  category_confidence: keyword
+- id: c_3
+  agent: blast-radius
+  file: firebase-dataconnect/src/main/kotlin/com/google/firebase/dataconnect/core/QueryRefImpl.kt
+  start_line: 56
+  end_line: 56
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: "![high](https://www.gstatic.com/codereviewagent/high-priority.svg)\n\nThis implementation always\
+    \ fetches from the server. According to the `QueryRef` interface documentation, this `execute()` method (without\
+    \ parameters) should use the `FetchPolicy.PREFER_CACHE` policy. It should delegate to the `execute(FetchPolicy)`\
+    \ overload to adhere to the contract.\n\n```kotlin\n  override suspend fun execute(): QueryResult<Data, Variables>\
+    \ = execute(FetchPolicy.PREFER_CACHE)\n```"
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7716
+  category_confidence: keyword
+- id: c_4
+  agent: infra
+  file: firebase-dataconnect/src/main/kotlin/com/google/firebase/dataconnect/CacheSettings.kt
+  start_line: 79
+  end_line: 79
+  title: '![medium](https://www.gstatic.com/codereviewagent/medium-priority.svg)'
+  description: "![medium](https://www.gstatic.com/codereviewagent/medium-priority.svg)\n\nThis class can be simplified\
+    \ by converting it to a `data class`. This is more idiomatic in Kotlin and will auto-generate `equals()`, `hashCode()`,\
+    \ `toString()`, and `copy()` methods, making the code more concise and maintainable. The separate `copy` extension\
+    \ function can also be removed.\n\n```kotlin\npublic data class CacheSettings(\n  public val storage: Storage\
+    \ = Storage.PERSISTENT,\n) {\n\n  /**\n   * The types of cache storage supported by [FirebaseDataConnect] in\
+    \ its [CacheSettings] setting.\n   */\n  public enum class Storage {\n    MEMORY,\n    PERSISTENT,\n  }\n}\n\
+    ```"
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7716
+  category_confidence: keyword
+- id: c_5
+  agent: infra
+  file: firebase-dataconnect/CHANGELOG.md
+  start_line: 4
+  end_line: 4
+  title: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)'
+  description: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)
+
+
+    There''s a formatting issue and a typo here. The PR link should be on the same line as the change description,
+    and there''s an extra closing parenthesis.
+
+
+    ```suggestion
+
+    - [changed] Added public APIs for offline caching. ([#7716](https://github.com/firebase/firebase-android-sdk/pull/7716))
+
+    ```'
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7716
+  category_confidence: keyword
+- id: c_6
+  agent: conventions
+  file: firebase-dataconnect/src/main/kotlin/com/google/firebase/dataconnect/CacheSettings.kt
+  start_line: 1
+  end_line: 1
+  title: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)'
+  description: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)
+
+
+    The copyright year appears to be a typo. It should probably be 2024 instead of 2026.
+
+
+    ```suggestion
+
+    // Copyright 2024 Google LLC
+
+    ```'
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7716
+  category_confidence: keyword
+- id: c_7
+  agent: conventions
+  file: firebase-dataconnect/src/test/kotlin/com/google/firebase/dataconnect/CacheSettingsUnitTest.kt
+  start_line: 2
+  end_line: 2
+  title: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)'
+  description: "![low](https://www.gstatic.com/codereviewagent/low-priority.svg)\n\nThe copyright year appears to\
+    \ be a typo (2026). It should likely be 2024.\n\n```suggestion\n * Copyright 2024 Google LLC\n```"
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7716
+  category_confidence: keyword
+- id: c_8
+  file: firebase-dataconnect/src/main/kotlin/com/google/firebase/dataconnect/core/QueryRefImpl.kt
+  start_line: 57
+  end_line: 57
+  title: does this ignore the fetch policy and just use SERVER? or do i just not understand kotlin well enough
+  description: does this ignore the fetch policy and just use SERVER? or do i just not understand kotlin well enough
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7716
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

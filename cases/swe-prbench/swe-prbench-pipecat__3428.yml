@@ -1,0 +1,23 @@
+id: swe-prbench-pipecat__3428
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/3428
+base: d0f227189c073ac67e78ecc41f9c13ffb1f62b21
+head: efbc0c85103a436e759f4ef7f173d690eff157e7
+language: Python
+title: Fix TTS, realtime LLM services could return unknown for model_name
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/pipecat/utils/tracing/service_decorators.py
+  start_line: 588
+  end_line: 588
+  title: "Shouldn't we also check for this ?\r"
+  description: "Shouldn't we also check for this ?\r\n`or params.get(\"model\")`"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3428
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

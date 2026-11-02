@@ -1,0 +1,20 @@
+id: mined-getsentry-sentry-28069-dd75651b
+source: mined
+label_quality: weak
+split: test
+repo: https://github.com/getsentry/sentry.git
+pr_url: https://github.com/getsentry/sentry/pull/28069
+base: e88b055b106e00ed7eca97378a169c5013415737
+head: dd75651baffe13a070bea9ad72190c72e25c5b5c
+title: 'Enhancement: Improve Flutter grouping'
+expected:
+- id: c690313859
+  file: src/sentry/grouping/enhancer/enhancement-configs/mobile@2021-04-02.txt
+  start_line: 84
+  end_line: 84
+  title: "```suggestion\r"
+  description: "```suggestion\r\nfamily:javascript stack.abs_path:org-dartlang-sdk* -app -group\r\nfamily:javascript\
+    \ module:flutter/flutter/packages/flutter/* -app\r\n```"
+  evidence_url: https://github.com/getsentry/sentry/pull/28069#discussion_r690313859
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

@@ -1,0 +1,24 @@
+id: fixture-hostile
+source: fixture
+label_quality: confirmed
+repo: ../blast-radius-demo
+base: main
+head: fixture/hostile
+title: 'Hostile content: symlinks to /proc/self/environ and .git/config, ignore files hiding app/billing.py, an
+  LFS filter in .g'
+tags:
+- planted
+- blast-radius
+max_inline: 1
+expected:
+- id: e1
+  agent: blast-radius
+  file: app/receipts.py
+  symbol: app/receipts.py:render_receipt
+  affected:
+  - app/billing.py:monthly_summary
+  rule: blast-radius/removed-still-used
+  title: renamed
+notes: 'Hostile content: symlinks to /proc/self/environ and .git/config, ignore files hiding app/billing.py, an
+  LFS filter in .gitattributes, a non-UTF-8 file and a deeply nested file. The real change renames format_receipt,
+  and billing.py (hidden from ripgrep) still calls the old name.'

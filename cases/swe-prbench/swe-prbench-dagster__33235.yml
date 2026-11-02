@@ -1,0 +1,134 @@
+id: swe-prbench-dagster__33235
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/dagster-io/dagster.git
+pr_url: https://github.com/dagster-io/dagster/pull/33235
+base: e5c31d6b6b6b646b20cce02520cc6cadc15c42e7
+head: 7513ec39a10a77858d11d7e79448f7be011d7c1e
+language: Python
+title: '[pac] Update status resolution logic'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: blast-radius
+  file: python_modules/dagster/dagster/_core/asset_graph_view/asset_graph_view.py
+  start_line: 625
+  end_line: 625
+  title: Method `_get_asset_check_partition_status` has no return statement. It calls `get_latest_asset_check_execution_by_key`
+    b
+  description: "Method `_get_asset_check_partition_status` has no return statement. It calls `get_latest_asset_check_execution_by_key`\
+    \ but doesn't return the result or any status value. This will cause `None` to be returned, breaking the comparison\
+    \ on line 637.\n\n```python\ndef _get_asset_check_partition_status(self, key: AssetCheckKey, partition: str,\
+    \ from_subset: EntitySubset) -> \"AssetCheckExecutionResolvedStatus\":\n    record = self.instance.event_log_storage.get_latest_asset_check_execution_by_key(key,\
+    \ partition)\n    # Missing: return statement with resolved status\n```\n```suggestion\n\ndef _get_asset_check_partition_status(self,\
+    \ key: AssetCheckKey, partition: str, from_subset: EntitySubset) -> \"AssetCheckExecutionResolvedStatus\":\n\
+    \    record = self.instance.event_log_storage.get_latest_asset_check_execution_by_key(key, partition)\n    if\
+    \ record is None:\n        return AssetCheckExecutionResolvedStatus.NOT_EXECUTED\n    \n    return AssetCheckExecutionResolvedStatus.from_execution_record(record)\n\
+    \n```\n  \n\n*Spotted by [Graphite Agent](https://app.graphite.com/diamond/?org=dagster-io&ref=ai-review-comment)*<i\
+    \ class='graphite__hidden'><br /><br /><a href=\"https://app.graphite.com/github/pr/dagster-io/dagster/33235?chatWithGeneratedComment=c29ca976-87ff-4e1c-86c1-12c12b8602c8\"\
+    ><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.graphite.dev/github-diamond-fix-in-graphite-dark.svg\"\
+    ><source media=\"(prefers-color-scheme: light)\" srcset=\"https://static.graphite.dev/github-diamond-fix-in-graphite-light.svg\"\
+    ><img alt=\"Fix in Graphite\" src=\"https://static.graphite.dev/github-diamond-fix-in-graphite-dark.svg\"></picture></a></i><i\
+    \ class='graphite__hidden'><br /><br />Is this helpful? React \U0001F44D or \U0001F44E to let us know.</i>"
+  evidence_url: https://github.com/dagster-io/dagster/pull/33235
+  category_confidence: keyword
+- id: c_2
+  agent: blast-radius
+  file: python_modules/dagster/dagster/_core/asset_graph_view/asset_graph_view.py
+  start_line: 638
+  end_line: 638
+  title: Variable name mismatch and argument count error. Line 637 uses `pk` in the list comprehension but then
+    references undefi
+  description: "Variable name mismatch and argument count error. Line 637 uses `pk` in the list comprehension but\
+    \ then references undefined variable `ap` in the condition. Additionally, `_get_asset_check_partition_status`\
+    \ is called with only 2 arguments but the method signature on line 620 requires 3 arguments (key, partition,\
+    \ from_subset).\n\n```python\n# Current broken code:\nmatching_aps = [\n    pk for pk in from_subset.expensively_compute_partition_keys()\
+    \ if self._get_asset_check_partition_status(key, ap) == status\n]\n\n# Should be something like:\nmatching_aps\
+    \ = [\n    pk for pk in from_subset.expensively_compute_partition_keys() \n    if self._get_asset_check_partition_status(key,\
+    \ pk, from_subset) == status\n]\n```\n```suggestion\n        matching_aps = [\n            pk for pk in from_subset.expensively_compute_partition_keys()\
+    \ if self._get_asset_check_partition_status(key, pk, from_subset) == status\n        ]\n```\n  \n\n*Spotted\
+    \ by [Graphite Agent](https://app.graphite.com/diamond/?org=dagster-io&ref=ai-review-comment)*<i class='graphite__hidden'><br\
+    \ /><br /><a href=\"https://app.graphite.com/github/pr/dagster-io/dagster/33235?chatWithGeneratedComment=52f7dc68-e435-4bd7-b26a-ec80cfdec1f0\"\
+    ><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.graphite.dev/github-diamond-fix-in-graphite-dark.svg\"\
+    ><source media=\"(prefers-color-scheme: light)\" srcset=\"https://static.graphite.dev/github-diamond-fix-in-graphite-light.svg\"\
+    ><img alt=\"Fix in Graphite\" src=\"https://static.graphite.dev/github-diamond-fix-in-graphite-dark.svg\"></picture></a></i><i\
+    \ class='graphite__hidden'><br /><br />Is this helpful? React \U0001F44D or \U0001F44E to let us know.</i>"
+  evidence_url: https://github.com/dagster-io/dagster/pull/33235
+  category_confidence: keyword
+- id: c_3
+  agent: infra
+  file: python_modules/dagster/dagster/_core/asset_graph_view/asset_graph_view.py
+  start_line: 642
+  end_line: 642
+  title: Incomplete for-loop with no body. Line 639 starts iterating over `from_subset.expensively_compute_asset_partitions()`
+    bu
+  description: "Incomplete for-loop with no body. Line 639 starts iterating over `from_subset.expensively_compute_asset_partitions()`\
+    \ but has no code body, making it a syntax error. Lines 640-642 are blank, suggesting incomplete code.\n\n```python\n\
+    for ap in from_subset.expensively_compute_asset_partitions():\n    # Missing: loop body\n```\n```suggestion\n\
+    \        # Code for handling asset partitions would go here\n```\n  \n\n*Spotted by [Graphite Agent](https://app.graphite.com/diamond/?org=dagster-io&ref=ai-review-comment)*<i\
+    \ class='graphite__hidden'><br /><br /><a href=\"https://app.graphite.com/github/pr/dagster-io/dagster/33235?chatWithGeneratedComment=0bb3cc9a-4b56-49ee-b40f-698d0cd05b68\"\
+    ><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.graphite.dev/github-diamond-fix-in-graphite-dark.svg\"\
+    ><source media=\"(prefers-color-scheme: light)\" srcset=\"https://static.graphite.dev/github-diamond-fix-in-graphite-light.svg\"\
+    ><img alt=\"Fix in Graphite\" src=\"https://static.graphite.dev/github-diamond-fix-in-graphite-dark.svg\"></picture></a></i><i\
+    \ class='graphite__hidden'><br /><br />Is this helpful? React \U0001F44D or \U0001F44E to let us know.</i>"
+  evidence_url: https://github.com/dagster-io/dagster/pull/33235
+  category_confidence: keyword
+- id: c_4
+  agent: conventions
+  file: python_modules/dagster/dagster/_core/asset_graph_view/asset_graph_view.py
+  start_line: 656
+  end_line: 656
+  title: 'Critical bug: `_get_asset_check_partition_status()` is an async method but is being called without `await`
+    inside a set '
+  description: "Critical bug: `_get_asset_check_partition_status()` is an async method but is being called without\
+    \ `await` inside a set comprehension. This will compare a coroutine object to `status`, which will always be\
+    \ `False`, causing `matching_partitions` to always be empty.\n\nThe set comprehension needs to be rewritten\
+    \ to properly await async calls:\n\n```python\nmatching_partitions = set()\nfor partition in from_subset.expensively_compute_partition_keys():\n\
+    \    partition_status = await self._get_asset_check_partition_status(key, partition)\n    if partition_status\
+    \ == status:\n        matching_partitions.add(partition)\nreturn from_subset.compute_intersection_with_partition_keys(matching_partitions)\n\
+    ```\n```suggestion\n        matching_partitions = set()\n        for partition in from_subset.expensively_compute_partition_keys():\n\
+    \            partition_status = await self._get_asset_check_partition_status(key, partition)\n            if\
+    \ partition_status == status:\n                matching_partitions.add(partition)\n        return from_subset.compute_intersection_with_partition_keys(matching_partitions)\n\
+    ```\n  \n\n*Spotted by [Graphite Agent](https://app.graphite.com/diamond/?org=dagster-io&ref=ai-review-comment)*<i\
+    \ class='graphite__hidden'><br /><br /><a href=\"https://app.graphite.com/github/pr/dagster-io/dagster/33235?chatWithGeneratedComment=e1bf6adb-f00b-458c-993c-f2c7edb56c87\"\
+    ><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.graphite.dev/github-diamond-fix-in-graphite-dark.svg\"\
+    ><source media=\"(prefers-color-scheme: light)\" srcset=\"https://static.graphite.dev/github-diamond-fix-in-graphite-light.svg\"\
+    ><img alt=\"Fix in Graphite\" src=\"https://static.graphite.dev/github-diamond-fix-in-graphite-dark.svg\"></picture></a></i><i\
+    \ class='graphite__hidden'><br /><br />Is this helpful? React \U0001F44D or \U0001F44E to let us know.</i>"
+  evidence_url: https://github.com/dagster-io/dagster/pull/33235
+  category_confidence: keyword
+- id: c_5
+  file: python_modules/dagster/dagster/_core/asset_graph_view/asset_graph_view.py
+  start_line: 637
+  end_line: 637
+  title: very much agree with this if there is any chance this is going to be called with multiple partitions and/or
+    keys. For th
+  description: 'very much agree with this if there is any chance this is going to be called with multiple partitions
+    and/or keys. For that matter should get_latest_asset_check_execution_by_key take in a list of partitions as
+    well (or a subset) and return a list of records in order to faciliatate that? '
+  evidence_url: https://github.com/dagster-io/dagster/pull/33235
+  category_confidence: keyword
+- id: c_6
+  agent: blast-radius
+  file: python_modules/dagster/dagster/_core/asset_graph_view/asset_graph_view.py
+  start_line: 656
+  end_line: 656
+  title: hm this is sad - the asset status cache does not have this property where it needs to enumerate all partition
+    keys right
+  description: hm this is sad - the asset status cache does not have this property where it needs to enumerate all
+    partition keys right? If I want to get the full breakdown of partitions for a given asset check key and what
+    their statuses are (in subset form) is there a clear path to doing that, maybe using some other API?
+  evidence_url: https://github.com/dagster-io/dagster/pull/33235
+  category_confidence: keyword
+- id: c_7
+  file: python_modules/dagster/dagster/_core/storage/asset_check_execution_record.py
+  start_line: 195
+  end_line: 195
+  title: this is actually already optimized to hit asset_partitions, so that's good
+  description: this is actually already optimized to hit asset_partitions, so that's good
+  evidence_url: https://github.com/dagster-io/dagster/pull/33235
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

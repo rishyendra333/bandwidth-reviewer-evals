@@ -1,0 +1,58 @@
+id: qodo-prefect-11
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/prefect.git
+pr_url: https://github.com/agentic-review-benchmarks/prefect/pull/11
+head: refs/pull/11/head
+title: prefect
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/integrations/prefect-kubernetes/tests/unit/test_observer.py
+  start_line: 1
+  end_line: 15
+  rule: Test Files Must Mirror Source Directory Structure
+  title: Test file in wrong directory structure
+  description: The rule requires that for every source file at src/prefect/module/file.py, a corresponding test
+    file exists at tests/module/test_file.py with the same relative path structure. However, the test file test_observer.py
+    was placed in tests/unit/ instead of tests/ directly, breaking the mirroring convention.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/11
+- id: q2
+  file: src/integrations/prefect-kubernetes/prefect_kubernetes/observer.py
+  start_line: 56
+  end_line: 66
+  title: 'Race condition: semaphore initialized after clients during startup'
+  description: The `_startup_event_semaphore` is initialized after the orchestration and events clients are created
+    and started. This creates a race condition where Kubernetes pods detected during the client startup phase can
+    trigger `_replicate_pod_event` calls before the semaphore exists. When `event_type` is `None` (startup scenario),
+    the code checks `if _startup_event_semaphore is None` and raises a RuntimeError. However, pods may be detected
+    immediately after clients start but before the semaphore initialization completes, causing the observer to crash
+    with 'Startup event semaphore not initialized' errors during high pod count scenarios.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/11
+  category_confidence: keyword
+- id: q3
+  agent: infra
+  file: src/integrations/prefect-kubernetes/prefect_kubernetes/observer.py
+  start_line: 137
+  end_line: 162
+  title: Semaphore context released before API call defeats concurrency control
+  description: The semaphore's async context manager exits at line 151 (after only creating the EventFilter object),
+    but the actual API call to check for duplicate events happens at line 153-159, outside the semaphore's protection.
+    This defeats the entire purpose of the semaphore, which was introduced to limit concurrent API calls during
+    observer startup to prevent overwhelming the API server. The API request that queries '/events/filter' is now
+    unprotected, allowing unlimited concurrent requests when there are many existing pods in the cluster, potentially
+    causing API server performance degradation or timeouts during startup.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/11
+  category_confidence: keyword
+- id: q4
+  agent: tests
+  title: Test file deleted violating mandatory test coverage requirement
+  description: 'The PR deletes the test file test_observer.py while the source file observer.py exists and was modified
+    with new functionality. This violates AGENTS.md Rule #6 which mandates test files must mirror source directory
+    structure. The observer.py file now has zero test coverage including for the newly added semaphore concurrency
+    control functionality, which is a critical code path for preventing API server overload during startup.'
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/11
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

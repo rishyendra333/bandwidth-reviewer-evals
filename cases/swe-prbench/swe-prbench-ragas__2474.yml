@@ -1,0 +1,60 @@
+id: swe-prbench-ragas__2474
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/vibrantlabsai/ragas.git
+pr_url: https://github.com/vibrantlabsai/ragas/pull/2474
+base: 63d5f5438925d9b70f2bd98bfb5cdf35cfc342d6
+head: 52678efd757008b028efd751b84bbdc9d3bc6763
+language: Python
+title: 'New input parameter for the TestsetGenerator Class : LLM_CONTEXT '
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: pyproject.toml
+  start_line: 31
+  end_line: 31
+  title: Dont suppose this dependency is serving any purpose. Better to remove it.
+  description: Dont suppose this dependency is serving any purpose. Better to remove it.
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2474
+  category_confidence: keyword
+- id: c_2
+  file: SDG_with_LLM_CONTEXT.csv
+  title: 'These output files don''t need to be committed. '
+  description: 'These output files don''t need to be committed. '
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2474
+  category_confidence: keyword
+- id: c_3
+  file: src/ragas/testset/synthesizers/generate.py
+  start_line: 203
+  end_line: 203
+  title: This is irrelevant for this PR. Better to take it up separately.
+  description: This is irrelevant for this PR. Better to take it up separately.
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2474
+  category_confidence: keyword
+- id: c_4
+  agent: tests
+  file: tests/unit/TEST_SDG_LLM_CONTEXT.py
+  start_line: 20
+  end_line: 20
+  title: 'It''s good to test from a pdf file but this doesn''t need to go under unit tests. Unit tests need to be
+    more compact. You '
+  description: 'It''s good to test from a pdf file but this doesn''t need to go under unit tests. Unit tests need
+    to be more compact. You can simply write a test which shows passing `llm_context` from a string in same file.
+    Another to not passing. Another to passing but not really a context, and so on.
+
+    Also, the test file name doesn''t have to be CAPS. Please check out how the rest of the files are written and
+    follow similar naming convention.'
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2474
+  category_confidence: keyword
+- id: c_5
+  file: pyproject.toml
+  start_line: 29
+  end_line: 29
+  title: 'If there''s no change, better to not add new lines or white spaces. '
+  description: 'If there''s no change, better to not add new lines or white spaces. '
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2474
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

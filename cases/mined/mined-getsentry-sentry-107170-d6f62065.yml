@@ -1,0 +1,19 @@
+id: mined-getsentry-sentry-107170-d6f62065
+source: mined
+label_quality: weak
+split: test
+repo: https://github.com/getsentry/sentry.git
+pr_url: https://github.com/getsentry/sentry/pull/107170
+base: 5069e8d250a4d8c80709853c0017744d640c5015
+head: d6f6206552d0415d944f102fda59ce602b401500
+title: 'feat: add metrics onboarding for Apple platforms'
+expected:
+- id: c2740529773
+  file: static/app/gettingStartedDocs/apple-macos/metrics.tsx
+  start_line: 115
+  end_line: 115
+  title: This brings you to the wrong docs page "Span Metrics"
+  description: This brings you to the wrong docs page "Span Metrics"
+  evidence_url: https://github.com/getsentry/sentry/pull/107170#discussion_r2740529773
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

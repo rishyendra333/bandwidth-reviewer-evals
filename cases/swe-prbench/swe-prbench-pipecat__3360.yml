@@ -1,0 +1,86 @@
+id: swe-prbench-pipecat__3360
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/3360
+base: 10983944860f8f07c5f551ac255c9bcadabebe61
+head: 2aadac7a4dfe4f39c2d71ec6d6b31aa0c2078813
+language: Python
+title: Add video input (e.g. image input) support for OpenAI Realtime
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/pipecat/services/openai/realtime/llm.py
+  start_line: 894
+  end_line: 894
+  title: Same rate limit that Gemini Live applies.
+  description: Same rate limit that Gemini Live applies.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3360
+  category_confidence: keyword
+- id: c_2
+  file: src/pipecat/services/openai/realtime/llm.py
+  start_line: 113
+  end_line: 113
+  title: I'm opting to include an arg for `image_detail`, so that this can be controlled by developers.
+  description: I'm opting to include an arg for `image_detail`, so that this can be controlled by developers.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3360
+  category_confidence: keyword
+- id: c_3
+  file: src/pipecat/services/openai/realtime/llm.py
+  start_line: 112
+  end_line: 112
+  title: Gemini Live calls this `start_video_paused`. Maybe we should do the same? I used "image" because OpenAI
+    Realtime talks a
+  description: Gemini Live calls this `start_video_paused`. Maybe we should do the same? I used "image" because
+    OpenAI Realtime talks about image input support. WDYT?
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3360
+  category_confidence: keyword
+- id: c_4
+  file: src/pipecat/services/openai/realtime/llm.py
+  start_line: 216
+  end_line: 216
+  title: Following the pattern of including methods to control these settings, but we should really use an `UpdateSettingsFrame`.
+  description: Following the pattern of including methods to control these settings, but we should really use an
+    `UpdateSettingsFrame`. I suppose that's a future TODO.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3360
+  category_confidence: keyword
+- id: c_5
+  file: src/pipecat/services/openai/realtime/llm.py
+  start_line: 898
+  end_line: 898
+  title: This log is a bit chatty, but I've included because Gemini Live did. Maybe we should set both to trace?
+  description: This log is a bit chatty, but I've included because Gemini Live did. Maybe we should set both to
+    trace?
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3360
+  category_confidence: keyword
+- id: c_6
+  agent: conventions
+  file: examples/foundational/19c-openai-realtime-live-video.py
+  start_line: 99
+  end_line: 99
+  title: 'Nit: this is the default, I believe. Feels odd to have to explicitly say "start with audio". I realize
+    this is an issue '
+  description: 'Nit: this is the default, I believe. Feels odd to have to explicitly say "start with audio". I realize
+    this is an issue with our other `OpenAIRealtimeLLMService` examples, too.'
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3360
+  category_confidence: keyword
+- id: c_7
+  file: examples/foundational/19c-openai-realtime-live-video.py
+  start_line: 141
+  end_line: 141
+  title: Why do you need to unpause audio? Doesn't it start off in the right state?
+  description: Why do you need to unpause audio? Doesn't it start off in the right state?
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3360
+  category_confidence: keyword
+- id: c_8
+  file: examples/foundational/19c-openai-realtime-live-video.py
+  start_line: 133
+  end_line: 133
+  title: Slowing down the input because OpenAI seems to struggle with a lot of images.
+  description: Slowing down the input because OpenAI seems to struggle with a lot of images.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3360
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

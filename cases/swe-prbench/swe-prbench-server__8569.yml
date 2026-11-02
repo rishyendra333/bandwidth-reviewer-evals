@@ -1,0 +1,30 @@
+id: swe-prbench-server__8569
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/triton-inference-server/server.git
+pr_url: https://github.com/triton-inference-server/server/pull/8569
+base: 8a23c8c4018957c3b06c019833ba3322bc8dc22d
+head: ce0036855d3544c876964e33ef23a3a9581bd898
+language: Python
+title: 'feat: Support multi-LoRA in TensorRT-LLM backend in OpenAI-compatible API frontend'
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: python/openai/openai_frontend/engine/utils/triton.py
+  start_line: 149
+  end_line: 149
+  title: I think this needs a `lora_config.name is not None` as well.
+  description: I think this needs a `lora_config.name is not None` as well.
+  evidence_url: https://github.com/triton-inference-server/server/pull/8569
+  category_confidence: keyword
+- id: c_2
+  file: python/openai/openai_frontend/engine/utils/triton.py
+  start_line: 174
+  end_line: 174
+  title: do we need if `lora_config.name is not None` instead of just removing the check?
+  description: do we need if `lora_config.name is not None` instead of just removing the check?
+  evidence_url: https://github.com/triton-inference-server/server/pull/8569
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

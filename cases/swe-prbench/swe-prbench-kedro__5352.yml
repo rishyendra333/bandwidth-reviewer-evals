@@ -1,0 +1,31 @@
+id: swe-prbench-kedro__5352
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/kedro-org/kedro.git
+pr_url: https://github.com/kedro-org/kedro/pull/5352
+base: 37ec20e7db2a214d03b37ca1e83656eaabe4718e
+head: d88ab91d7d579b2b6803bd28c6277a30b9271511
+language: Python
+title: Remove `cachetools` dependency
+tags:
+- performance
+- Type1_Direct
+expected:
+- id: c_1
+  file: kedro/io/core.py
+  start_line: 896
+  end_line: 896
+  title: It seems to make sense to wrap this logic in a helper like `self._clear_version_cache()`
+  description: It seems to make sense to wrap this logic in a helper like `self._clear_version_cache()`
+  evidence_url: https://github.com/kedro-org/kedro/pull/5352
+  category_confidence: keyword
+- id: c_2
+  file: kedro/io/core.py
+  start_line: 898
+  end_line: 898
+  title: This part isn’t particularly elegant, but I’m not sure there’s a clean way to avoid the two methods here.
+  description: This part isn’t particularly elegant, but I’m not sure there’s a clean way to avoid the two methods
+    here.
+  evidence_url: https://github.com/kedro-org/kedro/pull/5352
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

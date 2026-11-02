@@ -1,0 +1,40 @@
+id: swe-prbench-nessie__11873
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/projectnessie/nessie.git
+pr_url: https://github.com/projectnessie/nessie/pull/11873
+base: e80c5e5ef065726274bef738a43e708f4dadc8c6
+head: 292f3c89f7eac8ccc7aaf576cf0db962ab8f8678
+language: Java
+title: 'Errorprone: format string'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: catalog/format/iceberg/src/main/java/org/projectnessie/catalog/formats/iceberg/manifest/AvroSchema.java
+  start_line: 163
+  end_line: 163
+  title: What motivates this change?
+  description: What motivates this change?
+  evidence_url: https://github.com/projectnessie/nessie/pull/11873
+  category_confidence: keyword
+- id: c_2
+  file: catalog/format/iceberg/src/main/java/org/projectnessie/catalog/formats/iceberg/nessie/NessieModelIceberg.java
+  start_line: 1285
+  end_line: 1285
+  title: What motivates changes in this file?
+  description: What motivates changes in this file?
+  evidence_url: https://github.com/projectnessie/nessie/pull/11873
+  category_confidence: keyword
+- id: c_3
+  file: versioned/storage/cleanup/src/main/java/org/projectnessie/versioned/storage/cleanup/ReferencedObjectsResolverImpl.java
+  start_line: 137
+  end_line: 137
+  title: '```suggestion'
+  description: "```suggestion\n            \"Error while identifying referenced objects in repository '{}'\",\n\
+    ```"
+  evidence_url: https://github.com/projectnessie/nessie/pull/11873
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

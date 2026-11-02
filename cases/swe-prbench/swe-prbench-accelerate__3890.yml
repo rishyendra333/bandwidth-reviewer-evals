@@ -1,0 +1,25 @@
+id: swe-prbench-accelerate__3890
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/huggingface/accelerate.git
+pr_url: https://github.com/huggingface/accelerate/pull/3890
+base: db8835cc150c116f359122e6bc9dd66a9e480c37
+head: 1ce96307d128769aa7dd6de8faa3eca4472918cc
+language: Python
+title: enhance new codes to XPU, and make them be device agnostic
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/accelerate/big_modeling.py
+  start_line: 116
+  end_line: 116
+  title: It's not really recommended to initialize `Accelerator` when we are not training. maybe we can keep this
+    example by addi
+  description: 'It''s not really recommended to initialize `Accelerator` when we are not training. maybe we can
+    keep this example by adding a device variable. device = "cuda" # or "xpu" and so on'
+  evidence_url: https://github.com/huggingface/accelerate/pull/3890
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

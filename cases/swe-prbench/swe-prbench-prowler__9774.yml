@@ -1,0 +1,42 @@
+id: swe-prbench-prowler__9774
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/prowler-cloud/prowler.git
+pr_url: https://github.com/prowler-cloud/prowler/pull/9774
+base: 17f5633a8df403a2e6de066406fcdef087f8a57b
+head: 7cb653e81868ecdc0d3abf1aff3c311a356c766f
+language: Python
+title: 'feat(gcp): add compute_snapshot_not_outdated check'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: prowler/providers/gcp/services/compute/compute_snapshot_not_outdated/compute_snapshot_not_outdated.metadata.json
+  start_line: 17
+  end_line: 17
+  title: I'm getting a 500. Self comment to review later.
+  description: I'm getting a 500. Self comment to review later.
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9774
+  category_confidence: keyword
+- id: c_2
+  file: prowler/providers/gcp/services/compute/compute_snapshot_not_outdated/compute_snapshot_not_outdated.py
+  start_line: 39
+  end_line: 39
+  title: They always have. If they don't, is because we couldn't retrieve it.
+  description: "They always have. If they don't, is because we couldn't retrieve it.\n\n```suggestion\n        \
+    \        report.status_extended = (\n                    f\"Disk snapshot {snapshot.name} timestamp could not\
+    \ be retrieved\"\n                    \"and cannot be evaluated for age.\"\n                )\n```"
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9774
+  category_confidence: keyword
+- id: c_3
+  file: prowler/providers/gcp/services/compute/compute_service.py
+  start_line: 625
+  end_line: 625
+  title: '```suggestion'
+  description: "```suggestion\n                                logger.error(\n```"
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9774
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

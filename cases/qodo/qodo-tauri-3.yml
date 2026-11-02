@@ -1,0 +1,62 @@
+id: qodo-tauri-3
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/tauri.git
+pr_url: https://github.com/agentic-review-benchmarks/tauri/pull/3
+head: refs/pull/3/head
+title: tauri
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: crates/tauri-utils/src/config.rs
+  start_line: 128
+  end_line: 149
+  rule: Generated Files Must Be Kept in Sync with Source Code
+  title: Schema not regenerated after config change
+  description: The rule requires that when source files like crates/tauri-utils/src/config.rs change, the corresponding
+    generated schema files must be updated by running the schema generator build command. The code adds a new Flatpak
+    bundle type to the BundleType enum without regenerating the schema files.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/3
+- id: q2
+  agent: blast-radius
+  file: crates/tauri-utils/src/config/parse.rs
+  start_line: 384
+  end_line: 391
+  title: TOML parsing errors incorrectly wrapped as JSON errors
+  description: The do_parse_toml function wraps TOML parsing errors as ConfigError::FormatJson instead of ConfigError::FormatToml.
+    This causes misleading error messages when TOML configuration files fail to parse - users will be told there's
+    a JSON parsing error when the actual issue is with TOML syntax. This breaks the error handling contract established
+    by the ConfigError enum and will confuse developers trying to debug configuration issues. The error type conversion
+    using serde_json::Error::custom also loses the detailed TOML error context that would normally be preserved
+    in ConfigError::FormatToml.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/3
+  category_confidence: keyword
+- id: q3
+  agent: security
+  file: crates/tauri-utils/src/config.rs
+  start_line: 167
+  end_line: 183
+  title: Case mismatch between BundleType serialization and deserialization for Flatpak
+  description: The Display implementation for BundleType::Flatpak returns "Flatpak" with capital 'F', while the
+    Deserialize implementation expects lowercase "flatpak". This creates a serialization round-trip bug where serializing
+    a Flatpak bundle type and then deserializing it will fail. Any code that serializes bundle configurations to
+    strings (for CLI output, config files, or API responses) and then attempts to parse them back will encounter
+    deserialization errors. This inconsistency breaks the expected behavior that Display and Deserialize should
+    be compatible with each other.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/3
+  category_confidence: keyword
+- id: q4
+  agent: conventions
+  file: crates/tauri-utils/src/config.rs
+  start_line: 144
+  end_line: 147
+  rule: Changes Requiring a Version Bump Must Include a Change File
+  title: User-facing change added without a corresponding .changes entry
+  description: This PR introduces a user-facing functionality change (adding a new `Flatpak` bundle type to the
+    public config surface) but the diff does not include any new markdown change file under the `.changes/` directory
+    (covector format) to document the change and version bump. Rule 13 requires such a change file for releasable
+    functionality changes.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/3
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

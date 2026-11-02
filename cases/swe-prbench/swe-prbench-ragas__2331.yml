@@ -1,0 +1,84 @@
+id: swe-prbench-ragas__2331
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/vibrantlabsai/ragas.git
+pr_url: https://github.com/vibrantlabsai/ragas/pull/2331
+base: 49f47f18e0bf0e4abc7bee6f798c2c77aacb680d
+head: 3e3a64e8bc83a51fa02b3b15a2f2fb3b9c2b152b
+language: Python
+title: 'Fixed: NameError during evalutation of llamaindex query engine'
+tags:
+- bug_fix
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: src/ragas/integrations/llama_index.py
+  start_line: 88
+  end_line: 88
+  title: 'I think it''s better to fail loudly than silently. '
+  description: "I think it's better to fail loudly than silently. \n\nIf we still need to pass through, better to\
+    \ keep `None`. The later metrics can skip `None` or handle them explicitly.\n\n```py\nresponses.append(None)\n\
+    retrieved_contexts.append(None)\nlogger.warning(f\"Query engine failed for query {i}: '{queries[i]}'\")\n```\n"
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2331
+  category_confidence: keyword
+- id: c_2
+  file: src/ragas/integrations/llama_index.py
+  start_line: 92
+  end_line: 92
+  title: This'll be hard on type hints.
+  description: 'This''ll be hard on type hints.
+
+
+    Probably better to take `from llama_index.core.base.response.schema import Response as LlamaIndexResponse`
+
+    '
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2331
+  category_confidence: keyword
+- id: c_3
+  file: src/ragas/integrations/llama_index.py
+  start_line: 93
+  end_line: 93
+  title: "Make this more explicit?\r"
+  description: "Make this more explicit?\r\n\r\n```py\r\nresponses.append(response.response if response.response\
+    \ is not None else \"\")\r\n```"
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2331
+  category_confidence: keyword
+- id: c_4
+  file: examples/ragas_examples/__init__.py
+  start_line: 17
+  end_line: 17
+  title: is this unintentional?
+  description: 'is this unintentional?
+
+    Why remove this? '
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2331
+  category_confidence: keyword
+- id: c_5
+  file: examples/ragas_examples/benchmark_llm/evals.py
+  start_line: 18
+  end_line: 18
+  title: 'Also why this removal? '
+  description: 'Also why this removal? '
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2331
+  category_confidence: keyword
+- id: c_6
+  file: src/ragas/integrations/llama_index.py
+  start_line: 82
+  end_line: 82
+  title: 'The types say Optional[str] but you always append a string (never None). Either use Optional and append
+    None, or remove '
+  description: The types say Optional[str] but you always append a string (never None). Either use Optional and
+    append None, or remove Optional from the type hint.
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2331
+  category_confidence: keyword
+- id: c_7
+  file: examples/ragas_examples/benchmark_llm/evals.py
+  start_line: 12
+  end_line: 12
+  title: 'Also, please check this change. It''s unrelated to your PR. '
+  description: "Also, please check this change. It's unrelated to your PR. \n\nIf it's an issue, better take up\
+    \ in a separate PR. It helps in keeping things clean. "
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2331
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

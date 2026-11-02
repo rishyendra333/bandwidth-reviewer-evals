@@ -1,0 +1,58 @@
+id: qodo-firefox-ios-5
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/firefox-ios.git
+pr_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/5
+head: refs/pull/5/head
+title: firefox-ios
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: firefox-ios/Client/Frontend/Browser/Tabs/Action/TabPanelAction.swift
+  start_line: 1
+  end_line: 1
+  rule: All Swift Files Must Include Mozilla Public License Header
+  title: Missing Mozilla Public License header
+  description: The rule requires that every .swift file must begin with the exact Mozilla Public License header
+    comment block at the top of the file. This file is missing the required header.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/5
+- id: q2
+  file: firefox-ios/Client/Frontend/Browser/Tabs/State/TabsPanelState.swift
+  start_line: 130
+  end_line: 156
+  title: Off-by-one error in scroll index calculation
+  description: The scroll position calculation uses `state.tabs.count` instead of `state.tabs.count - 1` when scrolling
+    to the last tab. Since array indices are zero-based, accessing index equal to the count will cause an index
+    out-of-bounds crash. This occurs when switching between normal and private tab panels when there's no selected
+    tab, causing the app to attempt scrolling to a non-existent tab position. The original code correctly used `count
+    - 1` to get the last valid index before the inactive tabs feature was removed.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/5
+  category_confidence: keyword
+- id: q3
+  file: firefox-ios/Client/Frontend/Browser/Tabs/Views/TabDisplayView.swift
+  start_line: 171
+  end_line: 181
+  title: Incorrect section index after inactive tabs removal
+  description: The scrollToTab method hardcodes section index as 1, which was correct when there were two sections
+    (inactive tabs at section 0 and regular tabs at section 1). After removing inactive tabs, there is only one
+    section (section 0), so this will cause scroll operations to fail or crash when trying to access a non-existent
+    section. This affects all scroll-to-tab functionality including selecting tabs, undoing tab closures, and panel
+    switching. The TabDisplayDiffableDataSource now only creates a single section `.tabs`, but this scroll method
+    wasn't updated accordingly.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/5
+  category_confidence: keyword
+- id: q4
+  agent: conventions
+  file: firefox-ios/Shared/Strings.swift
+  start_line: 8458
+  end_line: 8480
+  rule: 'Rule 11: Properties and Methods Must Have Appropriate Access Control'
+  title: Nested struct added without explicit access control modifier
+  description: The newly added nested type `v147` is declared as `struct v147` without an explicit access control
+    modifier (e.g., `public`/`internal`/`private`). Rule 11 requires explicit access control on declarations based
+    on intended scope. Many other nested structs in this file use `public struct ...`, so this is an inconsistency
+    and a clear violation in the added code.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/5
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

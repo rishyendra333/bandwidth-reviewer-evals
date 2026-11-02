@@ -1,0 +1,94 @@
+id: qodo-ghost-8
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/Ghost.git
+pr_url: https://github.com/agentic-review-benchmarks/Ghost/pull/8
+head: refs/pull/8/head
+title: Ghost
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: ghost/i18n/locales/zh/commentsFile.json
+  start_line: 1
+  end_line: 1
+  rule: Internationalization Files Must Use Kebab-Case Naming
+  title: i18n file uses camelCase naming
+  description: The rule requires i18n files to use kebab-case naming (lowercase letters, numbers, hyphens, and dots
+    only), but the file uses camelCase naming with uppercase letter 'F' in 'commentsFile.json'
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/8
+- id: q2
+  agent: conventions
+  file: ghost/i18n/locales/zh/portal.json
+  start_line: 114
+  end_line: 117
+  title: Inconsistent Chinese translation for 'Name' field across namespaces
+  description: The PR updates the Chinese translation for 'Name' from '称呼' to '姓名' across multiple translation files
+    to ensure consistency. However, this change creates a cross-namespace inconsistency issue. In ghost.json, line
+    31 shows 'Name' translated as '名字' (first name), while in portal.json line 117 it's translated as '名称' (generic
+    name/title). This inconsistency will confuse Chinese users when they see different terminology for the same
+    'Name' field between email templates (using ghost namespace) and the portal UI (using portal namespace). The
+    correct translation should be '姓名' (full name) consistently across both files as intended by the original PR.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/8
+  category_confidence: keyword
+- id: q3
+  file: ghost/i18n/locales/zh/portal.json
+  start_line: 6
+  end_line: 9
+  title: Missing interpolation variable in newsletter unsubscribe message
+  description: The translation for the key '{memberEmail} will no longer receive {newsletterName} newsletter.' in
+    portal.json is missing the {newsletterName} interpolation variable. The Chinese translation only includes '{memberEmail}将不会再收到新闻信。'
+    which omits the newsletter name placeholder. This means when users unsubscribe from a specific newsletter, they
+    won't see which newsletter they're unsubscribing from, leading to confusion and potential accidental unsubscriptions.
+    The translation should include both {memberEmail} and {newsletterName} variables to match the English source
+    and maintain functional parity.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/8
+  category_confidence: keyword
+- id: q4
+  agent: conventions
+  file: ghost/i18n/locales/zh/portal.json
+  start_line: 68
+  end_line: 72
+  title: Translation inconsistency for 'Enter your name' field across UI contexts
+  description: The PR introduces an inconsistency in the Chinese translation for the 'Enter your name' input field.
+    In portal.json line 71, it's translated as '输入您的名字' (enter your first name), which suggests only a first name
+    is needed. However, based on the context of Ghost's user registration and profile system, and the fact that
+    the 'Name' field itself should be '姓名' (full name), this creates a mismatch between what the label asks for
+    ('名字' - first name) and what the system actually expects ('姓名' - full name). This can cause user confusion during
+    registration and profile completion, potentially leading to incomplete or incorrectly formatted name entries.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/8
+  category_confidence: keyword
+- id: q5
+  agent: blast-radius
+  title: Deletion of comments.json breaks comments-ui build for Chinese locale
+  description: The PR deletes ghost/i18n/locales/zh/comments.json, but this file is required by the comments-ui
+    application build configuration. In apps/comments-ui/vite.config.mts line 56, the Vite build explicitly declares
+    dynamicRequireTargets for comments.json across all SUPPORTED_LOCALES, including 'zh'. When the build system
+    attempts to bundle the Chinese locale translations, it will fail because the required comments.json file no
+    longer exists. This will break the build process for the comments-ui application or cause runtime failures when
+    users try to view comments in Chinese.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/8
+  category_confidence: keyword
+- id: q6
+  agent: conventions
+  file: ghost/i18n/locales/zh/ghost.json
+  start_line: 6
+  end_line: 6
+  rule: Code Must Use 4-Space Indentation
+  title: JSON file uses 4-space indentation (should be 2 spaces)
+  description: Rule 17 specifies that JSON files should use 2-space indentation (exception to 4-space rule). The
+    newly added/modified JSON line is indented with 4 spaces.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/8
+- id: q7
+  agent: conventions
+  file: ghost/i18n/locales/zh/portal.json
+  start_line: 9
+  end_line: 9
+  rule: Code Must Use 4-Space Indentation
+  title: JSON file uses 4-space indentation (should be 2 spaces)
+  description: Rule 17 specifies that JSON files should use 2-space indentation. The newly added/modified JSON line
+    is indented with 4 spaces.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/8
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

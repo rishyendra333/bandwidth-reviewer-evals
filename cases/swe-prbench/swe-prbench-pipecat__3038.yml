@@ -1,0 +1,48 @@
+id: swe-prbench-pipecat__3038
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/3038
+base: 35ff44b799c21266572e919302bfcc73c8719712
+head: b104a59b109168c01c0240ae885f7b3a0fd7e2ce
+language: Python
+title: Deepgram Flux improvements
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: infra
+  file: src/pipecat/services/deepgram/flux/stt.py
+  start_line: 390
+  end_line: 390
+  title: 'Send with retry can potentially take a really long time, right? (I think I saw that the exponential backoff
+    starts with '
+  description: Send with retry can potentially take a really long time, right? (I think I saw that the exponential
+    backoff starts with a 4-second wait?)
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3038
+  category_confidence: keyword
+- id: c_2
+  file: src/pipecat/services/deepgram/flux/stt.py
+  start_line: 643
+  end_line: 643
+  title: 'For my understanding: so if we don''t hit the confidence threshold (if one is specified) then the user
+    might say somethin'
+  description: 'For my understanding: so if we don''t hit the confidence threshold (if one is specified) then the
+    user might say something and the bot simply won''t respond, right? At which point the user might just repeat
+    themself, hopefully more clearly?'
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3038
+  category_confidence: keyword
+- id: c_3
+  agent: tests
+  file: examples/foundational/07c-interruptible-deepgram-flux.py
+  start_line: 57
+  end_line: 57
+  title: 'What was the specified issue you were noticing in testing before this change? Was it like you could grumble
+    or cough or '
+  description: What was the specified issue you were noticing in testing before this change? Was it like you could
+    grumble or cough or something and the bot would give a nonsensical answer?
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3038
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

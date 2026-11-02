@@ -1,0 +1,73 @@
+id: swe-prbench-pipecat__3113
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/3113
+base: b52b1089325d63feafffaee0ebe0c424a3d8f3a6
+head: 5907b51c7d4be2ffdf26dbc67953eca96b626e66
+language: Python
+title: Initial implementation of `AWSBedrockAgentCoreProcessor`
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: src/pipecat/services/aws/agent_core.py
+  start_line: 181
+  end_line: 181
+  title: 'todo: remove'
+  description: 'todo: remove'
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3113
+  category_confidence: keyword
+- id: c_2
+  file: src/pipecat/services/aws/agent_core.py
+  start_line: 185
+  end_line: 185
+  title: not quite sure why i had to sandwich every single part of the response in `LLMFullResponseStartFrame`/`LLMFullResponseEn
+  description: not quite sure why i had to sandwich every single part of the response in `LLMFullResponseStartFrame`/`LLMFullResponseEndFrame`
+    for TTS to work, but i had to...can investigate
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3113
+  category_confidence: keyword
+- id: c_3
+  file: src/pipecat/services/aws/agent_core.py
+  start_line: 157
+  end_line: 157
+  title: This seems like a nice, flexible approach. In reading the default_context_to_payload_transformer, I wondered
+    why only th
+  description: This seems like a nice, flexible approach. In reading the default_context_to_payload_transformer,
+    I wondered why only the last message. This now makes sense. Developers can provide their own transformer to
+    handle data from their agent. Cool!
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3113
+  category_confidence: keyword
+- id: c_4
+  agent: conventions
+  file: src/pipecat/services/aws/agent_core.py
+  start_line: 93
+  end_line: 93
+  title: 'Nit: `::` will insert a code block if there''s a newline after the `::`. So, you should either add the
+    newline or drop th'
+  description: 'Nit: `::` will insert a code block if there''s a newline after the `::`. So, you should either add
+    the newline or drop the second colon.'
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3113
+  category_confidence: keyword
+- id: c_5
+  agent: blast-radius
+  file: src/pipecat/services/aws/agent_core.py
+  start_line: 172
+  end_line: 172
+  title: "In other places, we've used asyncio.wait_for() for similar logic. Here's one place like that:\r"
+  description: "In other places, we've used asyncio.wait_for() for similar logic. Here's one place like that:\r\n\
+    https://github.com/pipecat-ai/pipecat/blob/main/src/pipecat/extensions/voicemail/voicemail_detector.py#L372-L387\r\
+    \n\r\nThis is a nit. What you have will work. Just suggesting this because we've used this pattern elsewhere."
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3113
+  category_confidence: keyword
+- id: c_6
+  file: src/pipecat/services/aws/agent_core.py
+  start_line: 197
+  end_line: 197
+  title: Pipecat has its own task manager, so you can just call self.create_task() and self.cancel_task().
+  description: Pipecat has its own task manager, so you can just call self.create_task() and self.cancel_task().
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3113
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

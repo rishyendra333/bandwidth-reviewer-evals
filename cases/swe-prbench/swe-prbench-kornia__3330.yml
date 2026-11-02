@@ -1,0 +1,33 @@
+id: swe-prbench-kornia__3330
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/kornia/kornia.git
+pr_url: https://github.com/kornia/kornia/pull/3330
+base: 462ffd6d096f6ede6436753b1b322ee98b168521
+head: 7fa83b68c6d754c7c29cd9b60875c0e5128a0547
+language: Python
+title: 'fix: correct same_on_frame and same_on_batch logic in VideoSequential'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: kornia/augmentation/container/video.py
+  start_line: 206
+  end_line: 206
+  title: just curious why shape (1, *)
+  description: just curious why shape (1, *)
+  evidence_url: https://github.com/kornia/kornia/pull/3330
+  category_confidence: keyword
+- id: c_2
+  agent: tests
+  file: tests/augmentation/container/test_video_sequential.py
+  start_line: 170
+  end_line: 170
+  title: to avoid boilerplate code, why not parametrising somehow the test with shape and expected indices or something
+    like that
+  description: to avoid boilerplate code, why not parametrising somehow the test with shape and expected indices
+    or something like that to merge the three tests into one
+  evidence_url: https://github.com/kornia/kornia/pull/3330
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

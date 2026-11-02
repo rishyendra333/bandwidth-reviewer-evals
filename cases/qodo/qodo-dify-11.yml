@@ -1,0 +1,83 @@
+id: qodo-dify-11
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/dify.git
+pr_url: https://github.com/agentic-review-benchmarks/dify/pull/11
+head: refs/pull/11/head
+title: dify
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: api/core/agent/base_agent_runner.py
+  start_line: 52
+  end_line: 65
+  rule: Python Backend Must Use Pydantic v2 for Data Validation
+  title: Pydantic v1 Config class usage
+  description: The rule requires data validation to use Pydantic v2 with ConfigDict(extra='forbid'), but this code
+    uses Pydantic v1 'class Config' syntax with 'extra = allow' which permits undeclared fields
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/11
+- id: q2
+  agent: infra
+  file: api/core/agent/base_agent_runner.py
+  start_line: 324
+  end_line: 326
+  title: Swapped answer price unit values causing incorrect billing calculations
+  description: In the create_agent_thought method, the answer_unit_price and answer_price_unit values are swapped.
+    The answer_unit_price is initialized to Decimal('0.001') instead of Decimal(0), while answer_price_unit is initialized
+    to Decimal(0) instead of Decimal('0.001'). This mirrors the correct initialization pattern used for message_unit_price
+    and message_price_unit but with reversed values. This will cause incorrect pricing calculations when computing
+    the total cost of agent responses, potentially leading to billing discrepancies or revenue loss.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/11
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: api/core/agent/base_agent_runner.py
+  start_line: 327
+  end_line: 328
+  title: Type mismatch in total_price initialization breaks Decimal arithmetic
+  description: The total_price field is initialized with integer 0 instead of Decimal(0), creating a type inconsistency.
+    The MessageAgentThought model defines total_price as Mapped[Decimal | None] expecting a Decimal type, and other
+    price fields (message_unit_price, answer_unit_price, etc.) are correctly initialized with Decimal types. This
+    inconsistency will cause type errors during price calculations when the system attempts to perform Decimal arithmetic
+    operations (addition, multiplication) between Decimal and int types, potentially breaking billing computations
+    or causing runtime exceptions.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/11
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: api/core/agent/base_agent_runner.py
+  start_line: 499
+  end_line: 505
+  title: Tool responses replaced with tool inputs in agent history organization
+  description: 'In the organize_agent_history method, when building ToolPromptMessage objects, the content is incorrectly
+    populated from tool_inputs dictionary instead of tool_responses dictionary. This means the LLM will receive
+    the tool''s input parameters as if they were the tool''s output/response. For example, if a tool was called
+    with {"query": "weather in NYC"}, the agent history would show this input dict as the tool''s response instead
+    of the actual weather data. This breaks the agent''s ability to learn from previous tool executions and will
+    cause incorrect context to be passed to subsequent LLM calls.'
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/11
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: api/core/agent/base_agent_runner.py
+  start_line: 469
+  end_line: 474
+  rule: Python Code Must Follow Ruff Linting Rules
+  title: Broad exception catch (except Exception) added for tool_inputs JSON parsing
+  description: Ruff’s "blind-except"/"broad-except" rules typically disallow catching `Exception` without narrowing
+    the exception type (e.g., `json.JSONDecodeError`, `TypeError`) and/or handling specific failure modes. The new
+    code introduces a broad `except Exception:` while parsing JSON.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/11
+- id: q6
+  agent: conventions
+  file: api/core/agent/base_agent_runner.py
+  start_line: 479
+  end_line: 484
+  rule: Python Code Must Follow Ruff Linting Rules
+  title: Broad exception catch (except Exception) added for tool_responses JSON parsing
+  description: Ruff’s "blind-except"/"broad-except" rules typically disallow catching `Exception` without narrowing
+    the exception type. The new code introduces another broad `except Exception:` while parsing JSON observations.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/11
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

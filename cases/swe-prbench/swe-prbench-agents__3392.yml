@@ -1,0 +1,172 @@
+id: swe-prbench-agents__3392
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/livekit/agents.git
+pr_url: https://github.com/livekit/agents/pull/3392
+base: 7757b0ef271706d9ff69c7780b06738b8e5558f0
+head: e7ae8568e1d9296114eb38bb55a5cd98a37deac9
+language: Python
+title: Shubhra/nvidia plugins
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: tests
+  file: livekit-plugins/livekit-plugins-nvidia/livekit/plugins/nvidia/tts.py
+  start_line: 212
+  end_line: 212
+  title: Hi, I just got a chance to test this, but this timeout is causing TTS to be cut off before finishing long
+    sentences (>5s
+  description: Hi, I just got a chance to test this, but this timeout is causing TTS to be cut off before finishing
+    long sentences (>5s) Is this working properly for you? I set it to 20 and everything works as expected.
+  evidence_url: https://github.com/livekit/agents/pull/3392
+  category_confidence: keyword
+- id: c_2
+  agent: tests
+  file: livekit-plugins/livekit-plugins-nvidia/livekit/plugins/nvidia/stt.py
+  start_line: 112
+  end_line: 112
+  title: it would be nice to have the option to set it to False (for local deployment and testing)
+  description: it would be nice to have the option to set it to False (for local deployment and testing)
+  evidence_url: https://github.com/livekit/agents/pull/3392
+  category_confidence: keyword
+- id: c_3
+  file: livekit-plugins/livekit-plugins-nvidia/livekit/plugins/nvidia/tts.py
+  start_line: 72
+  end_line: 72
+  title: same here
+  description: same here
+  evidence_url: https://github.com/livekit/agents/pull/3392
+  category_confidence: keyword
+- id: c_4
+  file: livekit-plugins/livekit-plugins-nvidia/livekit/plugins/nvidia/tts.py
+  start_line: 39
+  end_line: 39
+  title: can we make the host configurable so it can be used w/ self-hosted NIM containers.
+  description: can we make the host configurable so it can be used w/ self-hosted NIM containers.
+  evidence_url: https://github.com/livekit/agents/pull/3392
+  category_confidence: keyword
+- id: c_5
+  file: livekit-plugins/livekit-plugins-nvidia/livekit/plugins/nvidia/stt.py
+  start_line: 45
+  end_line: 45
+  title: 'make server configurable for self-hosted '
+  description: 'make server configurable for self-hosted '
+  evidence_url: https://github.com/livekit/agents/pull/3392
+  category_confidence: keyword
+- id: c_6
+  agent: security
+  file: livekit-plugins/livekit-plugins-nvidia/livekit/plugins/nvidia/stt.py
+  start_line: 63
+  end_line: 63
+  title: If it's deployed locally omit the API key. Check out https://build.nvidia.com/nvidia/parakeet-ctc-1_1b-asr/deploy
+    for mo
+  description: If it's deployed locally omit the API key. Check out https://build.nvidia.com/nvidia/parakeet-ctc-1_1b-asr/deploy
+    for more
+  evidence_url: https://github.com/livekit/agents/pull/3392
+  category_confidence: keyword
+- id: c_7
+  agent: security
+  file: livekit-plugins/livekit-plugins-nvidia/livekit/plugins/nvidia/stt.py
+  start_line: 117
+  end_line: 117
+  title: If it's local host we can just omit this. (no need for api key)
+  description: If it's local host we can just omit this. (no need for api key)
+  evidence_url: https://github.com/livekit/agents/pull/3392
+  category_confidence: keyword
+- id: c_8
+  agent: conventions
+  file: livekit-plugins/livekit-plugins-nvidia/livekit/plugins/nvidia/stt.py
+  start_line: 57
+  end_line: 57
+  title: useless comment - remove
+  description: useless comment - remove
+  evidence_url: https://github.com/livekit/agents/pull/3392
+  category_confidence: keyword
+- id: c_9
+  file: livekit-plugins/livekit-plugins-nvidia/livekit/plugins/nvidia/stt.py
+  start_line: 142
+  end_line: 142
+  title: Is this a good idea? I was hoping this would trigger the fall back adapter.
+  description: Is this a good idea? I was hoping this would trigger the fall back adapter.
+  evidence_url: https://github.com/livekit/agents/pull/3392
+  category_confidence: keyword
+- id: c_10
+  agent: conventions
+  file: livekit-plugins/livekit-plugins-nvidia/livekit/plugins/nvidia/stt.py
+  start_line: 207
+  end_line: 207
+  title: 'I should add a comment on why this is here. '
+  description: 'I should add a comment on why this is here. '
+  evidence_url: https://github.com/livekit/agents/pull/3392
+  category_confidence: keyword
+- id: c_11
+  agent: conventions
+  file: livekit-plugins/livekit-plugins-nvidia/livekit/plugins/nvidia/stt.py
+  start_line: 219
+  end_line: 219
+  title: at least add a comment on why we need the attribute checks
+  description: at least add a comment on why we need the attribute checks
+  evidence_url: https://github.com/livekit/agents/pull/3392
+  category_confidence: keyword
+- id: c_12
+  agent: conventions
+  file: livekit-plugins/livekit-plugins-nvidia/livekit/plugins/nvidia/stt.py
+  start_line: 228
+  end_line: 228
+  title: 'is this the correct format? '
+  description: 'is this the correct format? '
+  evidence_url: https://github.com/livekit/agents/pull/3392
+  category_confidence: keyword
+- id: c_13
+  agent: infra
+  file: livekit-plugins/livekit-plugins-nvidia/livekit/plugins/nvidia/tts.py
+  start_line: 168
+  end_line: 168
+  title: 'Are there any performance issues here? Is there a better way to do this? '
+  description: 'Are there any performance issues here? Is there a better way to do this? '
+  evidence_url: https://github.com/livekit/agents/pull/3392
+  category_confidence: keyword
+- id: c_14
+  file: livekit-plugins/livekit-plugins-nvidia/livekit/plugins/nvidia/stt.py
+  start_line: 179
+  end_line: 179
+  title: "```suggestion\r"
+  description: "```suggestion\r\n            logger.exception(f\"Error in NVIDIA recognition thread\")\r\n```"
+  evidence_url: https://github.com/livekit/agents/pull/3392
+  category_confidence: keyword
+- id: c_15
+  file: livekit-plugins/livekit-plugins-nvidia/livekit/plugins/nvidia/stt.py
+  start_line: 249
+  end_line: 249
+  title: "```suggestion\r"
+  description: "```suggestion\r\n            logger.exception(f\"Error handling response\")\r\n```"
+  evidence_url: https://github.com/livekit/agents/pull/3392
+  category_confidence: keyword
+- id: c_16
+  file: livekit-plugins/livekit-plugins-nvidia/livekit/plugins/nvidia/tts.py
+  start_line: 48
+  end_line: 48
+  title: "```suggestion\r"
+  description: "```suggestion\r\n            capabilities=tts.TTSCapabilities(streaming=True),\r\n```"
+  evidence_url: https://github.com/livekit/agents/pull/3392
+  category_confidence: keyword
+- id: c_17
+  file: livekit-plugins/livekit-plugins-nvidia/livekit/plugins/nvidia/tts.py
+  start_line: 109
+  end_line: 109
+  title: debug logs
+  description: debug logs
+  evidence_url: https://github.com/livekit/agents/pull/3392
+  category_confidence: keyword
+- id: c_18
+  file: examples/voice_agents/basic_agent.py
+  start_line: 126
+  end_line: 126
+  title: Accidental commit. Will undo with https://github.com/livekit/agents/pull/3797
+  description: Accidental commit. Will undo with https://github.com/livekit/agents/pull/3797
+  evidence_url: https://github.com/livekit/agents/pull/3392
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

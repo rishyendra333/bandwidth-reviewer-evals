@@ -1,0 +1,70 @@
+id: qodo-dify-2
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/dify.git
+pr_url: https://github.com/agentic-review-benchmarks/dify/pull/2
+head: refs/pull/2/head
+title: dify
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: web/app/components/app/configuration/config-var/config-modal/index.tsx
+  start_line: 130
+  end_line: 144
+  rule: TypeScript Files Must Follow Strict TypeScript Configuration
+  title: Undefined identifier True used instead
+  description: The rule requires all TypeScript code to compile successfully with strict mode enabled. The code
+    uses `True` (Python-style boolean) which is not a valid JavaScript/TypeScript identifier, causing a compilation
+    error.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/2
+- id: q2
+  agent: blast-radius
+  file: web/app/components/app/configuration/config-var/config-modal/index.tsx
+  start_line: 136
+  end_line: 139
+  title: JSON schema not normalized before storage
+  description: In the handleJSONSchemaChange callback, the code stores the raw user input value directly instead
+    of the normalized JSON.stringify(v, null, 2) version. This means that if a user enters compact JSON like {"type":"object"},
+    it will be stored as-is rather than being formatted consistently. This breaks the intended behavior where all
+    JSON schemas should be stored in a standardized pretty-printed format with 2-space indentation. When the schema
+    is later retrieved and displayed, it may have inconsistent formatting, and downstream consumers expecting normalized
+    JSON may encounter issues.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/2
+  category_confidence: keyword
+- id: q3
+  file: web/app/components/app/configuration/config-var/config-modal/index.tsx
+  start_line: 253
+  end_line: 257
+  title: JSON schema cleared for all variable types, not just jsonObject
+  description: The payloadToSave logic removes the json_schema field whenever isSchemaEmpty is true, regardless
+    of the variable type. The original code correctly checked `tempPayload.type === InputVarType.jsonObject && isSchemaEmpty`.
+    By removing the type check, if a user switches from jsonObject type to another type (like textInput) and the
+    schema happens to be empty, the json_schema field gets cleared even though it should be preserved during the
+    transition. This causes data loss when users change variable types back and forth.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/2
+  category_confidence: keyword
+- id: q4
+  file: web/app/components/app/configuration/config-var/config-modal/index.tsx
+  start_line: 311
+  end_line: 317
+  title: JSON schema validation uses non-normalized value
+  description: The validation logic for jsonObject type validates jsonSchemaValue instead of normalizedJsonSchema.
+    This is problematic because normalizedJsonSchema is computed earlier and correctly handles the case where an
+    empty schema should be undefined. By validating jsonSchemaValue directly, the code validates the raw tempPayload
+    value instead of the cleaned version. This inconsistency means that validation may pass but the wrong data could
+    be saved, or validation may fail when it should succeed if the schema is empty but not yet normalized.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/2
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: web/app/components/app/configuration/config-var/config-modal/index.tsx
+  start_line: 234
+  end_line: 236
+  rule: Frontend ESLint Sonarjs Rules Must Be Followed
+  title: Dead store / unused variable `normalizedJsonSchema`
+  description: SonarJS no-dead-store is enforced at error level. `normalizedJsonSchema` is assigned but never used
+    afterwards, making it a dead store and a lint violation.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/2
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

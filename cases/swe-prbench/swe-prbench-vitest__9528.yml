@@ -1,0 +1,101 @@
+id: swe-prbench-vitest__9528
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/vitest-dev/vitest.git
+pr_url: https://github.com/vitest-dev/vitest/pull/9528
+base: 3425e28fa01559da96ef7e91593b6f16eb05d200
+head: 7cb345d217df86a14814e8465b3a44921f413df6
+language: TypeScript
+title: 'feat: add `--detect-async-leaks`'
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  agent: tests
+  file: test/cli/test/detect-async-leaks.test.ts
+  start_line: 72
+  end_line: 72
+  title: 'Discussed in team meeting that we show just the last frame:'
+  description: "Discussed in team meeting that we show just the last frame:\n\n\n```suggestion\n  expect(stderr).toMatchInlineSnapshot(`\n\
+    \    \"\n    ⎯⎯⎯⎯⎯⎯⎯ Async leaks 1 ⎯⎯⎯⎯⎯⎯⎯⎯\n\n     Timeout  packages/example/test/example.test.ts\n     ❯ source\
+    \ packages/example/src/source.ts:3:9\n      1| \n      2|       export default function source() {\n      3|\
+    \         setTimeout(() => {}, 100_000)\n       |         ^\n      4|       }\n      5|     \n     ❯ packages/example/test/example.test.ts:5:9\n\
+    \    \"\n  `)\n```"
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9528
+  category_confidence: keyword
+- id: c_2
+  file: packages/vitest/src/node/reporters/base.ts
+  start_line: 808
+  end_line: 808
+  title: I would add try/catch here just in case
+  description: I would add try/catch here just in case
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9528
+  category_confidence: keyword
+- id: c_3
+  file: test/cli/test/detect-async-leaks.test.ts
+  start_line: 217
+  end_line: 217
+  title: 'This one seems to produce different errors on Windows. I''ll try to debug from CI what the error is 👀 '
+  description: 'This one seems to produce different errors on Windows. I''ll try to debug from CI what the error
+    is 👀 '
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9528
+  category_confidence: keyword
+- id: c_4
+  file: docs/config/detectasyncleaks.md
+  start_line: 16
+  end_line: 16
+  title: Can we elaborate more here of what this option does? Maybe have a link to Node.js docs too.
+  description: 'Can we elaborate more here of what this option does? Maybe have a link to Node.js docs too.
+
+
+    I think it would also be nice to mention this in "guide/features.md".'
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9528
+  category_confidence: keyword
+- id: c_5
+  agent: tests
+  file: packages/vitest/src/node/config/resolveConfig.ts
+  start_line: 358
+  end_line: 358
+  title: 'So if you do `vitest --detectAsyncLeaks`, have both node and browser tests, then you will always see this
+    log? (just to '
+  description: So if you do `vitest --detectAsyncLeaks`, have both node and browser tests, then you will always
+    see this log? (just to confirm)
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9528
+  category_confidence: keyword
+- id: c_6
+  agent: tests
+  file: test/config/test/failures.test.ts
+  start_line: 396
+  end_line: 396
+  title: Since it's a warning, vitest might run tests here because `include` doesn't override config's `include`
+    (I found that ou
+  description: 'Since it''s a warning, vitest might run tests here because `include` doesn''t override config''s
+    `include` (I found that out when moving tests). Adding `config: false` here should guarantee it doesn''t run
+    tests (it might be that it already picks up a config that has no include, not sure). Could you confirm?'
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9528
+  category_confidence: keyword
+- id: c_7
+  file: packages/vitest/src/runtime/detect-async-leaks.ts
+  start_line: 12
+  end_line: 12
+  title: 'Let''s also track unresolved promises:'
+  description: 'Let''s also track unresolved promises:
+
+
+
+    ```suggestion
+
+    ```
+
+
+    Though this requires
+
+    - https://github.com/vitejs/vite/pull/21585
+
+
+    ... as our async wrapper in `node:vm` causes negative columns in stacktraces. '
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9528
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

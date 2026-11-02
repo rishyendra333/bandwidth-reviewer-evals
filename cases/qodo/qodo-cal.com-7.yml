@@ -1,0 +1,59 @@
+id: qodo-cal.com-7
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/cal.com.git
+pr_url: https://github.com/agentic-review-benchmarks/cal.com/pull/7
+head: refs/pull/7/head
+title: cal.com
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: packages/features/selectedCalendar/repositories/SelectedCalendarRepository.ts
+  start_line: 5
+  end_line: 6
+  rule: Repository and Service Classes Must Follow Naming Conventions
+  title: Repository filename and class name mismatch
+  description: The rule requires that repository filenames match their exported class names. The file is named 'SelectedCalendarRepository.ts'
+    but exports a class named 'PrismaSelectedCalendarRepository', creating a mismatch.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/7
+- id: q2
+  file: packages/features/calendar-subscription/adapters/AdaptersFactory.ts
+  start_line: 67
+  end_line: 70
+  title: Generic calendar suffix filtering includes disabled providers
+  description: The getGenericCalendarSuffixes() method uses Object.keys(GENERIC_CALENDAR_SUFFIXES) to iterate over
+    all providers defined in the constant, including office365_calendar. However, getProviders() only returns ['google_calendar'],
+    meaning Office365 is not actually enabled. This causes the subscription system to filter out Office365 calendar
+    suffixes even when Office365 calendars shouldn't be processed at all. The filtering should only include suffixes
+    for enabled providers by using this.getProviders() as in the original implementation.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/7
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: packages/features/selectedCalendar/repositories/SelectedCalendarRepository.ts
+  start_line: 41
+  end_line: 47
+  title: Empty suffix array incorrectly bypasses generic calendar filtering
+  description: 'The filtering logic adds a length check (genericCalendarSuffixes?.length) that treats an empty array
+    as falsy, setting AND to undefined instead of an empty array. In Prisma, AND: undefined means no filtering,
+    while AND: [] also means no filtering but with different semantics. More critically, this breaks the filtering
+    for providers like office365_calendar that have an empty suffix list in GENERIC_CALENDAR_SUFFIXES. The double
+    optional chaining (?. used twice) is redundant and the length check changes the behavior from the intended design
+    where empty arrays should still be processed.'
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/7
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  title: Incomplete class rename breaks all imports and causes runtime failures
+  description: The class was renamed from SelectedCalendarRepository to PrismaSelectedCalendarRepository (line 5)
+    without providing a backward-compatible export alias. This breaks all existing code that imports this class.
+    The test file within this PR (SelectedCalendarRepository.test.ts:2,50,53) still imports and instantiates the
+    old class name, causing test failures. Production code in apps/web/app/api/cron/calendar-subscriptions/route.ts:41
+    and apps/web/app/api/webhooks/calendar-subscription/[provider]/route.ts:61 also use 'new SelectedCalendarRepository(prisma)'
+    which will fail at runtime with a TypeError indicating SelectedCalendarRepository is not a constructor.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/7
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

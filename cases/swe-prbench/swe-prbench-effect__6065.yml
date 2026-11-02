@@ -1,0 +1,51 @@
+id: swe-prbench-effect__6065
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/Effect-TS/effect.git
+pr_url: https://github.com/Effect-TS/effect/pull/6065
+base: 12b1f1eadf649e30dec581b7351ba3abb12f8004
+head: 3db08757776d224ec9b9ee4c29de1a15482dbf0f
+language: TypeScript
+title: 'feat(rpc): add defect schema option to Rpc.make'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: packages/rpc/src/Rpc.ts
+  start_line: 61
+  end_line: 61
+  title: The schema will have to have no requirements as well
+  description: The schema will have to have no requirements as well
+  evidence_url: https://github.com/Effect-TS/effect/pull/6065
+  category_confidence: keyword
+- id: c_2
+  file: packages/rpc/src/Rpc.ts
+  start_line: 175
+  end_line: 175
+  title: The schema should be constrained to an input of unknown
+  description: The schema should be constrained to an input of unknown
+  evidence_url: https://github.com/Effect-TS/effect/pull/6065
+  category_confidence: keyword
+- id: c_3
+  file: packages/rpc/src/Rpc.ts
+  start_line: 61
+  end_line: 61
+  title: '```suggestion'
+  description: "```suggestion\n  readonly defectSchema: Schema.Schema<unknown, any>\n```\n\nThe encoded type we\
+    \ don't care about, as long as we can give it an unknown value to encode."
+  evidence_url: https://github.com/Effect-TS/effect/pull/6065
+  category_confidence: keyword
+- id: c_4
+  file: .changeset/custom-defect-schema.md
+  start_line: 2
+  end_line: 2
+  title: '```suggestion'
+  description: '```suggestion
+
+    "@effect/rpc": patch
+
+    ```'
+  evidence_url: https://github.com/Effect-TS/effect/pull/6065
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

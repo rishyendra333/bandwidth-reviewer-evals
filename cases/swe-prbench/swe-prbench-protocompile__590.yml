@@ -1,0 +1,38 @@
+id: swe-prbench-protocompile__590
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/bufbuild/protocompile.git
+pr_url: https://github.com/bufbuild/protocompile/pull/590
+base: 8d1d10d7e2c23de7d0af00fe3211492dce6220ee
+head: 8ab3a8e847e190c200c42dd27794ca69046c3782
+language: Go
+title: Fix race condition causing nil pointer dereference in query execution
+tags:
+- bug_fix
+- Type2_Contextual
+expected:
+- id: c_1
+  file: experimental/incremental/task.go
+  start_line: 458
+  end_line: 458
+  title: panic'ed -> panicked
+  description: panic'ed -> panicked
+  evidence_url: https://github.com/bufbuild/protocompile/pull/590
+  category_confidence: keyword
+- id: c_2
+  file: experimental/incremental/task.go
+  start_line: 545
+  end_line: 545
+  title: Doesn't it make more sense to put the nil check here...?
+  description: Doesn't it make more sense to put the nil check here...?
+  evidence_url: https://github.com/bufbuild/protocompile/pull/590
+  category_confidence: keyword
+- id: c_3
+  file: experimental/incremental/task.go
+  start_line: 448
+  end_line: 448
+  title: No nil check here?
+  description: No nil check here?
+  evidence_url: https://github.com/bufbuild/protocompile/pull/590
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

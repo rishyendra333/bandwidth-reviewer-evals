@@ -1,0 +1,65 @@
+id: swe-prbench-dask__12106
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/dask/dask.git
+pr_url: https://github.com/dask/dask/pull/12106
+base: 06e75c747e7de555547a0724d899af0e726bbaa8
+head: 1b6ccd6a3c0a447ecd2ebbcb68fa31a25b1d8490
+language: Python
+title: use integer multiple of shard shape when rechunking in to_zarr
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: dask/array/core.py
+  start_line: 3920
+  end_line: 3920
+  title: 'how does this look @dcherian '
+  description: 'how does this look @dcherian '
+  evidence_url: https://github.com/dask/dask/pull/12106
+  category_confidence: keyword
+- id: c_2
+  file: dask/array/core.py
+  start_line: 3889
+  end_line: 3889
+  title: '```suggestion'
+  description: "```suggestion\n            zip(dask_write_chunks, zarr_write_chunks, strict=True)\n```"
+  evidence_url: https://github.com/dask/dask/pull/12106
+  category_confidence: keyword
+- id: c_3
+  file: dask/array/tests/test_array_core.py
+  start_line: 5208
+  end_line: 5208
+  title: '```suggestion'
+  description: '```suggestion
+
+    ```
+
+
+    Shouldn''t this warning be raised when existing dask chunks aren''t aligned with zarr shards? IIUC it shouldn''t
+    require the `array.chunk-size` setting.'
+  evidence_url: https://github.com/dask/dask/pull/12106
+  category_confidence: keyword
+- id: c_4
+  file: dask/array/core.py
+  start_line: 3905
+  end_line: 3905
+  title: Confused here. If this was triggered isn't the logic in `normalize_chunks` wrong --- since the inputs are
+    `"chunks="auto
+  description: Confused here. If this was triggered isn't the logic in `normalize_chunks` wrong --- since the inputs
+    are `"chunks="auto"`, and` previous_chunks=zarr_write_chunks`, the output should be a multiple of the sizes
+    in `zarr_write_chunks`?
+  evidence_url: https://github.com/dask/dask/pull/12106
+  category_confidence: keyword
+- id: c_5
+  file: dask/array/core.py
+  start_line: 3904
+  end_line: 3904
+  title: '```suggestion'
+  description: "```suggestion\n                        f\"chunk (or shard) of the Zarr array, which in this case\
+    \ is \"\n```"
+  evidence_url: https://github.com/dask/dask/pull/12106
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

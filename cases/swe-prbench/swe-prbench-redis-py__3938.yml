@@ -1,0 +1,111 @@
+id: swe-prbench-redis-py__3938
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/redis/redis-py.git
+pr_url: https://github.com/redis/redis-py/pull/3938
+base: 9ac9ee6ce13f4b292b1d2d3db81ef0f30afe29b4
+head: 33bf8ed91a32a9bf772d30800a432bbc38021f88
+language: Python
+title: Disabled SCH in MultiDBClient underlying clients
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: redis/multidb/client.py
+  start_line: 158
+  end_line: 158
+  title: This disables maintenance notifications only for clients constructed from kwargs/from_url; when `config.from_pool`
+    is us
+  description: 'This disables maintenance notifications only for clients constructed from kwargs/from_url; when
+    `config.from_pool` is used, a RESP3 pool can still auto-enable maintenance notifications. If the intent is to
+    disable them for all underlying MultiDB clients, the `from_pool` path likely needs an explicit decision (enforce/disable/document).
+
+
+    **Severity: medium**
+
+
+
+
+    <details open>
+
+    <summary>Other Locations</summary>
+
+
+    - `redis/multidb/config.py:173`
+
+    </details>
+
+
+    [![Fix This in Augment](https://public.augment-assets.com/code-review/fix-in-augment.svg "Fix This in Augment")](https://app.augmentcode.com/open-chat?mode=agent&prompt=%23%23%20Review%20Comment%20Fix%20Request%0A%0APlease%20help%20me%20address%20this%20specific%20review%20comment%20from%20PR%3A%20https%3A%2F%2Fgithub.com%2Fredis%2Fredis-py%2Fpull%2F3938%0A%0A%23%23%23%20Review%20Comment%20Details%3A%0A-%20%2A%2AFile%20Location%2A%2A%3A%20redis%2Fmultidb%2Fclient.py%0A-%20%2A%2ALocation%2A%2A%3A%20Line%20158%0A-%20%2A%2AComment%2A%2A%3A%20%22This%20disables%20maintenance%20notifications%20only%20for%20clients%20constructed%20from%20kwargs%2Ffrom_url%3B%20when%20%60config.from_pool%60%20is%20used%2C%20a%20RESP3%20pool%20can%20still%20auto-enable%20maintenance%20notifications.%20If%20the%20intent%20is%20to%20disable%20them%20for%20all%20underlying%20MultiDB%20clients%2C%20the%20%60from_pool%60%20path%20likely%20needs%20an%20explicit%20decision%20%28enforce%2Fdisable%2Fdocument%29.%22%0A%0A%23%23%23%20Steps%20to%20Follow%3A%0A%0A1.%20%2A%2ADetermine%20Github%20Branch%2A%2A%3A%20Use%20%60git%20branch%20--show-current%60%20to%20get%20the%20current%20branch%2C%20then%20fetch%20PR%20details%20from%20the%20Github%20API%20to%20determine%20the%20correct%20branch%20for%20this%20PR%0A2.%20%2A%2ABranch%20Verification%2A%2A%3A%20Ask%20the%20user%20to%20switch%20branches%20if%20they%20are%20not%20on%20the%20correct%20branch%0A3.%20%2A%2AAddress%20Comment%2A%2A%3A%20Help%20me%20fix%20the%20issue%20described%20in%20the%20review%20comment%20above%0A%0APlease%20start%20by%20checking%20the%20current%20branch%20and%20PR%20details.)
+
+
+
+    <h2></h2>
+
+
+    <sub>🤖 Was this useful? React with 👍 or 👎, or 🚀 if it prevented an incident/outage.</sub>'
+  evidence_url: https://github.com/redis/redis-py/pull/3938
+  category_confidence: keyword
+- id: c_2
+  agent: tests
+  file: tests/test_multidb/test_config.py
+  start_line: 145
+  end_line: 145
+  title: This test doesn’t set `protocol=3`, so maintenance notifications would already be disabled by default and
+    the new `maint
+  description: 'This test doesn’t set `protocol=3`, so maintenance notifications would already be disabled by default
+    and the new `maint_notifications_config` wiring may not actually be exercised. Using RESP3 here would better
+    validate that MultiDB prevents the auto-enabled handler.
+
+
+    **Severity: medium**
+
+
+    [![Fix This in Augment](https://public.augment-assets.com/code-review/fix-in-augment.svg "Fix This in Augment")](https://app.augmentcode.com/open-chat?mode=agent&prompt=%23%23%20Review%20Comment%20Fix%20Request%0A%0APlease%20help%20me%20address%20this%20specific%20review%20comment%20from%20PR%3A%20https%3A%2F%2Fgithub.com%2Fredis%2Fredis-py%2Fpull%2F3938%0A%0A%23%23%23%20Review%20Comment%20Details%3A%0A-%20%2A%2AFile%20Location%2A%2A%3A%20tests%2Ftest_multidb%2Ftest_config.py%0A-%20%2A%2ALocation%2A%2A%3A%20Line%20145%0A-%20%2A%2AComment%2A%2A%3A%20%22This%20test%20doesn%E2%80%99t%20set%20%60protocol%3D3%60%2C%20so%20maintenance%20notifications%20would%20already%20be%20disabled%20by%20default%20and%20the%20new%20%60maint_notifications_config%60%20wiring%20may%20not%20actually%20be%20exercised.%20Using%20RESP3%20here%20would%20better%20validate%20that%20MultiDB%20prevents%20the%20auto-enabled%20handler.%22%0A%0A%23%23%23%20Steps%20to%20Follow%3A%0A%0A1.%20%2A%2ADetermine%20Github%20Branch%2A%2A%3A%20Use%20%60git%20branch%20--show-current%60%20to%20get%20the%20current%20branch%2C%20then%20fetch%20PR%20details%20from%20the%20Github%20API%20to%20determine%20the%20correct%20branch%20for%20this%20PR%0A2.%20%2A%2ABranch%20Verification%2A%2A%3A%20Ask%20the%20user%20to%20switch%20branches%20if%20they%20are%20not%20on%20the%20correct%20branch%0A3.%20%2A%2AAddress%20Comment%2A%2A%3A%20Help%20me%20fix%20the%20issue%20described%20in%20the%20review%20comment%20above%0A%0APlease%20start%20by%20checking%20the%20current%20branch%20and%20PR%20details.)
+
+
+
+    <h2></h2>
+
+
+    <sub>🤖 Was this useful? React with 👍 or 👎, or 🚀 if it prevented an incident/outage.</sub>'
+  evidence_url: https://github.com/redis/redis-py/pull/3938
+  category_confidence: keyword
+- id: c_3
+  agent: blast-radius
+  file: tests/test_multidb/test_config.py
+  start_line: 168
+  end_line: 168
+  title: 'Asserting on `pool._maint_notifications_pool_handler` depends on a private attribute and may be brittle
+    across internal '
+  description: 'Asserting on `pool._maint_notifications_pool_handler` depends on a private attribute and may be
+    brittle across internal refactors. Would it be acceptable to assert via a public surface (e.g., `not pool.maint_notifications_enabled()`
+    or `pool.connection_kwargs.get(''maint_notifications_pool_handler'') is None`) instead?
+
+
+    **Severity: low**
+
+
+    [![Fix This in Augment](https://public.augment-assets.com/code-review/fix-in-augment.svg "Fix This in Augment")](https://app.augmentcode.com/open-chat?mode=agent&prompt=%23%23%20Review%20Comment%20Fix%20Request%0A%0APlease%20help%20me%20address%20this%20specific%20review%20comment%20from%20PR%3A%20https%3A%2F%2Fgithub.com%2Fredis%2Fredis-py%2Fpull%2F3938%0A%0A%23%23%23%20Review%20Comment%20Details%3A%0A-%20%2A%2AFile%20Location%2A%2A%3A%20tests%2Ftest_multidb%2Ftest_config.py%0A-%20%2A%2ALocation%2A%2A%3A%20Line%20168%0A-%20%2A%2AComment%2A%2A%3A%20%22Asserting%20on%20%60pool._maint_notifications_pool_handler%60%20depends%20on%20a%20private%20attribute%20and%20may%20be%20brittle%20across%20internal%20refactors.%20Would%20it%20be%20acceptable%20to%20assert%20via%20a%20public%20surface%20%28e.g.%2C%20%60not%20pool.maint_notifications_enabled%28%29%60%20or%20%60pool.connection_kwargs.get%28%27maint_notifications_pool_handler%27%29%20is%20None%60%29%20instead%3F%22%0A%0A%23%23%23%20Steps%20to%20Follow%3A%0A%0A1.%20%2A%2ADetermine%20Github%20Branch%2A%2A%3A%20Use%20%60git%20branch%20--show-current%60%20to%20get%20the%20current%20branch%2C%20then%20fetch%20PR%20details%20from%20the%20Github%20API%20to%20determine%20the%20correct%20branch%20for%20this%20PR%0A2.%20%2A%2ABranch%20Verification%2A%2A%3A%20Ask%20the%20user%20to%20switch%20branches%20if%20they%20are%20not%20on%20the%20correct%20branch%0A3.%20%2A%2AAddress%20Comment%2A%2A%3A%20Help%20me%20fix%20the%20issue%20described%20in%20the%20review%20comment%20above%0A%0APlease%20start%20by%20checking%20the%20current%20branch%20and%20PR%20details.)
+
+
+
+    <h2></h2>
+
+
+    <sub>🤖 Was this useful? React with 👍 or 👎, or 🚀 if it prevented an incident/outage.</sub>'
+  evidence_url: https://github.com/redis/redis-py/pull/3938
+  category_confidence: keyword
+- id: c_4
+  file: redis/multidb/config.py
+  start_line: 173
+  end_line: 173
+  title: 'This would replace the configuration with disabled, even when customers want it to be enabled. '
+  description: "This would replace the configuration with disabled, even when customers want it to be enabled. \n\
+    This morning at the hitless meeting, we discussed a different approach: the config should be disabled by default,\
+    \ but still allowed to be provided and used. \nIf the customer is ok with timeouts relaxation - he/she should\
+    \ be still able to enabled it and use the feature."
+  evidence_url: https://github.com/redis/redis-py/pull/3938
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,35 @@
+id: swe-prbench-stylelint__9018
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/stylelint/stylelint.git
+pr_url: https://github.com/stylelint/stylelint/pull/9018
+base: ab85da11717f96f32380c029904f0bb321926383
+head: 3ef7134587fa531faafec99b1d2ee8a9eef57c42
+language: JavaScript
+title: Fix unsupported CJS module resolution
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: docs/migration-guide/to-17.md
+  start_line: 38
+  end_line: 38
+  title: '[suggestion] Minor, please ignore it if you don''t mind.'
+  description: '[suggestion] Minor, please ignore it if you don''t mind.
+
+
+    If we want to recommend using JS config/plugin files, typically `stylelint.config.js`, it may be better to document
+    `.js` instead of `.json`.
+
+
+    ```suggestion
+
+    + extends: ["./index.js"]
+
+    ```
+
+    '
+  evidence_url: https://github.com/stylelint/stylelint/pull/9018
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

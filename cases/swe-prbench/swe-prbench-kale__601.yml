@@ -1,0 +1,33 @@
+id: swe-prbench-kale__601
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/kubeflow/kale.git
+pr_url: https://github.com/kubeflow/kale/pull/601
+base: 06614efff29ab1adb040259d3c891caffadb6010
+head: 5f022257a581e7d4b135146ba3b7843d2333c9bc
+language: Python
+title: Add download button for compiled pipeline file
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: labextension/src/widgets/deploys-progress/DeployProgress.tsx
+  start_line: 249
+  end_line: 249
+  title: I would remove the text and leave only the icon
+  description: I would remove the text and leave only the icon
+  evidence_url: https://github.com/kubeflow/kale/pull/601
+  category_confidence: keyword
+- id: c_2
+  file: Makefile
+  start_line: 193
+  end_line: 193
+  title: Will this be required in production to have this working? Notice that some users may want to keep files
+    hidden, hence we
+  description: Will this be required in production to have this working? Notice that some users may want to keep
+    files hidden, hence we must make sure that we document that this feature only works with this flag.
+  evidence_url: https://github.com/kubeflow/kale/pull/601
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

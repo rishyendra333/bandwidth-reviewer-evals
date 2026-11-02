@@ -1,0 +1,41 @@
+id: swe-prbench-espnet__6248
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/espnet/espnet.git
+pr_url: https://github.com/espnet/espnet/pull/6248
+base: 6241a3e3ad9fef6a686ac82c6a7799d40d96cd27
+head: a9a34762d5625670cc38a07f00158068928add5b
+language: Python
+title: Get forced alignments from CTC model
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  agent: security
+  file: espnet2/asr/ctc.py
+  start_line: 243
+  end_line: 243
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: "![high](https://www.gstatic.com/codereviewagent/high-priority.svg)\n\nThe `torchaudio.functional.forced_align`\
+    \ function requires that the target sequence does not contain any blank tokens. It's crucial to add an assertion\
+    \ to validate this precondition. Without this check, the function might fail with an unclear error message from\
+    \ within `torchaudio` or produce incorrect alignments if the input `ys_pad` contains blank tokens.\n\n```suggestion\n\
+    \        assert not (ys_pad == blank_idx).any(), \"Target cannot contain blank tokens.\"\n        align_label,\
+    \ align_prob = torchaudio.functional.forced_align(\n            log_probs, ys_pad, hlens, ys_lens, blank=blank_idx\n\
+    \        )\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6248
+  category_confidence: keyword
+- id: c_2
+  file: espnet2/s2t/espnet_model.py
+  start_line: 156
+  end_line: 156
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: "![high](https://www.gstatic.com/codereviewagent/high-priority.svg)\n\nModifying the input tensor\
+    \ `text` in-place is a side effect that can lead to unexpected behavior and hard-to-debug issues in the calling\
+    \ code. It's much safer to create a new tensor with the modifications, for example by using `torch.where` or\
+    \ by cloning the tensor before modification.\n\n```suggestion\n        text = torch.where(text == -1, self.ignore_id,\
+    \ text)\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6248
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

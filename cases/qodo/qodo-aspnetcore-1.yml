@@ -1,0 +1,97 @@
+id: qodo-aspnetcore-1
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/aspnetcore.git
+pr_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/1
+head: refs/pull/1/head
+title: aspnetcore
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/Components/test/E2ETest/ServerRenderingTests/RedirectionTest.cs
+  start_line: 287
+  end_line: 289
+  rule: Test Projects Must Use xUnit Framework
+  title: MSTest attribute in xUnit project
+  description: The rule requires test projects to consistently use the xUnit framework, but the test method uses
+    MSTest's [TestMethod] attribute instead of xUnit's [Fact] attribute
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/1
+- id: q2
+  agent: tests
+  file: src/Components/test/E2ETest/ServerRenderingTests/RedirectionTest.cs
+  start_line: 28
+  end_line: 35
+  title: Stale element reference captured before navigation in test initialization
+  description: In the InitializeAsync method, _originalH1Element is captured by calling Browser.Exists(By.TagName("h1"))
+    before navigating to the test page. This captures an element from whatever page the browser was previously on
+    (from a prior test), then the Navigate() call loads the /redirect page. The stored element reference now points
+    to a detached DOM node from the old page, making it stale. When test methods later access _originalH1Element.Text,
+    they will encounter StaleElementReferenceException or get incorrect values because the element belongs to a
+    different page's DOM that no longer exists in the browser.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/1
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: src/Components/test/E2ETest/ServerRenderingTests/RedirectionTest.cs
+  start_line: 112
+  end_line: 115
+  title: Browser navigation uses Forward() instead of Back() breaking test flow
+  description: In the RedirectEnhancedGetToInternal test, after clicking a link that redirects from /redirect to
+    /scroll-to-hash, the test attempts to verify that browser back navigation works correctly. However, the code
+    calls Browser.Navigate().Forward() instead of Browser.Navigate().Back(). Since there is no forward history (the
+    browser just navigated forward to the current page), Forward() does nothing and the browser remains at /scroll-to-hash.
+    The subsequent assertions expect the browser to be back at /redirect with the "Redirections" heading, but it's
+    still at the redirected page, causing the test to fail. The comment explicitly states "See that 'back' takes
+    you to the place from before the redirection" but the code does the opposite action.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/1
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: src/Components/test/E2ETest/ServerRenderingTests/RedirectionTest.cs
+  start_line: 287
+  end_line: 297
+  title: Navigation exception test disables the exception mechanism it's meant to test
+  description: The NavigationException_InAsyncContext_DoesNotBecomeUnobservedTaskException test is designed to verify
+    that NavigationException thrown during circular redirects doesn't become an unobserved task exception. The test
+    name, comments, and logic all indicate it should test the exception handling behavior. However, the AppContext
+    switch is set to true, which enables DisableThrowNavigationException, preventing NavigationException from being
+    thrown at all. This fundamentally breaks the test's purpose - it can't validate exception handling behavior
+    when exceptions are disabled. The test navigates to a circular redirect page that relies on NavigationException
+    being thrown and properly handled, but with the switch enabled, the navigation manager uses a different code
+    path that doesn't throw exceptions, making the test validate nothing meaningful.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/1
+  category_confidence: keyword
+- id: q5
+  agent: tests
+  title: Test methods missing required Arrange-Act-Assert pattern comments
+  description: 'AGENTS.md Rule 6 explicitly requires all test methods to include ''// Arrange'', ''// Act'', and
+    ''// Assert'' comments to clearly delineate test phases. Multiple newly added test methods violate this requirement:
+    ReloadsPage_AfterDisconnection_WithoutServerState, CanResume_AfterClientPause_WithoutServerState in ServerReconnectionWithoutStateTest.cs,
+    HotReload_ReRenderPreservesAsyncLocalValues in RendererTest.cs, and BrowserNavigationToNotExistingPathReExecutesTo404_Interactive
+    in InteractivityTest.cs. These tests have descriptive comments but lack the required structural AAA comments
+    that the repository standard mandates for maintaining consistency and readability across all test methods.'
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/1
+  category_confidence: keyword
+- id: q6
+  agent: conventions
+  file: src/Components/test/E2ETest/ServerRenderingTests/RedirectionTest.cs
+  start_line: 8
+  end_line: 8
+  rule: Test Projects Must Use xUnit Framework
+  title: MSTest dependency imported in xUnit test project
+  description: The repository rule requires test projects to use xUnit. Adding an MSTest namespace import indicates
+    use of an alternative test framework (MSTest) in this test file.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/1
+- id: q7
+  agent: conventions
+  file: src/Components/test/E2ETest/ServerRenderingTests/RedirectionTest.cs
+  start_line: 288
+  end_line: 288
+  rule: Test Projects Must Use xUnit Framework
+  title: Non-xUnit test attribute added
+  description: The rule requires using xUnit test framework attributes. The added [QuarantinedTest] attribute is
+    not an xUnit attribute ([Fact]/[Theory]) and introduces non-xUnit test metadata on the test method.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/1
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

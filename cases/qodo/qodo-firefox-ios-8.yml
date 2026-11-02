@@ -1,0 +1,63 @@
+id: qodo-firefox-ios-8
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/firefox-ios.git
+pr_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/8
+head: refs/pull/8/head
+title: firefox-ios
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: firefox-ios/firefox-ios-tests/Tests/ClientTests/DependencyInjection/DependencyHelperMock.swift
+  start_line: 9
+  end_line: 76
+  rule: Code Sections Must Be Organized with MARK Comments
+  title: Missing MARK comments in Swift
+  description: The rule requires Swift files to use MARK comments to organize distinct code sections such as Public
+    Methods, Private Methods, Properties, and Initializers. This file lacks MARK comments to separate its public
+    bootstrapDependencies method from its reset method.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/8
+- id: q2
+  agent: tests
+  file: firefox-ios/firefox-ios-tests/Tests/ClientTests/Coordinators/LaunchView/LaunchScreenViewModelTests.swift
+  start_line: 17
+  end_line: 19
+  title: Missing await on async MainActor method causing race condition
+  description: The setUp method calls DependencyHelperMock().bootstrapDependencies() without the await keyword.
+    Since bootstrapDependencies() is marked with @MainActor and performs critical initialization including setting
+    up AppContainer, SearchEnginesManager, and other dependencies, this creates a race condition. Tests may start
+    executing before dependencies are fully initialized, leading to unpredictable test failures, null pointer exceptions,
+    or incorrect test state. This is particularly problematic since subsequent initialization steps (creating MockProfile,
+    setting up LegacyFeatureFlagsManager) may depend on the container being properly bootstrapped.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/8
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: firefox-ios/firefox-ios-tests/Tests/ClientTests/TabManagement/TabManagerTests.swift
+  start_line: 44
+  end_line: 49
+  title: Premature dependency container reset before cleanup
+  description: In the tearDown method, DependencyHelperMock().reset() is called before setting mockProfile, mockDiskImageStore,
+    mockTabStore, and mockSessionStore to nil. This creates a logical bug because these mock objects may still hold
+    references to services registered in AppContainer. When reset() is called first, it clears the container while
+    the mocks are still active, potentially causing these objects to access deallocated or invalid container state
+    during their own cleanup. The correct order should nil out dependent objects first, then reset the container.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/8
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: firefox-ios/firefox-ios-tests/Tests/ClientTests/StartAtHome/StartAtHomeHelperTests.swift
+  start_line: 25
+  end_line: 28
+  title: Incorrect tearDown sequence violates cleanup dependencies
+  description: The tearDown method calls DependencyHelperMock().reset() before invoking super.tearDown(). This violates
+    proper cleanup order because the DependencyHelperMock().reset() clears the AppContainer which may still be needed
+    by parent class cleanup or by the profile, tabManager, and helper objects during their deinitialization. Additionally,
+    calling reset() before the dependent objects (profile, tabManager, helper) are set to nil means these objects
+    may try to access container services that have already been cleared, potentially causing crashes or undefined
+    behavior during test cleanup.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/8
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

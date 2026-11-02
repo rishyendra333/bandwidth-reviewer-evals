@@ -1,0 +1,68 @@
+id: swe-prbench-openbao__2229
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/openbao/openbao.git
+pr_url: https://github.com/openbao/openbao/pull/2229
+base: ca65da862fefa410e5a2c3c851b7926ea931886d
+head: c63534eec9c4951e0837ee3addee2d20279a80a2
+language: Go
+title: Fix some more unhandled errors
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: builtin/logical/openldap/backend_test.go
+  start_line: 49
+  end_line: 49
+  title: '```suggestion'
+  description: "```suggestion\n\tif err := b.Setup(t.Context(), config); err != nil {\n```"
+  evidence_url: https://github.com/openbao/openbao/pull/2229
+  category_confidence: keyword
+- id: c_2
+  file: command/server/listener_tcp.go
+  start_line: 98
+  end_line: 98
+  title: '```suggestion'
+  description: "```suggestion\n\terr = errors.Join(err, tc.SetKeepAlive(true), tc.SetKeepAlivePeriod(3*time.Minute))\n\
+    \treturn tc, err\n```"
+  evidence_url: https://github.com/openbao/openbao/pull/2229
+  category_confidence: keyword
+- id: c_3
+  file: command/agent/config/config.go
+  start_line: 484
+  end_line: 484
+  title: '🤔 I thought we decided to ignore `.Close()` failures somewhere in one of the past conversations? Am I
+    misremembering? '
+  description: '🤔 I thought we decided to ignore `.Close()` failures somewhere in one of the past conversations?
+    Am I misremembering? '
+  evidence_url: https://github.com/openbao/openbao/pull/2229
+  category_confidence: keyword
+- id: c_4
+  file: command/server.go
+  start_line: 1545
+  end_line: 1545
+  title: Curious your thoughts on the `_` vs `//nolint:errcheck` approach?
+  description: Curious your thoughts on the `_` vs `//nolint:errcheck` approach?
+  evidence_url: https://github.com/openbao/openbao/pull/2229
+  category_confidence: keyword
+- id: c_5
+  file: command/server.go
+  start_line: 2971
+  end_line: 2971
+  title: '@phyrog this causes alarming logs on shutdown because listeners are closed directly instead of via `http.Server.Close`.'
+  description: '@phyrog this causes alarming logs on shutdown because listeners are closed directly instead of via
+    `http.Server.Close`.
+
+
+    ```
+
+    ==> OpenBao shutdown triggered
+
+    HTTP server (listening on 127.0.0.1:8200) exited with error: accept tcp 127.0.0.1:8200: use of closed network
+    connection
+
+    ```'
+  evidence_url: https://github.com/openbao/openbao/pull/2229
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

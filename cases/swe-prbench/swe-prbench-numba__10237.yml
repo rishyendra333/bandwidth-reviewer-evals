@@ -1,0 +1,49 @@
+id: swe-prbench-numba__10237
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/numba/numba.git
+pr_url: https://github.com/numba/numba/pull/10237
+base: a5c5480cddf3fb8b1cc0ff2f4fef73d4441e125a
+head: b89dbebb974e50fb6b4d0a87741bb2fc3e51d7d5
+language: Python
+title: Backport of driver fix from NVIDIA/numba-cuda#185
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: LICENSES.third-party
+  start_line: 543
+  end_line: 543
+  title: To be consistent with other source-inclusion statements/licences in this file, this should probably start
+    with a sentenc
+  description: "To be consistent with other source-inclusion statements/licences in this file, this should probably\
+    \ start with a sentence like:\r\nhttps://github.com/numba/numba/blob/338b0a2a98a3ede6fba7888a03726804d2059a61/LICENSES.third-party#L456-L461\r\
+    \n(adapted to `numba-cuda`). With included source using that reference format.\r\n"
+  evidence_url: https://github.com/numba/numba/pull/10237
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: numba/cuda/cudadrv/driver.py
+  start_line: 368
+  end_line: 368
+  title: To be consistent with code inclusion formatting, this should have a URL to the repository involved with
+    a SHA of the com
+  description: To be consistent with code inclusion formatting, this should have a URL to the repository involved
+    with a SHA of the commit and line numbers so as to act as a permanent reference.
+  evidence_url: https://github.com/numba/numba/pull/10237
+  category_confidence: keyword
+- id: c_3
+  agent: infra
+  file: numba/cuda/cudadrv/driver.py
+  start_line: 368
+  end_line: 368
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        # workaround from https://github.com/NVIDIA/numba-cuda/commit/6e08c9d08e9de59c7af28b720289debbbd384764\
+    \  # noqa: E501\r\n```\r\n\r\nThis line is now too long for `flake8`, it needs an exception comment at the end.\
+    \ From memory, I think it's a `#noqa: E501`.\r\n"
+  evidence_url: https://github.com/numba/numba/pull/10237
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

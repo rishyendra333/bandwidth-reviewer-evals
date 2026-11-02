@@ -1,0 +1,38 @@
+id: swe-prbench-kornia__3302
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/kornia/kornia.git
+pr_url: https://github.com/kornia/kornia/pull/3302
+base: ac68bcd443467469e92ec8f1d6b29ff245fac0dc
+head: 6ec11da5d72813c3dfe8d2da07b49d43ed88b229
+language: Python
+title: 'Development workflow: migrate from Makefile to uv + justfile'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: .github/actions/env/action.yml
+  start_line: 40
+  end_line: 40
+  title: maybe use this https://github.com/marketplace/actions/setup-just
+  description: maybe use this https://github.com/marketplace/actions/setup-just
+  evidence_url: https://github.com/kornia/kornia/pull/3302
+  category_confidence: keyword
+- id: c_2
+  file: requirements/requirements-dev.txt
+  title: can you verify here that uv will pull automatically this ?
+  description: can you verify here that uv will pull automatically this ?
+  evidence_url: https://github.com/kornia/kornia/pull/3302
+  category_confidence: keyword
+- id: c_3
+  file: justfile
+  start_line: 52
+  end_line: 52
+  title: 'as a followup task we should double which of those a still used. We want by the end of the year to make
+    a major release '
+  description: as a followup task we should double which of those a still used. We want by the end of the year to
+    make a major release with some considerable cleanup to simplify the lib maintaince
+  evidence_url: https://github.com/kornia/kornia/pull/3302
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

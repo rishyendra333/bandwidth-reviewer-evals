@@ -1,0 +1,55 @@
+id: swe-prbench-cupy__9523
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/cupy/cupy.git
+pr_url: https://github.com/cupy/cupy/pull/9523
+base: aaf8a49d069f83217fcb7d1792852d8629b21dcf
+head: 9e8ae59db8e1a8e95160d3a6ef6e492056eacfae
+language: Python
+title: Make FFT config more thread-safe and adatapt FFT tests
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: cupy/fft/_config.py
+  start_line: 59
+  end_line: 59
+  title: This I changed to also allow tuples (simplifies restoring).
+  description: This I changed to also allow tuples (simplifies restoring).
+  evidence_url: https://github.com/cupy/cupy/pull/9523
+  category_confidence: keyword
+- id: c_2
+  file: cupy/fft/_config.py
+  start_line: 81
+  end_line: 81
+  title: I think we should deprecate this flag and always enable nd planning by default
+  description: I think we should deprecate this flag and always enable nd planning by default
+  evidence_url: https://github.com/cupy/cupy/pull/9523
+  category_confidence: keyword
+- id: c_3
+  agent: tests
+  file: tests/cupy_tests/cuda_tests/test_cufft.py
+  start_line: 40
+  end_line: 40
+  title: 'Q: How is `gpus` passed to the tests? I don''t see any new test fixture being used?'
+  description: 'Q: How is `gpus` passed to the tests? I don''t see any new test fixture being used?'
+  evidence_url: https://github.com/cupy/cupy/pull/9523
+  category_confidence: keyword
+- id: c_4
+  file: cupy/fft/_config.py
+  start_line: 93
+  end_line: 93
+  title: I don't think we need to expose this (it wasn't a public API), but I am fine either way.
+  description: I don't think we need to expose this (it wasn't a public API), but I am fine either way.
+  evidence_url: https://github.com/cupy/cupy/pull/9523
+  category_confidence: keyword
+- id: c_5
+  file: cupyx/scipy/fftpack/_fft.py
+  start_line: 55
+  end_line: 55
+  title: '👍 '
+  description: '👍 '
+  evidence_url: https://github.com/cupy/cupy/pull/9523
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

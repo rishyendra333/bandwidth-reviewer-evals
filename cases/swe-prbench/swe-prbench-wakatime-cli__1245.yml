@@ -1,0 +1,24 @@
+id: swe-prbench-wakatime-cli__1245
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/wakatime/wakatime-cli.git
+pr_url: https://github.com/wakatime/wakatime-cli/pull/1245
+base: 1c5b444d1b24a6da473153460860347780186738
+head: 846f92863be591b07fec1f959155a7e8079c6759
+language: Go
+title: Add new languages
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  agent: conventions
+  file: pkg/heartbeat/language.go
+  start_line: 5792
+  end_line: 5792
+  title: why do we want to skip linting here?
+  description: why do we want to skip linting here?
+  evidence_url: https://github.com/wakatime/wakatime-cli/pull/1245
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

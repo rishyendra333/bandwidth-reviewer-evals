@@ -1,0 +1,71 @@
+id: swe-prbench-dask__12205
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/dask/dask.git
+pr_url: https://github.com/dask/dask/pull/12205
+base: 6dff73f6953bbf5553308b675048c92bdb810f2e
+head: e6bb5072ffbf3a252d75fd1e4ce85984a925914f
+language: Python
+title: change `zarr_read_kwargs` to `mode` argument
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: mydask.html
+  title: Remove this (I should be able to, after reviewing).
+  description: Remove this (I should be able to, after reviewing).
+  evidence_url: https://github.com/dask/dask/pull/12205
+  category_confidence: keyword
+- id: c_2
+  file: docs/source/changelog.rst
+  start_line: 11
+  end_line: 11
+  title: If I'm able to cut a release this weekend, I'll change this to
+  description: 'If I''m able to cut a release this weekend, I''ll change this to
+
+
+
+    ```suggestion
+
+    .. _v2026.1.0:
+
+
+    2026.1.0
+
+    ---------
+
+    ```'
+  evidence_url: https://github.com/dask/dask/pull/12205
+  category_confidence: keyword
+- id: c_3
+  file: docs/source/changelog.rst
+  start_line: 16
+  end_line: 16
+  title: '```suggestion'
+  description: '```suggestion
+
+    - Have ``**kwargs`` in ``to_zarr`` follow zarr-python API and add ``mode`` argument (:pr:`12205`) `Wouter-Michiel
+    Vierdag`_
+
+    ```'
+  evidence_url: https://github.com/dask/dask/pull/12205
+  category_confidence: keyword
+- id: c_4
+  file: docs/source/changelog.rst
+  start_line: 31
+  end_line: 31
+  title: '```suggestion'
+  description: "```suggestion\n    Passing on io-related arguments in ``**kwargs`` in ``to_zarr`` will be deprecated\n\
+    \    and ``read_kwargs`` argument as well as ``zarr_array_kwargs`` (dict) introduced in 2025.12.0\n    has been\
+    \ removed.\n    If you passed on either ``mode`` or `read_only` as ``**kwargs`` or ``read_kwargs`` in\n    ``to_zarr``,\
+    \ please use the new ``mode`` argument. The ``read_only`` argument can still\n    be passed on, but it will\
+    \ give a warning and have no effect (given that ``to_zarr``\n    is meant to write this should not be an issue).\
+    \ For now no error will be thrown.\n    ``**kwargs`` in ``to_zarr`` has been renamed as ``**zarr_array_kwargs``\
+    \ to indicate\n    that this  directly follows the ``zarr-python`` API of ``Group.create_array``\n    when ``zarr>v3.0.0``\
+    \ and ``zarr.create`` for ``zarr<v3.0.0``. Please see\n    :func:`dask.array.to_zarr` for more.\n```\n\nCheck\
+    \ that the ref to `dask.array.to_zar` resolves."
+  evidence_url: https://github.com/dask/dask/pull/12205
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

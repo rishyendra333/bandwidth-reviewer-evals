@@ -1,0 +1,46 @@
+id: swe-prbench-dask__12002
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/dask/dask.git
+pr_url: https://github.com/dask/dask/pull/12002
+base: a9d0e52172656a2466f8da4af0a32773cc7a0968
+head: b172c5f778c08df69c3680ee80e51eaac7cdda38
+language: Python
+title: flake8, bugbear, pyupgrade → ruff
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: pyproject.toml
+  start_line: 107
+  end_line: 107
+  title: I think it would be better to explicitly set `select` here. That way you don't have to try and remember
+    what is in the d
+  description: I think it would be better to explicitly set `select` here. That way you don't have to try and remember
+    what is in the default rule set.
+  evidence_url: https://github.com/dask/dask/pull/12002
+  category_confidence: keyword
+- id: c_2
+  file: pyproject.toml
+  start_line: 123
+  end_line: 123
+  title: Could you elaborate on these and what needs fixing?
+  description: Could you elaborate on these and what needs fixing?
+  evidence_url: https://github.com/dask/dask/pull/12002
+  category_confidence: keyword
+- id: c_3
+  agent: infra
+  file: pyproject.toml
+  start_line: 122
+  end_line: 122
+  title: "I still think it would be too to include in each comment what each rule is, and why we are ignoring it.\r"
+  description: "I still think it would be too to include in each comment what each rule is, and why we are ignoring\
+    \ it.\r\n```suggestion\r\n    # The following rules will make extensive changes, we will adopt these gradually\
+    \ in the future\r\n    \"UP007\",  # Update Union type annotations to use the | operator\r\n    \"UP031\", \
+    \ # Replace printf style string formatting with f-strings\r\n    \"UP032\",  # Replace .format() style string\
+    \ formatting with f-strings\r\n    \"UP033\",  # Use functools.cache instead of functools.lru_cache\r\n```"
+  evidence_url: https://github.com/dask/dask/pull/12002
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

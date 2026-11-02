@@ -1,0 +1,47 @@
+id: swe-prbench-espnet__6272
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/espnet/espnet.git
+pr_url: https://github.com/espnet/espnet/pull/6272
+base: 13be209683c37a9895d75be32a981da1844d5780
+head: e6f26405bc691d4e64f604fce22b8521c5b47592
+language: Python
+title: Add Pytorch version 2.9
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: tools/installers/install_torch.sh
+  start_line: 168
+  end_line: 168
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: "![high](https://www.gstatic.com/codereviewagent/high-priority.svg)\n\nThe pattern for handling CUDA\
+    \ version fallbacks is repeated in many places in this script. This code duplication makes the script harder\
+    \ to maintain and increases the risk of introducing bugs. For example, it's easy to have a mismatch between\
+    \ the logged fallback version and the one that is actually set.\n\nTo improve maintainability and make the script\
+    \ more robust, I recommend refactoring this logic into a helper function.\n\nYou could add a function like this\
+    \ near the top of the script:\n\n```bash\n_set_cuda_fallback() {\n    local fallback_version=$1\n    log \"\
+    [INFO] Fallback: cuda_version=${cuda_version} -> cuda_version=${fallback_version}\"\n    cuda_version=\"${fallback_version}\"\
+    \n    cuda_version_without_dot=\"${cuda_version/./}\"\n}\n```\n\nThen, you can simplify this block and all similar\
+    \ ones by calling this function.\n\n```suggestion\n    if ! check_cuda_version 12.6 12.8 13.0; then\n      \
+    \  _set_cuda_fallback \"12.8\"\n    fi\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6272
+  category_confidence: keyword
+- id: c_2
+  file: .github/workflows/publish_doc.yml
+  start_line: 54
+  end_line: 54
+  title: why 2.5.1?
+  description: why 2.5.1?
+  evidence_url: https://github.com/espnet/espnet/pull/6272
+  category_confidence: keyword
+- id: c_3
+  file: README.md
+  start_line: 5
+  end_line: 5
+  title: why 2.5.1 instead of 2.6.0?
+  description: why 2.5.1 instead of 2.6.0?
+  evidence_url: https://github.com/espnet/espnet/pull/6272
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,86 @@
+id: swe-prbench-coreos-assembler__4381
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/coreos/coreos-assembler.git
+pr_url: https://github.com/coreos/coreos-assembler/pull/4381
+base: 7a80e774b857e1c41f803669b4497a8cd1be4d8e
+head: 3af651763bac74466610dd3bc5c5074abdf83748
+language: Go
+title: 'src/konflux-rpm-lockfile: use coreos-pool URLs only'
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: src/konflux-rpm-lockfile
+  start_line: 34
+  end_line: 34
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: "![high](https://www.gstatic.com/codereviewagent/high-priority.svg)\n\nThe temporary directory created\
+    \ by `tempfile.mkdtemp()` is not explicitly cleaned up after its use. This can lead to an accumulation of temporary\
+    \ files on the system, potentially consuming significant disk space over time, especially if the script is run\
+    \ frequently or processes many architectures. It's best practice to ensure temporary resources are properly\
+    \ managed and cleaned up. Consider using `tempfile.TemporaryDirectory` as a context manager, or explicitly calling\
+    \ `shutil.rmtree()` on `temp_repo_dir` after it's no longer needed.\n\n```suggestion\n    temp_repo_dir = Path(tempfile.mkdtemp())\n\
+    \    try:\n        context_path = Path(context_dir)\n        for source_path in context_path.rglob('*.repo'):\n\
+    \            destination_path = temp_repo_dir / source_path.name\n            shutil.copy2(source_path, destination_path)\n\
+    \            update_repo_baseurls(str(destination_path))\n        return str(temp_repo_dir)\n    finally:\n\
+    \        shutil.rmtree(temp_repo_dir)\n```"
+  evidence_url: https://github.com/coreos/coreos-assembler/pull/4381
+  category_confidence: keyword
+- id: c_2
+  agent: blast-radius
+  file: src/konflux-rpm-lockfile
+  start_line: 246
+  end_line: 246
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: "![high](https://www.gstatic.com/codereviewagent/high-priority.svg)\n\nThe `repos_dir` created by\
+    \ `copy_repo_files_to_temp_repo` is a temporary directory that is not cleaned up after each iteration of the\
+    \ loop or after the `generate_main` function completes. This leads to resource leaks, as temporary directories\
+    \ will accumulate for every architecture processed. The `copy_repo_files_to_temp_repo` function should ideally\
+    \ handle its own cleanup using a context manager, or the caller (`generate_main`) should explicitly clean up\
+    \ the returned temporary directory using `shutil.rmtree()`.\n\n```python\n        repos_dir = copy_repo_files_to_temp_repo(contextdir,\
+    \ arch)\n        try:\n            if arch is not get_basearch():\n                # append noarch as well because\
+    \ otherwise those packages get excluded from results\n                # We use --forcearch here because otherwise\
+    \ dnf still respect the system basearch\n                # we have to specify both --arch and --forcearch to\
+    \ get both result for $arch and $noarch\n                arch_args = [f\"--setopt=reposdir={repos_dir}\", '--forcearch',\
+    \ arch, '--arch', arch, '--arch', 'noarch']\n            pkg_urls = query_packages_location(locks, repoquery_args\
+    \ + arch_args)\n            packages.append({'arch': arch, 'packages': pkg_urls})\n        finally:\n      \
+    \      # Clean up the temporary directory created for this arch\n            if Path(repos_dir).exists():\n\
+    \                shutil.rmtree(repos_dir)\n```"
+  evidence_url: https://github.com/coreos/coreos-assembler/pull/4381
+  category_confidence: keyword
+- id: c_3
+  file: src/konflux-rpm-lockfile
+  start_line: 44
+  end_line: 44
+  title: '![medium](https://www.gstatic.com/codereviewagent/medium-priority.svg)'
+  description: '![medium](https://www.gstatic.com/codereviewagent/medium-priority.svg)
+
+
+    The `old_baseurl_pattern` regex is very specific to `dl.fedoraproject.org` and the `fedora/linux` path segment.
+    While this works for the current Fedora repositories, it might be brittle if Fedora changes its URL structure
+    (e.g., uses a different mirror FQDN or path segment) or if this script needs to be adapted for other distributions
+    with different repository URL patterns. Consider if a more flexible pattern is needed, or if this specificity
+    is acceptable given the temporary nature of the fix.'
+  evidence_url: https://github.com/coreos/coreos-assembler/pull/4381
+  category_confidence: keyword
+- id: c_4
+  file: src/konflux-rpm-lockfile
+  start_line: 127
+  end_line: 127
+  title: I'll argue here that we still want to prioritize `coreos-pool` URLs.
+  description: 'I''ll argue here that we still want to prioritize `coreos-pool` URLs.
+
+
+    The reason is that URLs for RPMs from the fedora-updates repos can become stale (i.e. if a newer version of
+    a package is created then only that newer version will be in the updates repo).
+
+
+    Basically IMO fedora-updates repo URLs can''t be relied on. If you immediately try to do a build then everything
+    should work, but if you delay doing a build OR somehow want to go back later (2 days, 7 days, 30 days) and try
+    to do a build it will fail.'
+  evidence_url: https://github.com/coreos/coreos-assembler/pull/4381
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

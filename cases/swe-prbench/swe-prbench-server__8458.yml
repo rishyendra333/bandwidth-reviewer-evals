@@ -1,0 +1,190 @@
+id: swe-prbench-server__8458
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/triton-inference-server/server.git
+pr_url: https://github.com/triton-inference-server/server/pull/8458
+base: ebf8bffc50165b3e262fccb1ce631be93bfef74b
+head: 5be6ce4622efa4955a2c79454b77bdfcf2e9b406
+language: Python
+title: 'ci: Add support for `max_inflight_requests` parameter to prevent unbounded memory growth in ensemble models'
+tags:
+- performance
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  agent: tests
+  file: qa/L0_simple_ensemble/backpressure_test_models/ensemble_disabled_max_inflight_requests/config.pbtxt
+  start_line: 1
+  end_line: 1
+  title: You can reuse `config.pbtxt` from `ensemble_disabled_max_inflight_responses` and add the new parameter
+    in test.sh.
+  description: You can reuse `config.pbtxt` from `ensemble_disabled_max_inflight_responses` and add the new parameter
+    in test.sh.
+  evidence_url: https://github.com/triton-inference-server/server/pull/8458
+  category_confidence: keyword
+- id: c_2
+  agent: tests
+  file: qa/L0_simple_ensemble/test.sh
+  start_line: 151
+  end_line: 151
+  title: Remove `/models` and make model repository here. It's easier for debugging and can speed up model loading
+    time for other
+  description: Remove `/models` and make model repository here. It's easier for debugging and can speed up model
+    loading time for other tests.
+  evidence_url: https://github.com/triton-inference-server/server/pull/8458
+  category_confidence: keyword
+- id: c_3
+  file: qa/L0_simple_ensemble/models/slow_consumer/1/model.py
+  start_line: 32
+  end_line: 32
+  title: Copy from `qa/python_models/ground_truth` which does the same thing.
+  description: Copy from `qa/python_models/ground_truth` which does the same thing.
+  evidence_url: https://github.com/triton-inference-server/server/pull/8458
+  category_confidence: keyword
+- id: c_4
+  file: docs/user_guide/decoupled_models.md
+  start_line: 98
+  end_line: 98
+  title: Is it only happening in decoupled model, or any models with big processing speed difference?
+  description: Is it only happening in decoupled model, or any models with big processing speed difference?
+  evidence_url: https://github.com/triton-inference-server/server/pull/8458
+  category_confidence: keyword
+- id: c_5
+  file: docs/user_guide/ensemble_models.md
+  start_line: 190
+  end_line: 190
+  title: '```suggestion'
+  description: '```suggestion
+
+    Consider an example ensemble model with two steps:
+
+    ```'
+  evidence_url: https://github.com/triton-inference-server/server/pull/8458
+  category_confidence: keyword
+- id: c_6
+  file: docs/user_guide/ensemble_models.md
+  start_line: 228
+  end_line: 228
+  title: Same here
+  description: Same here
+  evidence_url: https://github.com/triton-inference-server/server/pull/8458
+  category_confidence: keyword
+- id: c_7
+  agent: blast-radius
+  file: docs/user_guide/ensemble_models.md
+  start_line: 222
+  end_line: 222
+  title: '```suggestion'
+  description: "```suggestion\n  can wait for `onnx_inference` to process. Once this per-step limit is reached,\
+    \ `dali_preprocess` is blocked until the downstream step completes a response.\n```"
+  evidence_url: https://github.com/triton-inference-server/server/pull/8458
+  category_confidence: keyword
+- id: c_8
+  agent: blast-radius
+  file: docs/user_guide/decoupled_models.md
+  start_line: 100
+  end_line: 100
+  title: '```suggestion'
+  description: '```suggestion
+
+    When using decoupled models within an [ensemble](ensemble_models.md), you may encounter unbounded memory growth
+    if a decoupled model produces responses faster than downstream models can consume them. To address this, Triton
+    provides the `max_inflight_responses` configuration field, which limits the number of concurrent inflight responses
+    at each ensemble step.
+
+    ```'
+  evidence_url: https://github.com/triton-inference-server/server/pull/8458
+  category_confidence: keyword
+- id: c_9
+  file: qa/L0_simple_ensemble/test.sh
+  start_line: 164
+  end_line: 164
+  title: Need to show the ensemble pipeline is working when `max_inflight_responses=1.`
+  description: Need to show the ensemble pipeline is working when `max_inflight_responses=1.`
+  evidence_url: https://github.com/triton-inference-server/server/pull/8458
+  category_confidence: keyword
+- id: c_10
+  file: qa/L0_simple_ensemble/ensemble_backpressure_test.py
+  start_line: 158
+  end_line: 158
+  title: Why is `expected_count` identical to MODEL_ENSEMBLE_ENABLED?
+  description: Why is `expected_count` identical to MODEL_ENSEMBLE_ENABLED?
+  evidence_url: https://github.com/triton-inference-server/server/pull/8458
+  category_confidence: keyword
+- id: c_11
+  file: qa/L0_simple_ensemble/ensemble_backpressure_test.py
+  start_line: 47
+  end_line: 47
+  title: '```suggestion'
+  description: '```suggestion
+
+    MODEL_ENSEMBLE_LIMIT_4 = "ensemble_max_inflight_requests_limit_4"
+
+    ```'
+  evidence_url: https://github.com/triton-inference-server/server/pull/8458
+  category_confidence: keyword
+- id: c_12
+  file: qa/L0_simple_ensemble/ensemble_backpressure_test.py
+  start_line: 49
+  end_line: 49
+  title: '```suggestion'
+  description: '```suggestion
+
+    MODEL_ENSEMBLE_LIMIT_1 = "ensemble_max_inflight_requests_limit_1"
+
+    ```'
+  evidence_url: https://github.com/triton-inference-server/server/pull/8458
+  category_confidence: keyword
+- id: c_13
+  file: qa/L0_simple_ensemble/ensemble_backpressure_test.py
+  start_line: 146
+  end_line: 146
+  title: What makes some `expected_count` 32 and some 16?
+  description: What makes some `expected_count` 32 and some 16?
+  evidence_url: https://github.com/triton-inference-server/server/pull/8458
+  category_confidence: keyword
+- id: c_14
+  file: qa/L0_simple_ensemble/ensemble_backpressure_test.py
+  start_line: 108
+  end_line: 108
+  title: '```suggestion'
+  description: "```suggestion\n    def _run_inference(self, model_name, expected_responses_count=32):\n```"
+  evidence_url: https://github.com/triton-inference-server/server/pull/8458
+  category_confidence: keyword
+- id: c_15
+  agent: infra
+  file: docs/user_guide/ensemble_models.md
+  start_line: 243
+  end_line: 243
+  title: Add a note here say that this delay will not cause intermediate inflight requests cancel/timeout internally,
+    but the cli
+  description: Add a note here say that this delay will not cause intermediate inflight requests cancel/timeout
+    internally, but the client should be aware of latency being added, etc.
+  evidence_url: https://github.com/triton-inference-server/server/pull/8458
+  category_confidence: keyword
+- id: c_16
+  file: docs/user_guide/ensemble_models.md
+  start_line: 228
+  end_line: 228
+  title: '```suggestion'
+  description: '```suggestion
+
+    ```'
+  evidence_url: https://github.com/triton-inference-server/server/pull/8458
+  category_confidence: keyword
+- id: c_17
+  agent: infra
+  file: docs/user_guide/decoupled_models.md
+  start_line: 102
+  end_line: 102
+  title: '```suggestion'
+  description: '```suggestion
+
+    To prevent unbounded memory growth in this senario, consider using the `max_inflight_requests` configuration
+    field. This field limits the maximum number of concurrent inflight requests permitted at each ensemble step
+    for each inference request.
+
+    ```'
+  evidence_url: https://github.com/triton-inference-server/server/pull/8458
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

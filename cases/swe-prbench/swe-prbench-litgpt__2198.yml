@@ -1,0 +1,33 @@
+id: swe-prbench-litgpt__2198
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/Lightning-AI/litgpt.git
+pr_url: https://github.com/Lightning-AI/litgpt/pull/2198
+base: dce40d9cc281dc05e891592f5b6d710c361038b2
+head: 815d430822636b308177d6ae86e8baf35929e157
+language: Python
+title: 'feat(logger) : Add LitLogger Support for Lightning.ai Experiment Tracking'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: extensions/thunder/pretrain.py
+  start_line: 80
+  end_line: 80
+  title: you changed the type of `logger_name` from ` Literal["wandb", "tensorboard", "csv", "mlflow"]` to `LoggerChoice`,
+    but in
+  description: 'you changed the type of `logger_name` from ` Literal["wandb", "tensorboard", "csv", "mlflow"]` to
+    `LoggerChoice`, but in all of the models'' yaml files, it is still `Literal[''wandb'', ''tensorboard'', ''csv'',
+    ''mlflow'', ''litlogger''], default: csv)`'
+  evidence_url: https://github.com/Lightning-AI/litgpt/pull/2198
+  category_confidence: keyword
+- id: c_2
+  file: tutorials/pretrain_tinyllama.md
+  start_line: 150
+  end_line: 150
+  title: please add link https://github.com/Lightning-AI/LitLogger
+  description: please add link https://github.com/Lightning-AI/LitLogger
+  evidence_url: https://github.com/Lightning-AI/litgpt/pull/2198
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

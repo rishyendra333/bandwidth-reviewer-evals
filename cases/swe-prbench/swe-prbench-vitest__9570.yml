@@ -1,0 +1,36 @@
+id: swe-prbench-vitest__9570
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/vitest-dev/vitest.git
+pr_url: https://github.com/vitest-dev/vitest/pull/9570
+base: 7ce3417b1be71689a784cc7a717bd0bce18e39a3
+head: 4c4fdd1e723ebe02588595d271c696ac74969c61
+language: TypeScript
+title: 'fix(expect): support arbitrary value equality for `toThrow` and make Error detection robust'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: tests
+  file: packages/expect/src/jest-utils.ts
+  start_line: 275
+  end_line: 275
+  title: This prototype check is loosened to match our default `toEqual` behavior. This also becomes our `toThrowError`
+    equality,
+  description: This prototype check is loosened to match our default `toEqual` behavior. This also becomes our `toThrowError`
+    equality, so that got loosened as seen in `test/core/test/jest-expect.test.ts`. I think it's expected that users
+    would need to do `toStrictEqual` to opt-in stricter check (though that's not directly possible via `toThrowError`).
+    I consider this change as a valid fix.
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9570
+  category_confidence: keyword
+- id: c_2
+  file: packages/expect/src/types.ts
+  start_line: 551
+  end_line: 551
+  title: The documentation already had `any`, so I changed the type entirely to `any`.
+  description: The documentation already had `any`, so I changed the type entirely to `any`.
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9570
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

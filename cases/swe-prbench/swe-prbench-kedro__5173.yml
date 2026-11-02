@@ -1,0 +1,82 @@
+id: swe-prbench-kedro__5173
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/kedro-org/kedro.git
+pr_url: https://github.com/kedro-org/kedro/pull/5173
+base: 5d8024d6352e4d0009fc4817a005d0ba9e7e1a2f
+head: 82fe31307860e2771d0fa229e8dc327ca755136e
+language: Python
+title: Run MKDocs strict validation on new commit pushes.
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: .github/workflows/docs-linkcheck.yml
+  start_line: 22
+  end_line: 22
+  title: 'No need to run this for every python version. Let''s just do the same as for the lint jobs: 3.11 '
+  description: 'No need to run this for every python version. Let''s just do the same as for the lint jobs: 3.11 '
+  evidence_url: https://github.com/kedro-org/kedro/pull/5173
+  category_confidence: keyword
+- id: c_2
+  file: docs/build/run_a_pipeline.md
+  start_line: 236
+  end_line: 236
+  title: Could this link to `https://docs.kedro.org/en/1.0.0/getting-started/commands_reference/#kedro-run` ?
+  description: Could this link to `https://docs.kedro.org/en/1.0.0/getting-started/commands_reference/#kedro-run`
+    ?
+  evidence_url: https://github.com/kedro-org/kedro/pull/5173
+  category_confidence: keyword
+- id: c_3
+  file: docs/configure/configuration_basics.md
+  start_line: 124
+  end_line: 124
+  title: 'I think this should also link to : https://docs.kedro.org/en/1.0.0/getting-started/commands_reference/#kedro-run'
+  description: 'I think this should also link to : https://docs.kedro.org/en/1.0.0/getting-started/commands_reference/#kedro-run'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5173
+  category_confidence: keyword
+- id: c_4
+  file: docs/deploy/single_machine.md
+  start_line: 41
+  end_line: 41
+  title: https://docs.kedro.org/en/1.0.0/getting-started/commands_reference/#kedro-package
+  description: https://docs.kedro.org/en/1.0.0/getting-started/commands_reference/#kedro-package
+  evidence_url: https://github.com/kedro-org/kedro/pull/5173
+  category_confidence: keyword
+- id: c_5
+  file: docs/getting-started/faq.md
+  start_line: 41
+  end_line: 41
+  title: I think this just moved to https://docs.kedro.org/en/1.0.0/develop/logging/#how-to-use-logging-without-the-rich-library
+  description: I think this just moved to https://docs.kedro.org/en/1.0.0/develop/logging/#how-to-use-logging-without-the-rich-library
+  evidence_url: https://github.com/kedro-org/kedro/pull/5173
+  category_confidence: keyword
+- id: c_6
+  file: docs/build/slice_a_pipeline.md
+  start_line: 10
+  end_line: 10
+  title: '```suggestion'
+  description: '```suggestion
+
+    2. **Programmatically with the Kedro CLI.** You can also use the [Kedro CLI to pass parameters to `kedro run`](../getting-started/commands_reference.md#kedro-run)
+    command and slice a pipeline. In this page, we illustrate the programmatic options that Kedro provides.
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5173
+  category_confidence: keyword
+- id: c_7
+  file: docs/tutorials/add_another_pipeline.md
+  start_line: 236
+  end_line: 236
+  title: '```suggestion'
+  description: '```suggestion
+
+    There are a range of options to run sections of the default pipeline as described in the [pipeline slicing documentation](../build/slice_a_pipeline.md)
+    and the ``kedro run`` [CLI documentation](../getting-started/commands_reference.md#kedro-run).
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5173
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

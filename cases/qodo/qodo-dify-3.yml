@@ -1,0 +1,93 @@
+id: qodo-dify-3
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/dify.git
+pr_url: https://github.com/agentic-review-benchmarks/dify/pull/3
+head: refs/pull/3/head
+title: dify
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: api/tests/unit_tests/core/workflow/nodes/template_transform/template_transform_node_spec.py
+  start_line: 801
+  end_line: 1151
+  rule: Python Backend Files Must Not Exceed 800 Lines
+  title: Test file exceeds 800 lines
+  description: The rule requires Python files in the backend (api/) to contain fewer than 800 lines of code, but
+    this test file contains 1151 lines and should be split into multiple files
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/3
+- id: q2
+  agent: blast-radius
+  file: api/core/workflow/nodes/template_transform/template_renderer.py
+  start_line: 38
+  end_line: 40
+  title: Missing None-check allows invalid template render result to propagate
+  description: The validation logic in `render_template` was modified to skip type checking when `rendered` is None.
+    The original code correctly rejected None values with 'Template render result must be a string', but the new
+    condition `if rendered is not None and not isinstance(rendered, str)` allows None to pass through and be returned.
+    This will cause AttributeError exceptions downstream when code attempts to call string methods like `len()`
+    on the None value, breaking template transformation workflows that depend on always receiving a valid string
+    output.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/3
+  category_confidence: keyword
+- id: q3
+  agent: security
+  file: api/core/workflow/nodes/node_factory.py
+  start_line: 63
+  end_line: 63
+  title: Incorrect code_executor parameter breaks dependency injection chain
+  description: In the DifyNodeFactory constructor, the template renderer initialization passes the `code_executor`
+    parameter instead of `self._code_executor`. Since `code_executor` is the optional constructor parameter that
+    may be None, while `self._code_executor` is the resolved non-None instance (with fallback to CodeExecutor class),
+    this breaks the dependency injection pattern. When users don't provide a code_executor, the renderer receives
+    None instead of the default CodeExecutor, causing template rendering to fail with AttributeError when attempting
+    to call `execute_workflow_code_template` on None.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/3
+  category_confidence: keyword
+- id: q4
+  file: api/core/workflow/nodes/template_transform/template_transform_node.py
+  start_line: 66
+  end_line: 80
+  title: Variable scope error causes UnboundLocalError when template rendering succeeds
+  description: The length validation check was moved inside the try block before the except clause, creating a critical
+    variable scope issue. When `render_template()` succeeds, the `rendered` variable is assigned inside the try
+    block. However, if the length check passes and no exception occurs, execution continues to the return statement
+    outside the try-except block which references `rendered`. In Python, this creates an undefined variable scenario
+    where `rendered` is only defined within the try block scope but accessed outside it, resulting in UnboundLocalError
+    at runtime whenever template rendering succeeds without exceeding length limits.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/3
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: api/tests/unit_tests/core/workflow/nodes/template_transform/template_transform_node_spec.py
+  start_line: 433
+  end_line: 437
+  rule: Python Functions Must Include Type Annotations
+  title: New pytest test function missing type annotations
+  description: Rule requires all Python function parameters and return values to be type-annotated. This newly added
+    test function defines parameters (self, mock_execute, mock_graph, mock_graph_runtime_state, graph_init_params)
+    without any type hints and has no return type annotation.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/3
+- id: q6
+  agent: conventions
+  file: api/tests/unit_tests/core/workflow/nodes/template_transform/template_transform_node_spec.py
+  start_line: 463
+  end_line: 467
+  rule: Python Functions Must Include Type Annotations
+  title: New pytest test function missing type annotations
+  description: Rule requires all Python function parameters and return values to be type-annotated. This newly added
+    test function has unannotated parameters and no return type annotation.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/3
+- id: q7
+  agent: conventions
+  file: api/tests/unit_tests/core/workflow/nodes/template_transform/template_transform_node_spec.py
+  start_line: 595
+  end_line: 601
+  rule: Python Functions Must Include Type Annotations
+  title: New pytest test function missing type annotations
+  description: Rule requires all Python function parameters and return values to be type-annotated. This newly added
+    test function has unannotated parameters (including a multi-line signature) and no return type annotation.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/3
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

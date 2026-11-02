@@ -1,0 +1,127 @@
+id: swe-prbench-stylelint__9021
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/stylelint/stylelint.git
+pr_url: https://github.com/stylelint/stylelint/pull/9021
+base: a5048123d8132cb05f1a8fad870113e36e2ca4cc
+head: 5f27d0c11b8a669813b120890a536abfc50d25e6
+language: JavaScript
+title: Fix performance of config augmentation and module imports
+tags:
+- bug_fix
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  agent: tests
+  file: lib/utils/cachedImport.mjs
+  title: "We have a `constants.mjs` file which exports 4 cache constants.\r"
+  description: "We have a `constants.mjs` file which exports 4 cache constants.\r\nMaybe you could put something\
+    \ like\r\n```mjs\r\nexport const CACHE = {\r\n  MAX_SIZE: 1000,\r\n  TTL_MS: 30 * 60 * 1000,\r\n};\r\n```\r\n\
+    in there?\r\n\r\nYou could then do `CACHE.TTL_MS - 60000` in your test."
+  evidence_url: https://github.com/stylelint/stylelint/pull/9021
+  category_confidence: keyword
+- id: c_2
+  agent: infra
+  file: .changeset/fast-config-resolution.md
+  start_line: 5
+  end_line: 5
+  title: '[suggestion] I think this PR should be a patch update since it doesn''t add any functionality.'
+  description: '[suggestion] I think this PR should be a patch update since it doesn''t add any functionality.
+
+
+    ```suggestion
+
+    "stylelint": patch
+
+    ---
+
+
+    Fixed: config augmentation and module imports by caching
+
+    ```'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9021
+  category_confidence: keyword
+- id: c_3
+  agent: tests
+  file: lib/constants.mjs
+  start_line: 27
+  end_line: 27
+  title: '[suggestion] Since `IMPORT_CACHE` is used only in `moduleCache.mjs` and `moduleCache.test.mjs`, what about
+    moving it int'
+  description: '[suggestion] Since `IMPORT_CACHE` is used only in `moduleCache.mjs` and `moduleCache.test.mjs`,
+    what about moving it into `moduleCache.mjs` and exporting it for test purposes only?
+
+
+    E.g.
+
+
+    ```js
+
+    // moduleCache.mjs
+
+
+    /** Exported for test-only */
+
+    export const MAX_SIZE = 1000;
+
+    /** Exported for test-only */
+
+    export const TTL_MS = 30 * 60 * 1000;
+
+    ```
+
+
+
+    '
+  evidence_url: https://github.com/stylelint/stylelint/pull/9021
+  category_confidence: keyword
+- id: c_4
+  agent: tests
+  file: lib/utils/moduleCache.mjs
+  start_line: 22
+  end_line: 22
+  title: '[suggestion] Following our convention, using `export default` for internal utilities seems more consistent.'
+  description: '[suggestion] Following our convention, using `export default` for internal utilities seems more
+    consistent.
+
+
+    How about this?
+
+
+    - Rename `moduleCache.mjs` to `cachedImport.mjs`
+
+    - Change `cachedImport` to `export default`
+
+
+    ```suggestion
+
+    export default function cachedImport(modulePath) {
+
+    ```
+
+
+    Note: Keeping `export function clearModuleCache` for test-only makes sense.'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9021
+  category_confidence: keyword
+- id: c_5
+  file: lib/getConfigForFile.mjs
+  start_line: 101
+  end_line: 101
+  title: '[suggestion]'
+  description: "[suggestion]\n\n- Remove unnecessary `|| ''`, since `getAugmentedConfigCacheKey()` does the same\
+    \ thing\n- Reduce `getAugmentedConfigCacheKey()` calls if `filePath` is empty\n\n```suggestion\n\t\trawConfig.filepath,\n\
+    \t\tfilePath ? c(filePath) : '',\n```"
+  evidence_url: https://github.com/stylelint/stylelint/pull/9021
+  category_confidence: keyword
+- id: c_6
+  agent: tests
+  file: lib/utils/__tests__/moduleCache.test.mjs
+  start_line: 78
+  end_line: 78
+  title: '[suggestion] I don''t think this test case for `clearModuleCache()` is necessary because its implementation
+    is very simpl'
+  description: "[suggestion] I don't think this test case for `clearModuleCache()` is necessary because its implementation\
+    \ is very simple and runs in the `beforeEach` block.\r\n\r\nCan you remove it?"
+  evidence_url: https://github.com/stylelint/stylelint/pull/9021
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,69 @@
+id: swe-prbench-agents__3524
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/livekit/agents.git
+pr_url: https://github.com/livekit/agents/pull/3524
+base: 4a09684f97e770529a059f38e50b910d572564b9
+head: 8d894aaf09481366c41f5a24e72480fe8802216d
+language: Python
+title: 'feat(speechmatics): add max_speakers parameter for speaker diarization'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: livekit-plugins/livekit-plugins-speechmatics/livekit/plugins/speechmatics/stt.py
+  start_line: 275
+  end_line: 275
+  title: '`speaker_diarization_config` is a dataclass? if it requires a specific version of `speechmatics`, we can
+    specify it in p'
+  description: "`speaker_diarization_config` is a dataclass? if it requires a specific version of `speechmatics`,\
+    \ we can specify it in pyproject.toml.\n\n```suggestion\n            if (\n                not is_given(max_speakers)\n\
+    \                and (dz_cfg := config.speaker_diarization_config)\n                and dz_cfg.max_speakers\
+    \ is not None\n            ):\n                max_speakers = dz_cfg.max_speakers\n```"
+  evidence_url: https://github.com/livekit/agents/pull/3524
+  category_confidence: keyword
+- id: c_2
+  file: livekit-plugins/livekit-plugins-speechmatics/livekit/plugins/speechmatics/stt.py
+  start_line: 401
+  end_line: 401
+  title: 'we should also refactor `_process_config` to replace the dataclass value of `transcription_config` instead
+    of assigning '
+  description: we should also refactor `_process_config` to replace the dataclass value of `transcription_config`
+    instead of assigning a dict to it.
+  evidence_url: https://github.com/livekit/agents/pull/3524
+  category_confidence: keyword
+- id: c_3
+  file: livekit-plugins/livekit-plugins-speechmatics/livekit/plugins/speechmatics/stt.py
+  start_line: 384
+  end_line: 384
+  title: '@longcw is this what you were asking for? '
+  description: '@longcw is this what you were asking for? '
+  evidence_url: https://github.com/livekit/agents/pull/3524
+  category_confidence: keyword
+- id: c_4
+  file: livekit-plugins/livekit-plugins-speechmatics/livekit/plugins/speechmatics/stt.py
+  start_line: 243
+  end_line: 243
+  title: '`enable_diarization` is missing?'
+  description: '`enable_diarization` is missing?'
+  evidence_url: https://github.com/livekit/agents/pull/3524
+  category_confidence: keyword
+- id: c_5
+  file: livekit-plugins/livekit-plugins-speechmatics/livekit/plugins/speechmatics/stt.py
+  start_line: 400
+  end_line: 400
+  title: 'can you use the dict for now with a `type: ignore` to ignore the type check?'
+  description: 'can you use the dict for now with a `type: ignore` to ignore the type check?'
+  evidence_url: https://github.com/livekit/agents/pull/3524
+  category_confidence: keyword
+- id: c_6
+  file: livekit-plugins/livekit-plugins-speechmatics/livekit/plugins/speechmatics/stt.py
+  start_line: 390
+  end_line: 390
+  title: same here, use the list of dict if that's required by the API.
+  description: same here, use the list of dict if that's required by the API.
+  evidence_url: https://github.com/livekit/agents/pull/3524
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

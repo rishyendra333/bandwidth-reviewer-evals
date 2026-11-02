@@ -1,0 +1,20 @@
+id: fixture-contract
+source: fixture
+label_quality: confirmed
+repo: ../blast-radius-demo
+base: main
+head: fixture/contract
+title: The OpenAPI contract drops `segments` from the bulk response; the TypeScript client still reads it.
+tags:
+- planted
+- blast-radius
+max_inline: 1
+expected:
+- id: e1
+  agent: blast-radius
+  symbol: openapi/messaging.yaml#POST /v1/bulk/response.segments
+  affected:
+  - web/src/client.ts
+  rule: blast-radius/contract-field-removed
+  title: contract
+notes: The OpenAPI contract drops `segments` from the bulk response; the TypeScript client still reads it.

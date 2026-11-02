@@ -1,0 +1,29 @@
+id: swe-prbench-stylelint__8985
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/stylelint/stylelint.git
+pr_url: https://github.com/stylelint/stylelint/pull/8985
+base: 86d90ec437585ece71af6a4573635d7f196632ce
+head: 6c82c7e12e780ad93798c99a880694baff6e59a9
+language: JavaScript
+title: Fix `hue-degree-notation` false negatives and positives for relative colors
+tags:
+- bug_fix
+- Type2_Contextual
+expected:
+- id: c_1
+  agent: tests
+  file: lib/rules/hue-degree-notation/__tests__/index.mjs
+  start_line: 196
+  end_line: 196
+  title: '```suggestion'
+  description: "```suggestion\n\t\t{\n\t\t\tcode: 'a { color: hsl(FROM lch(0 0 10) 0 s l) }',\n\t\t\tfixed: 'a {\
+    \ color: hsl(FROM lch(0 0 10deg) 0deg s l) }',\n\t\t\twarnings: [\n\t\t\t\t{\n\t\t\t\t\tmessage: messages.expected('0',\
+    \ '0deg'),\n\t\t\t\t\tcolumn: 33,\n\t\t\t\t\tendLine: 1,\n\t\t\t\t\tendColumn: 34,\n\t\t\t\t\tfix: {\n\t\t\t\
+    \t\t\trange: [32, 33],\n\t\t\t\t\t\ttext: '0deg',\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t\t{\n\t\t\t\t\tmessage: messages.expected('10',\
+    \ '10deg'),\n\t\t\t\t\tline: 1,\n\t\t\t\t\tcolumn: 29,\n\t\t\t\t\tendLine: 1,\n\t\t\t\t\tendColumn: 31,\n\t\t\
+    \t\t},\n\t\t\t],\n\t\t},\n```\n\nSince relative colour syntax allows nested colours, let's update this test\
+    \ to confirm they are fixed as well.\n\n(And testing for case insensitivity.)\n\n[Demo](https://stylelint.io/demo/#N4Igxg9gJgpiBcICGACYLIBsICd4oAsBnTACgDEAlAeQFkVMwDSAGFNgRhYEp2UiGvAL4gANCABmAS0wwAckgC2cRDAAeSgA6yAdGCJEx4CADtpAcwQh1m3ABcUsCUgCumB8AA6JlChxuYInwvH18UTxACFxgAWlhzHBhYkwg7JDspUwj8CKQTc1kI718hbyEAbm8jSDMpc3JcRXSrIjsAT1lMKRM7PVMLHUUAK0NxWE1DRBDfCNaOmC6e7PDIuzsJ+AB6Tc0Aa3MdTRwdExgAd025zu67AAEANgBme4AWAE4wCQjRYpWrhZuMRqFhirTyUCQOCgywimHSgTsRRMIiEQA).\n"
+  evidence_url: https://github.com/stylelint/stylelint/pull/8985
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

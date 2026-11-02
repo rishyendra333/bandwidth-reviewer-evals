@@ -1,0 +1,74 @@
+id: swe-prbench-chia-blockchain__19848
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/Chia-Network/chia-blockchain.git
+pr_url: https://github.com/Chia-Network/chia-blockchain/pull/19848
+base: 9242a5cf4da3bff2f109bba9ee23edb9968c31ec
+head: 3dd1103e067cc6e8db393582edd6ae3143a11758
+language: Python
+title: Import check_time_locks() and CoinRecord
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: chia/full_node/coin_store.py
+  start_line: 587
+  end_line: 587
+  title: "```suggestion\r"
+  description: "```suggestion\r\n                record = CoinRecord(coin, row[0], uint32(0), row[2] != 0, row[6])\r\
+    \n```"
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/19848
+  category_confidence: keyword
+- id: c_2
+  file: chia/full_node/coin_store.py
+  start_line: 586
+  end_line: 586
+  title: "I would suggest this or the alternative below.\r"
+  description: "I would suggest this or the alternative below.\r\n```suggestion\r\n                coinbase = row[2]\
+    \ != 0\r\n```"
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/19848
+  category_confidence: keyword
+- id: c_3
+  file: chia/full_node/mempool_manager.py
+  start_line: 461
+  end_line: 461
+  title: what's up here?
+  description: what's up here?
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/19848
+  category_confidence: keyword
+- id: c_4
+  file: chia/_tests/clvm/test_spend_sim.py
+  start_line: 77
+  end_line: 77
+  title: this look unrelated. Is this change required because of the rust port?
+  description: this look unrelated. Is this change required because of the rust port?
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/19848
+  category_confidence: keyword
+- id: c_5
+  file: chia/_tests/core/mempool/test_mempool_manager.py
+  start_line: 439
+  end_line: 439
+  title: this is the rust function. I don't think it will ever return `Err`, will it?
+  description: 'this is the rust function. I don''t think it will ever return `Err`, will it?
+
+    It looks like `res` is mistyped'
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/19848
+  category_confidence: keyword
+- id: c_6
+  file: chia/consensus/block_body_validation.py
+  title: I think it would be good to clarify that `error` is `int | None` here too. It is, right?
+  description: I think it would be good to clarify that `error` is `int | None` here too. It is, right?
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/19848
+  category_confidence: keyword
+- id: c_7
+  file: chia/full_node/coin_store.py
+  start_line: 192
+  end_line: 192
+  title: is `row[2]` indicating that the coin is spent? If so, I think this needs to be `> 0` now. Remember we re-purposed
+    negati
+  description: is `row[2]` indicating that the coin is spent? If so, I think this needs to be `> 0` now. Remember
+    we re-purposed negative numbers
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/19848
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

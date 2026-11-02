@@ -1,0 +1,72 @@
+id: qodo-aspnetcore-3
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/aspnetcore.git
+pr_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/3
+head: refs/pull/3/head
+title: aspnetcore
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/Shared/CertificateGeneration/UnixCertificateManager.cs
+  start_line: 994
+  end_line: 1007
+  rule: Use Primary Constructor Syntax Where Appropriate
+  title: Traditional constructor instead of primary
+  description: The NssDb class uses traditional constructor syntax with repetitive parameter-to-field assignments
+    when primary constructor syntax would be more concise
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/3
+- id: q2
+  agent: blast-radius
+  file: src/Shared/CertificateGeneration/UnixCertificateManager.cs
+  start_line: 373
+  end_line: 376
+  title: Case-insensitive path comparison on Unix breaks certificate directory detection
+  description: The SSL_CERT_DIR validation logic uses StringComparison.OrdinalIgnoreCase when comparing Unix file
+    paths. On Unix systems, file paths are case-sensitive, so '/home/user/certs' and '/home/user/Certs' are different
+    directories. This case-insensitive comparison will incorrectly match different directories, causing the tool
+    to report that the certificate directory is already configured when it's not, preventing proper certificate
+    trust setup and leaving certificates untrusted.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/3
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: src/Shared/CertificateGeneration/UnixCertificateManager.cs
+  start_line: 364
+  end_line: 365
+  title: Using display path instead of actual path breaks certificate directory validation
+  description: The code uses prettyCertDir (which contains '$HOME' placeholder for display purposes) instead of
+    certDir (the actual file system path) when computing certDirFullPath. Since prettyCertDir contains the literal
+    string '$HOME' rather than the expanded home directory path, Path.GetFullPath() will fail to resolve it correctly
+    or resolve it to an incorrect path. This causes the directory comparison logic to always fail, preventing the
+    tool from detecting when the certificate directory is already configured in SSL_CERT_DIR, resulting in unnecessary
+    warning messages to users who have already configured their environment correctly.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/3
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: src/Tools/dotnet-dev-certs/src/Program.cs
+  start_line: 132
+  end_line: 135
+  title: Incorrect event level causes important certificate warnings to be suppressed in non-verbose mode
+  description: When verbose mode is not enabled, the event listener is configured with EventLevel.LogAlways instead
+    of the intended EventLevel.Critical. EventLevel.LogAlways (value 0) actually means all events are enabled, not
+    just critical ones. The original PR intended to show only Critical events in non-verbose mode to suppress routine
+    logging. This bug causes all certificate-related events including verbose debug messages to be displayed in
+    non-verbose mode, flooding users with unnecessary output and making it harder to identify actual problems. This
+    breaks the intended user experience where only critical information should be shown by default.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/3
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: src/Shared/CertificateGeneration/UnixCertificateManager.cs
+  start_line: 368
+  end_line: 388
+  rule: Opening Braces Must Be on New Line (Allman Style)
+  title: Lambda block uses K&R-style opening brace
+  description: The opening brace for the lambda block is on the same line as the lambda declaration (`dir => {`).
+    Rule 18 requires Allman style (opening braces on a new line) for blocks.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/3
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

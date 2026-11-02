@@ -1,0 +1,114 @@
+id: qodo-firefox-ios-3
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/firefox-ios.git
+pr_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/3
+head: refs/pull/3/head
+title: firefox-ios
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: firefox-ios/Client/Frontend/Browser/DownloadHelper/DownloadToast.swift
+  start_line: 192
+  end_line: 193
+  rule: UI Constant Values Must Be Defined in Nested UX Structs
+  title: UI constants not in UX struct
+  description: The rule requires UI constants and magic numbers to be organized within a dedicated nested UX struct,
+    but the button size constant (40) is hardcoded directly in the constraint definitions instead of being defined
+    in a private struct UX.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/3
+- id: q2
+  agent: blast-radius
+  file: firefox-ios/Client/Coordinators/Launch/LaunchCoordinator.swift
+  start_line: 271
+  end_line: 280
+  title: Incorrect async Task wrapper breaks MainActor isolation in onboarding action handler
+  description: The onActionTap closure is wrapped in a Task block without ensuring MainActor isolation. The OnboardingFlowViewModel
+    expects this closure to be @MainActor isolated, but Task {} creates a new async context that may execute on
+    a different executor. This causes the completion handler and handleAction calls to potentially run off the main
+    thread, leading to concurrency violations and potential crashes when UI updates occur. The original code directly
+    called onboardingService.handleAction which maintained proper MainActor isolation.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/3
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: firefox-ios/Client/Frontend/Browser/BrowserViewController/Extensions/BrowserViewController+WebViewDelegates.swift
+  start_line: 200
+  end_line: 204
+  title: Missing concurrency annotations on JavaScript alert callback violates Swift 6 requirements
+  description: The callback parameter in handleSpammedJSAlert lost its @MainActor @Sendable annotations. This callback
+    is passed from WKUIDelegate methods that expect MainActor-isolated, Sendable closures under Swift 6. While the
+    callback is invoked via DispatchQueue.main.asyncAfter (which runs on main thread), the lack of @MainActor annotation
+    in the signature means Swift 6 concurrency checking cannot verify that the closure is safe to call. This creates
+    a concurrency safety hole where non-MainActor closures could be passed in, potentially causing data races or
+    crashes.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/3
+  category_confidence: keyword
+- id: q4
+  agent: security
+  file: firefox-ios/Client/Frontend/Browser/BrowserViewController/WebEngineIntegration/BrowserWebUIDelegate.swift
+  start_line: 38
+  end_line: 50
+  title: Missing @Sendable annotation on completionHandler breaks WKUIDelegate contract
+  description: The completionHandler parameter has @MainActor but is missing the @Sendable annotation that WKWebKit
+    requires in Swift 6. The original delegate signature from WKWebKit expects @escaping @MainActor @Sendable ()
+    -> Void, but this implementation only provides @escaping @MainActor () -> Void. When this completion handler
+    is passed through to the legacyResponder (which is a WKUIDelegate), it creates a type mismatch that violates
+    Sendable checking. This can lead to compiler warnings being suppressed and potential data races when the closure
+    captures mutable state, as Sendable enforcement is bypassed.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/3
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: firefox-ios/Client/Frontend/Browser/BrowserViewController/Actions/WebContextMenuActionsProvider.swift
+  start_line: 28
+  end_line: 28
+  rule: Code Must Pass All Enabled SwiftLint Rules
+  title: Function signature exceeds SwiftLint line length limit
+  description: This function declaration is written on a single very long line and exceeds the 125 character SwiftLint
+    line-length limit.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/3
+- id: q6
+  agent: conventions
+  file: firefox-ios/Client/Frontend/Browser/BrowserViewController/Actions/WebContextMenuActionsProvider.swift
+  start_line: 41
+  end_line: 41
+  rule: Code Must Pass All Enabled SwiftLint Rules
+  title: Function signature exceeds SwiftLint line length limit
+  description: This function declaration is written on a single very long line and exceeds the 125 character SwiftLint
+    line-length limit.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/3
+- id: q7
+  agent: conventions
+  file: firefox-ios/Client/Coordinators/Launch/LaunchCoordinator.swift
+  start_line: 268
+  end_line: 268
+  rule: UI-Related Code Must Be Annotated with @MainActor
+  title: UI-related callback closure missing @MainActor annotation
+  description: This closure is passed into an API whose `onActionTap` parameter is `@MainActor`, but the closure
+    provided here is not annotated with `@MainActor`, violating the requirement that UI-related code/callbacks be
+    main-actor isolated.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/3
+- id: q8
+  agent: conventions
+  file: firefox-ios/Client/Frontend/Browser/TabScrollController/TabProviderAdapter.swift
+  start_line: 11
+  end_line: 11
+  rule: Properties and Methods Must Have Appropriate Access Control
+  title: Protocol property missing explicit access control modifier
+  description: The modified protocol requirement does not include an explicit access control modifier (e.g., `internal`/`public`).
+    The rule requires explicit access control on properties/methods based on intended scope.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/3
+- id: q9
+  agent: conventions
+  file: firefox-ios/firefox-ios-tests/Tests/ClientTests/Mocks/MockTabProviderProtocol.swift
+  start_line: 12
+  end_line: 12
+  rule: Properties and Methods Must Have Appropriate Access Control
+  title: Property missing explicit access control modifier
+  description: The modified property declaration does not include an explicit access control modifier (e.g., `private`/`internal`).
+    The rule requires explicit access control on properties/methods.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/3
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

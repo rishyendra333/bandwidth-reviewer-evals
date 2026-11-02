@@ -1,0 +1,67 @@
+id: qodo-dify-8
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/dify.git
+pr_url: https://github.com/agentic-review-benchmarks/dify/pull/8
+head: refs/pull/8/head
+title: dify
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: web/app/components/devtools/react-scan/loader.tsx
+  start_line: 20
+  end_line: 20
+  rule: Frontend User-Facing Strings Must Use i18n Translations
+  title: Hardcoded devtools loading message text
+  description: The rule requires all user-facing strings to be defined in web/i18n/en-US/ translation files and
+    accessed via useTranslation hook. The code hardcodes 'Loading devtools...' directly in the JSX instead of using
+    a translation key.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/8
+- id: q2
+  agent: security
+  file: web/context/query-client.tsx
+  start_line: 19
+  end_line: 23
+  title: Devtools rendered before application children causes layout issues
+  description: The TanStackDevtoolsLoader is now rendered before the children components in the QueryClientProvider.
+    This reverses the intended rendering order from the original PR, which had devtools after children. When devtools
+    mount first, they may inject DOM elements before the main application content is rendered, potentially causing
+    layout shifts, visual flashes, or z-index conflicts. Devtools should be rendered as a sibling after main content
+    to avoid interfering with the initial application layout and rendering.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/8
+  category_confidence: keyword
+- id: q3
+  file: web/app/components/devtools/tanstack/loader.tsx
+  start_line: 6
+  end_line: 12
+  title: Missing error logging in TanStack devtools lazy import
+  description: The TanStackDevtoolsLoader silently swallows import errors without logging them, making it impossible
+    to debug why the devtools fail to load. This creates an inconsistent error handling pattern compared to the
+    ReactScanLoader (in the same PR), which properly logs errors with console.error before returning a fallback
+    component. When developers encounter issues with TanStack devtools not appearing, they will have no visibility
+    into whether it's due to an import failure, missing dependencies, or other issues.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/8
+  category_confidence: keyword
+- id: q4
+  title: console.error violates Frontend Code Must Not Use console Statements rule
+  description: The ReactScanLoader uses console.error which directly violates Rule 25 from AGENTS.md added in this
+    same PR. The rule explicitly states that production frontend code must avoid console.log, console.warn, and
+    console.error statements as enforced by the no-console warning rule. This creates an inconsistency where the
+    code violates a compliance rule that was just introduced, and creates inconsistent error handling compared to
+    TanStackDevtoolsLoader which silently catches errors. The use of console statements in production code should
+    be replaced with proper logging mechanisms.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/8
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: web/app/components/devtools/react-scan/loader.tsx
+  start_line: 9
+  end_line: 12
+  rule: Frontend Code Must Not Use console Statements
+  title: console.error used in frontend code
+  description: Rule 25 prohibits console statements in frontend code. The added code logs an error with console.error
+    when lazy-loading fails.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/8
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

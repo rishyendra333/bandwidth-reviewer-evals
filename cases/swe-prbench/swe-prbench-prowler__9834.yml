@@ -1,0 +1,35 @@
+id: swe-prbench-prowler__9834
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/prowler-cloud/prowler.git
+pr_url: https://github.com/prowler-cloud/prowler/pull/9834
+base: 1a2a2ea3cc7e29573dd505333552a06b7c4c9ad8
+head: cc7f7bc16f1ebd92c92663f070f6d968861e7ac2
+language: Python
+title: 'feat(gcp): add check to enforce On Host Maintenance set to MIGRATE'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: prowler/providers/gcp/services/compute/compute_instance_on_host_maintenance_migrate/compute_instance_on_host_maintenance_migrate.py
+  start_line: 19
+  end_line: 19
+  title: I think we should mark them as `FAIL`, even if we already know they’ll fail, because a report still needs
+    to be generate
+  description: I think we should mark them as `FAIL`, even if we already know they’ll fail, because a report still
+    needs to be generated. If someone is already aware of the issue and understands the associated risk, they always
+    have the option to mute it.
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9834
+  category_confidence: keyword
+- id: c_2
+  file: prowler/providers/gcp/services/compute/compute_instance_on_host_maintenance_migrate/compute_instance_on_host_maintenance_migrate.py
+  start_line: 31
+  end_line: 31
+  title: '```suggestion'
+  description: "```suggestion\n                        f\"If high availability is required, consider using a non-preemptible\
+    \ VM instead.\"\n```"
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9834
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

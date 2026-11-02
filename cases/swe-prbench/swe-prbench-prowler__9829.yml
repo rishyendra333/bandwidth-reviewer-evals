@@ -1,0 +1,31 @@
+id: swe-prbench-prowler__9829
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/prowler-cloud/prowler.git
+pr_url: https://github.com/prowler-cloud/prowler/pull/9829
+base: a1637ec46bfe2881c14f9f6d1535887c47bdbbd0
+head: 3e7c8c30d40bc0bdd44844cac5e054fee981d162
+language: Python
+title: 'fix(scans): scheduled scans duplicates'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: api/src/backend/tasks/tasks.py
+  start_line: 301
+  end_line: 301
+  title: Don't you need to order it by completion time? I assume not but I can't see why.
+  description: Don't you need to order it by completion time? I assume not but I can't see why.
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9829
+  category_confidence: keyword
+- id: c_2
+  file: api/src/backend/tasks/tasks.py
+  start_line: 304
+  end_line: 304
+  title: "1. Don't we need to increase it for this kind of tasks? \r"
+  description: "1. Don't we need to increase it for this kind of tasks? \r\n2. Is the message being re-queued?"
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9829
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

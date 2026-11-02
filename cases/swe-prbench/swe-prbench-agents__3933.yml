@@ -1,0 +1,81 @@
+id: swe-prbench-agents__3933
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/livekit/agents.git
+pr_url: https://github.com/livekit/agents/pull/3933
+base: 053b872a34c91902cd3279a56b86737e0fdd0193
+head: c3255af9408947edf8282e9a570e6189d5b67c88
+language: Python
+title: add flush for llm_node
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: livekit-agents/livekit/agents/llm/_provider_format/openai.py
+  start_line: 38
+  end_line: 38
+  title: <img width="597" height="614" alt="Image" src="https://github.com/user-attachments/assets/8a9af0cd-b59c-493d-a8b0-735383
+  description: <img width="597" height="614" alt="Image" src="https://github.com/user-attachments/assets/8a9af0cd-b59c-493d-a8b0-735383411288"
+    />
+  evidence_url: https://github.com/livekit/agents/pull/3933
+  category_confidence: keyword
+- id: c_2
+  file: examples/voice_agents/flush_llm_node.py
+  start_line: 70
+  end_line: 70
+  title: 'how does this work as part of a function call? I think that''s the primary example to show:'
+  description: 'how does this work as part of a function call? I think that''s the primary example to show:
+
+    - tool call is triggered
+
+    - synthesizing a fast response (and feeding them into the LLM), flushing it
+
+    - when function call returns, our pipeline generates another response'
+  evidence_url: https://github.com/livekit/agents/pull/3933
+  category_confidence: keyword
+- id: c_3
+  agent: tests
+  file: examples/voice_agents/flush_llm_node.py
+  start_line: 74
+  end_line: 74
+  title: self.llm might not be defined, if it's defined on AgentSession
+  description: 'self.llm might not be defined, if it''s defined on AgentSession
+
+
+    why do we need this assert here?'
+  evidence_url: https://github.com/livekit/agents/pull/3933
+  category_confidence: keyword
+- id: c_4
+  file: examples/voice_agents/README.md
+  start_line: 31
+  end_line: 31
+  title: 'think we should combine these examples, and show users how to generate a fast pre-response in one.. '
+  description: "think we should combine these examples, and show users how to generate a fast pre-response in one..\
+    \ \n\nhaving both is a bit confusing. there should be one recommended path for doing this"
+  evidence_url: https://github.com/livekit/agents/pull/3933
+  category_confidence: keyword
+- id: c_5
+  file: livekit-agents/livekit/agents/llm/llm.py
+  start_line: 79
+  end_line: 79
+  title: Do you think this should be inside the llm module vs a global one?
+  description: Do you think this should be inside the llm module vs a global one?
+  evidence_url: https://github.com/livekit/agents/pull/3933
+  category_confidence: keyword
+- id: c_6
+  file: livekit-agents/livekit/agents/voice/run_result.py
+  start_line: 46
+  end_line: 46
+  title: I think we may not need to duplicate `create_at`, we not have an AgentHandoff item in 1.3
+  description: I think we may not need to duplicate `create_at`, we not have an AgentHandoff item in 1.3
+  evidence_url: https://github.com/livekit/agents/pull/3933
+  category_confidence: keyword
+- id: c_7
+  file: livekit-agents/livekit/agents/voice/run_result.py
+  title: Btw is it related to this PR? Or it's safe to ignore in my review?
+  description: Btw is it related to this PR? Or it's safe to ignore in my review?
+  evidence_url: https://github.com/livekit/agents/pull/3933
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,27 @@
+id: swe-prbench-espnet__6302
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/espnet/espnet.git
+pr_url: https://github.com/espnet/espnet/pull/6302
+base: c61e21170895255cb93d1d3857bc15b818daca99
+head: 42b49b597c97fd1ae46c35925d22080430051e3c
+language: Python
+title: fix CategoryChunkIterFactory
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: espnet2/iterators/category_chunk_iter_factory.py
+  start_line: 197
+  end_line: 197
+  title: '![critical](https://www.gstatic.com/codereviewagent/critical.svg)'
+  description: "![critical](https://www.gstatic.com/codereviewagent/critical.svg)\n\nThis block has a critical flaw:\
+    \ it will raise an `IndexError` if `sequence_keys` is empty, causing a crash. This occurs for samples without\
+    \ sequence data.\n\nThe `else` branch is also redundant, as the logic at lines 163-166 ensures `sequence_keys[0]`\
+    \ is always in `actual_lengths` when `sequence_keys` is not empty.\n\nThe suggested change fixes the crash and\
+    \ simplifies the logic.\n\n```suggestion\n                if sequence_keys:\n                    L = actual_lengths[sequence_keys[0]]\n\
+    \                else:\n                    L = 0\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6302
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

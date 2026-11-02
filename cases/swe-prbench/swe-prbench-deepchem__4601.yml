@@ -1,0 +1,25 @@
+id: swe-prbench-deepchem__4601
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/deepchem/deepchem.git
+pr_url: https://github.com/deepchem/deepchem/pull/4601
+base: d31b9bafc8df91e2198478a48578675a09a8cae7
+head: 096ae3b2a3382eea1c5658ee431af6081c075d63
+language: Python
+title: DFT updated
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  agent: conventions
+  file: deepchem/models/dft/dftxc.py
+  start_line: 68
+  end_line: 68
+  title: There is a typo here! `self.aweight0` is initialised but used `self.weight0`. Shouldn't this be self.aweight0
+    to avoid a
+  description: There is a typo here! `self.aweight0` is initialised but used `self.weight0`. Shouldn't this be self.aweight0
+    to avoid attribute error?
+  evidence_url: https://github.com/deepchem/deepchem/pull/4601
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

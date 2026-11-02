@@ -1,0 +1,101 @@
+id: qodo-prefect-10
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/prefect.git
+pr_url: https://github.com/agentic-review-benchmarks/prefect/pull/10
+head: refs/pull/10/head
+title: prefect
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: ui-v2/tsconfig.app.json
+  start_line: 19
+  end_line: 19
+  rule: TypeScript Must Enable Strict Type Checking
+  title: TypeScript strict mode is disabled
+  description: The rule requires TypeScript strict mode to be enabled in the compiler configuration, but it was
+    disabled in tsconfig.app.json
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/10
+- id: q2
+  file: ui-v2/src/components/automations/automations-wizard/trigger-step/custom-trigger-fields.tsx
+  start_line: 37
+  end_line: 40
+  title: Empty lines not filtered in Expected Events textarea
+  description: In the CustomTriggerFields component, the onChange handler for the Expected Events textarea fails
+    to filter out empty or whitespace-only lines. When users press Enter multiple times or leave blank lines between
+    events, these empty strings are included in the events array sent to the trigger configuration. This will cause
+    backend validation failures or create malformed automation triggers that expect empty event names, leading to
+    automations that never fire correctly.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/10
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: ui-v2/src/components/automations/automations-wizard/trigger-step/deployment-status-trigger-fields.tsx
+  start_line: 29
+  end_line: 39
+  title: Incorrect field switching in DeploymentStatusTriggerFields breaks trigger data model
+  description: The DeploymentStatusTriggerFields component incorrectly implements posture-dependent field switching,
+    using 'trigger.after' for Proactive posture and 'trigger.expect' for Reactive posture. While this pattern exists
+    in FlowRunStateTriggerFields where it serves a semantic purpose (states to enter vs. stay in), deployment status
+    triggers don't have this distinction in the backend data model. This causes the selected status to be written
+    to the wrong field when Proactive posture is selected, potentially causing data loss when the form is saved
+    or incorrect trigger behavior. The backend may not recognize 'after' field for deployment status events.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/10
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: ui-v2/src/components/automations/automations-wizard/trigger-step/work-pool-status-trigger-fields.tsx
+  start_line: 75
+  end_line: 78
+  title: parseInt without radix causes NaN values in threshold field
+  description: In WorkPoolStatusTriggerFields, the threshold input's onChange handler uses `parseInt(e.target.value)`
+    without specifying a radix parameter. When users clear the threshold field, parseInt returns NaN instead of
+    a number, which gets set as the form value. This breaks form validation and can cause runtime errors when the
+    automation is saved. Additionally, parseInt will silently truncate decimal inputs (e.g., 1.5 becomes 1) rather
+    than properly handling invalid input, and without the radix parameter it may misinterpret values with leading
+    zeros as octal numbers in older JavaScript environments.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/10
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: ui-v2/src/components/automations/automations-wizard/trigger-step/custom-trigger-fields.tsx
+  start_line: 1
+  end_line: 23
+  rule: React Component Test Files Must Be Co-Located
+  title: New React component added without a co-located test file
+  description: Rule 10 requires React component test files to be co-located with the component. This PR adds `custom-trigger-fields.tsx`
+    but does not add a corresponding `custom-trigger-fields.test.tsx` in the same directory.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/10
+- id: q6
+  agent: conventions
+  file: ui-v2/src/components/automations/automations-wizard/trigger-step/deployment-status-trigger-fields.tsx
+  start_line: 1
+  end_line: 33
+  rule: React Component Test Files Must Be Co-Located
+  title: New React component added without a co-located test file
+  description: Rule 10 requires React component test files to be co-located with the component. This PR adds `deployment-status-trigger-fields.tsx`
+    but does not add a corresponding `deployment-status-trigger-fields.test.tsx` in the same directory.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/10
+- id: q7
+  agent: conventions
+  file: ui-v2/src/components/automations/automations-wizard/trigger-step/work-pool-status-trigger-fields.tsx
+  start_line: 1
+  end_line: 30
+  rule: React Component Test Files Must Be Co-Located
+  title: New React component added without a co-located test file
+  description: Rule 10 requires React component test files to be co-located with the component. This PR adds `work-pool-status-trigger-fields.tsx`
+    but does not add a corresponding `work-pool-status-trigger-fields.test.tsx` in the same directory.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/10
+- id: q8
+  agent: conventions
+  file: ui-v2/src/components/automations/automations-wizard/trigger-step/work-queue-status-trigger-fields.tsx
+  start_line: 1
+  end_line: 30
+  rule: React Component Test Files Must Be Co-Located
+  title: New React component added without a co-located test file
+  description: Rule 10 requires React component test files to be co-located with the component. This PR adds `work-queue-status-trigger-fields.tsx`
+    but does not add a corresponding `work-queue-status-trigger-fields.test.tsx` in the same directory.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/10
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

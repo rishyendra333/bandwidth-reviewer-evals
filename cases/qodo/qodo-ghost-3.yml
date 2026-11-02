@@ -1,0 +1,64 @@
+id: qodo-ghost-3
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/Ghost.git
+pr_url: https://github.com/agentic-review-benchmarks/Ghost/pull/3
+head: refs/pull/3/head
+title: Ghost
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: ghost/core/core/server/services/email-service/DomainWarmingService.ts
+  start_line: 111
+  end_line: 112
+  rule: Code Must Use Strict Equality Operators
+  title: Non-strict inequality operator used
+  description: The rule requires using strict equality operators (=== or !==) for all comparisons, but the code
+    uses != instead of !== to check if count is null
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/3
+- id: q2
+  agent: blast-radius
+  file: ghost/core/core/server/services/email-service/DomainWarmingService.ts
+  start_line: 101
+  end_line: 105
+  title: Date filter includes today's emails instead of excluding them
+  description: 'The filter in #getHighestCount() uses `created_at:<=` which includes today''s date, but the docstring
+    explicitly states it should exclude today. This causes the method to potentially return today''s partial email
+    count instead of the previous day''s complete count. When emails are sent early in the day, this will result
+    in a lower base count for warmup limit calculations, causing the domain warming progression to restart or regress
+    unexpectedly. This breaks the intended day-over-day scaling behavior where each day''s limit should be based
+    on the previous day''s complete sending volume.'
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/3
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: ghost/core/core/server/services/email-service/DomainWarmingService.ts
+  start_line: 124
+  end_line: 129
+  title: High-volume threshold boundary applies wrong scaling factor at 400k
+  description: The condition uses `>=` instead of `>` when checking if lastCount qualifies for high-volume capping
+    at exactly 400,000 emails. According to the documented scaling table, 400k should use the 2× multiplier from
+    the thresholds array, but with this bug it immediately applies the high-volume cap of 1.2× or +75k absolute
+    increase. For a site hitting exactly 400k messages, this means getting a limit of 480k (1.2×) or 475k (+75k)
+    instead of the expected 800k (2×). This creates a significant bottleneck at a critical growth milestone and
+    breaks the documented warmup progression.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/3
+  category_confidence: keyword
+- id: q4
+  agent: infra
+  file: ghost/core/core/server/services/email-service/DomainWarmingService.ts
+  start_line: 131
+  end_line: 135
+  title: Threshold boundary values skip their designated scaling tier
+  description: The loop uses `<` instead of `<=` when comparing lastCount to threshold limits. This causes exact
+    boundary values (1000, 5000, 100000, 400000) to incorrectly skip their tier and fall through to the next scaling
+    factor or the fallback logic. For example, a site with exactly 1000 previous emails will bypass the 1.25× tier
+    and incorrectly use 1.5× scaling (getting 1500 instead of 1250). Similarly, 5000 will use 1.75× instead of 1.5×,
+    and 100000 will use 2× instead of 1.75×. This creates unexpected jumps in scaling at precisely the documented
+    threshold boundaries.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/3
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

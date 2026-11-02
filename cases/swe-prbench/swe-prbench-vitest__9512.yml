@@ -1,0 +1,71 @@
+id: swe-prbench-vitest__9512
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/vitest-dev/vitest.git
+pr_url: https://github.com/vitest-dev/vitest/pull/9512
+base: 7ef5cf4b78af32c4ac8cd8b68195331ad445a6b0
+head: 490e055911953086b5d69e21e4e8f52330a09052
+language: TypeScript
+title: 'feat: implement `mockThrow` and `mockThrowOnce`'
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  agent: tests
+  file: docs/api/mock.md
+  start_line: 380
+  end_line: 380
+  title: '```suggestion'
+  description: '```suggestion
+
+    ## mockThrow <Version>4.1.0</Version> {#mockthrow}
+
+    ```'
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9512
+  category_confidence: keyword
+- id: c_2
+  agent: tests
+  file: docs/api/mock.md
+  start_line: 394
+  end_line: 394
+  title: '```suggestion'
+  description: '```suggestion
+
+    ## mockThrowOnce <Version>4.1.0</Version> {#mockthrowonce}
+
+    ```'
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9512
+  category_confidence: keyword
+- id: c_3
+  agent: tests
+  file: packages/spy/src/index.ts
+  start_line: 132
+  end_line: 132
+  title: Let's support throwing errors inside a constructor (`new Mock()`)
+  description: "Let's support throwing errors inside a constructor (`new Mock()`)\n\n```suggestion\n    return mock.mockImplementation(function\
+    \ () {\n```\n\n"
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9512
+  category_confidence: keyword
+- id: c_4
+  agent: tests
+  file: packages/spy/src/index.ts
+  start_line: 138
+  end_line: 138
+  title: Let's support throwing errors inside a constructor (`new Mock()`)
+  description: "Let's support throwing errors inside a constructor (`new Mock()`)\n\n\n```suggestion\n    return\
+    \ mock.mockImplementationOnce(function () {\n```"
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9512
+  category_confidence: keyword
+- id: c_5
+  agent: tests
+  file: test/core/test/mocking/vi-fn.test.ts
+  start_line: 603
+  end_line: 603
+  title: Can you add a test with the constructor I mentioned in https://github.com/vitest-dev/vitest/pull/9512#pullrequestreview-
+  description: Can you add a test with the constructor I mentioned in https://github.com/vitest-dev/vitest/pull/9512#pullrequestreview-3701081188
+    ?
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9512
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

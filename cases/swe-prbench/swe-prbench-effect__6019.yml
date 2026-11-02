@@ -1,0 +1,22 @@
+id: swe-prbench-effect__6019
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/Effect-TS/effect.git
+pr_url: https://github.com/Effect-TS/effect/pull/6019
+base: e71889f35b081d13b7da2c04d2f81d6933056b49
+head: 007dd48780669484e6c36837afc6344c30cca7e6
+language: TypeScript
+title: 'fix(HttpClient): backport retryTransient fixes from v4'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: packages/platform/src/HttpClient.ts
+  start_line: 529
+  end_line: 529
+  title: Schedules don't have errors in v3, so you don't need this.
+  description: Schedules don't have errors in v3, so you don't need this.
+  evidence_url: https://github.com/Effect-TS/effect/pull/6019
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

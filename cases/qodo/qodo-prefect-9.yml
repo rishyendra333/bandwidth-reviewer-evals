@@ -1,0 +1,68 @@
+id: qodo-prefect-9
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/prefect.git
+pr_url: https://github.com/agentic-review-benchmarks/prefect/pull/9
+head: refs/pull/9/head
+title: prefect
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: ui-v2/src/components/flows/flow-icon-text/__tests__/flow-icon-text.test.tsx
+  start_line: 11
+  end_line: 14
+  rule: React Component Test Files Must Be Co-Located
+  title: Test file not co-located with component
+  description: The rule requires test files to be in the same directory as component files. The test file flow-icon-text.test.tsx
+    was moved to a __tests__ subdirectory instead of being co-located with flow-icon-text.tsx in the same directory.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/9
+- id: q2
+  agent: infra
+  file: ui-v2/src/components/flows/flow-icon-text/flow-icon-text.stories.tsx
+  start_line: 29
+  end_line: 46
+  title: QueryClient instance mismatch between router context and provider
+  description: The Storybook decorator creates a QueryClient instance mismatch. The `createTestRouter` function
+    instantiates a new QueryClient (`new QueryClient()`) and passes it to the router context on line 32. However,
+    the decorator wraps the component with `QueryClientProvider` using the module-level `queryClient` instance on
+    line 43. This creates two separate QueryClient instances - one for the router context and one for the provider.
+    Queries executed within the router tree will use a different cache than queries executed through the provider,
+    causing cache inconsistency and potential state synchronization issues. The router and provider should share
+    the same QueryClient instance.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/9
+  category_confidence: keyword
+- id: q3
+  file: ui-v2/src/components/flows/flow-icon-text/flow-icon-text.tsx
+  start_line: 12
+  end_line: 17
+  title: Missing Suspense fallback causes blank UI during loading
+  description: The FlowIconText component wraps FlowIconTextImplementation in a Suspense boundary but doesn't provide
+    a fallback prop. When the component suspends while fetching flow data via useSuspenseQuery, React has no fallback
+    content to display, resulting in a blank space in the UI until the query resolves. This creates a poor user
+    experience with no loading indicator. The original implementation should have included a fallback prop like
+    `<Skeleton className="h-4 w-full" />` to show a loading state during data fetching.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/9
+  category_confidence: keyword
+- id: q4
+  agent: conventions
+  title: 'Unused import violates Rule #12 noUnusedImports configuration'
+  description: 'The flow-icon-text.tsx file imports Skeleton from ''@/components/ui/skeleton'' on line 6 but never
+    uses it in the component code. This directly violates Rule #12 ''Unused Imports Must Be Automatically Removed''
+    from AGENTS.md, which requires that unused imports be eliminated via automated linting. The biome.json configuration
+    explicitly sets noUnusedImports as an error, meaning this should have been caught by pre-commit hooks. The unused
+    import increases bundle size unnecessarily and indicates the linting process was bypassed or failed.'
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/9
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: ui-v2/src/components/flows/flow-icon-text/flow-icon-text.tsx
+  start_line: 6
+  end_line: 6
+  rule: Unused Imports Must Be Automatically Removed
+  title: 'Unused import: Skeleton'
+  description: '`Skeleton` is imported but never used in this file, which violates the rule requiring unused imports
+    to be removed.'
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/9
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

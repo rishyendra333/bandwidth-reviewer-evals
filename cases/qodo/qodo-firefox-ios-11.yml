@@ -1,0 +1,70 @@
+id: qodo-firefox-ios-11
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/firefox-ios.git
+pr_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/11
+head: refs/pull/11/head
+title: firefox-ios
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: firefox-ios/Client/Frontend/Browser/Toolbars/AddressToolbarContainer.swift
+  start_line: 464
+  end_line: 465
+  rule: System Dependencies Must Be Abstracted Behind Protocols
+  title: Direct UIApplication.shared usage instead of protocol
+  description: The code directly accesses UIApplication.shared.statusBarOrientation instead of using a protocol
+    abstraction (e.g., ApplicationProtocol), making the code difficult to test in isolation and violating the dependency
+    injection pattern used throughout the codebase.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/11
+- id: q2
+  agent: blast-radius
+  file: BrowserKit/Sources/ToolbarKit/AddressToolbar/BrowserAddressToolbar.swift
+  start_line: 418
+  end_line: 420
+  title: Incorrect stack view reference in divider width calculation
+  description: The divider width is being determined by checking if leadingPageActionStack has elements instead
+    of trailingPageActionStack. This was introduced during the refactoring that renamed pageActionStack to trailingPageActionStack.
+    The divider should appear between the location view and trailing page actions, so it needs to check the trailing
+    stack. This bug causes the divider to appear or disappear at incorrect times, breaking the visual separation
+    between UI elements in the address toolbar.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/11
+  category_confidence: keyword
+- id: q3
+  file: BrowserKit/Sources/ToolbarKit/AddressToolbar/BrowserAddressToolbar.swift
+  start_line: 329
+  end_line: 332
+  title: Duplicate browserActionStack reference causing missing trailing page action animations
+  description: The updateToolbarLayout method incorrectly references browserActionStack twice instead of including
+    trailingPageActionStack in the stacks array. This was introduced during the refactoring that renamed pageActionStack
+    to trailingPageActionStack. As a result, trailing page action buttons won't be included in the animation logic,
+    causing them to not animate properly when the toolbar layout updates. Users will see trailing page actions appear/disappear
+    abruptly without smooth alpha transitions while other toolbar elements animate correctly.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/11
+  category_confidence: keyword
+- id: q4
+  file: firefox-ios/Client/Frontend/Browser/Toolbars/AddressToolbarContainer.swift
+  start_line: 448
+  end_line: 449
+  title: Incorrect skeleton bar constraint references causing toolbar layout failure
+  description: The toolbar's leading anchor constraint is incorrectly set to rightSkeletonAddressBar.trailingAnchor
+    instead of leftSkeletonAddressBar.trailingAnchor. This creates contradictory Auto Layout constraints where the
+    toolbar's leading edge is constrained to the right skeleton bar's trailing edge, while its trailing edge is
+    also constrained to the same right skeleton bar's leading edge. This will cause an Auto Layout constraint conflict
+    and render the toolbar incorrectly positioned or completely broken when tab swiping is enabled.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/11
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: firefox-ios/Client/Frontend/Browser/Toolbars/AddressToolbarContainer.swift
+  start_line: 466
+  end_line: 467
+  rule: Code Must Pass All Enabled SwiftLint Rules
+  title: Unused local constant triggers SwiftLint unused_variable
+  description: A new local constant `isLandscape` is introduced but never used in `setupSkeletonAddressBarsLayout()`.
+    This is a definitive SwiftLint violation (typically `unused_variable` / `unused_declaration`) and will fail
+    linting.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/11
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

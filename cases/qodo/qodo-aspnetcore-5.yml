@@ -1,0 +1,100 @@
+id: qodo-aspnetcore-5
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/aspnetcore.git
+pr_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/5
+head: refs/pull/5/head
+title: aspnetcore
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/Components/Server/test/Circuits/ServerComponentDeserializerTest.cs
+  start_line: 9
+  end_line: 11
+  rule: Use File-Scoped Namespace Declarations
+  title: Traditional namespace declaration with braces
+  description: The rule requires C# files to use file-scoped namespace declarations (ending with semicolon without
+    braces), but this file uses traditional namespace declarations with opening and closing braces.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/5
+- id: q2
+  agent: security
+  file: src/Components/Server/test/Circuits/ServerComponentDeserializerTest.cs
+  start_line: 121
+  end_line: 124
+  title: Incorrect type conversion in generic component parameter assertion
+  description: The test validates a generic component with an int type parameter but uses Convert.ToInt64 instead
+    of Convert.ToInt32 to assert the parameter value. Since the parameter is defined as int (System.Int32) in GenericTestComponent<int>,
+    this creates a type mismatch. The assertion compares a long (Int64) value to the expected int (Int32) value
+    42, which will cause the test to fail even though the component deserialization is working correctly. This breaks
+    the validation logic for generic component parameters.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/5
+  category_confidence: keyword
+- id: q3
+  agent: security
+  file: src/Components/Server/test/Circuits/ServerComponentDeserializerTest.cs
+  start_line: 142
+  end_line: 144
+  title: Incorrect sequence validation for multiple generic components
+  description: The test validates deserialization of multiple closed generic components but checks that both descriptors
+    have sequence number 0 instead of verifying that the second descriptor has sequence number 1. Component descriptors
+    in a collection must have sequential ordering starting from 0, and this test should verify the second component
+    has sequence 1. This incorrect assertion fails to validate proper sequence ordering, which is critical for component
+    initialization and rendering order in Blazor.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/5
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: src/Components/Endpoints/test/EndpointHtmlRendererTest.cs
+  start_line: 833
+  end_line: 838
+  title: Generic type parameter mismatch in component marker validation
+  description: The test creates and renders a GenericComponent<int> with value 456, but then validates the component
+    marker against GenericComponent<string> type instead of GenericComponent<int>. This causes the test to check
+    for the wrong fully qualified type name and assembly metadata. The type validation will fail because the actual
+    rendered component is GenericComponent<int> while the test expects GenericComponent<string>, breaking the validation
+    of WebAssembly component prerendering for closed generic types.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/5
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: src/Components/Endpoints/test/EndpointHtmlRendererTest.cs
+  start_line: 720
+  end_line: 736
+  rule: Async Methods Must Be Named with Async Suffix
+  title: Async test method missing Async suffix
+  description: This method returns Task and is marked async, but its name does not end with the required 'Async'
+    suffix.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/5
+- id: q6
+  agent: conventions
+  file: src/Components/Endpoints/test/EndpointHtmlRendererTest.cs
+  start_line: 738
+  end_line: 786
+  rule: Async Methods Must Be Named with Async Suffix
+  title: Async test method missing Async suffix
+  description: This method returns Task and is marked async, but its name does not end with the required 'Async'
+    suffix.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/5
+- id: q7
+  agent: conventions
+  file: src/Components/Endpoints/test/EndpointHtmlRendererTest.cs
+  start_line: 788
+  end_line: 836
+  rule: Async Methods Must Be Named with Async Suffix
+  title: Async test method missing Async suffix
+  description: This method returns Task and is marked async, but its name does not end with the required 'Async'
+    suffix.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/5
+- id: q8
+  agent: conventions
+  file: src/Components/Endpoints/test/EndpointHtmlRendererTest.cs
+  start_line: 838
+  end_line: 878
+  rule: Async Methods Must Be Named with Async Suffix
+  title: Async test method missing Async suffix
+  description: This method returns Task and is marked async, but its name does not end with the required 'Async'
+    suffix.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/5
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

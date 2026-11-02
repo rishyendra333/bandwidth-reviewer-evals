@@ -1,0 +1,63 @@
+id: qodo-ghost-7
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/Ghost.git
+pr_url: https://github.com/agentic-review-benchmarks/Ghost/pull/7
+head: refs/pull/7/head
+title: Ghost
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: ghost/core/core/server/services/members/members-api/members-api.js
+  start_line: 1
+  end_line: 10
+  rule: Code Must Always Use Semicolons
+  title: Missing semicolons in require statements
+  description: The rule requires all JavaScript statements to end with explicit semicolons, but these require statements
+    rely on automatic semicolon insertion (ASI) instead of having explicit semicolons.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/7
+- id: q2
+  agent: security
+  file: ghost/core/core/server/services/members/members-api/members-api.js
+  start_line: 18
+  end_line: 19
+  title: Incorrect require path for MagicLink module after file rename
+  description: The require statement references 'magic-link' (kebab-case) but the actual file is still named 'MagicLink.js'
+    (PascalCase). This PR renamed many files to kebab-case, but this file was not renamed - it remains as MagicLink.js.
+    When this code executes, Node.js will throw a MODULE_NOT_FOUND error because the path './../../lib/magic-link/magic-link'
+    does not exist. The correct path should be './../../lib/magic-link/MagicLink' to match the actual file. This
+    will cause the entire members API to fail to initialize, breaking member authentication, signup, and magic link
+    functionality across the application.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/7
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: ghost/core/core/server/services/donations/donation-service-wrapper.js
+  start_line: 10
+  end_line: 11
+  title: Incorrect require path for DonationBookshelfRepository after file rename
+  description: The require statement uses 'DonationBookshelfRepository' (PascalCase) but the actual file was renamed
+    to 'donation-bookshelf-repository.js' (kebab-case) as part of this PR's refactoring. When the init() method
+    is called, Node.js will fail to find the module at './DonationBookshelfRepository' and throw a MODULE_NOT_FOUND
+    error. This breaks the donation service initialization, preventing the application from tracking and storing
+    donation payments. The correct path should be './donation-bookshelf-repository' to match the renamed file.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/7
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: ghost/core/core/server/services/email-analytics/email-analytics-service-wrapper.js
+  start_line: 11
+  end_line: 13
+  title: Incorrect require paths for email service dependencies causing initialization failure
+  description: The require statements reference 'email-event-storage' and 'email-event-processor' (kebab-case) but
+    these files remain as 'EmailEventStorage.js' and 'EmailEventProcessor.js' (PascalCase) and were not renamed
+    in this PR. When the email analytics service initializes, Node.js will fail to resolve these module paths and
+    throw MODULE_NOT_FOUND errors. This breaks the entire email analytics system, preventing the tracking of email
+    opens, clicks, bounces, and other email engagement metrics. The correct paths should be '../email-service/EmailEventStorage'
+    and '../email-service/EmailEventProcessor' to match the actual unrenamed files.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/7
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

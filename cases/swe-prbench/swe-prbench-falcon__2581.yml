@@ -1,0 +1,42 @@
+id: swe-prbench-falcon__2581
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/falconry/falcon.git
+pr_url: https://github.com/falconry/falcon/pull/2581
+base: 96b1fba735f1d4a3ec567c93fa1138fe0aabd5b2
+head: 250209bd077057e15e47414c7db56989863e7d01
+language: Python
+title: 'test(testing): add POST request tests for the ''things_advanced'' example'
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: docs/_newsfragments/678.misc.rst
+  title: "Normally we don't write newsfragments for documentation polishing :slightly_smiling_face:\r"
+  description: "Normally we don't write newsfragments for documentation polishing :slightly_smiling_face:\r\nNow\
+    \ that you have written it, it feels of course sad to remove it... But that's what I vote for."
+  evidence_url: https://github.com/falconry/falcon/pull/2581
+  category_confidence: keyword
+- id: c_2
+  file: examples/things_advanced.py
+  start_line: 109
+  end_line: 109
+  title: This works, but it would probably be more idiomatic to use [`req.bounded_stream.read()`](https://falcon.readthedocs.io/e
+  description: This works, but it would probably be more idiomatic to use [`req.bounded_stream.read()`](https://falcon.readthedocs.io/en/stable/api/request_and_response_wsgi.html#falcon.Request.bounded_stream)
+    instead, that's what we recommend when one cannot rely on a specific server's behaviour.
+  evidence_url: https://github.com/falconry/falcon/pull/2581
+  category_confidence: keyword
+- id: c_3
+  agent: tests
+  file: examples/things_advanced.py
+  title: Unfortunately we still haven't built any machinery to synchronize this with `README.rst`. Since `README.rst`
+    is displaye
+  description: "Unfortunately we still haven't built any machinery to synchronize this with `README.rst`. Since\
+    \ `README.rst` is displayed verbatim on GitHub (and PyPI unless we modify it during the build process), our\
+    \ options are fairly limited here. But we could at least write tests or other CI checks to verify that these\
+    \ documents are in sync.\r\n\r\n**Edit**: you don't need to implement these checks now. But you need to at least\
+    \ manually synchronize the two docs."
+  evidence_url: https://github.com/falconry/falcon/pull/2581
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

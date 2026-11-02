@@ -1,0 +1,58 @@
+id: swe-prbench-deepeval__2394
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/confident-ai/deepeval.git
+pr_url: https://github.com/confident-ai/deepeval/pull/2394
+base: 48834451f181ea931a4e701ddac20c47f4b8228f
+head: 711aa7bfd188b429723c3665d6dda3dfe3b8ffa1
+language: Python
+title: 'feat(config): Add disable timeout'
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: deepeval/evaluate/execute.py
+  start_line: 939
+  end_line: 939
+  title: Seems like a lot of repeated code, possible to abstract?
+  description: Seems like a lot of repeated code, possible to abstract?
+  evidence_url: https://github.com/confident-ai/deepeval/pull/2394
+  category_confidence: keyword
+- id: c_2
+  agent: infra
+  file: deepeval/evaluate/execute.py
+  start_line: 656
+  end_line: 656
+  title: Can the disable timeout env variable just be part of gather timeout?
+  description: Can the disable timeout env variable just be part of gather timeout?
+  evidence_url: https://github.com/confident-ai/deepeval/pull/2394
+  category_confidence: keyword
+- id: c_3
+  file: deepeval/evaluate/execute.py
+  start_line: 666
+  end_line: 666
+  title: For logging.getLogger -> how many of the patterns used right now uses `logging.getLogger("deepeval")`?
+    Can we abstract t
+  description: For logging.getLogger -> how many of the patterns used right now uses `logging.getLogger("deepeval")`?
+    Can we abstract this manual typing of `"deepeval"`?
+  evidence_url: https://github.com/confident-ai/deepeval/pull/2394
+  category_confidence: keyword
+- id: c_4
+  file: deepeval/metrics/g_eval/g_eval.py
+  start_line: 117
+  end_line: 117
+  title: Is there a better way to handle geting timeouts in an util function?
+  description: Is there a better way to handle geting timeouts in an util function?
+  evidence_url: https://github.com/confident-ai/deepeval/pull/2394
+  category_confidence: keyword
+- id: c_5
+  file: deepeval/utils.py
+  start_line: 278
+  end_line: 278
+  title: I think the extra utils function isn't necessary for this one
+  description: I think the extra utils function isn't necessary for this one
+  evidence_url: https://github.com/confident-ai/deepeval/pull/2394
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

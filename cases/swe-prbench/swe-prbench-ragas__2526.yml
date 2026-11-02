@@ -1,0 +1,45 @@
+id: swe-prbench-ragas__2526
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/vibrantlabsai/ragas.git
+pr_url: https://github.com/vibrantlabsai/ragas/pull/2526
+base: 6098660bab92bdc8242a8925bd5499490a5a0c4d
+head: 58e22a385a3e38d502d35762004562c876405642
+language: Python
+title: 'feat: add generate_with_chunks for pre-chunked documents'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: docs/howtos/customizations/testgenerator/prechunked_data.md
+  start_line: 16
+  end_line: 16
+  title: Please use real LLM providers in docs.
+  description: 'Please use real LLM providers in docs.
+
+
+    ```py
+
+    ...
+
+    from ragas.llms import llm_factory
+
+    from ragas.embeddings import OpenAIEmbeddings
+
+    ...
+
+    ```'
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2526
+  category_confidence: keyword
+- id: c_2
+  file: docs/howtos/customizations/testgenerator/prechunked_data.md
+  start_line: 21
+  end_line: 21
+  title: 'Please make it a working example, like all other examples in docs. '
+  description: "Please make it a working example, like all other examples in docs. \n\nFor example `llm_factory`\
+    \ needs `model`, `OpenAIEmbeddings` needs `client` and so on."
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2526
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

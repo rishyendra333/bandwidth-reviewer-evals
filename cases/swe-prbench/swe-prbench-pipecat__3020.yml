@@ -1,0 +1,80 @@
+id: swe-prbench-pipecat__3020
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/3020
+base: c2ce143e6c162da627c270c43fbcf5146b6f00d5
+head: 913194844e430a3056bd1272e87f450d42706499
+language: Python
+title: Make the mechanism of adding spaces when concatenating TTS (or speech…
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/pipecat/services/google/gemini_live/llm.py
+  start_line: 1458
+  end_line: 1458
+  title: Note that this is kind of a no-op, at least for all of our examples, because these `LLMTextFrame`s always
+    go through a T
+  description: 'Note that this is kind of a no-op, at least for all of our examples, because these `LLMTextFrame`s
+    always go through a TTS and not directly to an assistant context aggregator. But including this should help
+    in case there''s a pipeline with an assistant context aggregator immediately after the LLM.
+
+
+    Eventually we could/should do an audit of the other LLM services to make sure they''re appropriately labeling
+    the text frames they''re outputting.'
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3020
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: src/pipecat/services/openai/realtime/llm.py
+  start_line: 682
+  end_line: 682
+  title: See previous comment for explanation.
+  description: See previous comment for explanation.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3020
+  category_confidence: keyword
+- id: c_3
+  file: src/pipecat/utils/string.py
+  start_line: 219
+  end_line: 219
+  title: '😌 '
+  description: '😌 '
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3020
+  category_confidence: keyword
+- id: c_4
+  agent: security
+  file: src/pipecat/frames/frames.py
+  start_line: 339
+  end_line: 339
+  title: I think the naming is not quite right. It's not frame spaces but spaces between the tokens/words/sentences
+    that are cont
+  description: I think the naming is not quite right. It's not frame spaces but spaces between the tokens/words/sentences
+    that are contained in the text in the frame. I wonder if there's a slightly more precise wording. Not sure what
+    name though.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3020
+  category_confidence: keyword
+- id: c_5
+  agent: tests
+  file: src/pipecat/processors/frameworks/langchain.py
+  start_line: 111
+  end_line: 111
+  title: Based on the langchain integration test (which actually tests langchain alongside an assistant context
+    aggregator with n
+  description: Based on the langchain integration test (which actually tests langchain alongside an assistant context
+    aggregator with no TTS service in between), langchain is expected to include spaces. This fixes the integration
+    test.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3020
+  category_confidence: keyword
+- id: c_6
+  agent: tests
+  file: src/pipecat/processors/frameworks/langchain.py
+  start_line: 111
+  end_line: 111
+  title: Nice! Tests FTW.
+  description: Nice! Tests FTW.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3020
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

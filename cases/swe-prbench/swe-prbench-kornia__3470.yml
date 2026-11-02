@@ -1,0 +1,47 @@
+id: swe-prbench-kornia__3470
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/kornia/kornia.git
+pr_url: https://github.com/kornia/kornia/pull/3470
+base: f4ee06cef75eea6bb7a9f95a8041f634586b25b5
+head: df3e35072c9fd33bdee61d9be2fbb7d3bdf30ccc
+language: Python
+title: 'feat(contrib):  add 3D volume support to distance_transform'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: kornia/contrib/distance_transform.py
+  start_line: 25
+  end_line: 25
+  title: check on main, as there was a massive refactor and core doesn't contain Tensor anymore, use directly torch.Tensor
+  description: 'check on main, as there was a massive refactor and core doesn''t contain Tensor anymore, use directly
+    torch.Tensor
+
+
+    same for utlils'
+  evidence_url: https://github.com/kornia/kornia/pull/3470
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: kornia/contrib/distance_transform.py
+  start_line: 83
+  end_line: 83
+  title: 'Refactoring Suggestion (Style): I see conv_op is defined inside both conditional branches. While Python
+    handles scope th'
+  description: "Refactoring Suggestion (Style): I see conv_op is defined inside both conditional branches. While\
+    \ Python handles scope this way without crashing, it's generally safer and cleaner to assign the function alias\
+    \ explicitly.\r\n\r\nConsider using direct assignment:\r\n```Python\r\nif dim == 4:\r\n    conv_op = filter2d\r\
+    \nelse:\r\n    # Bind the 3D-specific args once\r\n    conv_op = filter3d\r\n```\r\n    "
+  evidence_url: https://github.com/kornia/kornia/pull/3470
+  category_confidence: keyword
+- id: c_3
+  file: kornia/contrib/distance_transform.py
+  start_line: 55
+  end_line: 55
+  title: can you use the KORNIA_CHECK api to raise errors ?
+  description: can you use the KORNIA_CHECK api to raise errors ?
+  evidence_url: https://github.com/kornia/kornia/pull/3470
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

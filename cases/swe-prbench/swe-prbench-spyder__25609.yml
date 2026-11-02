@@ -1,0 +1,72 @@
+id: swe-prbench-spyder__25609
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/spyder-ide/spyder.git
+pr_url: https://github.com/spyder-ide/spyder/pull/25609
+base: 644faba3556a06a6c30c15db905e09d87dc3de8b
+head: 0a8b72ceeee2a9e82935100c4e18afb1a6d57e84
+language: Python
+title: 'PR: Add option to disable Enter to accept code completions (Completions)'
+tags:
+- bug_fix
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  agent: conventions
+  file: spyder/config/main.py
+  start_line: 250
+  end_line: 250
+  title: "```suggestion\r"
+  description: "```suggestion\r\n              'use_enter_for_completions': True,\r\n```\r\n\r\nLet's rename this\
+    \ option to have a more meaningful name."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25609
+  category_confidence: keyword
+- id: c_2
+  file: spyder/plugins/editor/confpage.py
+  start_line: 86
+  end_line: 86
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        use_enter_for_completions_box = newcb(\r\n            _(\"Use Enter to\
+    \ accept code completions\"),\r\n            \"use_enter_for_completions\",\r\n```\r\n\r\n* Use a variable name\
+    \ that goes better with my suggestion for the the option name\r\n* Improve UI text for the checkbox.\r\n* Use\
+    \ the option name I suggested above."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25609
+  category_confidence: keyword
+- id: c_3
+  file: spyder/plugins/editor/confpage.py
+  start_line: 94
+  end_line: 94
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        interface_layout.addWidget(use_enter_for_completions_box)\r\n```\r\n\r\n\
+    To go with my suggestion above."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25609
+  category_confidence: keyword
+- id: c_4
+  agent: conventions
+  file: spyder/plugins/editor/widgets/completion.py
+  start_line: 359
+  end_line: 359
+  title: "```suggestion\r"
+  description: "```suggestion\r\n            if not self.get_conf(\r\n                'use_enter_for_completions',\
+    \ section='editor'\r\n            ):\r\n```\r\n\r\n* Use option name I suggested above.\r\n* Fix code style."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25609
+  category_confidence: keyword
+- id: c_5
+  file: spyder/plugins/editor/widgets/completion.py
+  start_line: 362
+  end_line: 362
+  title: I think this is not necessary because in my case it's introducing an extra blank line after pressing Enter
+    the option is
+  description: I think this is not necessary because in my case it's introducing an extra blank line after pressing
+    Enter the option is disabled.
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25609
+  category_confidence: keyword
+- id: c_6
+  file: spyder/plugins/editor/widgets/completion.py
+  start_line: 370
+  end_line: 370
+  title: Please revert this change because it's not necessary to implement this functionality.
+  description: Please revert this change because it's not necessary to implement this functionality.
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25609
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

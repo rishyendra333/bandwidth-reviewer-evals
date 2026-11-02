@@ -1,0 +1,65 @@
+id: swe-prbench-prowler__9862
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/prowler-cloud/prowler.git
+pr_url: https://github.com/prowler-cloud/prowler/pull/9862
+base: 7dfafb93370f47b7cf58f6dd77c92135b9823c73
+head: 35673598f533854ba0f14a787a64e6a9575d2cfd
+language: Python
+title: 'fix(attack-paths): load findings in batches into Neo4j'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: api/src/backend/tasks/jobs/attack_paths/prowler.py
+  start_line: 131
+  end_line: 131
+  title: I understand that there should be no issues, but we need to take into account the possible lag before the
+    data reaches t
+  description: I understand that there should be no issues, but we need to take into account the possible lag before
+    the data reaches the read replica
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9862
+  category_confidence: keyword
+- id: c_2
+  agent: infra
+  file: api/CHANGELOG.md
+  start_line: 12
+  end_line: 12
+  title: '```suggestion'
+  description: '```suggestion
+
+    - Attack paths findings loading query to use streaming generator for O(batch_size) memory instead of O(total_findings)
+    [(#9862)](https://github.com/prowler-cloud/prowler/pull/9862)
+
+    ```'
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9862
+  category_confidence: keyword
+- id: c_3
+  file: api/src/backend/tasks/jobs/attack_paths/prowler.py
+  start_line: 201
+  end_line: 201
+  title: Should we log this case?
+  description: Should we log this case?
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9862
+  category_confidence: keyword
+- id: c_4
+  agent: blast-radius
+  file: api/src/backend/tasks/jobs/attack_paths/prowler.py
+  start_line: 146
+  end_line: 146
+  title: Using OFFSET for batch pagination will degrade badly on large scans because each batch has to skip an increasingly
+    large
+  description: "Using OFFSET for batch pagination will degrade badly on large scans because each batch has to skip\
+    \ an increasingly large prefix (often O(n*n) overall). Should we consider keyset pagination instead (`id__gt`\
+    \ `last_id` with `order_by(\"id\")`) to keep total cost O(n) and stable across batches. Like\n\n\n\n```\nwhile\
+    \ True:\n      with rls_transaction(prowler_api_provider.tenant_id, using=READ_REPLICA_ALIAS):\n          qs\
+    \ = Finding.objects.filter(scan_id=scan_id).order_by(\"id\")\n          if last_id is not None:\n          \
+    \    qs = qs.filter(id__gt=last_id)\n\n          findings_batch = list(\n              qs.values(...fields...\
+    \ )[:BATCH_SIZE]\n          )\n\n          if not findings_batch:\n              break\n\n          last_id\
+    \ = findings_batch[-1][\"id\"]\n          enriched_batch = _enrich_and_flatten_batch(findings_batch)\n\n   \
+    \   if enriched_batch:\n          yield enriched_batch\n```"
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9862
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,171 @@
+id: swe-prbench-cupy__9488
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/cupy/cupy.git
+pr_url: https://github.com/cupy/cupy/pull/9488
+base: fb461fb57ed110d4cb54135aed944a16e8791e16
+head: e5e5b3fcf15d3bba8f93d6557eff9199f44aec85
+language: Python
+title: 'BUG,TST: Fix `cupy_tests/core_tests` runs for `pytest-run-parallel`'
+tags:
+- bug_fix
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  agent: tests
+  file: tests/cupy_tests/core_tests/test_raw.py
+  start_line: 435
+  end_line: 435
+  title: Code is now run only once, but these modules/kernels are only used in a single test each I think, likely
+    that was always
+  description: Code is now run only once, but these modules/kernels are only used in a single test each I think,
+    likely that was always the intention (I being surprised `setUp` runs before every test).
+  evidence_url: https://github.com/cupy/cupy/pull/9488
+  category_confidence: keyword
+- id: c_2
+  agent: tests
+  file: tests/cupy_tests/core_tests/test_userkernel.py
+  start_line: 340
+  end_line: 340
+  title: Avoid state on the test class/instance which can race.
+  description: Avoid state on the test class/instance which can race.
+  evidence_url: https://github.com/cupy/cupy/pull/9488
+  category_confidence: keyword
+- id: c_3
+  file: tests/cupy_tests/core_tests/test_carray.py
+  start_line: 61
+  end_line: 61
+  title: Will need a lot of these sprinkled in eventually (although, maybe even more `setUp()` changes).
+  description: Will need a lot of these sprinkled in eventually (although, maybe even more `setUp()` changes).
+  evidence_url: https://github.com/cupy/cupy/pull/9488
+  category_confidence: keyword
+- id: c_4
+  agent: tests
+  file: tests/conftest.py
+  start_line: 52
+  end_line: 52
+  title: 'This is now the annoying work-around I found after way too many tries... With that I think all of the
+    `cupy_tests` (not '
+  description: "This is now the annoying work-around I found after way too many tries... With that I think all of\
+    \ the `cupy_tests` (not slow) actually pass wth `pytest-run-parallel` (with or without free-threaded).\r\n(EDIT:\
+    \ `cupy_tests/core_tests`, I guess I hadn't run the fully `cupy_tests`)\r\n\r\nOf course, nothing is ever 100%,\
+    \ the more threads the hihgher the chance to find issues (and right now we know there are dead-locks in the\
+    \ allocator that I might have seen over many runs).\r\n\r\nRunning in CI I have to still think about, running\
+    \ most tests in many threads is likely too slow for us here.\r\n\r\nEDIT: By now I have seen this failure even\
+    \ with this... so just very rare or so...\r\n\r\n**EDIT: This is wrong, I'll fix it tomorrow probably, maybe\
+    \ in a separate PR. The issue was _probably_ the use of `defaultdict` in the memory pool (this may be fixed\
+    \ in Python, but there is no big reason for a defaultdict)**"
+  evidence_url: https://github.com/cupy/cupy/pull/9488
+  category_confidence: keyword
+- id: c_5
+  file: cupy/cuda/memory.pyx
+  start_line: 1608
+  end_line: 1608
+  title: 'This will probably fixed in Python, but doesn''t hurt even now. It is the one true bug-fix here (except
+    on future 3.14.x '
+  description: 'This will probably fixed in Python, but doesn''t hurt even now. It is the one true bug-fix here
+    (except on future 3.14.x versions presumably).
+
+
+    It seems my very long odyssey was caused by `defaultdict`. The mechanism is that two threads can inintialize
+    a defaultdict at the same time.
+
+    In that case, one thread will get a `SingleDeviceMemoryPool` that is immediately discarded again. Howver, `SingleDEviceMemoryPool`
+    owns the actual allocations currently which causes havoc later.
+
+    (And at least often not all that obvious havoc...)'
+  evidence_url: https://github.com/cupy/cupy/pull/9488
+  category_confidence: keyword
+- id: c_6
+  file: cupy/cuda/memory.pxd
+  start_line: 62
+  end_line: 62
+  title: '```suggestion'
+  description: "```suggestion\n       tuple _pools\n       object _allocator\n```\noops, can also fix this up in\
+    \ the mempool PR (which should have some small conflicts with this)."
+  evidence_url: https://github.com/cupy/cupy/pull/9488
+  category_confidence: keyword
+- id: c_7
+  file: tests/cupy_tests/core_tests/test_carray.py
+  start_line: 71
+  end_line: 71
+  title: 'Q: Regarding this and all other setup/teardown changes, shouldn''t we use `setup_method` and `teardown_method`
+    instead so'
+  description: 'Q: Regarding this and all other setup/teardown changes, shouldn''t we use `setup_method` and `teardown_method`
+    instead so as to preserve the semantics of `setUp`/`tearDown`?'
+  evidence_url: https://github.com/cupy/cupy/pull/9488
+  category_confidence: keyword
+- id: c_8
+  file: tests/cupy_tests/core_tests/test_carray.py
+  start_line: 62
+  end_line: 62
+  title: This one shouldn't need any change except the new marker, but I like the idea of using pytest, so kept
+    it, it seems simp
+  description: 'This one shouldn''t need any change except the new marker, but I like the idea of using pytest,
+    so kept it, it seems simple enough.
+
+
+    (It seems that something is disrupting `-n8` `xdist` with `CUPY_TEST_GPU_LIMIT=8` after all, which was confusing
+    me.)'
+  evidence_url: https://github.com/cupy/cupy/pull/9488
+  category_confidence: keyword
+- id: c_9
+  agent: tests
+  file: tests/cupy_tests/core_tests/test_core.py
+  start_line: 119
+  end_line: 119
+  title: I think `setup_method` is the nicer spelling. The issue is that it sometimes clashes with some custom `@testing.<...>`
+    d
+  description: I think `setup_method` is the nicer spelling. The issue is that it sometimes clashes with some custom
+    `@testing.<...>` decorators.
+  evidence_url: https://github.com/cupy/cupy/pull/9488
+  category_confidence: keyword
+- id: c_10
+  file: tests/cupy_tests/core_tests/test_raw.py
+  start_line: 1321
+  end_line: 1321
+  title: The reason for splitting this is that only one of them needs skipping (the jitify branch fails with multiple
+    threads)
+  description: The reason for splitting this is that only one of them needs skipping (the jitify branch fails with
+    multiple threads)
+  evidence_url: https://github.com/cupy/cupy/pull/9488
+  category_confidence: keyword
+- id: c_11
+  agent: tests
+  file: tests/cupy_tests/core_tests/test_cub_reduction.py
+  start_line: 20
+  end_line: 20
+  title: Admittedly, moving the skip is a left-over of trying to get rid of `unnittest`. Unfortunately, that turned
+    out a bit ann
+  description: Admittedly, moving the skip is a left-over of trying to get rid of `unnittest`. Unfortunately, that
+    turned out a bit annoying because it would probably have required modifying the later `@testing.for_contiguous_axes()`
+    (which means touching more files).
+  evidence_url: https://github.com/cupy/cupy/pull/9488
+  category_confidence: keyword
+- id: c_12
+  file: tests/cupy_tests/core_tests/test_cub_reduction.py
+  start_line: 26
+  end_line: 26
+  title: So no `setup_method` here?
+  description: So no `setup_method` here?
+  evidence_url: https://github.com/cupy/cupy/pull/9488
+  category_confidence: keyword
+- id: c_13
+  file: cupy/cuda/memory.pxd
+  start_line: 80
+  end_line: 80
+  title: I can't parse this sentence... Do you mean the critical section is absolutely needed?
+  description: I can't parse this sentence... Do you mean the critical section is absolutely needed?
+  evidence_url: https://github.com/cupy/cupy/pull/9488
+  category_confidence: keyword
+- id: c_14
+  file: cupy/cuda/memory.pxd
+  start_line: 85
+  end_line: 85
+  title: it seems we acquire a mutex again here? (leaving the critical section above, and then enter again when
+    calling this func
+  description: it seems we acquire a mutex again here? (leaving the critical section above, and then enter again
+    when calling this function) Would it cause a slowdown? I wonder if we could `return` in the same section.
+  evidence_url: https://github.com/cupy/cupy/pull/9488
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

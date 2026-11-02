@@ -1,0 +1,69 @@
+id: qodo-tauri-12
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/tauri.git
+pr_url: https://github.com/agentic-review-benchmarks/tauri/pull/12
+head: refs/pull/12/head
+title: tauri
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: crates/tauri-bundler/src/bundle/macos/app.rs
+  start_line: 348
+  end_line: 356
+  rule: Functions Should Return Result Types for Fallible Operations
+  title: File association uses expect instead Result
+  description: The code uses expect() to unwrap an Option when the name field is None, causing a panic instead of
+    returning a Result type that allows callers to handle the error gracefully.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/12
+- id: q2
+  agent: blast-radius
+  file: crates/tauri-bundler/src/bundle/macos/app.rs
+  start_line: 284
+  end_line: 288
+  title: Wrong field used for UTTypeConformsTo in exported type declarations
+  description: The code incorrectly uses `association.content_types` instead of `exported_type.conforms_to` when
+    populating the `UTTypeConformsTo` array in UTExportedTypeDeclarations. According to Apple's documentation, UTTypeConformsTo
+    should specify the parent types that the exported type inherits from (stored in ExportedFileAssociation.conforms_to),
+    not the content types that the association supports (stored in FileAssociation.content_types). This confusion
+    between two similar-sounding but distinct fields will cause exported file types to declare incorrect type hierarchies,
+    potentially breaking file type recognition and inheritance on macOS.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/12
+  category_confidence: keyword
+- id: q3
+  file: crates/tauri-bundler/src/bundle/macos/app.rs
+  start_line: 328
+  end_line: 338
+  title: Inverted condition excludes file extensions from CFBundleDocumentTypes
+  description: The condition for adding CFBundleTypeExtensions to CFBundleDocumentTypes is inverted. The code checks
+    `if association.ext.is_empty()` and then attempts to insert the extensions array, which means extensions are
+    only added when the vector is empty (resulting in an empty array being added), and extensions are skipped when
+    they actually exist. This logic error will prevent file associations from being properly registered with their
+    extensions on macOS, causing the system to not recognize which file types the application can handle.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/12
+  category_confidence: keyword
+- id: q4
+  agent: conventions
+  file: crates/tauri-bundler/src/bundle/macos/app.rs
+  start_line: 333
+  end_line: 336
+  rule: Rust Code Must Pass Clippy Linting with Warnings Denied
+  title: 'Clippy lint: unnecessary `to_string()` on `&String` when building LSItemContentTypes'
+  description: '`content_types.iter()` yields `&String`, and calling `to_string()` on a `&String` is typically flagged
+    by clippy as an unnecessary conversion/clone (e.g., `clippy::string_to_string`). With warnings denied, this
+    would fail clippy; use `s.clone()`/`s.to_owned()` instead.'
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/12
+- id: q5
+  agent: conventions
+  file: crates/tauri-bundler/src/bundle/macos/app.rs
+  start_line: 342
+  end_line: 350
+  rule: Rust Code Must Pass Clippy Linting with Warnings Denied
+  title: 'Clippy lint: unnecessary `to_string()` on `&String` for CFBundleTypeName'
+  description: '`association.name.as_ref()` returns `&String`; calling `.to_string()` on `&String` is commonly caught
+    by clippy as redundant (e.g., `clippy::string_to_string`). With `-D warnings`, this can break CI; prefer `.clone()`/`.to_owned()`
+    before converting into a plist value.'
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/12
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

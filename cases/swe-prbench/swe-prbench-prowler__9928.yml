@@ -1,0 +1,68 @@
+id: swe-prbench-prowler__9928
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/prowler-cloud/prowler.git
+pr_url: https://github.com/prowler-cloud/prowler/pull/9928
+base: 547c53e07c893e0b66c5e262ba597e3a9a0f9228
+head: b8636576aec31973600c093bdd0d4bd175c983af
+language: Python
+title: 'feat(aws): Adding check that AWS Auto Scaling group has deletion protection'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: prowler/providers/aws/services/autoscaling/autoscaling_group_deletion_protection_enabled/autoscaling_group_deletion_protection_enabled.metadata.json
+  start_line: 16
+  end_line: 16
+  title: 'This should be empty, please move it to AdditionalURLs. '
+  description: 'This should be empty, please move it to AdditionalURLs. '
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9928
+  category_confidence: keyword
+- id: c_2
+  file: prowler/providers/aws/services/autoscaling/autoscaling_group_deletion_protection_enabled/autoscaling_group_deletion_protection_enabled.metadata.json
+  start_line: 29
+  end_line: 29
+  title: "This should be a Prowler Hub URL to the check. You can move this link to AdditionalURLs and fix this one.\r"
+  description: "This should be a Prowler Hub URL to the check. You can move this link to AdditionalURLs and fix\
+    \ this one.\r\n\r\nTo make this fixes easier, please ensure to follow https://docs.prowler.com/developer-guide/checks#metadata-structure-for-prowler-checks\
+    \ as reference. "
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9928
+  category_confidence: keyword
+- id: c_3
+  file: prowler/providers/aws/services/autoscaling/autoscaling_group_deletion_protection_enabled/autoscaling_group_deletion_protection_enabled.metadata.json
+  start_line: 17
+  end_line: 17
+  title: '`RelatedUrl` is currently required. Please just leave it empty:'
+  description: "`RelatedUrl` is currently required. Please just leave it empty:\n```suggestion\n  \"Risk\": \"Without\
+    \ deletion protection, Auto Scaling groups can be accidentally or maliciously deleted, leading to immediate\
+    \ loss of capacity, service outages, and potential data loss. This is especially critical for production workloads\
+    \ where unplanned capacity removal can cascade into wider failures.\",\n  \"RelatedUrl\": \"\",\n  \"AdditionalURLs\"\
+    : [\n```"
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9928
+  category_confidence: keyword
+- id: c_4
+  file: prowler/providers/aws/services/autoscaling/autoscaling_group_deletion_protection_enabled/autoscaling_group_deletion_protection_enabled.py
+  title: Please, add docstrings for the check. Use `bedrock_api_key_no_long_term_credentials` as comparison (or
+    any other check w
+  description: Please, add docstrings for the check. Use `bedrock_api_key_no_long_term_credentials` as comparison
+    (or any other check with comprehensive docstrings).
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9928
+  category_confidence: keyword
+- id: c_5
+  file: prowler/providers/aws/services/autoscaling/autoscaling_service.py
+  start_line: 104
+  end_line: 104
+  title: '```suggestion'
+  description: "```suggestion\n                                    \"DeletionProtection\", \"none\"\n```"
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9928
+  category_confidence: keyword
+- id: c_6
+  agent: conventions
+  file: pyproject.toml
+  title: Please, ensure you just change the required `boto3` and `botocore` versions, not the file format.
+  description: Please, ensure you just change the required `boto3` and `botocore` versions, not the file format.
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9928
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

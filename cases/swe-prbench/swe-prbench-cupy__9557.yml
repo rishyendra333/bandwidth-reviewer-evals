@@ -1,0 +1,33 @@
+id: swe-prbench-cupy__9557
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/cupy/cupy.git
+pr_url: https://github.com/cupy/cupy/pull/9557
+base: 9176f735c9b29e5b5baca6ce6ea398d9fddc4f3d
+head: b8b63ae4c21c1cc5ccbd48ab8acc07757c81a5ec
+language: Python
+title: Fix intersect1d crash with empty arrays
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: cupy/_sorting/search.py
+  start_line: 267
+  end_line: 267
+  title: Could you check if this special handling is really needed? Since we already touched both kernels below,
+    I suspect this i
+  description: Could you check if this special handling is really needed? Since we already touched both kernels
+    below, I suspect this is redundant (and that Copilot made a mistake here -- do not trust any LLM generated code
+    as-is!)
+  evidence_url: https://github.com/cupy/cupy/pull/9557
+  category_confidence: keyword
+- id: c_2
+  file: cupy/_logic/truth.py
+  title: 'The whole point of modifying the kernels is to avoid special-casing at the Python level. Please undo the
+    change in this '
+  description: The whole point of modifying the kernels is to avoid special-casing at the Python level. Please undo
+    the change in this file.
+  evidence_url: https://github.com/cupy/cupy/pull/9557
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

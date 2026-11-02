@@ -1,0 +1,74 @@
+id: swe-prbench-chia-blockchain__20239
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/Chia-Network/chia-blockchain.git
+pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20239
+base: 5664516dda7e766c8a73431cb16c980e716f600a
+head: 2dbfe57081f5bb9f75dfffc09ac285d812c654b1
+language: Python
+title: fix tx block refrences in blocktools
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: chia/consensus/get_block_challenge.py
+  start_line: 107
+  end_line: 107
+  title: this comment should probably move to the new function below now
+  description: this comment should probably move to the new function below now
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20239
+  category_confidence: keyword
+- id: c_2
+  file: chia/simulator/block_tools.py
+  title: 'In this file there''s a function called `load_block_list()` which also needs this treatment. It currently
+    uses the naive '
+  description: 'In this file there''s a function called `load_block_list()` which also needs this treatment. It
+    currently uses the naive previous transaction block height for validating proofs of space.
+
+
+    See line 1885.
+
+
+    https://github.com/Chia-Network/chia-blockchain/blob/0e7e826873eebde78520be92fb6ba2e81bcd2acd/chia/simulator/block_tools.py#L1885'
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20239
+  category_confidence: keyword
+- id: c_3
+  agent: conventions
+  file: chia/simulator/block_tools.py
+  start_line: 1870
+  end_line: 1870
+  title: I think you should remove the variable declaration on line 1853 as well. Maybe even rename this variable
+    to `prev_tx_hei
+  description: I think you should remove the variable declaration on line 1853 as well. Maybe even rename this variable
+    to `prev_tx_height`
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20239
+  category_confidence: keyword
+- id: c_4
+  agent: infra
+  file: chia/simulator/block_tools.py
+  start_line: 1872
+  end_line: 1872
+  title: '```suggestion'
+  description: "```suggestion\n            blocks=cache,\n```"
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20239
+  category_confidence: keyword
+- id: c_5
+  file: chia/simulator/block_tools.py
+  start_line: 919
+  end_line: 919
+  title: '```suggestion'
+  description: "```suggestion\n                        sp_index=signage_point_index,\n```\nI'm pretty sure you need\
+    \ this"
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20239
+  category_confidence: keyword
+- id: c_6
+  file: chia/simulator/block_tools.py
+  start_line: 1229
+  end_line: 1229
+  title: '```suggestion'
+  description: "```suggestion\n                        sp_index=signage_point_index,\n```"
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20239
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

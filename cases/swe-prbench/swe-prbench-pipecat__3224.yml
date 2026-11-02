@@ -1,0 +1,40 @@
+id: swe-prbench-pipecat__3224
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/3224
+base: 5f6448a8a4d01cf30b2be62417eb4e3adf9ceb15
+head: 54926f390daf72bce1d0ce2729d8a5a4e3029531
+language: Python
+title: Clean up logic related to applying Gemini thought signatures to conte…
+tags:
+- refactor
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/pipecat/services/google/llm.py
+  start_line: 1025
+  end_line: 1025
+  title: 'Recording model-generated images in context is a feature we''ll need to support if we want Gemini 3 Pro
+    image generation '
+  description: 'Recording model-generated images in context is a feature we''ll need to support if we want Gemini
+    3 Pro image generation to work properly.
+
+
+    Currently, the `07n-interruptible-gemini-image` example works because the model always also generates some text
+    after generating an image. If you switch the model to "gemini-3-pro-image-preview", though, you''ll see that
+    the example stops working after the first time the model generates an image, since it doesn''t also generate
+    text. The response containing the image is never recorded to context, so the model doesn''t know it''s already
+    done the work. Every future turn of the conversation just causes the model to generate a new image.'
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3224
+  category_confidence: keyword
+- id: c_2
+  file: src/pipecat/services/google/llm.py
+  start_line: 1053
+  end_line: 1053
+  title: Nice! Much better than `append_extra_context_messages`!
+  description: Nice! Much better than `append_extra_context_messages`!
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3224
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

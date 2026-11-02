@@ -1,0 +1,22 @@
+id: swe-prbench-sqlfluff__7314
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/sqlfluff/sqlfluff.git
+pr_url: https://github.com/sqlfluff/sqlfluff/pull/7314
+base: 1b7ece68831f988ded593432eee435a804cbbb5b
+head: b7735714fed64e54ab2d2dec6bcc0416b71697ab
+language: Python
+title: 'Postgres: Identify type names for `CREATE TYPE` and `ALTER TYPE`'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/sqlfluff/dialects/dialect_postgres.py
+  start_line: 6138
+  end_line: 6138
+  title: should we not just get rid of the ObjectReferenceSegment entirely?
+  description: should we not just get rid of the ObjectReferenceSegment entirely?
+  evidence_url: https://github.com/sqlfluff/sqlfluff/pull/7314
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,42 @@
+id: swe-prbench-ragas__2401
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/vibrantlabsai/ragas.git
+pr_url: https://github.com/vibrantlabsai/ragas/pull/2401
+base: 09464cf2db35d0f65d3b71fb31997edc0e6e0169
+head: 50f42f07fd1a0497c97a4722d8162f0533b49bee
+language: Python
+title: Migrate factual correctness
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/ragas/metrics/collections/_factual_correctness.py
+  start_line: 38
+  end_line: 38
+  title: do we need this method here or can we place it somewhere in common `ragas.prompt.metrics.common`
+  description: do we need this method here or can we place it somewhere in common `ragas.prompt.metrics.common`
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2401
+  category_confidence: keyword
+- id: c_2
+  file: tests/e2e/metrics_migration/test_factual_correctness_migration.py
+  start_line: 135
+  end_line: 135
+  title: 35% tolerance is too high, no? Is it intended? Can it be lowered to 10-15 % ?
+  description: 35% tolerance is too high, no? Is it intended? Can it be lowered to 10-15 % ?
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2401
+  category_confidence: keyword
+- id: c_3
+  file: src/ragas/metrics/collections/_factual_correctness.py
+  start_line: 179
+  end_line: 179
+  title: We're missing callbacks in this and `_verify_claims` methods.
+  description: 'We''re missing callbacks in this and `_verify_claims` methods.
+
+
+    Is it intended? Callbacks would help in analysis and tracing.'
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2401
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,57 @@
+id: qodo-aspnetcore-7
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/aspnetcore.git
+pr_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/7
+head: refs/pull/7/head
+title: aspnetcore
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/Components/Web.JS/src/Rendering/JSRootComponents.ts
+  start_line: 146
+  end_line: 147
+  rule: Use Curly Braces for All Control Flow Statements
+  title: Missing braces in for loop
+  description: The rule requires all control flow statements (if, else, for, foreach, while, do-while) to use curly
+    braces even for single-line bodies, but the inner for loop omits curly braces
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/7
+- id: q2
+  agent: blast-radius
+  file: src/Components/Web.JS/src/Rendering/JSRootComponents.ts
+  start_line: 126
+  end_line: 130
+  title: Inverted renderer type check prevents circuit restart
+  description: The condition checking for different renderer types has been inverted from `!==` to `===`. This causes
+    the function to throw an error when the SAME renderer type tries to re-enable JS root components (e.g., during
+    circuit restart), which is the exact scenario that should be allowed. The original intent was to throw an error
+    only when a DIFFERENT renderer type attempts to enable root components. This bug breaks circuit restart functionality,
+    causing applications to fail when users reconnect after a circuit disconnect.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/7
+  category_confidence: keyword
+- id: q3
+  file: src/Components/Web.JS/src/Rendering/JSRootComponents.ts
+  start_line: 132
+  end_line: 137
+  title: Missing parameter update causes stale data on circuit restart
+  description: The assignment `jsComponentParametersByIdentifier = jsComponentParameters;` has been removed from
+    the re-enabling logic. When a circuit restarts and `enableJSRootComponents` is called again with new parameters,
+    the global `jsComponentParametersByIdentifier` is not updated. This causes the application to continue using
+    stale parameters from the previous circuit. The `DynamicRootComponent` class constructor and methods rely on
+    `jsComponentParametersByIdentifier` to retrieve component parameter definitions, so they will operate with outdated
+    metadata after a circuit restart.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/7
+  category_confidence: keyword
+- id: q4
+  agent: conventions
+  file: src/Components/test/E2ETest/Tests/StatePersistenceTest.cs
+  start_line: 282
+  end_line: 295
+  rule: Test Methods Must Use Arrange-Act-Assert Pattern with Comments
+  title: Test method missing Arrange/Act/Assert comments
+  description: The added test method does not contain explicit '// Arrange', '// Act', and '// Assert' (or '// Act
+    & Assert') comments to delineate the AAA phases, violating the required test structure convention.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/7
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

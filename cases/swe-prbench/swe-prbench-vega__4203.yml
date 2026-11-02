@@ -1,0 +1,85 @@
+id: swe-prbench-vega__4203
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/vega/vega.git
+pr_url: https://github.com/vega/vega/pull/4203
+base: 25184926507b113db72a3c36dba2f070c8b1706d
+head: fc75652100b33a7877032e96e150b8bbafc7e986
+language: JavaScript
+title: 'chore(vega-util): migrate files with subtle behavior changes to Typescript'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: packages/vega-util/src/extend.js
+  start_line: 2
+  end_line: 2
+  title: "In modern code, `arguments` is discouraged compared to using a `rest` parameter\r"
+  description: "In modern code, `arguments` is discouraged compared to using a `rest` parameter\r\n\r\nhttps://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/arguments#description"
+  evidence_url: https://github.com/vega/vega/pull/4203
+  category_confidence: keyword
+- id: c_2
+  file: packages/vega-util/src/logger.js
+  start_line: 16
+  end_line: 16
+  title: "In modern code, `arguments` is discouraged in favor of using a `rest` parameter\r"
+  description: "In modern code, `arguments` is discouraged in favor of using a `rest` parameter\r\n\r\nhttps://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/arguments#description"
+  evidence_url: https://github.com/vega/vega/pull/4203
+  category_confidence: keyword
+- id: c_3
+  file: packages/vega-util/src/extend.ts
+  start_line: 7
+  end_line: 7
+  title: '`as any` was also an option here since we don''t actualy check if _ is an object, but this avoids a runtime
+    behavior chan'
+  description: "`as any` was also an option here since we don't actualy check if _ is an object, but this avoids\
+    \ a runtime behavior change so I figured start here\r\n\r\nAbout the type, technically the return type is T\
+    \ + more properties, but we don't know in advance what properties the extended objects are going to add to the\
+    \ base. "
+  evidence_url: https://github.com/vega/vega/pull/4203
+  category_confidence: keyword
+- id: c_4
+  file: packages/vega-util/src/fastmap.ts
+  start_line: 32
+  end_line: 32
+  title: Noting the type cast is intentional
+  description: Noting the type cast is intentional
+  evidence_url: https://github.com/vega/vega/pull/4203
+  category_confidence: keyword
+- id: c_5
+  file: packages/vega-util/src/fastmap.ts
+  start_line: 73
+  end_line: 73
+  title: Noting the type cast is intentional
+  description: Noting the type cast is intentional
+  evidence_url: https://github.com/vega/vega/pull/4203
+  category_confidence: keyword
+- id: c_6
+  file: packages/vega-util/src/inherits.ts
+  start_line: 18
+  end_line: 18
+  title: "Removed  the `{}` initializer  to be more like the JS era version\r"
+  description: "Removed  the `{}` initializer  to be more like the JS era version\r\n\r\nhttps://github.com/vega/vega/blob/aa34a29e48798bf9f99c304ddd847764df0f40b4/packages/vega-util/src/inherits.js"
+  evidence_url: https://github.com/vega/vega/pull/4203
+  category_confidence: keyword
+- id: c_7
+  agent: blast-radius
+  file: packages/vega-util/src/key.ts
+  start_line: 6
+  end_line: 6
+  title: Noting these options have the same signature as `FieldOptions` in field.ts
+  description: Noting these options have the same signature as `FieldOptions` in field.ts
+  evidence_url: https://github.com/vega/vega/pull/4203
+  category_confidence: keyword
+- id: c_8
+  agent: infra
+  file: packages/vega-util/src/extend.ts
+  start_line: 4
+  end_line: 4
+  title: Can't this be a for ... of loop?
+  description: Can't this be a for ... of loop?
+  evidence_url: https://github.com/vega/vega/pull/4203
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

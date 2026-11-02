@@ -1,0 +1,41 @@
+id: swe-prbench-pipecat__2872
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/2872
+base: 7967bc53c30274a117526249cd469979873fc1e2
+head: 1b9e96c0168facfef2f704af0d329553135eda49
+language: Python
+title: 'PipelineTask: fix task cancellation issues'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: tests
+  file: tests/test_pipeline.py
+  start_line: 257
+  end_line: 257
+  title: We also can now cleanup the unit tests and remove weird things we had to do.
+  description: We also can now cleanup the unit tests and remove weird things we had to do.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2872
+  category_confidence: keyword
+- id: c_2
+  file: src/pipecat/pipeline/task.py
+  start_line: 423
+  end_line: 423
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        # Create all main tasks and wait for the main push task. This is the task\r\
+    \n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2872
+  category_confidence: keyword
+- id: c_3
+  file: src/pipecat/pipeline/task.py
+  start_line: 432
+  end_line: 432
+  title: Does this do anything now? There's another `self._finished = True` in finally, which supersedes.
+  description: Does this do anything now? There's another `self._finished = True` in finally, which supersedes.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2872
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

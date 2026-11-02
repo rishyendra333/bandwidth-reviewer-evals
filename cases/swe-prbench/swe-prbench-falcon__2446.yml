@@ -1,0 +1,141 @@
+id: swe-prbench-falcon__2446
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/falconry/falcon.git
+pr_url: https://github.com/falconry/falcon/pull/2446
+base: 1ff571c51d77ce2703d5f99913b4729d558eb9ee
+head: d9b14dc6def260cc4d0da3f2c97850c1159eef5b
+language: Python
+title: 'feat(routing): override default responders via on_request()'
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: falcon/routing/compiled.py
+  start_line: 971
+  end_line: 971
+  title: "I think we should just follow the existing pattern(s), and always initialize \"options\" objects with\
+    \ default settings.\r"
+  description: "I think we should just follow the existing pattern(s), and always initialize \"options\" objects\
+    \ with default settings.\r\nThen, the user can customize this option as you have shown."
+  evidence_url: https://github.com/falconry/falcon/pull/2446
+  category_confidence: keyword
+- id: c_2
+  file: falcon/routing/compiled.py
+  start_line: 978
+  end_line: 978
+  title: 'I had a different name in mind, but that wasn''t too great either... Let me think if I can come up with
+    anything better :'
+  description: 'I had a different name in mind, but that wasn''t too great either... Let me think if I can come
+    up with anything better :sweat_smile: '
+  evidence_url: https://github.com/falconry/falcon/pull/2446
+  category_confidence: keyword
+- id: c_3
+  file: tests/test_default_router.py
+  start_line: 725
+  end_line: 725
+  title: Let us use comparison `is`, and `is not`, respectively, because we are comparing function pointers (`PyObject*`
+    pointers
+  description: Let us use comparison `is`, and `is not`, respectively, because we are comparing function pointers
+    (`PyObject*` pointers on CPython), not values.
+  evidence_url: https://github.com/falconry/falcon/pull/2446
+  category_confidence: keyword
+- id: c_4
+  file: tests/test_default_router.py
+  start_line: 710
+  end_line: 710
+  title: I was going to suggest using single `_`s, but I see that you are just continuing the same pattern as the
+    rest of this fi
+  description: I was going to suggest using single `_`s, but I see that you are just continuing the same pattern
+    as the rest of this file. I've never used this form myself, but I think it comes from the old days (before I
+    got involved with Falcon) of OpenStack in order to avoid confusion with the `_` used in `gettext()`.
+  evidence_url: https://github.com/falconry/falcon/pull/2446
+  category_confidence: keyword
+- id: c_5
+  file: tests/test_default_router.py
+  start_line: 713
+  end_line: 713
+  title: '`is not`'
+  description: '`is not`'
+  evidence_url: https://github.com/falconry/falcon/pull/2446
+  category_confidence: keyword
+- id: c_6
+  agent: tests
+  file: falcon/routing/compiled.py
+  start_line: 215
+  end_line: 215
+  title: "We need to pay heed to the `suffix` preference here too.\r"
+  description: "We need to pay heed to the `suffix` preference here too.\r\n\r\nCould you also add a test where\
+    \ the default responder is picked up from `on_request_suffix`?"
+  evidence_url: https://github.com/falconry/falcon/pull/2446
+  category_confidence: keyword
+- id: c_7
+  agent: conventions
+  file: falcon/routing/compiled.py
+  start_line: 960
+  end_line: 960
+  title: "This docstring looks great, let's just move it to a different place similar to how other router options\
+    \ are documented.\r"
+  description: "This docstring looks great, let's just move it to a different place similar to how other router\
+    \ options are documented.\r\n\r\nAlso, here it would be helpful to provide suggestions what to do if one wants\
+    \ to actually use `on_request` even for `on_options` (you can show both variants, what you wrote on the issue,\
+    \ as well as aliasing that I suggested)."
+  evidence_url: https://github.com/falconry/falcon/pull/2446
+  category_confidence: keyword
+- id: c_8
+  agent: tests
+  file: falcon/routing/compiled.py
+  start_line: 226
+  end_line: 226
+  title: I think the below `_require_coroutine_responders(...)` would catch the case where you provide a wrong ["colour"](https:/
+  description: "I think the below `_require_coroutine_responders(...)` would catch the case where you provide a\
+    \ wrong [\"colour\"](https://journal.stuffwithstuff.com/2015/02/01/what-color-is-your-function/) of the default\
+    \ responder, but maybe it would be useful to add a `# NOTE(gespyrop): ...` explaining this.\r\n\r\nLet's also\
+    \ add unit tests where the definition `on_request()` does not match the [\"colour\"](https://journal.stuffwithstuff.com/2015/02/01/what-color-is-your-function/)\
+    \ of other responder methods."
+  evidence_url: https://github.com/falconry/falcon/pull/2446
+  category_confidence: keyword
+- id: c_9
+  agent: tests
+  file: falcon/routing/util.py
+  start_line: 111
+  end_line: 111
+  title: "This may not work correctly in the edge cases where `default_responder` evaluates as falsy in a boolean\
+    \ test.\r"
+  description: "This may not work correctly in the edge cases where `default_responder` evaluates as falsy in a\
+    \ boolean test.\r\nLet's refuse to guess, and write `if default_responder is None: ...` instead."
+  evidence_url: https://github.com/falconry/falcon/pull/2446
+  category_confidence: keyword
+- id: c_10
+  file: docs/_newsfragments/2071.newandimproved.rst
+  start_line: 1
+  end_line: 1
+  title: "I don't particularly like this name `allow_on_request`.\r"
+  description: "I don't particularly like this name `allow_on_request`.\r\nnow the hard bit, coming up with a better\
+    \ name. I have come up with:\r\n- `use_on_request`/`enable_on_request`\r\n- `enable_default_responder`\r\n-\
+    \ `on_request_enabled`/`on_request_allowed`\r\n\r\nbut I'm not sure they are any better"
+  evidence_url: https://github.com/falconry/falcon/pull/2446
+  category_confidence: keyword
+- id: c_11
+  file: docs/_newsfragments/2071.newandimproved.rst
+  start_line: 3
+  end_line: 3
+  title: "If -> When.\r"
+  description: "If -> When.\r\n\r\nalso below `If the option` -> `When the option`"
+  evidence_url: https://github.com/falconry/falcon/pull/2446
+  category_confidence: keyword
+- id: c_12
+  file: falcon/routing/compiled.py
+  start_line: 967
+  end_line: 967
+  title: "we could provide a simple example, using maybe req.method to check what method was used, something like\r"
+  description: "we could provide a simple example, using maybe req.method to check what method was used, something\
+    \ like\r\n\r\n```py\r\nclass Responder:\r\n  def on_request(self, req: Request, resp: Response) -> None:\r\n\
+    \    if req.method == \"GET\":\r\n      ... # handle get\r\n    elif req.method == \"POST\":\r\n      ... #\
+    \ handle post\r\n    else:\r\n      raise HTTPMethodNotAllowed\r\n```\r\n\r\nWe should also mention that method-named\
+    \ function take precedence, so if a resource defines both on_post and on_request, on_request is not called for\
+    \ posts"
+  evidence_url: https://github.com/falconry/falcon/pull/2446
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

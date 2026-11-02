@@ -1,0 +1,25 @@
+id: swe-prbench-deepeval__2140
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/confident-ai/deepeval.git
+pr_url: https://github.com/confident-ai/deepeval/pull/2140
+base: 10d431df2e62ce22b148e2e22d87f7721e5109d5
+head: db6594f4be07c957744f13efd3d990c1d40971b5
+language: Python
+title: 'Saving trace in Pydanic AI instrumentator for accessing in the future '
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: tests/test_integrations/test_pydanticai/simple_agent.py
+  start_line: 35
+  end_line: 35
+  title: '@spike-spiegel-21 does this still work if `agent.run()` is called somewhere else in between `await agent.run("What
+    are t'
+  description: '@spike-spiegel-21 does this still work if `agent.run()` is called somewhere else in between `await
+    agent.run("What are the LLMs?")` and `confident_instrumentation_settings.get_trace_id()`?'
+  evidence_url: https://github.com/confident-ai/deepeval/pull/2140
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

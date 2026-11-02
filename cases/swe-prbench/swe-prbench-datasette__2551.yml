@@ -1,0 +1,87 @@
+id: swe-prbench-datasette__2551
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/simonw/datasette.git
+pr_url: https://github.com/simonw/datasette/pull/2551
+base: b3721eaf507c6d8919b6e72779c1263f297d8c88
+head: 9989c814dd9b933396676bd1887c411b854349ff
+language: Python
+title: Update permissions documentation for new action system
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: docs/authentication.rst
+  start_line: 94
+  end_line: 94
+  title: Do not say "Datasette now performs..." - no need to hint at previous behavior here.
+  description: Do not say "Datasette now performs..." - no need to hint at previous behavior here.
+  evidence_url: https://github.com/simonw/datasette/pull/2551
+  category_confidence: keyword
+- id: c_2
+  file: docs/authentication.rst
+  start_line: 97
+  end_line: 97
+  title: Note that resource defaults to InstanceResource.
+  description: 'Note that resource defaults to InstanceResource.
+
+
+    Also explain that this can be any subclass of `Resource` including those provided by plugins and registered
+    (indirectly) using `register_actions`.'
+  evidence_url: https://github.com/simonw/datasette/pull/2551
+  category_confidence: keyword
+- id: c_3
+  file: docs/authentication.rst
+  start_line: 1064
+  end_line: 1064
+  title: Do not use the word "yielding" here.
+  description: Do not use the word "yielding" here.
+  evidence_url: https://github.com/simonw/datasette/pull/2551
+  category_confidence: keyword
+- id: c_4
+  file: docs/internals.rst
+  start_line: 347
+  end_line: 347
+  title: Entirely remove this from the documentation.
+  description: Entirely remove this from the documentation.
+  evidence_url: https://github.com/simonw/datasette/pull/2551
+  category_confidence: keyword
+- id: c_5
+  file: docs/internals.rst
+  start_line: 417
+  end_line: 417
+  title: Emphasize this is a utility shortcut and not something to use often.
+  description: Emphasize this is a utility shortcut and not something to use often.
+  evidence_url: https://github.com/simonw/datasette/pull/2551
+  category_confidence: keyword
+- id: c_6
+  file: docs/internals.rst
+  start_line: 442
+  end_line: 442
+  title: Needs to define the shape of the results from the query, and also mention CTE tricks.
+  description: Needs to define the shape of the results from the query, and also mention CTE tricks.
+  evidence_url: https://github.com/simonw/datasette/pull/2551
+  category_confidence: keyword
+- id: c_7
+  agent: infra
+  file: docs/internals.rst
+  start_line: 390
+  end_line: 390
+  title: The lack of pagination here is worrying. Also it's weird that this one has a include_is_private when there
+    is a whole ot
+  description: The lack of pagination here is worrying. Also it's weird that this one has a include_is_private when
+    there is a whole other mechanism to get the reasons
+  evidence_url: https://github.com/simonw/datasette/pull/2551
+  category_confidence: keyword
+- id: c_8
+  file: docs/internals.rst
+  start_line: 412
+  end_line: 412
+  title: Maybe this one should be called something like `*_details` and should do the is private thing AND the reasons
+    thing?
+  description: Maybe this one should be called something like `*_details` and should do the is private thing AND
+    the reasons thing?
+  evidence_url: https://github.com/simonw/datasette/pull/2551
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

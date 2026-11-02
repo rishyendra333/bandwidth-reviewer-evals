@@ -1,0 +1,48 @@
+id: swe-prbench-pipecat__2974
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/2974
+base: 159dbd078dc5815612a26583b3da1b8e1d6ec425
+head: f6d7b6ae5f8023b601ae0516bcf705a07b99cc87
+language: Python
+title: Improve language checking in STT and TTS services
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/pipecat/transcriptions/language.py
+  title: 'A few thoughts:'
+  description: "A few thoughts:\n\n- In `fallback_to_base_code()` shouldn't we always emit a warning, like we do\
+    \ in `fallback_to_full_code()`? We're already falling back. Either the user has tried to configure a service\
+    \ with a full language code (e.g. \"en-US\") when it only supports base codes (e.g. \"en\") or they've provided\
+    \ an unverified base code (or both—a full code with an unverified base component).\n- We might want to broaden\
+    \ the `fallback` methods into `resolve` methods (or maybe just a single `resolve` method), so that they also\
+    \ handle checking the map for the user-provided language before falling back. We have a lot of logic scattered\
+    \ about that looks like:\n  ```python\n  # Check\n  result = LANGUAGE_MAP.get(language)\n\n  # Fall back\n \
+    \ if not result:\n    result = fallback_to_base_code(language, LANGUAGE_MAP)\n  ```\n  That could be simplified\
+    \ to:\n  ```python\n  result = resolve_language(language, LANGUAGE_MAP, fallback=BaseCode) # BaseCode | FullCode\n\
+    \  ```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2974
+  category_confidence: keyword
+- id: c_2
+  file: src/pipecat/services/speechmatics/stt.py
+  start_line: 610
+  end_line: 610
+  title: The language conversation utility functions weren't previously used. This uses them and aligns with the
+    other STT and TT
+  description: The language conversation utility functions weren't previously used. This uses them and aligns with
+    the other STT and TTS services.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2974
+  category_confidence: keyword
+- id: c_3
+  file: src/pipecat/services/whisper/stt.py
+  start_line: 109
+  end_line: 109
+  title: '👍 '
+  description: '👍 '
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2974
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,59 @@
+id: swe-prbench-stylelint__9022
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/stylelint/stylelint.git
+pr_url: https://github.com/stylelint/stylelint/pull/9022
+base: 587b578b898bc88498189bb27b5a210fc7fd77d3
+head: 48a6791882e3716c005658b0fd758da40d6ebe07
+language: JavaScript
+title: Fix performance of rule resolution
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: lib/rules/index.mjs
+  start_line: 11
+  end_line: 11
+  title: '[suggestion] What about reducing `.has()` call like this?'
+  description: "[suggestion] What about reducing `.has()` call like this?\n\n```js\nfunction getCachedRule(ruleName)\
+    \ {\n\tlet rule = ruleCache.get(ruleName);\n\n\tif (!rule) {\n\t\trule = import(`./${ruleName}/index.mjs`).then((m)\
+    \ => m.default);\n\t\truleCache.set(ruleName, rule);\n\t}\n\n\treturn rule;\n}\n```"
+  evidence_url: https://github.com/stylelint/stylelint/pull/9022
+  category_confidence: keyword
+- id: c_2
+  file: lib/rules/index.mjs
+  start_line: 2
+  end_line: 2
+  title: '[suggestion] I''d like to keep the existing form to benefit from type-safety:'
+  description: "[suggestion] I'd like to keep the existing form to benefit from type-safety:\n\n```js\n/** @type\
+    \ {import('stylelint').PublicApi['rules']} */\nconst rules = {\n  // ...\n};\n```\n\nSo, what about the following\
+    \ way?\n\n```js\n/** @type {import('stylelint').PublicApi['rules']} */\nconst rules = {\n\tget 'alpha-value-notation'()\
+    \ {\n\t\treturn getCachedRule('alpha-value-notation');\n\t},\n  // ...\n};\n```\n\nIf doing so, we would have\
+    \ to use the `any` type to avoid a bunch of type errors like this:\n\n```js\n/**\n * NOTE: Use the `any` type\
+    \ to avoid a lot of useless casting.\n *\n * @typedef {any} Rule\n */\n\n/** @type {Map<string, Promise<Rule>>}\
+    \ */\n\n/**\n * @param {string} ruleName\n * @returns {Promise<Rule>}\n */\n```"
+  evidence_url: https://github.com/stylelint/stylelint/pull/9022
+  category_confidence: keyword
+- id: c_3
+  file: lib/lintPostcssResult.mjs
+  start_line: 69
+  end_line: 69
+  title: '[suggestion] This casting seems unnecessary:'
+  description: "[suggestion] This casting seems unnecessary:\n\n```suggestion\n\t\t\treturn [ruleName, ruleFunction];\n\
+    ```"
+  evidence_url: https://github.com/stylelint/stylelint/pull/9022
+  category_confidence: keyword
+- id: c_4
+  agent: infra
+  file: lib/lintPostcssResult.mjs
+  start_line: 82
+  end_line: 82
+  title: '[suggestion] Creating the `Map` object and increasing the `for` loop seems unnecessary. Is it reasonable
+    to keep the ori'
+  description: "[suggestion] Creating the `Map` object and increasing the `for` loop seems unnecessary. Is it reasonable\
+    \ to keep the original form like this?\n\n```js\nfor (const [ruleName, ruleFunction] of ruleEntries) {\n\tif\
+    \ (ruleFunction === undefined) {\n\t\t// ...\n\t\tcontinue;\n\t}\n\n\t// ...\n}\n```"
+  evidence_url: https://github.com/stylelint/stylelint/pull/9022
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

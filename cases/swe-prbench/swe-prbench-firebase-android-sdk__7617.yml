@@ -1,0 +1,61 @@
+id: swe-prbench-firebase-android-sdk__7617
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/firebase/firebase-android-sdk.git
+pr_url: https://github.com/firebase/firebase-android-sdk/pull/7617
+base: a41dfcf12cbbe0dd269fcfb7f78bb7e69090a494
+head: 8605a9e053d729056a11a6657d0081929b04ff5d
+language: Java
+title: 'dataconnect: testing: de-duplicate "proto value path" logic'
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  agent: tests
+  file: firebase-dataconnect/testutil/src/main/kotlin/com/google/firebase/dataconnect/testutil/DataConnectPathSegmentTestExts.kt
+  start_line: 24
+  end_line: 24
+  title: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)'
+  description: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)
+
+
+    This comment is slightly misleading. It states that the functions are "copied verbatim" from `DataConnectPathSegment.kt`,
+    but some functions, like `appendPathStringTo`, have different implementations (e.g., quoting field names) to
+    preserve the behavior from the old `ProtoValuePath.kt` that tests rely on.
+
+
+    To avoid confusion, I suggest updating the comment to clarify that these are test-specific utilities adapted
+    for `DataConnectPathSegment`.
+
+
+    ```suggestion
+
+    // NOTE: Many of the functions below provide test utilities for working with `DataConnectPath`.
+
+    // They are similar to the internal helpers in
+
+    // `src/main/kotlin/com/google/firebase/dataconnect/DataConnectPathSegment.kt`, but some have
+
+    // been adapted for testing purposes (e.g., `toPathString` quotes fields).
+
+    ```'
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7617
+  category_confidence: keyword
+- id: c_2
+  agent: blast-radius
+  file: firebase-dataconnect/testutil/src/main/kotlin/com/google/firebase/dataconnect/testutil/DataConnectPathSegmentTestExts.kt
+  start_line: 139
+  end_line: 139
+  title: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)'
+  description: "![low](https://www.gstatic.com/codereviewagent/low-priority.svg)\n\nThe nullable receiver `DataConnectPathSegment?`\
+    \ on `fieldOrThrow` and `listIndexOrThrow` can be misleading. If `this` is `null`, a `TypeCastException` is\
+    \ thrown, which might be unexpected. \n\nChanging the receiver to be non-nullable (`DataConnectPathSegment`)\
+    \ would clarify the function's contract: it operates on a non-null segment and throws if the type is wrong.\
+    \ This encourages callers to handle nullability explicitly, improving code clarity. The existing call sites\
+    \ in this PR already use non-null receivers, so they won't need to be changed.\n\n```suggestion\nfun DataConnectPathSegment.fieldOrThrow():\
+    \ String = (this as DataConnectPathSegment.Field).field\n\nfun DataConnectPathSegment.listIndexOrThrow(): Int\
+    \ =\n  (this as DataConnectPathSegment.ListIndex).index\n```"
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7617
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

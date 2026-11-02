@@ -1,0 +1,45 @@
+id: qodo-tauri-9
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/tauri.git
+pr_url: https://github.com/agentic-review-benchmarks/tauri/pull/9
+head: refs/pull/9/head
+title: tauri
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: crates/tauri-bundler/Cargo.toml
+  start_line: 1
+  end_line: 14
+  rule: Workspace Members Must Use Consistent Metadata
+  title: Homepage duplicated in workspace member
+  description: The rule requires workspace members to inherit metadata from the workspace level using `.workspace
+    = true` rather than duplicating values. The homepage field is defined at both workspace and crate level.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/9
+- id: q2
+  file: crates/tauri-cli/metadata-v2.json
+  start_line: 6
+  end_line: 6
+  title: Incorrect tauri version in metadata file
+  description: The metadata-v2.json file specifies tauri version as "2.8.2" but the actual tauri crate version is
+    "2.8.3" as shown in crates/tauri/Cargo.toml. This version mismatch will cause the CLI to report incorrect version
+    information to tools and scripts that depend on this metadata. The PR updated the tauri version to 2.8.3, but
+    the metadata file was not updated accordingly, creating an inconsistency between the actual library version
+    and the advertised version.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/9
+  category_confidence: keyword
+- id: q3
+  file: crates/tauri-cli/Cargo.toml
+  start_line: 50
+  end_line: 50
+  title: Dependency version mismatch for tauri-bundler
+  description: The tauri-cli Cargo.toml declares a dependency on tauri-bundler version "2.6.0", but the actual tauri-bundler
+    crate version is "2.6.1" as specified in crates/tauri-bundler/Cargo.toml. This creates a version constraint
+    mismatch that could cause build failures or prevent the CLI from using the updated bundler with the bug fix
+    for 32-bit Windows builds. The CHANGELOG indicates this version should have been updated to 2.6.1 to pick up
+    the binary patching fix.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/9
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

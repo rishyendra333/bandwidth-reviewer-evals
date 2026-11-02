@@ -1,0 +1,21 @@
+id: mined-getsentry-sentry-24042-7b726e75
+source: mined
+label_quality: weak
+split: test
+repo: https://github.com/getsentry/sentry.git
+pr_url: https://github.com/getsentry/sentry/pull/24042
+base: 834ab6ff2132a49a8decbdf06ce2d21326b070f6
+head: 7b726e75368c91346047615f179483c0f583526b
+title: 'fix(grouping): Improve inApp grouping for Cocoa'
+expected:
+- id: c581208541
+  file: src/sentry/grouping/enhancement-configs/legacy@2019-03-12.txt
+  start_line: 28
+  end_line: 28
+  title: "This is a bit confusing:\r"
+  description: "This is a bit confusing:\r\n\r\n> only mark the main executable as inApp and not as well dynamic\
+    \ libs inside the application \r\n\r\nDo you mean we mark only the main executable as `inApp` and nothing else.\
+    \ including dynamic libraries used by the application?"
+  evidence_url: https://github.com/getsentry/sentry/pull/24042#discussion_r581208541
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

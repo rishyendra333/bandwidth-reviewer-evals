@@ -1,0 +1,139 @@
+id: swe-prbench-pipecat__3495
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/3495
+base: 308829f92ba1f4f920189cec634fe77a7c6f67c6
+head: 30053132fb0359ee6220b176f213a79f97c1317f
+language: Python
+title: Add TTFB metrics for STT services
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: changelog/3495.changed.md
+  start_line: 1
+  end_line: 1
+  title: Maybe a note that we know it's not _technically_ TTFB, but it's getting at what we really care about when
+    we look at TTF
+  description: 'Maybe a note that we know it''s not _technically_ TTFB, but it''s getting at what we really care
+    about when we look at TTFB: the delay between sending data to the server and getting a response.'
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3495
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: src/pipecat/services/assemblyai/stt.py
+  start_line: 164
+  end_line: 164
+  title: 'Just curious: any reason you left a comment here? Looks like in the other STT services you just don''t
+    mention the base c'
+  description: 'Just curious: any reason you left a comment here? Looks like in the other STT services you just
+    don''t mention the base class magic'
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3495
+  category_confidence: keyword
+- id: c_3
+  file: src/pipecat/services/stt_service.py
+  start_line: 71
+  end_line: 71
+  title: Again might be worth leaving a note somewhere in code (not saying it necessarily needs to be here) that
+    what we're calli
+  description: Again might be worth leaving a note somewhere in code (not saying it necessarily needs to be here)
+    that what we're calling "TTFB" is not technically TTFB, but rather the delay between the user stopping speaking
+    and receiving the last transcript, which gets at the "spirit" of TTFB.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3495
+  category_confidence: keyword
+- id: c_4
+  file: src/pipecat/services/stt_service.py
+  start_line: 210
+  end_line: 210
+  title: Huh, was this just missing before?
+  description: Huh, was this just missing before?
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3495
+  category_confidence: keyword
+- id: c_5
+  file: src/pipecat/services/stt_service.py
+  start_line: 334
+  end_line: 334
+  title: Maybe mention that this is an approximation of the "request send time" of the last bit of user audio, to
+    correlate to th
+  description: Maybe mention that this is an approximation of the "request send time" of the last bit of user audio,
+    to correlate to the eventual transcription response.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3495
+  category_confidence: keyword
+- id: c_6
+  file: src/pipecat/services/sarvam/stt.py
+  start_line: 446
+  end_line: 446
+  title: "Should we check here if we should or not interrupt ?\r"
+  description: "Should we check here if we should or not interrupt ?\r\n\r\nThat means, we should add a new parameter\
+    \ to the class, like we did for the other STT services:\r\n`should_interrupt: bool = True, `"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3495
+  category_confidence: keyword
+- id: c_7
+  file: src/pipecat/services/cartesia/stt.py
+  start_line: 228
+  end_line: 228
+  title: If we move this to the base class, then we could set this in the base `STTService` class in `super().process_frame()`
+    wo
+  description: If we move this to the base class, then we could set this in the base `STTService` class in `super().process_frame()`
+    would do it.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3495
+  category_confidence: keyword
+- id: c_8
+  file: src/pipecat/services/cartesia/stt.py
+  start_line: 176
+  end_line: 176
+  title: 'It feels we should do this in the base class since we are repeating it in many subclasses. Then, we could
+    have a method '
+  description: "It feels we should do this in the base class since we are repeating it in many subclasses. Then,\
+    \ we could have a method to set it\r\n\r\n```\r\nself.set_final_transcription(True | False)\r\n```\r\n\r\nthen,\
+    \ we could override `STTService.push_frame()` and automatically set `finalized`. Something like\r\n\r\n```\r\
+    \nasync def push_frame(self, frame, direction):\r\n    if isinstance(frame, TranscriptionFrame):\r\n       \
+    \ frame.finalized = self._finalize_pending\r\n\r\n    await super().push_frame(frame, direction)\r\n````"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3495
+  category_confidence: keyword
+- id: c_9
+  file: src/pipecat/services/cartesia/stt.py
+  start_line: 233
+  end_line: 233
+  title: This would also be in the base class. It doesn't matter if the websocket is closed or not.
+  description: This would also be in the base class. It doesn't matter if the websocket is closed or not.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3495
+  category_confidence: keyword
+- id: c_10
+  file: src/pipecat/services/cartesia/stt.py
+  start_line: 361
+  end_line: 361
+  title: And these two changes would go away.
+  description: And these two changes would go away.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3495
+  category_confidence: keyword
+- id: c_11
+  file: src/pipecat/services/deepgram/flux/stt.py
+  start_line: 671
+  end_line: 671
+  title: If we do the changes above we would just set the base class `set_finalize_pending` to True in the constructor
+    and no nee
+  description: If we do the changes above we would just set the base class `set_finalize_pending` to True in the
+    constructor and no need to set it here.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3495
+  category_confidence: keyword
+- id: c_12
+  file: src/pipecat/services/soniox/stt.py
+  start_line: 385
+  end_line: 385
+  title: Same as with Deepgram Flux
+  description: Same as with Deepgram Flux
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3495
+  category_confidence: keyword
+- id: c_13
+  file: src/pipecat/services/stt_service.py
+  start_line: 367
+  end_line: 367
+  title: here's where we would handle the `_finalize_pending`
+  description: here's where we would handle the `_finalize_pending`
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3495
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

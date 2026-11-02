@@ -1,0 +1,23 @@
+id: swe-prbench-pipecat__3692
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/3692
+base: aa6c9797cad5e39a78094d03733fe4e4a3a13838
+head: 981253c70386f43faf09dfb59eeb3c710b009758
+language: Python
+title: Rename RequestMetadataFrame to ServiceSwitcherRequestMetadataFrame with service targeting
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/pipecat/pipeline/service_switcher.py
+  start_line: 234
+  end_line: 234
+  title: Good catch. I guess this will allow requesting metadata for switchers down the pipeline.
+  description: Good catch. I guess this will allow requesting metadata for switchers down the pipeline.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3692
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

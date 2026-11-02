@@ -1,0 +1,58 @@
+id: swe-prbench-zod__5578
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/colinhacks/zod.git
+pr_url: https://github.com/colinhacks/zod/pull/5578
+base: d694602f4ae29e6b0b3842ac54ee4422c4a354e0
+head: bf88dbe2e9db1007ffbb8cdb79414770df583f08
+language: TypeScript
+title: Improve metadata tracking across child-parent relationships
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: play.ts
+  start_line: 1
+  end_line: 1
+  title: This looks like debug/exploration code that shouldn't be committed. Consider reverting this file or adding
+    it to `.gitig
+  description: This looks like debug/exploration code that shouldn't be committed. Consider reverting this file
+    or adding it to `.gitignore`.
+  evidence_url: https://github.com/colinhacks/zod/pull/5578
+  category_confidence: keyword
+- id: c_2
+  agent: blast-radius
+  file: packages/zod/src/v4/core/to-json-schema.ts
+  start_line: 416
+  end_line: 416
+  title: '`JSON.stringify` comparison for equality is O(n) and can be slow for deeply nested schemas. It''s also
+    order-dependent fo'
+  description: '`JSON.stringify` comparison for equality is O(n) and can be slow for deeply nested schemas. It''s
+    also order-dependent for object properties. If this path is hot, consider a shallow key comparison or structural
+    equality check. That said, this is finalization code that runs once per schema, so it may be acceptable.'
+  evidence_url: https://github.com/colinhacks/zod/pull/5578
+  category_confidence: keyword
+- id: c_3
+  agent: blast-radius
+  file: packages/zod/src/v4/core/to-json-schema.ts
+  start_line: 445
+  end_line: 445
+  title: The `!seen.isParent` guard was removed, doubling the `overrideCount` in tests. Is this intentional? If
+    users were relyin
+  description: The `!seen.isParent` guard was removed, doubling the `overrideCount` in tests. Is this intentional?
+    If users were relying on overrides *not* being called for parent schemas (e.g., to avoid double-processing),
+    this is a breaking change.
+  evidence_url: https://github.com/colinhacks/zod/pull/5578
+  category_confidence: keyword
+- id: c_4
+  file: packages/zod/src/v4/core/to-json-schema.ts
+  start_line: 400
+  end_line: 400
+  title: 'Using `(zodSchema as any)._zod.parent` bypasses type safety. Since `zodSchema` is typed as `schemas.$ZodType`,
+    consider '
+  description: Using `(zodSchema as any)._zod.parent` bypasses type safety. Since `zodSchema` is typed as `schemas.$ZodType`,
+    consider adding `parent` to the `$ZodType` interface if it's a supported property, or use a type guard.
+  evidence_url: https://github.com/colinhacks/zod/pull/5578
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,72 @@
+id: swe-prbench-cupy__9554
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/cupy/cupy.git
+pr_url: https://github.com/cupy/cupy/pull/9554
+base: 662509837a8e92682f351d4af41de4c7ba12448e
+head: f0fe5e64c811f2b30c56c731ede3bbf689f6b043
+language: Python
+title: Improve pathfinder support
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: cupy_backends/cuda/_softlink.pyx
+  start_line: 28
+  end_line: 28
+  title: "xref: https://github.com/python/cpython/issues/143304\r"
+  description: "xref: https://github.com/python/cpython/issues/143304\r\n```suggestion\r\n            # Note: It\
+    \ seems CDLL does not honor handle starting Python 3.13,\r\n            # so we overwrite it to be safe. (xref:\
+    \ python/cpython#143304)\r\n            self._cdll._handle = handle\r\n```"
+  evidence_url: https://github.com/cupy/cupy/pull/9554
+  category_confidence: keyword
+- id: c_2
+  file: cupy_backends/cuda/_softlink.pyx
+  start_line: 25
+  end_line: 25
+  title: "This hits a bug in Python 3.14.0 on Windows, where `name` is used without checks:\r"
+  description: "This hits a bug in Python 3.14.0 on Windows, where `name` is used without checks:\r\n```python\r\
+    \ncupy_backends/cuda/_softlink.pyx:25: in cupy_backends.cuda._softlink.SoftLink.__init__\r\n    ???\r\nC:\\\
+    Development\\Python\\Python314\\Lib\\ctypes\\__init__.py:452: in __init__\r\n    if '/' in name or '\\\\' in\
+    \ name:\r\n       ^^^^^^^^^^^\r\nE   TypeError: argument of type 'NoneType' is not a container or iterable\r\
+    \n```\r\nSince this is very specific to this particular OS + Python combo (it's fixed in Python 3.14.1), I intend\
+    \ to ignore it and just bump the CI version, unless there is a strong desire to accommodate this situation."
+  evidence_url: https://github.com/cupy/cupy/pull/9554
+  category_confidence: keyword
+- id: c_3
+  file: cupy/_environment.py
+  start_line: 164
+  end_line: 164
+  title: 'TODO: This is incorrect for CUDA 13 + Windows + wheels.'
+  description: 'TODO: This is incorrect for CUDA 13 + Windows + wheels.'
+  evidence_url: https://github.com/cupy/cupy/pull/9554
+  category_confidence: keyword
+- id: c_4
+  file: cupy_backends/cuda/libs/cusolver.pyx
+  start_line: 1011
+  end_line: 1011
+  title: "```suggestion\r"
+  description: "```suggestion\r\n```"
+  evidence_url: https://github.com/cupy/cupy/pull/9554
+  category_confidence: keyword
+- id: c_5
+  file: cupy_backends/cuda/libs/cusparse.pyx
+  start_line: 1380
+  end_line: 1380
+  title: "```suggestion\r"
+  description: "```suggestion\r\n```"
+  evidence_url: https://github.com/cupy/cupy/pull/9554
+  category_confidence: keyword
+- id: c_6
+  file: cupy/cuda/cufft.pyx
+  start_line: 65
+  end_line: 65
+  title: I think we need a guard here because `raise NotImplementedError` is deleted. I will do this in a separate
+    PR.
+  description: "I think we need a guard here because `raise NotImplementedError` is deleted. I will do this in a\
+    \ separate PR.\n\n```suggestion\n            prefix = 'cufft'\n        else:\n            raise RuntimeError(\"\
+    This feature requires CUDA 12.8+\")\n```"
+  evidence_url: https://github.com/cupy/cupy/pull/9554
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

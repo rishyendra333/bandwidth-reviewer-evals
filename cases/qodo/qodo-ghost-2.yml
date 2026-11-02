@@ -1,0 +1,61 @@
+id: qodo-ghost-2
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/Ghost.git
+pr_url: https://github.com/agentic-review-benchmarks/Ghost/pull/2
+head: refs/pull/2/head
+title: Ghost
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: apps/comments-ui/src/components/content/forms/reply-form.tsx
+  start_line: 47
+  end_line: 47
+  rule: Tailwind CSS Classes Must Follow Standard Ordering
+  title: Tailwind classes in incorrect order
+  description: 'Tailwind utility classes must follow standard ordering: layout, positioning, sizing, spacing (margin
+    before padding), typography, visual effects. The classes have padding (pr-2) before margin (mt-[-16px]), which
+    violates this convention.'
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/2
+- id: q2
+  agent: conventions
+  file: apps/comments-ui/src/components/content/forms/form.tsx
+  start_line: 311
+  end_line: 315
+  title: Missing optional chaining causes runtime error when openForm is undefined
+  description: The code accesses `openForm.in_reply_to_snippet` without optional chaining, but openForm can be undefined
+    when rendering certain forms (like the main comment form). The original code correctly used `openForm?.in_reply_to_snippet`
+    with optional chaining. This will cause a "Cannot read property 'in_reply_to_snippet' of undefined" runtime
+    error when the FormWrapper is rendered without an openForm prop, crashing the component.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/2
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: apps/comments-ui/src/components/content/forms/form.tsx
+  start_line: 258
+  end_line: 265
+  title: Editor editability incorrectly depends on member expertise instead of name
+  description: The Form component determines whether the editor should be editable by checking `member?.expertise`
+    instead of `memberName` (which is derived from `member?.name`). According to the comment and the original logic,
+    the editor should be disabled only when the member doesn't have a name or when submitting. Expertise is optional
+    metadata, but name is required for posting. This bug prevents users without expertise from typing in the comment
+    editor, even though they have a valid name and should be allowed to comment.
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/2
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: apps/comments-ui/src/components/content/forms/reply-form.tsx
+  start_line: 24
+  end_line: 35
+  title: Reply threading broken for nested comments due to incorrect in_reply_to_id
+  description: 'The submit function uses `parent.id` as `in_reply_to_id` instead of `openForm.in_reply_to_id`. For
+    nested replies (replying to a reply), these values differ: `openForm.in_reply_to_id` points to the specific
+    comment being replied to, while `parent.id` points to the top-level parent comment. Using `parent.id` breaks
+    the reply chain, causing nested replies to be incorrectly threaded to the wrong comment. This destroys the conversation
+    hierarchy and makes it impossible to track which comment a user is actually replying to in multi-level discussions.'
+  evidence_url: https://github.com/agentic-review-benchmarks/Ghost/pull/2
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

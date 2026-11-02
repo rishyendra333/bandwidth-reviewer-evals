@@ -1,0 +1,114 @@
+id: swe-prbench-boto3__4629
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/boto/boto3.git
+pr_url: https://github.com/boto/boto3/pull/4629
+base: 71104782ccd5e3198f04e00d55c21a43a0aba3cb
+head: 177e90022e3d3975e7e07a42b17ec3dfd9c1797a
+language: Python
+title: Add new preferred transfer client mode to enable CRT in all environments
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: boto3/s3/transfer.py
+  start_line: 195
+  end_line: 195
+  title: How would you feel about adding some logic to `create_transfer_manager` that checks the CRT config and
+    raises an excepti
+  description: "How would you feel about adding some logic to `create_transfer_manager` that checks the CRT config\
+    \ and raises an exception if the CRT is set as the preferred transfer manager but it can't be loaded?  \r\n\r\
+    \nThat way a user won't have their config silently ignored if they forget to install the CRT on their system."
+  evidence_url: https://github.com/boto/boto3/pull/4629
+  category_confidence: keyword
+- id: c_2
+  file: boto3/s3/transfer.py
+  start_line: 210
+  end_line: 210
+  title: What do the top level configuration parameters on `download_obj`, `download_file`, `upload_obj`, and `upload_file`
+    do wh
+  description: What do the top level configuration parameters on `download_obj`, `download_file`, `upload_obj`,
+    and `upload_file` do when this is turned on?
+  evidence_url: https://github.com/boto/boto3/pull/4629
+  category_confidence: keyword
+- id: c_3
+  file: boto3/crt.py
+  start_line: 200
+  end_line: 200
+  title: Ideally, validation would occur when the CRT request args are being built in s3transfer since technically
+    the config val
+  description: "Ideally, validation would occur when the CRT request args are being built in s3transfer since technically\
+    \ the config values could be changed after creating the CRT transfer manager. The reason I'm not doing that\
+    \ right now is because s3transfer doesn't have knowledge of boto3's transfer config aliases, `max_concurrency`\
+    \ and `max_io_queue`.\r\n\r\nI'm wondering if, for aliases, we use the alias values as the ground truth when\
+    \ performing validation (ie `max_request_concurrency` and `max_io_queue_size`.\r\n- s3transfer has knowledge\
+    \ of these config properties.\r\n- boto3's `TransferConfig` will always set values for alias keys and values\
+    \ when setting an alias key. But will only set the alias value when setting the alias value. So for example:\r\
+    \n  - `config.max_concurrency = 10` sets both `max_concurrency` and `max_request_concurrency`\r\n  - But `config.max_request_concurrency\
+    \ = 10` only sets `max_request_concurrency`.\r\n\r\nIf we always take the alias value as the param to validate\
+    \ on, then we can move this logic to s3transfer."
+  evidence_url: https://github.com/boto/boto3/pull/4629
+  category_confidence: keyword
+- id: c_4
+  file: boto3/s3/transfer.py
+  start_line: 205
+  end_line: 205
+  title: 'There exists a `MissingDependencyException` error in botocore that we usually throw for cases when we''re
+    missing CRT or '
+  description: "There exists a `MissingDependencyException` error in botocore that we usually throw for cases when\
+    \ we're missing CRT or don't have a minimum supported version. I think we should do one of the following:\r\n\
+    - Use `MissingDependencyException`\r\n- Have `MissingMinimumCrtVersionError` inherit from `MissingDependencyException`\
+    \ so people catching these types of exceptions don't have to try and catch a new one "
+  evidence_url: https://github.com/boto/boto3/pull/4629
+  category_confidence: keyword
+- id: c_5
+  file: boto3/s3/transfer.py
+  start_line: 333
+  end_line: 333
+  title: I feel like we should document which config options are allowed when setting `preferred_transfer_client`
+    to `crt`. In th
+  description: I feel like we should document which config options are allowed when setting `preferred_transfer_client`
+    to `crt`. In the current state of this PR, if users try to set an unsupported value, they will receive an exception
+    that tells them which config options they set are invalid, but there is no documentation about which options
+    are allowed.
+  evidence_url: https://github.com/boto/boto3/pull/4629
+  category_confidence: keyword
+- id: c_6
+  file: boto3/crt.py
+  start_line: 49
+  end_line: 49
+  title: 'Looking at https://github.com/boto/s3transfer/pull/361, it seems like `multipart_chunksize`, `multipart_threshold`,
+    and '
+  description: 'Looking at https://github.com/boto/s3transfer/pull/361, it seems like `multipart_chunksize`, `multipart_threshold`,
+    and `preferred_transfer_client` are the config options that we actually use for CRT.
+
+
+    Why are `max_concurrency` and `max_request_concurrency` allowed if they never get passed to the CRT? Or where
+    do they get passed? '
+  evidence_url: https://github.com/boto/boto3/pull/4629
+  category_confidence: keyword
+- id: c_7
+  file: boto3/s3/transfer.py
+  start_line: 196
+  end_line: 196
+  title: So we're currently checking for a minimum supported version of v0.19.18 for `awscrt`. I think there are
+    some requirement
+  description: So we're currently checking for a minimum supported version of v0.19.18 for `awscrt`. I think there
+    are some requirements we're waiting on from a new version of CRT for the new `crt` option. Does this need its
+    own min version check or is v0.19.18 good enough?
+  evidence_url: https://github.com/boto/boto3/pull/4629
+  category_confidence: keyword
+- id: c_8
+  file: boto3/s3/transfer.py
+  start_line: 190
+  end_line: 190
+  title: I feel like this change is going to be a bit disruptive. I think we need to keep the `0.19.18` minimum
+    CRT version check
+  description: I feel like this change is going to be a bit disruptive. I think we need to keep the `0.19.18` minimum
+    CRT version check for backwards compatibility for `auto` users, but do an additional check for `0.29.0` for
+    users configuring`crt`
+  evidence_url: https://github.com/boto/boto3/pull/4629
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

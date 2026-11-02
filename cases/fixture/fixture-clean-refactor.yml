@@ -1,0 +1,18 @@
+id: fixture-clean-refactor
+source: fixture
+label_quality: confirmed
+repo: ../blast-radius-demo
+base: main
+head: fixture/clean-refactor
+title: message_cost's arguments are swapped and every caller is updated. Nothing breaks.
+tags:
+- planted
+- blast-radius
+clean: true
+max_inline: 0
+must_not_flag:
+- file: app/pricing.py
+  symbol: app/pricing.py:message_cost
+- file: app/bulk_send.py
+  symbol: app/bulk_send.py:estimate_cost
+notes: message_cost's arguments are swapped and every caller is updated. Nothing breaks.

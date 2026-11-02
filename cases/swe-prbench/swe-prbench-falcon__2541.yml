@@ -1,0 +1,180 @@
+id: swe-prbench-falcon__2541
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/falconry/falcon.git
+pr_url: https://github.com/falconry/falcon/pull/2541
+base: 40ecd717cfc931cb6015a9cbdc321f31265b5abf
+head: c7aac1982cd88dcb84badf5ddc2df2f395178d50
+language: Python
+title: 'feat(routing): add support for QUERY HTTP method'
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: wheelhouse_py311/falcon-4.2.0.dev1-cp311-cp311-win_amd64.whl
+  title: We normally don't store binary artifacts like that in the source repository. Could you please review the
+    proposed change
+  description: We normally don't store binary artifacts like that in the source repository. Could you please review
+    the proposed changes yourself?
+  evidence_url: https://github.com/falconry/falcon/pull/2541
+  category_confidence: keyword
+- id: c_2
+  file: docs/api/routing.rst
+  start_line: 172
+  end_line: 172
+  title: 'I think this section might be too excessive for a single HTTP verb, we don''t document other verbs on
+    this level either. '
+  description: I think this section might be too excessive for a single HTTP verb, we don't document other verbs
+    on this level either. Let's write a concise news fragment instead.
+  evidence_url: https://github.com/falconry/falcon/pull/2541
+  category_confidence: keyword
+- id: c_3
+  file: docs/_newsfragments/2541.query_method.rst
+  start_line: 1
+  end_line: 1
+  title: 'Sorry to be blunt, but this looks like AI slop. :imp: This looks like Rst embedded in Markdown, just like
+    straight from '
+  description: "Sorry to be blunt, but this looks like AI slop. :imp: This looks like Rst embedded in Markdown,\
+    \ just like straight from LLM output.\r\n\r\nCan you please run `tox -e towncrier`, and manually check the output\
+    \ in the browser? You don't need headings in newsfragments either. Just tell a short story what has been done."
+  evidence_url: https://github.com/falconry/falcon/pull/2541
+  category_confidence: keyword
+- id: c_4
+  file: falcon/constants.py
+  start_line: 65
+  end_line: 65
+  title: This URL seems to render 404. Have you checked it yourself?
+  description: This URL seems to render 404. Have you checked it yourself?
+  evidence_url: https://github.com/falconry/falcon/pull/2541
+  category_confidence: keyword
+- id: c_5
+  agent: security
+  file: tests/test_query_params.py
+  start_line: 152
+  end_line: 152
+  title: "Let's not use the deprecated `RequestOptions.auto_parse_form_urlencoded`.\r"
+  description: "Let's not use the deprecated `RequestOptions.auto_parse_form_urlencoded`.\r\nNormally, the recommended\
+    \ way to deserialize a body is via [`req.get_media()`](https://falcon.readthedocs.io/en/stable/api/request_and_response_wsgi.html#falcon.Request.get_media)."
+  evidence_url: https://github.com/falconry/falcon/pull/2541
+  category_confidence: keyword
+- id: c_6
+  file: falcon/constants.py
+  start_line: 66
+  end_line: 66
+  title: Let's add `QUERY` to a new list below. Not sure what the best name for this variable would be, maybe this
+    could be a val
+  description: Let's add `QUERY` to a new list below. Not sure what the best name for this variable would be, maybe
+    this could be a valid use case to prompt LLM for suggestions. Maybe `HTTPWG_DRAFT_METHODS` or smth like that.
+  evidence_url: https://github.com/falconry/falcon/pull/2541
+  category_confidence: keyword
+- id: c_7
+  file: docs/api/routing.rst
+  start_line: 173
+  end_line: 173
+  title: 'let''s revert this cosmetic change '
+  description: 'let''s revert this cosmetic change '
+  evidence_url: https://github.com/falconry/falcon/pull/2541
+  category_confidence: keyword
+- id: c_8
+  file: docs/_newsfragments/2541.query_method.rst
+  start_line: 3
+  end_line: 3
+  title: "> It is safe, idempotent, and may include an optional request body.\r"
+  description: "> It is safe, idempotent, and may include an optional request body.\r\n\r\nI think we could remove\
+    \ this like, instead we could link with `..seealso` to the ietf page https://www.ietf.org/archive/id/draft-ietf-httpbis-safe-method-w-body-11.html"
+  evidence_url: https://github.com/falconry/falcon/pull/2541
+  category_confidence: keyword
+- id: c_9
+  file: docs/_newsfragments/2541.query_method.rst
+  start_line: 4
+  end_line: 4
+  title: "Have you checked the rendered docs?\r"
+  description: "Have you checked the rendered docs?\r\nIt is not your fault, but IIRC it looks odd in Towncrier\
+    \ if you have any special directive just before the issue number, so we either need to restructure this that\
+    \ the fragment ends with plain text, or just move this into a normal sentence, like `... on resources (see also:\
+    \ ...)`."
+  evidence_url: https://github.com/falconry/falcon/pull/2541
+  category_confidence: keyword
+- id: c_10
+  file: falcon/constants.py
+  start_line: 64
+  end_line: 64
+  title: Remove "various" for now, we currently only have one draft at hand.
+  description: Remove "various" for now, we currently only have one draft at hand.
+  evidence_url: https://github.com/falconry/falcon/pull/2541
+  category_confidence: keyword
+- id: c_11
+  file: falcon/constants.py
+  start_line: 65
+  end_line: 65
+  title: 'A nitpick: maybe this would be better off as `HTTP_WG_DRAFT_METHODS`? '
+  description: 'A nitpick: maybe this would be better off as `HTTP_WG_DRAFT_METHODS`? '
+  evidence_url: https://github.com/falconry/falcon/pull/2541
+  category_confidence: keyword
+- id: c_12
+  agent: tests
+  file: tests/test_query_params.py
+  start_line: 155
+  end_line: 155
+  title: "Don't check private attributes like that unless really needed.\r"
+  description: "Don't check private attributes like that unless really needed.\r\n\r\nIn fact, in this case it would\
+    \ be good to also implement an async test."
+  evidence_url: https://github.com/falconry/falcon/pull/2541
+  category_confidence: keyword
+- id: c_13
+  agent: conventions
+  file: docs/_newsfragments/2539.newandimproved.rst
+  title: This file must be named according to the pattern [`{issue_number}.{fragment_type}.rst`](https://falcon.readthedocs.io/en
+  description: "This file must be named according to the pattern [`{issue_number}.{fragment_type}.rst`](https://falcon.readthedocs.io/en/stable/community/contributing.html#changelog).\r\
+    \n\r\n:arrow_right: TL;DR rename this file to `2539.newandimproved.rst`."
+  evidence_url: https://github.com/falconry/falcon/pull/2541
+  category_confidence: keyword
+- id: c_14
+  agent: tests
+  file: tests/test_query_params.py
+  start_line: 188
+  end_line: 188
+  title: You don't need to use the parametrized `asgi` fixture if you only take the async path.
+  description: You don't need to use the parametrized `asgi` fixture if you only take the async path.
+  evidence_url: https://github.com/falconry/falcon/pull/2541
+  category_confidence: keyword
+- id: c_15
+  agent: tests
+  file: tests/test_query_params.py
+  start_line: 199
+  end_line: 199
+  title: Is this inline import necessary? Normally it is enough to use the `util` fixture to create an app, otherwise
+    you can imp
+  description: Is this inline import necessary? Normally it is enough to use the `util` fixture to create an app,
+    otherwise you can import it at the top of the file.
+  evidence_url: https://github.com/falconry/falcon/pull/2541
+  category_confidence: keyword
+- id: c_16
+  file: tests/test_query_params.py
+  start_line: 204
+  end_line: 204
+  title: "Is this `try.. except` necessary? Normally we would know whether this raises or not in a deterministic\
+    \ fashion.\r"
+  description: "Is this `try.. except` necessary? Normally we would know whether this raises or not in a deterministic\
+    \ fashion.\r\n"
+  evidence_url: https://github.com/falconry/falcon/pull/2541
+  category_confidence: keyword
+- id: c_17
+  file: tests/test_query_params.py
+  start_line: 192
+  end_line: 192
+  title: Please import at the top of the file.
+  description: Please import at the top of the file.
+  evidence_url: https://github.com/falconry/falcon/pull/2541
+  category_confidence: keyword
+- id: c_18
+  agent: security
+  file: tests/test_query_params.py
+  start_line: 174
+  end_line: 174
+  title: When would a deserialized URL-encoded media object (a `dict`) have an `__await__` method?
+  description: When would a deserialized URL-encoded media object (a `dict`) have an `__await__` method?
+  evidence_url: https://github.com/falconry/falcon/pull/2541
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

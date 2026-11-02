@@ -1,0 +1,133 @@
+id: swe-prbench-pipecat__3084
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/3084
+base: 9efb21d61ee13690d86d3aa5e042ca8a1232c47c
+head: 1330ef3ad60fe10108b8b345869a50fd7b1e8ee2
+language: Python
+title: Improving error handler.
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: src/pipecat/frames/frames.py
+  start_line: 844
+  end_line: 844
+  title: Add this new parameter to the docstring.
+  description: Add this new parameter to the docstring.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3084
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: src/pipecat/processors/frame_processor.py
+  start_line: 655
+  end_line: 655
+  title: "Nit: for docs generation (two colons plus a newline).\r"
+  description: "Nit: for docs generation (two colons plus a newline).\r\n\r\n```suggestion\r\n        Example::\r\
+    \n        \r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3084
+  category_confidence: keyword
+- id: c_3
+  file: src/pipecat/processors/frame_processor.py
+  start_line: 844
+  end_line: 844
+  title: 'More of a curiosity, but why no error_msg here? I''m trying to figure out when we should push_error with
+    an exception vs '
+  description: More of a curiosity, but why no error_msg here? I'm trying to figure out when we should push_error
+    with an exception vs exception + error_msg.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3084
+  category_confidence: keyword
+- id: c_4
+  file: src/pipecat/serializers/plivo.py
+  start_line: 202
+  end_line: 202
+  title: When should we be using push_error vs just calling logger.error? What is the rule we should apply?
+  description: When should we be using push_error vs just calling logger.error? What is the rule we should apply?
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3084
+  category_confidence: keyword
+- id: c_5
+  file: src/pipecat/services/google/llm.py
+  start_line: 796
+  end_line: 796
+  title: Why in this situation do we not call push_error?
+  description: Why in this situation do we not call push_error?
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3084
+  category_confidence: keyword
+- id: c_6
+  file: src/pipecat/services/google/llm.py
+  start_line: 986
+  end_line: 986
+  title: Same here.
+  description: Same here.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3084
+  category_confidence: keyword
+- id: c_7
+  agent: conventions
+  file: src/pipecat/services/stt_service.py
+  start_line: 332
+  end_line: 332
+  title: It looks like _report_error is used for connection level errors, triggering the on_connection_error event
+    and push_error
+  description: "It looks like _report_error is used for connection level errors, triggering the on_connection_error\
+    \ event and push_error_frame.\r\n\r\nMaybe this should be in in the base AIService class and used consistently\
+    \ across services?"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3084
+  category_confidence: keyword
+- id: c_8
+  file: src/pipecat/services/ai_service.py
+  start_line: 169
+  end_line: 169
+  title: Why push_error_frame here? If the ErrorFrame is already pushed on the Pipeline, won't this result in other
+    frame process
+  description: Why push_error_frame here? If the ErrorFrame is already pushed on the Pipeline, won't this result
+    in other frame processors in the Pipeline pushing the error again?
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3084
+  category_confidence: keyword
+- id: c_9
+  file: src/pipecat/services/deepgram/tts.py
+  start_line: 230
+  end_line: 230
+  title: Should be push_error?
+  description: Should be push_error?
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3084
+  category_confidence: keyword
+- id: c_10
+  file: src/pipecat/processors/frame_processor.py
+  start_line: 637
+  end_line: 637
+  title: I think this should be mandatory.
+  description: I think this should be mandatory.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3084
+  category_confidence: keyword
+- id: c_11
+  file: src/pipecat/processors/frame_processor.py
+  start_line: 667
+  end_line: 667
+  title: "If we make it mandatory, then we don't need this. Because, `exception` is also optional.\r"
+  description: "If we make it mandatory, then we don't need this. Because, `exception` is also optional.\r\n\r\n\
+    So, right now you could call `self.push_error()` which would produce something weird."
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3084
+  category_confidence: keyword
+- id: c_12
+  file: src/pipecat/processors/frame_processor.py
+  start_line: 238
+  end_line: 238
+  title: Do we want this to be sync=True? This means we won't create a task for it. Since it's an error this might
+    be fine, I hav
+  description: Do we want this to be sync=True? This means we won't create a task for it. Since it's an error this
+    might be fine, I haven't thought much about it.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3084
+  category_confidence: keyword
+- id: c_13
+  file: src/pipecat/processors/frame_processor.py
+  start_line: 680
+  end_line: 680
+  title: I would log the error first, because then we make sure we are calling `on_error` at that point.
+  description: I would log the error first, because then we make sure we are calling `on_error` at that point.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3084
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,26 @@
+id: swe-prbench-pipecat__3041
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/3041
+base: 203a62770743e3cd915eebcbdb77d9a94a9d1ee4
+head: 5222ff99deda0752dbf7db0f807ae49157275ef4
+language: Python
+title: Apply `includes_inter_frame_spaces = True` in all LLM and TTS service…
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/pipecat/services/asyncai/tts.py
+  start_line: 149
+  end_line: 149
+  title: Rather than define this property everywhere, could we define it once in the base TTSService class then
+    have the subclass
+  description: "Rather than define this property everywhere, could we define it once in the base TTSService class\
+    \ then have the subclasses set it when they call `super().__init__`?\r\n\r\nThis would follow the same pattern\
+    \ as the sample_rate property. It would consolidate a lot of the code to just the base class."
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3041
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

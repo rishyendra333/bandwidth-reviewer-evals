@@ -1,0 +1,89 @@
+id: swe-prbench-kedro__5334
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/kedro-org/kedro.git
+pr_url: https://github.com/kedro-org/kedro/pull/5334
+base: 554058042c5035a2c6b74dd384c86081b0ca1969
+head: 1feaa711e3f64f87b2dedf1ace93d4a843a6e959
+language: Python
+title: Docs for Node Previews
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: docs/build/nodes.md
+  start_line: 361
+  end_line: 361
+  title: '```suggestion'
+  description: '```suggestion
+
+    - **Charts** (Plotly) for visualisations
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5334
+  category_confidence: keyword
+- id: c_2
+  file: docs/build/nodes.md
+  start_line: 418
+  end_line: 418
+  title: '```suggestion'
+  description: '```suggestion
+
+    preview_dict = preview.to_dict() # Serialise for APIs/frontends
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5334
+  category_confidence: keyword
+- id: c_3
+  file: docs/build/nodes.md
+  start_line: 440
+  end_line: 440
+  title: You can also add `JSON` to the acceptable header list for vale, so it doesn't flag it.
+  description: You can also add `JSON` to the acceptable header list for vale, so it doesn't flag it.
+  evidence_url: https://github.com/kedro-org/kedro/pull/5334
+  category_confidence: keyword
+- id: c_4
+  file: docs/build/nodes.md
+  start_line: 461
+  end_line: 461
+  title: 'I''m guessing vale flagged the use of `**Note**` here? It''s better to use the syntax:'
+  description: "I'm guessing vale flagged the use of `**Note**` here? It's better to use the syntax:\n\n```\n!!!\
+    \ note\n    This is a note for general information.\n```"
+  evidence_url: https://github.com/kedro-org/kedro/pull/5334
+  category_confidence: keyword
+- id: c_5
+  file: docs/build/nodes.md
+  start_line: 486
+  end_line: 486
+  title: '```suggestion'
+  description: '```suggestion
+
+    Use for interactive charts and visualisations:
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5334
+  category_confidence: keyword
+- id: c_6
+  file: docs/build/nodes.md
+  start_line: 510
+  end_line: 510
+  title: '```suggestion'
+  description: '```suggestion
+
+    Use for diagrams, flowcharts, or process visualisations:
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5334
+  category_confidence: keyword
+- id: c_7
+  file: docs/build/nodes.md
+  start_line: 612
+  end_line: 612
+  title: Should we link here to the preview datasets section in the viz docs to guide people to use dataset previews
+    for data ins
+  description: Should we link here to the preview datasets section in the viz docs to guide people to use dataset
+    previews for data instead of node preview?
+  evidence_url: https://github.com/kedro-org/kedro/pull/5334
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

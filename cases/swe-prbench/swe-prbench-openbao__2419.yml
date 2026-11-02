@@ -1,0 +1,63 @@
+id: swe-prbench-openbao__2419
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/openbao/openbao.git
+pr_url: https://github.com/openbao/openbao/pull/2419
+base: 98b40fb8c8c70ab1fa7212aa35d5c0650399509a
+head: 488ddd8cc6122c9d566f4e0aeef47386a5fa0c74
+language: Go
+title: Find SSH keys with ssh subcommand
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: command/ssh.go
+  start_line: 272
+  end_line: 272
+  title: '```suggestion'
+  description: "```suggestion\n\t\t\tc.UI.Error(\"Could not find an SSH public key. Specify with -public-key-path.\"\
+    )\n```"
+  evidence_url: https://github.com/openbao/openbao/pull/2419
+  category_confidence: keyword
+- id: c_2
+  file: command/ssh.go
+  start_line: 276
+  end_line: 276
+  title: '```suggestion'
+  description: "```suggestion\n\t\t\tc.UI.Error(\"Could not find an SSH private key. Specify with -private-key-path.\"\
+    )\n```"
+  evidence_url: https://github.com/openbao/openbao/pull/2419
+  category_confidence: keyword
+- id: c_3
+  file: command/ssh.go
+  start_line: 164
+  end_line: 164
+  title: '```suggestion'
+  description: "```suggestion\n\t\tUsage:      \"Path to the SSH public key to send to OpenBao for signing. If not\
+    \ set, ~/.ssh/id_ed25519.pub, ~/.ssh/id_ecdsa.pub and ~/.ssh/id_rsa.pub will be searched in order.\",\n```"
+  evidence_url: https://github.com/openbao/openbao/pull/2419
+  category_confidence: keyword
+- id: c_4
+  file: command/ssh.go
+  start_line: 174
+  end_line: 174
+  title: '```suggestion'
+  description: "```suggestion\n\t\t\t\"be the corresponding private key to -public-key-path. If not set, ~/.ssh/id_ed25519,\
+    \ ~/.ssh/id_ecdsa and ~/.ssh/id_rsa will be searched in order.\",\n```"
+  evidence_url: https://github.com/openbao/openbao/pull/2419
+  category_confidence: keyword
+- id: c_5
+  agent: tests
+  file: command/ssh.go
+  start_line: 270
+  end_line: 270
+  title: Suppose we find `id_ed25519.pub`, I think we should directly assert that `id_ed25519` exists and use that
+    private key pa
+  description: Suppose we find `id_ed25519.pub`, I think we should directly assert that `id_ed25519` exists and
+    use that private key path deterministically rather than searching paths again. You wouldn't want to introduce
+    confusing results when you find an `id_ed25519.pub` but no `id_ed25519` and then fall back to a present `id_ecdsa`
+    or `id_rsa` in combination with the Ed25519 public key.
+  evidence_url: https://github.com/openbao/openbao/pull/2419
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

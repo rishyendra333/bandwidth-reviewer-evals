@@ -1,0 +1,39 @@
+id: swe-prbench-stylelint__9044
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/stylelint/stylelint.git
+pr_url: https://github.com/stylelint/stylelint/pull/9044
+base: ae6b4d68bb5217faf1ed0949f59766ded9f623ec
+head: b313381910aa372f792441b41872625461fef2ea
+language: JavaScript
+title: Fix `*-notation` performance
+tags:
+- bug_fix
+- Type2_Contextual
+expected:
+- id: c_1
+  file: lib/rules/keyframe-selector-notation/index.mjs
+  start_line: 97
+  end_line: 97
+  title: '[suggestion] Does it make sense to define a selector regex outside the loops?'
+  description: "[suggestion] Does it make sense to define a selector regex outside the loops?\n\nE.g.\n\n```js\n\
+    let selectorRegex;\nif (primary === 'keyword') {\n\tselectorRegex = HAS_PERCENTAGE;\n} else if (primary ===\
+    \ 'percentage') {\n\tselectorRegex = HAS_KEYWORD;\n} else {\n\tselectorRegex = /./; // matches anything\n}\n\
+    \nroot.walkAtRules(atRuleRegexes.keyframesName, (atRuleKeyframes) => {\n\t// ...\n\n\tatRuleKeyframes.walkRules(selectorRegex,\
+    \ (keyframeRule) => {\n```"
+  evidence_url: https://github.com/stylelint/stylelint/pull/9044
+  category_confidence: keyword
+- id: c_2
+  agent: tests
+  file: lib/rules/media-feature-range-notation/index.mjs
+  start_line: 74
+  end_line: 74
+  title: '[suggestion] Does it make sense to define an at-rule params regex outside the loop?'
+  description: "[suggestion] Does it make sense to define an at-rule params regex outside the loop?\n\nE.g.\n\n\
+    ```js\n/** @type {RegExp | undefined} */\nlet atRuleParamsRegex;\nif (!exceptExactValue) {\n\tif (primary ===\
+    \ 'prefix') {\n\t\tatRuleParamsRegex = /[<>]/;\n\t} else if (primary === 'context') {\n\t\tatRuleParamsRegex\
+    \ = /(?:min|max)-/i;\n\t}\n}\n\nroot.walkAtRules(atRuleRegexes.mediaName, (atRule) => {\n\tif (atRuleParamsRegex\
+    \ && !atRuleParamsRegex.test(atRule.params)) return;\n```"
+  evidence_url: https://github.com/stylelint/stylelint/pull/9044
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

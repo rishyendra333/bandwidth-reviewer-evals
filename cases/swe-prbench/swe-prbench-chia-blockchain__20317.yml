@@ -1,0 +1,13 @@
+id: swe-prbench-chia-blockchain__20317
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/Chia-Network/chia-blockchain.git
+pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20317
+base: 8eba5d84904229b5990f6cae6f33c7a4c56434e3
+head: 3d85e99080637898e43190f51e1fef3e395c1e9e
+language: Python
+title: '[LABS-305] Extract signing functionality from wallet RPC to its own library'
+tags:
+- feature
+- Type1_Direct
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

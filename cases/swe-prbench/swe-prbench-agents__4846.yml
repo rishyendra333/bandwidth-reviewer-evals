@@ -1,0 +1,44 @@
+id: swe-prbench-agents__4846
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/livekit/agents.git
+pr_url: https://github.com/livekit/agents/pull/4846
+base: 6317935bfdc6dd2e4de41fca8adf6e62be444c0b
+head: 201ef0a22e2bfc42dae03a4ed8fd4efbfae359ad
+language: Python
+title: upload logs to server even when session fails to start
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: livekit-agents/livekit/agents/telemetry/traces.py
+  start_line: 521
+  end_line: 521
+  title: Uh, this was very confusing to read. Would be better if it was otel_logger.LoggingHandler
+  description: Uh, this was very confusing to read. Would be better if it was otel_logger.LoggingHandler
+  evidence_url: https://github.com/livekit/agents/pull/4846
+  category_confidence: keyword
+- id: c_2
+  file: livekit-agents/livekit/agents/job.py
+  title: would be better if this logic lives inside traces.py
+  description: 'would be better if this logic lives inside traces.py
+
+
+    where everything otel related happens'
+  evidence_url: https://github.com/livekit/agents/pull/4846
+  category_confidence: keyword
+- id: c_3
+  agent: conventions
+  file: livekit-agents/livekit/agents/job.py
+  start_line: 664
+  end_line: 664
+  title: Do we need this early log buffer only because `init_recording` is called too late? (can crash before).
+  description: 'Do we need this early log buffer only because `init_recording` is called too late? (can crash before).
+
+
+    Can you add a comment for that 🙏'
+  evidence_url: https://github.com/livekit/agents/pull/4846
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

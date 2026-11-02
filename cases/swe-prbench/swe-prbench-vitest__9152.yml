@@ -1,0 +1,32 @@
+id: swe-prbench-vitest__9152
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/vitest-dev/vitest.git
+pr_url: https://github.com/vitest-dev/vitest/pull/9152
+base: 090064f97bf1f82ce5ebf1a39e6f4d44ec59980a
+head: d77793c3787c747f7a1abf90f4ee04902feedeb6
+language: TypeScript
+title: 'fix: apply source maps for external module stack trace'
+tags:
+- bug_fix
+- Type2_Contextual
+expected:
+- id: c_1
+  agent: tests
+  file: test/cli/test/__snapshots__/stacktraces.test.ts.snap
+  start_line: 60
+  end_line: 60
+  title: "This isn't good yet. We want to map it to `.ts` file like \r"
+  description: "This isn't good yet. We want to map it to `.ts` file like \r\n\r\nhttps://github.com/vitest-dev/vitest/blob/fa34701d25eced7fc9ada6d8f46a4ab71a61ec4c/test/cli/test/__snapshots__/stacktraces.test.ts.snap#L120-L130"
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9152
+  category_confidence: keyword
+- id: c_2
+  file: packages/utils/src/source-map.ts
+  start_line: 367
+  end_line: 367
+  title: This looks like some mix up. Realized you fixed up on Vite but not here https://github.com/vitejs/vite/pull/20959
+  description: This looks like some mix up. Realized you fixed up on Vite but not here https://github.com/vitejs/vite/pull/20959
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9152
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

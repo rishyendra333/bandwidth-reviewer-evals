@@ -1,0 +1,104 @@
+id: qodo-cal.com-1
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/cal.com.git
+pr_url: https://github.com/agentic-review-benchmarks/cal.com/pull/1
+head: refs/pull/1/head
+title: cal.com
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: packages/features/pbac/services/permission-check.service.ts
+  start_line: 1
+  end_line: 6
+  rule: Prevent Circular Dependencies Between Core Packages
+  title: Features package imports from trpc
+  description: The rule requires that the features package does not import from trpc, but permission-check.service.ts
+    imports TRPCError from @trpc/server
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/1
+- id: q2
+  agent: security
+  file: packages/features/pbac/infrastructure/repositories/PermissionRepository.ts
+  start_line: 211
+  end_line: 223
+  title: orgId parameter not propagated in getTeamIdsWithPermission
+  description: The method getTeamIdsWithPermission accepts an orgId parameter to scope permission checks to a specific
+    organization, but it fails to pass this parameter to the underlying getTeamIdsWithPermissions method. This causes
+    organization scoping to be ignored when checking single permissions, allowing users to potentially access teams
+    from all organizations instead of only the specified one. The bug breaks the core security feature introduced
+    in this PR where organization-scoped permission checks were meant to restrict access based on orgId.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/1
+  category_confidence: keyword
+- id: q3
+  agent: security
+  file: packages/features/pbac/infrastructure/repositories/PermissionRepository.ts
+  start_line: 301
+  end_line: 309
+  title: Incomplete orgId filtering in PBAC child team query
+  description: In the SQL query for getTeamsWithPBACPermissions, the WHERE clause for child teams is missing a check
+    for child."parentId" = ${orgId}. The original PR added this condition to properly scope child teams when an
+    orgId is provided, but this implementation only checks org."id" and child."id", missing the case where a child
+    team's parent should match the orgId. This causes the query to incorrectly exclude child teams whose parentId
+    matches the specified orgId, breaking the inheritance model where organization permissions should propagate
+    to child teams.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/1
+  category_confidence: keyword
+- id: q4
+  agent: security
+  file: packages/trpc/server/routers/viewer/bookings/get.handler.ts
+  start_line: 143
+  end_line: 159
+  title: Authorization bypass when filtering multiple userIds including current user
+  description: The isCurrentUser check was changed from a strict equality check (filters.userIds.length === 1 &&
+    user.id === filters.userIds[0]) to a loose inclusion check (filters.userIds.includes(user.id)). This allows
+    a user to bypass permission checks by including their own userId in a list alongside other userIds they don't
+    have permission to access. For example, if a user requests bookings for [ownUserId, unauthorizedUserId], the
+    check passes even though they lack permission for the unauthorized user, allowing them to access bookings they
+    shouldn't see.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/1
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: packages/features/pbac/services/permission-check.service.ts
+  start_line: 1
+  end_line: 1
+  rule: Repository and Service Classes Must Follow Naming Conventions
+  title: Service file uses forbidden `.service.ts` suffix
+  description: Rule 1 forbids dot-suffix filenames like `.service.ts`. This service lives in `permission-check.service.ts`
+    instead of a PascalCase `<Entity>Service.ts` filename matching the class name (e.g., `PermissionCheckService.ts`).
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/1
+- id: q6
+  agent: conventions
+  file: packages/features/pbac/infrastructure/repositories/PermissionRepository.ts
+  start_line: 212
+  end_line: 212
+  rule: Repository and Service Classes Must Follow Naming Conventions
+  title: Repository does not follow `Prisma<Entity>Repository` naming convention
+  description: Rule 1 requires repository classes/files to follow the `Prisma<Entity>Repository.ts` pattern with
+    matching exported class name. This repository is named `PermissionRepository` in `PermissionRepository.ts` (and
+    not `PrismaPermissionRepository`).
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/1
+- id: q7
+  agent: conventions
+  file: packages/features/pbac/infrastructure/repositories/__tests__/PermissionRepository.integration-test.ts
+  start_line: 1060
+  end_line: 1060
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Line exceeds configured 110-character width
+  description: Rule 3 requires Biome formatting with a 110 character line width. This newly added statement is formatted
+    as a single long line exceeding that limit.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/1
+- id: q8
+  agent: conventions
+  file: packages/trpc/server/routers/viewer/bookings/get.handler.ts
+  start_line: 18
+  end_line: 18
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Import line exceeds configured 110-character width
+  description: Rule 3 requires Biome formatting with a 110 character line width. This import line is long enough
+    to exceed the configured limit and should be wrapped/formatted accordingly.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/1
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

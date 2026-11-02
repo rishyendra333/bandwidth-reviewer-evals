@@ -1,0 +1,22 @@
+id: mined-getsentry-sentry-24042-ead6026a
+source: mined
+label_quality: weak
+split: test
+repo: https://github.com/getsentry/sentry.git
+pr_url: https://github.com/getsentry/sentry/pull/24042
+base: 834ab6ff2132a49a8decbdf06ce2d21326b070f6
+head: ead6026a1f41220ab8940c4225f748ac99dc2d7d
+title: 'fix(grouping): Improve inApp grouping for Cocoa'
+expected:
+- id: c581958048
+  agent: tests
+  file: src/sentry/grouping/enhancement-configs/common@2019-03-23.txt
+  start_line: 65
+  end_line: 65
+  title: "Downside of this is that it might affect test apps that folks create to test the SDK.\r"
+  description: "Downside of this is that it might affect test apps that folks create to test the SDK.\r\nOften call\
+    \ it \"SentryTest\" for example, and some confusion arises. That could be one reason to stick to the original\
+    \ `SentrySDK`, `SentryHub`..\r\n"
+  evidence_url: https://github.com/getsentry/sentry/pull/24042#discussion_r581958048
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

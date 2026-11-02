@@ -1,0 +1,25 @@
+id: swe-prbench-autogluon__5572
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/autogluon/autogluon.git
+pr_url: https://github.com/autogluon/autogluon/pull/5572
+base: 8ab07861f260b29ad78d42c1b606531b47adf63e
+head: 2f860b137bf3517d0b566f0c0f991c2e17c5a7a0
+language: Python
+title: '[multimodal] Cache HF datasets during CI'
+tags:
+- performance
+- Type1_Direct
+expected:
+- id: c_1
+  agent: tests
+  file: multimodal/tests/hf_model_list.yaml
+  start_line: 23
+  end_line: 23
+  title: I've also seen failures in tabular tests due to downloading Mitra (although far less common than AutoMM
+    failures). We ma
+  description: I've also seen failures in tabular tests due to downloading Mitra (although far less common than
+    AutoMM failures). We may want to also do a separate PR which pre-downloads Mitra (and maybe TabPFN/TabDPT/TabICL/etc.?)
+  evidence_url: https://github.com/autogluon/autogluon/pull/5572
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

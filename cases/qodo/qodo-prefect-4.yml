@@ -1,0 +1,58 @@
+id: qodo-prefect-4
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/prefect.git
+pr_url: https://github.com/agentic-review-benchmarks/prefect/pull/4
+head: refs/pull/4/head
+title: prefect
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: ui-v2/src/components/blocks/block-document-combobox/block-document-combobox.tsx
+  start_line: 67
+  end_line: 71
+  rule: TypeScript Components Must Use Tab Indentation
+  title: TypeScript using space indentation
+  description: The rule requires TypeScript files to use tab characters for indentation, but this code uses spaces
+    instead of tabs
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/4
+- id: q2
+  agent: blast-radius
+  file: ui-v2/src/components/blocks/block-document-combobox/block-document-combobox.tsx
+  start_line: 73
+  end_line: 77
+  title: Selected block document not found when search filter is active
+  description: The `selectedBlockDocument` memo is incorrectly using `filteredData` instead of the original `data`
+    array. When a user performs a search that doesn't match the currently selected block's name, the selected block
+    will not be found in the filtered results, causing it to become undefined. This breaks the UI by displaying
+    'Select a block...' placeholder instead of showing the actual selected block name, even though a block is selected.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/4
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: ui-v2/src/components/blocks/block-document-create-dialog/block-document-create-dialog.tsx
+  start_line: 41
+  end_line: 46
+  title: Regex validation rejects valid uppercase characters in block names
+  description: The `BLOCK_NAME_REGEX` pattern was changed to only accept lowercase letters (`/^[a-z0-9-]+$/`), but
+    the error message still claims to accept both 'lowercase letters, numbers, and dashes'. This creates a functional
+    bug where users cannot create blocks with uppercase letters in the name, even though the validation message
+    suggests they should be able to. This breaks backward compatibility if existing blocks have uppercase names
+    and will confuse users trying to follow naming conventions.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/4
+  category_confidence: keyword
+- id: q4
+  file: ui-v2/src/components/blocks/block-document-create-dialog/block-document-create-dialog.tsx
+  start_line: 174
+  end_line: 177
+  title: 'Race condition: dialog closes before parent callback executes'
+  description: In the block creation success handler, `onOpenChange(false)` is called before `onCreated(res.id)`.
+    This creates a timing issue where the dialog closes and unmounts before the parent component's `onCreated` callback
+    can properly execute. If the parent component relies on the dialog context or performs async operations in the
+    callback, they may fail or cause errors. The proper sequence should close the dialog after the parent has finished
+    handling the creation event.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/4
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

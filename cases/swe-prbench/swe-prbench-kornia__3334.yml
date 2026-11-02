@@ -1,0 +1,24 @@
+id: swe-prbench-kornia__3334
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/kornia/kornia.git
+pr_url: https://github.com/kornia/kornia/pull/3334
+base: c18e3a1a00eae4ac86feaa436cdfa432c25fcdc9
+head: 0439f4c9b2113b4b89f88ff7d9436be013b3714d
+language: Python
+title: 'Fix quaternion scalar arithmetic gradient issues (Issue #3101)'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: kornia/geometry/quaternion.py
+  start_line: 80
+  end_line: 80
+  title: wondering if the data should we expect from user to be passed explicitly as tensor or parameter, and then
+    have `as_param
+  description: wondering if the data should we expect from user to be passed explicitly as tensor or parameter,
+    and then have `as_parameter()` or similar? feels a bit weird the `wrap_in_parameter` argument
+  evidence_url: https://github.com/kornia/kornia/pull/3334
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

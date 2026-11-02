@@ -1,0 +1,66 @@
+id: swe-prbench-pipecat__2792
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/2792
+base: 03f5defbc3687564527d67aca7277d4b827780ea
+head: bd13a80da7b2760808a4e74285c10b78a88b5303
+language: Python
+title: 'GoogleLLMService: added support for image generation'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: CHANGELOG.md
+  start_line: 12
+  end_line: 12
+  title: Is `Nano Banana` a public term?
+  description: Is `Nano Banana` a public term?
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2792
+  category_confidence: keyword
+- id: c_2
+  agent: infra
+  file: examples/foundational/07n-interruptible-gemini-image.py
+  start_line: 87
+  end_line: 87
+  title: 'Recommended: Swap to GoogleTTSService for faster performance.'
+  description: 'Recommended: Swap to GoogleTTSService for faster performance.'
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2792
+  category_confidence: keyword
+- id: c_3
+  file: examples/foundational/07n-interruptible-gemini-image.py
+  start_line: 105
+  end_line: 105
+  title: We'll need to modify this prompt too to remove the Gemini TTS "IMPORTANT" guidance.
+  description: We'll need to modify this prompt too to remove the Gemini TTS "IMPORTANT" guidance.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2792
+  category_confidence: keyword
+- id: c_4
+  file: examples/foundational/07n-interruptible-gemini-image.py
+  start_line: 64
+  end_line: 64
+  title: I think you can remove `twilio` as an option here.
+  description: I think you can remove `twilio` as an option here.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2792
+  category_confidence: keyword
+- id: c_5
+  file: examples/foundational/07n-interruptible-gemini-image.py
+  start_line: 57
+  end_line: 57
+  title: "Add the video out dimensions to avoid distorting the image.\r"
+  description: "Add the video out dimensions to avoid distorting the image.\r\n\r\n```suggestion\r\n        video_out_enabled=True,\r\
+    \n        video_out_width=1024,\r\n        video_out_height=1024,\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2792
+  category_confidence: keyword
+- id: c_6
+  file: examples/foundational/07n-interruptible-gemini-image.py
+  start_line: 65
+  end_line: 65
+  title: "Add video_out_* params here.\r"
+  description: "Add video_out_* params here.\r\n\r\n```suggestion\r\n        audio_out_enabled=True,\r\n       \
+    \ video_out_enabled=True,\r\n        video_out_width=1024,\r\n        video_out_height=1024,\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2792
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

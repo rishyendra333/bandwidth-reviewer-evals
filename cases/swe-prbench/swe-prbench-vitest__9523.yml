@@ -1,0 +1,55 @@
+id: swe-prbench-vitest__9523
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/vitest-dev/vitest.git
+pr_url: https://github.com/vitest-dev/vitest/pull/9523
+base: 328eb79d1de1b560a5c080ef6038437363c4331a
+head: ef3223d14f8202ec57d2f515a0ed2757a009ceec
+language: TypeScript
+title: 'fix: encode projectName in browser client URL'
+tags:
+- bug_fix
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  agent: tests
+  file: test/browser/specs/client-url.test.ts
+  start_line: 1
+  end_line: 1
+  title: This is not a good test because it mocks everything. Tests in `browser` run in Node.js and spawn Vitest
+    process that run
+  description: This is not a good test because it mocks everything. Tests in `browser` run in Node.js and spawn
+    Vitest process that runs the browser. You can look at other examples. Just add a new test with a project name
+    that would fail previously and test that basic test ran correctly.
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9523
+  category_confidence: keyword
+- id: c_2
+  file: test/browser/specs/project-name-encoding.test.ts
+  start_line: 11
+  end_line: 11
+  title: Look at the code in other files, don't use `toContain`, use `toReportPassedTest`
+  description: Look at the code in other files, don't use `toContain`, use `toReportPassedTest`
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9523
+  category_confidence: keyword
+- id: c_3
+  agent: tests
+  file: test/browser/specs/project-name-encoding.test.ts
+  start_line: 6
+  end_line: 6
+  title: This root is not correct, the `cwd` is test/browser already
+  description: This root is not correct, the `cwd` is test/browser already
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9523
+  category_confidence: keyword
+- id: c_4
+  agent: tests
+  file: test/browser/fixtures/project-name-encoding/vitest.config.ts
+  start_line: 9
+  end_line: 9
+  title: This (provider and instances) should be imported from `./utils`, not hardcoded. They are assigned based
+    on `PROVIDER` va
+  description: This (provider and instances) should be imported from `./utils`, not hardcoded. They are assigned
+    based on `PROVIDER` variable, so tests can run for both playwright and webdriverio
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9523
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

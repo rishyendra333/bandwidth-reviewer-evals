@@ -1,0 +1,49 @@
+id: swe-prbench-spyder__25262
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/spyder-ide/spyder.git
+pr_url: https://github.com/spyder-ide/spyder/pull/25262
+base: b1eb96f846d1564e689ffb1c02ccaa93b1005471
+head: a5ad9564c42817a3a61357116930f5528d9d91bf
+language: Python
+title: 'PR: Import translations function from `spyder.api.translations` everywhere'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: spyder/plugins/completion/confpage.py
+  start_line: 14
+  end_line: 14
+  title: "```suggestion\r"
+  description: "```suggestion\r\nfrom spyder.api.preferences import PluginConfigPage\r\nfrom spyder.api.translations\
+    \ import _\r\n```\r\n\r\nSort in alphabetical order."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25262
+  category_confidence: keyword
+- id: c_2
+  file: spyder/plugins/switcher/tests/test_switcher.py
+  start_line: 12
+  end_line: 12
+  title: "```suggestion\r"
+  description: "```suggestion\r\n\r\n```\r\n\r\nNo need of this because there aren't Standard library imports in\
+    \ this file."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25262
+  category_confidence: keyword
+- id: c_3
+  file: spyder/widgets/github/backend.py
+  start_line: 33
+  end_line: 33
+  title: "```suggestion\r"
+  description: "```suggestion\r\nfrom spyder.api.translations import _\r\nfrom spyder.config.base import running_under_pytest\r\
+    \n```\r\n\r\nMove import below here to sort them alphabetically."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25262
+  category_confidence: keyword
+- id: c_4
+  file: spyder/widgets/github/backend.py
+  start_line: 34
+  end_line: 34
+  title: "```suggestion\r"
+  description: "```suggestion\r\n```\r\n\r\nThis import was moved above."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25262
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

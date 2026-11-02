@@ -1,0 +1,74 @@
+id: qodo-prefect-7
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/prefect.git
+pr_url: https://github.com/agentic-review-benchmarks/prefect/pull/7
+head: refs/pull/7/head
+title: prefect
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/prefect/server/events/triggers.py
+  start_line: 71
+  end_line: 73
+  rule: Logger Instances Must Follow Standard Initialization Pattern
+  title: Logger uses direct logging.getLogger
+  description: 'The rule requires logger instances to be created using the pattern `logger: "logging.Logger" = get_logger("module_name")`
+    but this code uses direct `logging.getLogger()` call without proper type annotation or using the standard get_logger
+    utility'
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/7
+- id: q2
+  agent: blast-radius
+  file: src/prefect/server/events/models/composite_trigger_child_firing.py
+  start_line: 38
+  end_line: 45
+  title: Advisory lock uses non-deterministic hash breaking concurrency control
+  description: The advisory lock key generation uses Python's hash() function on the trigger ID string, which is
+    non-deterministic across different Python processes due to hash randomization. This means different workers
+    evaluating the same trigger will acquire different advisory locks, defeating the entire purpose of serializing
+    concurrent evaluations. The original implementation correctly used int(trigger.id) to ensure all workers use
+    the same lock key for a given trigger. This bug reintroduces the race condition that the PR was designed to
+    fix, allowing multiple workers to fire the compound trigger concurrently.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/7
+  category_confidence: keyword
+- id: q3
+  file: src/prefect/server/events/triggers.py
+  start_line: 390
+  end_line: 396
+  title: Race detection compares lengths instead of ID sets allowing double-firing
+  description: The race detection logic compares only the count of deleted IDs rather than verifying the exact set
+    of IDs match. This comparison using len(deleted_ids) != len(firing_ids) will incorrectly pass when a worker
+    deletes the same number of firings but with different IDs than expected. For example, if firing_ids is {A, B}
+    but deleted_ids is {C, D}, both have length 2 so the check passes and the trigger fires incorrectly. The correct
+    implementation should use set equality (deleted_ids != firing_ids) to ensure the exact same firings were claimed,
+    preventing spurious trigger firings when workers race.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/7
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: src/prefect/server/events/models/composite_trigger_child_firing.py
+  start_line: 147
+  end_line: 157
+  title: clear_child_firings returns wrong ID field breaking race detection
+  description: The DELETE...RETURNING statement returns child_trigger_id instead of child_firing_id, causing a critical
+    type mismatch in the race detection logic. The caller in triggers.py expects firing IDs (specific instances
+    of firings) but receives trigger IDs (the template/definition). Since firing_ids contains UUIDs of specific
+    firing instances while deleted_ids contains trigger template IDs, the comparison deleted_ids != firing_ids will
+    always evaluate to true, causing the system to incorrectly believe it lost the race and skip all legitimate
+    trigger firings. This breaks the entire compound trigger firing mechanism.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/7
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: tests/events/server/triggers/test_composite_triggers.py
+  start_line: 1629
+  end_line: 1632
+  rule: Test Files Must Mirror Source Directory Structure
+  title: Modified test file is in a non-mirroring directory structure
+  description: Rule requires tests to mirror the source directory structure. The source module under test is `src/prefect/server/events/triggers.py`
+    (relative path `server/events/triggers.py`), but this PR adds/updates tests in `tests/events/server/triggers/test_composite_triggers.py`,
+    which does not mirror the source path (it is `events/server/triggers/...` instead of `server/events/...`).
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/7
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

@@ -1,0 +1,74 @@
+id: qodo-dify-12
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/dify.git
+pr_url: https://github.com/agentic-review-benchmarks/dify/pull/12
+head: refs/pull/12/head
+title: dify
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: api/libs/helper.py
+  start_line: 61
+  end_line: 65
+  rule: Python Code Must Use Snake Case for Variables and Functions
+  title: Python variable uses camelCase naming
+  description: The rule requires all Python variables and functions to use snake_case naming convention, but the
+    code uses camelCase for the variable 'escapedPattern' instead of 'escaped_pattern'
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/12
+- id: q2
+  agent: security
+  file: api/core/rag/retrieval/dataset_retrieval.py
+  start_line: 1205
+  end_line: 1207
+  title: Missing escape parameter in 'not contains' metadata filter
+  description: In the metadata filtering logic for dataset retrieval, the 'not contains' case applies escape_like_pattern()
+    to escape special characters but fails to specify the escape='\' parameter in the notlike() call. This renders
+    the escaping ineffective - the database won't interpret the backslash escapes correctly, allowing special characters
+    like %, _, and \ to be treated as SQL wildcards instead of literal characters. This creates a SQL injection
+    vulnerability through LIKE wildcards and causes incorrect query results when filtering metadata that contains
+    these special characters.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/12
+  category_confidence: keyword
+- id: q3
+  agent: security
+  file: api/core/rag/datasource/vdb/iris/iris_vector.py
+  start_line: 293
+  end_line: 299
+  title: Incorrect escape character in IRIS vector database LIKE query
+  description: The IRIS vector database implementation escapes special characters using backslash (via escape_like_pattern
+    which produces \%, \_, \\) but then specifies ESCAPE '|' in the SQL query instead of ESCAPE '\'. This mismatch
+    causes the database to look for the wrong escape character - it will treat | as the escape character while the
+    string contains backslash escapes. As a result, the escaped special characters won't be properly interpreted,
+    allowing SQL wildcards to remain active and causing search queries with special characters to produce incorrect
+    results or security vulnerabilities.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/12
+  category_confidence: keyword
+- id: q4
+  agent: security
+  file: api/services/workflow_app_service.py
+  start_line: 91
+  end_line: 94
+  title: Keyword trimming logic may break escape sequences
+  description: 'The workflow app service trims the keyword to 30 characters and then applies escape_like_pattern().
+    However, this creates a subtle bug: if a backslash character appears exactly at position 30, the trim could
+    split an escape sequence that the user intended. More critically, if special characters appear in positions
+    28-30, they''ll be included in the escaped output, but any context around them will be lost, potentially creating
+    malformed escape sequences. The trimming should occur AFTER escaping to preserve the integrity of the escape
+    sequences, or better yet, the escaping should be done before any string manipulation.'
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/12
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: api/tests/test_containers_integration_tests/services/test_tag_service.py
+  start_line: 1
+  end_line: 2
+  rule: Python Code Must Follow Ruff Linting Rules
+  title: Improper import ordering (isort/ruff)
+  description: Ruff/isort requires standard-library imports to be sorted consistently. Here, `from unittest.mock
+    ...` (module `unittest`) should be ordered before `import uuid` (module `uuid`) within the standard library
+    import section.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/12
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

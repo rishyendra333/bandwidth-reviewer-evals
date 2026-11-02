@@ -1,0 +1,66 @@
+id: swe-prbench-firebase-android-sdk__7679
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/firebase/firebase-android-sdk.git
+pr_url: https://github.com/firebase/firebase-android-sdk/pull/7679
+base: 396ddbe0cbcae444e34803c898509ed53adf6099
+head: f63390ac5ac3582b24fa954580c6f7879d61eddf
+language: Java
+title: '[AI] Include the "X-Android-Package" and "X-Android-Cert" headers'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: firebase-ai/src/main/kotlin/com/google/firebase/ai/common/APIController.kt
+  start_line: 357
+  end_line: 357
+  title: '![medium](https://www.gstatic.com/codereviewagent/medium-priority.svg)'
+  description: '![medium](https://www.gstatic.com/codereviewagent/medium-priority.svg)
+
+
+    The `@OptIn(ExperimentalStdlibApi::class)` annotation indicates the use of an experimental API (`HexFormat.UpperCase`).
+    While this is an internal function, using experimental APIs in a production library can introduce instability
+    if the API changes in future Kotlin versions. Consider if there''s a stable alternative or if the risk is acceptable
+    for this specific use case.'
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7679
+  category_confidence: keyword
+- id: c_2
+  file: firebase-ai/src/main/kotlin/com/google/firebase/ai/common/APIController.kt
+  start_line: 73
+  end_line: 73
+  title: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)'
+  description: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)
+
+
+    The import `kotlin.collections.isEmpty` is likely redundant. The `isEmpty()` extension function is available
+    directly on `Collection` types without needing a specific import from `kotlin.collections`.
+
+
+    ```suggestion
+
+    import kotlin.math.max
+
+    ```'
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7679
+  category_confidence: keyword
+- id: c_3
+  agent: conventions
+  file: firebase-ai/src/main/kotlin/com/google/firebase/ai/common/APIController.kt
+  start_line: 278
+  end_line: 278
+  title: should these be lowercased for consistency?
+  description: should these be lowercased for consistency?
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7679
+  category_confidence: keyword
+- id: c_4
+  agent: blast-radius
+  file: firebase-ai/src/test/java/com/google/firebase/ai/GenerativeModelTesting.kt
+  start_line: 67
+  end_line: 67
+  title: 'None of these tests seem to test the code path of either fetching or encoding the certificate''s signature. '
+  description: "None of these tests seem to test the code path of either fetching or encoding the certificate's\
+    \ signature. \n\nIs there any validation or sanity check we can do with that?"
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7679
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

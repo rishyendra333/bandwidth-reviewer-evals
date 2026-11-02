@@ -1,0 +1,85 @@
+id: swe-prbench-dagster__33242
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/dagster-io/dagster.git
+pr_url: https://github.com/dagster-io/dagster/pull/33242
+base: 1bab83cb70a19cc08069b84a0dcb286fec65769a
+head: ea50ec3da4a2475b1973f7208f2524a3429996c7
+language: Python
+title: '[pac] Add get_asset_check_partition_info storage method'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: infra
+  file: python_modules/dagster/dagster/_core/storage/asset_check_execution_record.py
+  start_line: 250
+  end_line: 250
+  title: as per comment on the other PR - what if you want subset-level information about the partitions? Is the
+    idea that you wo
+  description: as per comment on the other PR - what if you want subset-level information about the partitions?
+    Is the idea that you wouldn't hit storage directly for that and we'll have some kind of asset status cache equivalent
+    that exists in terms of subsets?
+  evidence_url: https://github.com/dagster-io/dagster/pull/33242
+  category_confidence: keyword
+- id: c_2
+  file: python_modules/dagster/dagster/_core/storage/event_log/base.py
+  start_line: 656
+  end_line: 656
+  title: Should this allow passing in specific partition keys too?
+  description: Should this allow passing in specific partition keys too?
+  evidence_url: https://github.com/dagster-io/dagster/pull/33242
+  category_confidence: keyword
+- id: c_3
+  file: python_modules/dagster/dagster/_core/storage/asset_check_execution_record.py
+  start_line: 247
+  end_line: 247
+  title: only None for non-partitioned assets yet? I see we still haven't invented the language technology yet for
+    'partition exc
+  description: only None for non-partitioned assets yet? I see we still haven't invented the language technology
+    yet for 'partition except when its non-partitioned'
+  evidence_url: https://github.com/dagster-io/dagster/pull/33242
+  category_confidence: keyword
+- id: c_4
+  file: python_modules/dagster/dagster/_core/storage/asset_check_execution_record.py
+  start_line: 254
+  end_line: 254
+  title: can we make 'the last event for the check' more specific? (this is both planned or execution right?)
+  description: can we make 'the last event for the check' more specific? (this is both planned or execution right?)
+  evidence_url: https://github.com/dagster-io/dagster/pull/33242
+  category_confidence: keyword
+- id: c_5
+  file: python_modules/dagster/dagster/_core/storage/asset_check_execution_record.py
+  start_line: 257
+  end_line: 257
+  title: had to parse this one for a while - maybe worth more detail explaining the difference between this and
+    last_execution_ta
+  description: had to parse this one for a while - maybe worth more detail explaining the difference between this
+    and last_execution_target_materialization_storage_id (this is just whatever the last materialization was, the
+    other is what it was when the check was planned and decided what it was targeting?)
+  evidence_url: https://github.com/dagster-io/dagster/pull/33242
+  category_confidence: keyword
+- id: c_6
+  file: python_modules/dagster/dagster/_core/storage/event_log/base.py
+  start_line: 653
+  end_line: 653
+  title: get_asset_check_partition_infos? get_partition_info_for_asset_checks? current name might be fine too
+  description: get_asset_check_partition_infos? get_partition_info_for_asset_checks? current name might be fine
+    too
+  evidence_url: https://github.com/dagster-io/dagster/pull/33242
+  category_confidence: keyword
+- id: c_7
+  agent: infra
+  file: python_modules/dagster/dagster/_core/storage/event_log/sql_event_log.py
+  start_line: 3266
+  end_line: 3266
+  title: will this new relatively expensive thing be gated in some way so that it only happens after you opt in
+    to partitioned as
+  description: will this new relatively expensive thing be gated in some way so that it only happens after you opt
+    in to partitioned asset checks in some way? just want to make sure we don't regress any core experiences to
+    support a new experimental feature
+  evidence_url: https://github.com/dagster-io/dagster/pull/33242
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

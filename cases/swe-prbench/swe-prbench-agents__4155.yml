@@ -1,0 +1,40 @@
+id: swe-prbench-agents__4155
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/livekit/agents.git
+pr_url: https://github.com/livekit/agents/pull/4155
+base: 8ff360a6661dd837f7ab446d7968083821741148
+head: f83fcc6575f93a297fec575c1953874e6400798e
+language: Python
+title: 'AGT-2302: add aligned_transcript to STT'
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  agent: conventions
+  file: livekit-agents/livekit/agents/voice/io.py
+  start_line: 61
+  end_line: 61
+  title: 'nit: any reason to move this? '
+  description: 'nit: any reason to move this? '
+  evidence_url: https://github.com/livekit/agents/pull/4155
+  category_confidence: keyword
+- id: c_2
+  file: livekit-agents/livekit/agents/stt/stt.py
+  start_line: 82
+  end_line: 82
+  title: "What does chunk means? Like a sentence for e.g?\r"
+  description: "What does chunk means? Like a sentence for e.g?\r\n\r\nor it can be smaller than a word, e.g vowels? "
+  evidence_url: https://github.com/livekit/agents/pull/4155
+  category_confidence: keyword
+- id: c_3
+  file: livekit-agents/livekit/agents/inference/stt.py
+  start_line: 189
+  end_line: 189
+  title: Do we support it on the gateway? Should we have aligned_transcript=None instead ?
+  description: Do we support it on the gateway? Should we have aligned_transcript=None instead ?
+  evidence_url: https://github.com/livekit/agents/pull/4155
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

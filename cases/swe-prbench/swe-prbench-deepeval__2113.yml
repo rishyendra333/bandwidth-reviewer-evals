@@ -1,0 +1,31 @@
+id: swe-prbench-deepeval__2113
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/confident-ai/deepeval.git
+pr_url: https://github.com/confident-ai/deepeval/pull/2113
+base: 44446e37ae405deb10995cfb3731f4e3285efa39
+head: f804742a4b611763415cab0b7e755db1c0cc110d
+language: Python
+title: 'feat(evaluate,test_run): display conversational turns in multi-turn evals'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: deepeval/evaluate/utils.py
+  start_line: 38
+  end_line: 38
+  title: 'I think we need this more strictly typed `: MetricData`'
+  description: 'I think we need this more strictly typed `: MetricData`'
+  evidence_url: https://github.com/confident-ai/deepeval/pull/2113
+  category_confidence: keyword
+- id: c_2
+  file: deepeval/evaluate/utils.py
+  start_line: 44
+  end_line: 44
+  title: ^doesn't match implementation
+  description: ^doesn't match implementation
+  evidence_url: https://github.com/confident-ai/deepeval/pull/2113
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

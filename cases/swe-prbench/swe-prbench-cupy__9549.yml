@@ -1,0 +1,41 @@
+id: swe-prbench-cupy__9549
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/cupy/cupy.git
+pr_url: https://github.com/cupy/cupy/pull/9549
+base: dc89de4828981881af4f66ae9ada6501b8ada147
+head: a3e16fd5ac40abe76f3daef88ac0ef2390f122e0
+language: Python
+title: Support NumPy 2.4
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: cupy/_statistics/order.py
+  start_line: 330
+  end_line: 330
+  title: Hmmm, this is slightly surprising to me. Since I guess it now ignores the dtype of `q`?
+  description: 'Hmmm, this is slightly surprising to me. Since I guess it now ignores the dtype of `q`?
+
+    That is correct for `nearest`, `lower`, and `higher` in principle, but it seems that has been ignored for a
+    long time, so not relevant for NumPy 2.4.
+
+
+    If `q` is not floating is the problem that the result dtype is inferred as integral?  Maybe we could add `if
+    method (not) in ...: np.result_type(a, q, 0.0)` to work around that.
+
+
+    But right now I am not sure sure what changed here that needs an update.'
+  evidence_url: https://github.com/cupy/cupy/pull/9549
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: .pfnci/matrix.yaml
+  start_line: 278
+  end_line: 278
+  title: 'nit: by our convention this should be applied to CUDA 13.1 now, not 13.0'
+  description: 'nit: by our convention this should be applied to CUDA 13.1 now, not 13.0'
+  evidence_url: https://github.com/cupy/cupy/pull/9549
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

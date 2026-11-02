@@ -1,0 +1,90 @@
+id: swe-prbench-openbao__2445
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/openbao/openbao.git
+pr_url: https://github.com/openbao/openbao/pull/2445
+base: 6e319f04acc5026f9496bb8e89a32f6beaf3ebab
+head: 000b3a020dd2e348205db336c710f721f9980143
+language: Go
+title: 'chore: unify algorithm constants'
+tags:
+- refactor
+- Type1_Direct
+expected:
+- id: c_1
+  file: builtin/logical/pki/acme_jws.go
+  start_line: 28
+  end_line: 28
+  title: '@cipherboy EdDSA2 was wrong?'
+  description: '@cipherboy EdDSA2 was wrong?'
+  evidence_url: https://github.com/openbao/openbao/pull/2445
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: builtin/logical/pki/acme_jws.go
+  start_line: 28
+  end_line: 28
+  title: Previous value "EdDSA2" was a typo
+  description: Previous value "EdDSA2" was a typo
+  evidence_url: https://github.com/openbao/openbao/pull/2445
+  category_confidence: keyword
+- id: c_3
+  file: builtin/credential/jwt/path_login_test.go
+  start_line: 1102
+  end_line: 1102
+  title: '@klaus-sap I think it would be cleaner to store just the `jose.SignatureAlgorithm` value in most locations
+    touched by th'
+  description: '@klaus-sap I think it would be cleaner to store just the `jose.SignatureAlgorithm` value in most
+    locations touched by this PR and only convert them via `string()` when necessary.'
+  evidence_url: https://github.com/openbao/openbao/pull/2445
+  category_confidence: keyword
+- id: c_4
+  agent: tests
+  file: vault/identity_store_oidc_test.go
+  start_line: 1437
+  end_line: 1437
+  title: "```suggestion\r"
+  description: "```suggestion\r\n\tfor _, alg := range []jose.SignatureAlgorithm{\r\n\t\tjose.RS256, jose.RS384,\
+    \ jose.RS512,\r\n\t\tjose.ES256, jose.ES384, jose.ES512, jose.EdDSA,\r\n\t} {\r\n\t\tkey := \"test-key-\" +\
+    \ string(alg)\r\n\t\trole := \"test-role-\" + string(alg)\r\n```\r\n\r\nto give an example"
+  evidence_url: https://github.com/openbao/openbao/pull/2445
+  category_confidence: keyword
+- id: c_5
+  file: vault/identity_store_oidc.go
+  start_line: 1428
+  end_line: 1428
+  title: You can just change the definition of `discovery` to use the jose string type, `encoding/json` knows to
+    serialize to a s
+  description: You can just change the definition of `discovery` to use the jose string type, `encoding/json` knows
+    to serialize to a string anyhow.
+  evidence_url: https://github.com/openbao/openbao/pull/2445
+  category_confidence: keyword
+- id: c_6
+  file: builtin/credential/jwt/path_login_test.go
+  start_line: 1126
+  end_line: 1126
+  title: Same here, no need to convert.
+  description: Same here, no need to convert.
+  evidence_url: https://github.com/openbao/openbao/pull/2445
+  category_confidence: keyword
+- id: c_7
+  agent: tests
+  file: builtin/credential/jwt/path_login_test.go
+  start_line: 1294
+  end_line: 1294
+  title: '@klaus-sap I think you must convert to string here as the jose type won''t work with API request data
+    parsing; see failin'
+  description: '@klaus-sap I think you must convert to string here as the jose type won''t work with API request
+    data parsing; see failing tests.'
+  evidence_url: https://github.com/openbao/openbao/pull/2445
+  category_confidence: keyword
+- id: c_8
+  agent: conventions
+  file: builtin/logical/pki/acme_jws.go
+  start_line: 28
+  end_line: 28
+  title: Previous value "EdDSA2" was a typo
+  description: Previous value "EdDSA2" was a typo
+  evidence_url: https://github.com/openbao/openbao/pull/2445
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

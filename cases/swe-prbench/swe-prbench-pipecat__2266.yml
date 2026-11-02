@@ -1,0 +1,31 @@
+id: swe-prbench-pipecat__2266
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/2266
+base: 463752360b536c12af53b41d3f25e93ca2f524b5
+head: f6164e3bdeafeef26058e8a430232b16b496fec8
+language: Python
+title: HeyGen implementation for Pipecat - HeyGenTransport
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/pipecat/transports/heygen/transport.py
+  start_line: 1
+  end_line: 1
+  title: 'We need to move this file to it''s own directory now: `pipecat.transports.heygen.transport`'
+  description: 'We need to move this file to it''s own directory now: `pipecat.transports.heygen.transport`'
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2266
+  category_confidence: keyword
+- id: c_2
+  file: src/pipecat/transports/heygen/transport.py
+  start_line: 253
+  end_line: 253
+  title: Update to `InterruptionFrame`
+  description: Update to `InterruptionFrame`
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2266
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

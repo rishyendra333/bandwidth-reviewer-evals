@@ -1,0 +1,48 @@
+id: swe-prbench-dask__12103
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/dask/dask.git
+pr_url: https://github.com/dask/dask/pull/12103
+base: 0fe7582fbfea9d62249e6158382652421e1b0b6e
+head: 3ccdaefda56495dfbbf3aa86e26752002afbc573
+language: Python
+title: Fix reify to handle sparse arrays and other objects without __len__
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: dask/utils.py
+  start_line: 2337
+  end_line: 2337
+  title: I've not thought deeply about this before, I'm curious why an array having additional empty dimensions
+    means the whole a
+  description: I've not thought deeply about this before, I'm curious why an array having additional empty dimensions
+    means the whole array is empty? When does this happen in practice?
+  evidence_url: https://github.com/dask/dask/pull/12103
+  category_confidence: keyword
+- id: c_2
+  file: dask/utils.py
+  start_line: 2359
+  end_line: 2359
+  title: I dislike that these can fail with an exception. We don't know that just because an object has `.nnz` that
+    it's comparab
+  description: I dislike that these can fail with an exception. We don't know that just because an object has `.nnz`
+    that it's comparable to an int, and we don't know that `obj.shape` is a sequence. I'd feel better if these also
+    catch exceptions (probably broad ones) so that we get through to the fallback.
+  evidence_url: https://github.com/dask/dask/pull/12103
+  category_confidence: keyword
+- id: c_3
+  agent: conventions
+  file: dask/utils.py
+  start_line: 2366
+  end_line: 2366
+  title: "I wonder if `contextlib.suppress` would be a more readable solution for these? Or is that too magic? @TomAugspurger\
+    \ \r"
+  description: "I wonder if `contextlib.suppress` would be a more readable solution for these? Or is that too magic?\
+    \ @TomAugspurger \r\n\r\n```suggestion\r\n    with contextlib.suppress(Exception):\r\n        return obj.nnz\
+    \ == 0\r\n```"
+  evidence_url: https://github.com/dask/dask/pull/12103
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

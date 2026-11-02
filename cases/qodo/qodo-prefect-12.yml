@@ -1,0 +1,84 @@
+id: qodo-prefect-12
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/prefect.git
+pr_url: https://github.com/agentic-review-benchmarks/prefect/pull/12
+head: refs/pull/12/head
+title: prefect
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: ui-v2/src/__tests__/hooks/use-state-favicon.test.ts
+  start_line: 1
+  end_line: 3
+  rule: React Component Test Files Must Be Co-Located
+  title: Test file separated from hook
+  description: The rule requires test files to be co-located with their corresponding component files in the same
+    directory. The test file use-state-favicon.test.ts was moved to ui-v2/src/__tests__/hooks/ instead of remaining
+    in ui-v2/src/hooks/ with the hook file use-state-favicon.ts.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/12
+- id: q2
+  agent: infra
+  file: ui-v2/src/components/task-runs/task-run-details/task-run-details.tsx
+  start_line: 86
+  end_line: 89
+  title: Incorrect falsy value handling for run_count displays wrong value for zero
+  description: The run_count display uses the logical OR operator (||) instead of the nullish coalescing operator
+    (??). This causes a bug when run_count is explicitly 0 (a valid value indicating the task has not been retried).
+    When run_count is 0, the || operator treats it as falsy and displays the fallback value '0' instead of the actual
+    value 0 from the API. While the visual output is the same, this semantic error means the code doesn't distinguish
+    between 'no data' (null/undefined) and 'zero retries' (0), which could cause issues if the UI behavior needs
+    to differentiate these states in the future or if the fallback value changes.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/12
+  category_confidence: keyword
+- id: q3
+  agent: infra
+  file: ui-v2/src/components/task-runs/task-run-details/task-run-details.tsx
+  start_line: 160
+  end_line: 165
+  title: Missing type coercion for retries value causes potential type inconsistency
+  description: The retries display removes the .toString() call that was present in the original PR, directly rendering
+    taskRun.empirical_policy?.retries ?? "0". This creates a type inconsistency where the value could be either
+    a number (when retries exists) or a string "0" (when it doesn't). While React can render both, this inconsistency
+    violates the principle of uniform data handling and could cause issues in the component tree if parent or child
+    components expect consistent string formatting for this field, or if the value is later used in string operations
+    or comparisons.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/12
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: ui-v2/src/components/task-runs/task-run-details/task-run-details.tsx
+  start_line: 176
+  end_line: 183
+  title: Incorrect truthy check for retry_jitter_factor hides valid zero values
+  description: The retry_jitter_factor check was changed from an explicit null/undefined check to a simple truthy
+    check. This is a critical bug because a jitter factor of 0 is a valid configuration value (meaning no randomness
+    in retry delays), but the truthy check treats 0 as falsy and displays "None" instead. This misrepresents the
+    actual task configuration to users, making them think no jitter factor is set when it's actually configured
+    to 0. The original PR correctly distinguished between 'not set' (null/undefined) and 'set to zero' (0), but
+    this change breaks that distinction.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/12
+  category_confidence: keyword
+- id: q5
+  agent: tests
+  title: Missing test file for new use-state-favicon hook violates repository testing rules
+  description: 'A new hook use-state-favicon.ts was added without a corresponding test file. This directly violates
+    AGENTS.md Rule #10 requiring test files to be co-located with their components/hooks, and ui-v2/src/hooks/AGENTS.md
+    which states ''Code, test, and related files should be in the same directory''. The ui-v2/AGENTS.md also explicitly
+    requires ''Always write tests for new components and hooks'' as a quality standard. All other hooks in the directory
+    have test files (use-page-title.test.ts, use-stepper.test.ts, etc.), making this omission a clear violation
+    of established patterns and explicit repository rules.'
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/12
+  category_confidence: keyword
+- id: q6
+  title: Flow run link displays empty or undefined text when flow_run_name is missing
+  description: The condition for displaying the flow run link was changed from checking both flow_run_id AND flow_run_name
+    to only checking flow_run_id. When a task run has a flow_run_id but flow_run_name is null or undefined (which
+    is valid according to the UITaskRun schema where flow_run_name is 'string | null | undefined'), the link will
+    render with empty text or display 'undefined'. This creates a broken user experience where users see a clickable
+    link with no visible text. The original code correctly ensured both values existed before showing the link.
+  evidence_url: https://github.com/agentic-review-benchmarks/prefect/pull/12
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

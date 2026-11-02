@@ -1,0 +1,83 @@
+id: qodo-redis-5
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/redis.git
+pr_url: https://github.com/agentic-review-benchmarks/redis/pull/5
+head: refs/pull/5/head
+title: redis
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/object.c
+  start_line: 1216
+  end_line: 1217
+  rule: Use zmalloc/zfree Wrappers Instead of Direct malloc/free
+  title: Direct malloc_usable_size instead of zmalloc_size
+  description: The rule requires all memory operations to use Redis zmalloc wrappers (zmalloc_size) instead of direct
+    libc functions (malloc_usable_size)
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/5
+- id: q2
+  agent: infra
+  file: src/object.c
+  start_line: 1234
+  end_line: 1239
+  title: Incorrect memory calculation for QUICKLIST due to wrong denominator
+  description: In the QUICKLIST encoding branch, the average element size calculation uses `elesize/samples` instead
+    of `elesize/elecount`. This divides the accumulated element size by the number of sampled nodes rather than
+    the total element count in those nodes. Since `elecount` represents the sum of all `node->count` values (the
+    actual number of elements), using `samples` (number of nodes) produces an incorrect average that doesn't represent
+    the true per-element memory usage. This causes the MEMORY USAGE command to return wildly inaccurate values for
+    quicklist-encoded lists.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/5
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: src/object.c
+  start_line: 1318
+  end_line: 1319
+  title: Variable shadowing breaks sampling consistency for STREAM objects
+  description: A local `samples` variable is declared at line 1319 within the OBJ_STREAM branch, shadowing the outer
+    `samples` variable declared at line 1214. This prevents the outer samples counter from being updated during
+    stream memory calculation. While this doesn't break the stream calculation itself, it violates the function's
+    sampling design pattern where the outer `samples` variable tracks total sampling across all object type branches.
+    This inconsistency could lead to unexpected behavior if the function logic is modified to check or use the outer
+    samples counter after processing.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/5
+  category_confidence: keyword
+- id: q4
+  agent: infra
+  file: src/object.c
+  start_line: 1326
+  end_line: 1336
+  title: Double-counting last listpack in STREAM memory calculation
+  description: 'The stream memory estimation algorithm samples the first N listpacks, computes their average size,
+    and then explicitly adds the last listpack''s actual size separately (line 1336). The multiplication at line
+    1330 should use `(s->rax->numele-1)` to account for all listpacks except the last one, but it incorrectly uses
+    `s->rax->numele` without the subtraction. This causes the last listpack to be counted twice: once in the averaged
+    estimate and once with its actual size, resulting in inflated memory usage reports for streams with more elements
+    than the sample size.'
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/5
+  category_confidence: keyword
+- id: q5
+  title: Unused variable 'elecount' causes build failure with -Werror
+  description: 'The variable ''elecount'' is declared and incremented in the QUICKLIST encoding branch (line 1236:
+    ''elecount += node->count'') but is never used after the PR changed the calculation from ''elesize/elecount''
+    to ''elesize/samples''. This creates an unused-but-set variable which triggers compiler warnings under -Wall
+    (enabled in Makefile) and causes build failures when compiling with -Werror flag. This violates AGENTS.MD Rule
+    #4 which requires the codebase to compile without warnings when REDIS_CFLAGS="-Werror" is enabled.'
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/5
+  category_confidence: keyword
+- id: q6
+  agent: conventions
+  file: src/object.c
+  start_line: 1208
+  end_line: 1208
+  rule: 'Rule 7: Internal Helper Functions Must Be Declared Static'
+  title: Internal helper function kvobjComputeSize is not declared static
+  description: '`kvobjComputeSize` appears to be an internal helper used within `src/object.c` (e.g., by the MEMORY
+    USAGE handling code in the same file). Per the rule, such single-compilation-unit helper functions must be declared
+    `static` to avoid exporting unnecessary global symbols.'
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/5
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

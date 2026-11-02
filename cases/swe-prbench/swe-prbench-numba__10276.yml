@@ -1,0 +1,46 @@
+id: swe-prbench-numba__10276
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/numba/numba.git
+pr_url: https://github.com/numba/numba/pull/10276
+base: 4c37ce138ef7ecbf04474cc706885a6d4312b279
+head: 4c207e080b07db515851aeaa882121babaf579e8
+language: Python
+title: add support for `math.exp2`
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: numba/core/typing/mathdecl.py
+  start_line: 43
+  end_line: 43
+  title: Can we change this to check `sys.version_info` like the change in `mathimpl` please? When 3.10 support
+    is eventually dro
+  description: Can we change this to check `sys.version_info` like the change in `mathimpl` please? When 3.10 support
+    is eventually dropped, it's easier to spot old dead implementations if they reference the lower version bound
+    than just using `hasattr`.
+  evidence_url: https://github.com/numba/numba/pull/10276
+  category_confidence: keyword
+- id: c_2
+  agent: tests
+  file: numba/tests/test_mathlib.py
+  start_line: 78
+  end_line: 78
+  title: We need a test function that exercises this function in the `TestMathLib` class too.
+  description: We need a test function that exercises this function in the `TestMathLib` class too.
+  evidence_url: https://github.com/numba/numba/pull/10276
+  category_confidence: keyword
+- id: c_3
+  agent: blast-radius
+  file: numba/cuda/cudamath.py
+  start_line: 46
+  end_line: 46
+  title: "I think this will need a guard to ensure it doesn't break Python < 3.11.\r"
+  description: "I think this will need a guard to ensure it doesn't break Python < 3.11.\r\n\r\n(However, the CUDA\
+    \ changes should be taken out of this PR, and added to a PR in https://github.com/NVIDIA/numba-cuda) instead\
+    \ please."
+  evidence_url: https://github.com/numba/numba/pull/10276
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

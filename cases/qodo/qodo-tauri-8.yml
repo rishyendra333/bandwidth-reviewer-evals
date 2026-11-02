@@ -1,0 +1,73 @@
+id: qodo-tauri-8
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/tauri.git
+pr_url: https://github.com/agentic-review-benchmarks/tauri/pull/8
+head: refs/pull/8/head
+title: tauri
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: crates/tauri/src/tray/mod.rs
+  start_line: 138
+  end_line: 154
+  rule: Functions Returning Values Should Be Marked with must_use Where Appropriate
+  title: new_click method missing must_use attribute
+  description: 'The new_click method returns a TrayIconEvent that represents an important event which should not
+    be ignored. Factory methods that create event objects should be marked with #[must_use] to prevent accidentally
+    creating an event without handling it, which could lead to silent logic errors.'
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/8
+- id: q2
+  agent: blast-radius
+  file: crates/tauri/src/tray/mod.rs
+  start_line: 31
+  end_line: 37
+  title: Inverted mouse button state mapping in tray icon event conversion
+  description: The From implementation for converting tray_icon::MouseButtonState to MouseButtonState has the Up
+    and Down states inverted. When a mouse button is released (Up) from the underlying tray_icon library, it's incorrectly
+    mapped to Down in the Tauri TrayIconEvent, and vice versa. This will cause all tray icon click handlers to receive
+    the opposite button state than what actually occurred, breaking event handling logic that depends on distinguishing
+    between button press and release events. The new_click factory method added in this PR uses MouseButtonState::default()
+    which is Up, but when real events are converted through this From implementation, the states will be backwards.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/8
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: crates/tauri/src/pattern.rs
+  start_line: 78
+  end_line: 83
+  title: PatternJavascript struct gated behind isolation feature breaks brownfield pattern
+  description: 'The PatternJavascript struct was moved behind a #[cfg(feature = "isolation")] gate, but this struct
+    is used in webview initialization code (manager/webview.rs line 131) for all pattern types including Pattern::Brownfield.
+    When the isolation feature is disabled, the PatternJavascript struct won''t be defined, causing a compilation
+    error in webview.rs when it tries to instantiate PatternJavascript for brownfield applications. This change
+    in the derive attribute placement breaks the fundamental pattern system for non-isolation builds, preventing
+    any Tauri application that doesn''t use the isolation pattern from compiling.'
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/8
+  category_confidence: keyword
+- id: q4
+  agent: conventions
+  file: crates/tauri-utils/src/config.rs
+  start_line: 208
+  end_line: 218
+  rule: Generated Files Must Be Kept in Sync with Source Code
+  title: Config schema/source changed without corresponding generated artifacts update
+  description: This PR modifies `crates/tauri-utils/src/config.rs` (a source file explicitly called out by Rule
+    14 as driving generated artifacts such as schemas). The diff does not include any updates to the corresponding
+    generated outputs (e.g., regenerated JSON schemas / other generated artifacts that depend on this config). Under
+    Rule 14, changes to this file require regenerating and committing the generated files to keep them in sync.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/8
+- id: q5
+  agent: conventions
+  file: crates/tauri-utils/src/config_v1/mod.rs
+  start_line: 131
+  end_line: 141
+  rule: Generated Files Must Be Kept in Sync with Source Code
+  title: v1 config schema/source changed without corresponding generated artifacts update
+  description: This PR also modifies `crates/tauri-utils/src/config_v1/mod.rs`, which is part of configuration/schema
+    definitions. The diff does not include any regenerated artifacts that would normally need updating when configuration
+    schema-related code changes (as required by Rule 14).
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/8
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

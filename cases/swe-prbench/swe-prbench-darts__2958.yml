@@ -1,0 +1,25 @@
+id: swe-prbench-darts__2958
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/unit8co/darts.git
+pr_url: https://github.com/unit8co/darts/pull/2958
+base: 61831a2a6d45c1de566d231c46cb1c93ae0d9c69
+head: 15aec70a575e5f869ddc5a0c76968acb0ea93853
+language: Python
+title: fix PLForecastingModel.configure_torch_metrics() with updated args
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: darts/models/forecasting/pl_forecasting_module.py
+  start_line: 808
+  end_line: 808
+  title: 'MetricsCollection() handles all the supported cases, and tells us correctly if it does not handle some
+    format. '
+  description: 'MetricsCollection() handles all the supported cases, and tells us correctly if it does not handle
+    some format. '
+  evidence_url: https://github.com/unit8co/darts/pull/2958
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

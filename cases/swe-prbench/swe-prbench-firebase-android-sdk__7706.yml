@@ -1,0 +1,76 @@
+id: swe-prbench-firebase-android-sdk__7706
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/firebase/firebase-android-sdk.git
+pr_url: https://github.com/firebase/firebase-android-sdk/pull/7706
+base: b2a2bd2c01e27e6ddc4a8e4a75d5c7b0ec834ae4
+head: 529c517a00faba2b059c5f2c75501df9d972373e
+language: Java
+title: '[AI] Consolidate `generateContent` and `countTokens` overloads'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: firebase-ai/src/main/kotlin/com/google/firebase/ai/GenerativeModel.kt
+  start_line: 142
+  end_line: 142
+  title: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)'
+  description: "![low](https://www.gstatic.com/codereviewagent/low-priority.svg)\n\nFor conciseness, you can use\
+    \ `listOf(prompt, *prompts)` to construct the list.\n\n```kotlin\n      listOf(prompt, *prompts)\n```"
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7706
+  category_confidence: keyword
+- id: c_2
+  file: firebase-ai/src/main/kotlin/com/google/firebase/ai/GenerativeModel.kt
+  start_line: 197
+  end_line: 197
+  title: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)'
+  description: "![low](https://www.gstatic.com/codereviewagent/low-priority.svg)\n\nSimilarly to other overloads,\
+    \ you can use `listOf(prompt, *prompts)` here for better conciseness.\n\n```kotlin\n      listOf(prompt, *prompts)\n\
+    ```"
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7706
+  category_confidence: keyword
+- id: c_3
+  agent: conventions
+  file: firebase-ai/src/main/kotlin/com/google/firebase/ai/GenerativeModel.kt
+  start_line: 247
+  end_line: 247
+  title: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)'
+  description: "![low](https://www.gstatic.com/codereviewagent/low-priority.svg)\n\nFor conciseness and consistency\
+    \ with other suggestions, you can use `listOf(prompt, *prompts)` to construct the list.\n\n```kotlin\n     \
+    \     listOf(prompt, *prompts),\n```"
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7706
+  category_confidence: keyword
+- id: c_4
+  file: firebase-ai/src/main/kotlin/com/google/firebase/ai/GenerativeModel.kt
+  start_line: 306
+  end_line: 306
+  title: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)'
+  description: "![low](https://www.gstatic.com/codereviewagent/low-priority.svg)\n\nYou can use `listOf(prompt,\
+    \ *prompts)` here for conciseness, as suggested for other similar methods.\n\n```kotlin\n      listOf(prompt,\
+    \ *prompts)\n```"
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7706
+  category_confidence: keyword
+- id: c_5
+  agent: conventions
+  file: firebase-ai/src/main/kotlin/com/google/firebase/ai/GenerativeModel.kt
+  start_line: 319
+  end_line: 319
+  title: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)'
+  description: "![low](https://www.gstatic.com/codereviewagent/low-priority.svg)\n\nThis function can be converted\
+    \ to an expression body for consistency with other overload functions in this file.\n\n```kotlin\n  public suspend\
+    \ fun countTokens(prompt: String): CountTokensResponse = countTokens(listOf(content { text(prompt) }))\n```"
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7706
+  category_confidence: keyword
+- id: c_6
+  agent: conventions
+  file: firebase-ai/src/main/kotlin/com/google/firebase/ai/GenerativeModel.kt
+  start_line: 331
+  end_line: 331
+  title: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)'
+  description: "![low](https://www.gstatic.com/codereviewagent/low-priority.svg)\n\nThis function can be converted\
+    \ to an expression body for consistency with other overload functions in this file.\n\n```kotlin\n  public suspend\
+    \ fun countTokens(prompt: Bitmap): CountTokensResponse = countTokens(listOf(content { image(prompt) }))\n```"
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7706
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

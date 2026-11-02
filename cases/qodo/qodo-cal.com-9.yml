@@ -1,0 +1,98 @@
+id: qodo-cal.com-9
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/cal.com.git
+pr_url: https://github.com/agentic-review-benchmarks/cal.com/pull/9
+head: refs/pull/9/head
+title: cal.com
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: apps/web/modules/event-types/components/EventTypeWebWrapper.tsx
+  start_line: 236
+  end_line: 251
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Incorrect indentation width in JSX
+  description: The rule requires 2-space indentation for all TypeScript/JavaScript files, but the code uses 4-space
+    indentation for JSX elements within the tabMap object definition
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/9
+- id: q2
+  file: apps/web/modules/bookings/components/BookerWebWrapper.tsx
+  start_line: 4
+  end_line: 4
+  title: Missing router import causes undefined variable error in BookerWebWrapper
+  description: The `useRouter` hook is removed from the imports but the `router` variable is still used in multiple
+    places within the component (lines 193, 228, 233, 239). This will cause a ReferenceError at runtime when any
+    of these code paths are executed, such as when toggling the overlay calendar, navigating for instant meetings,
+    or handling calendar interactions. The router is critical for navigation functionality in the booking flow.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/9
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: packages/lib/bookings/hostGroupUtils.ts
+  start_line: 51
+  end_line: 53
+  title: Incorrect priority sorting in sortHosts breaks round-robin host assignment
+  description: The priority comparison logic is inverted when weights are equal in round-robin mode. The code now
+    returns `priorityA - priorityB` instead of `priorityB - priorityA`, which sorts hosts in ascending priority
+    order (lowest priority first) instead of descending (highest priority first). This causes lower-priority hosts
+    to be selected before higher-priority hosts when weights are equal, breaking the intended assignment logic throughout
+    the application wherever host assignment is used.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/9
+  category_confidence: keyword
+- id: q4
+  file: apps/web/modules/event-types/components/EventTypeWebWrapper.tsx
+  start_line: 61
+  end_line: 61
+  title: Missing module resolution in dynamic import causes team assignment tab to fail
+  description: The EventTeamAssignmentTab dynamic import is missing the `.then((mod) => mod)` module resolution
+    that all other tab imports use. This inconsistency will cause the dynamic import to not properly extract the
+    default export, resulting in the team assignment tab failing to render correctly. When users navigate to the
+    team assignment tab for event types, they will encounter a blank screen or rendering error because the component
+    cannot be properly loaded.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/9
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: apps/web/modules/event-types/components/tabs/limits/EventLimitsTabWebWrapper.tsx
+  start_line: 7
+  end_line: 7
+  rule: Default Exports Allowed Only in Next.js Page and Layout Files
+  title: Default export used in non-page/layout component file
+  description: Rule allows default exports only in Next.js page/layout files. This component wrapper file exports
+    a default export, violating the named-export requirement.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/9
+- id: q6
+  agent: conventions
+  file: apps/web/modules/event-types/components/tabs/limits/EventLimitsTabWebWrapper.tsx
+  start_line: 7
+  end_line: 7
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Missing trailing newline at end of file
+  description: Biome formatting conventions require LF line endings and proper file termination. This file is missing
+    the final newline, as indicated by the diff marker.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/9
+- id: q7
+  agent: conventions
+  file: apps/web/modules/event-types/components/tabs/recurring/EventRecurringWebWrapper.tsx
+  start_line: 7
+  end_line: 7
+  rule: Default Exports Allowed Only in Next.js Page and Layout Files
+  title: Default export used in non-page/layout component file
+  description: Rule allows default exports only in Next.js page/layout files. This component wrapper file exports
+    a default export, violating the named-export requirement.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/9
+- id: q8
+  agent: conventions
+  file: apps/web/modules/event-types/components/tabs/recurring/EventRecurringWebWrapper.tsx
+  start_line: 7
+  end_line: 7
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Missing trailing newline at end of file
+  description: Biome formatting conventions require LF line endings and proper file termination. This file is missing
+    the final newline, as indicated by the diff marker.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/9
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

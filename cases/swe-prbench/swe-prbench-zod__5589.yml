@@ -1,0 +1,51 @@
+id: swe-prbench-zod__5589
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/colinhacks/zod.git
+pr_url: https://github.com/colinhacks/zod/pull/5589
+base: 363c966b4a3001489b8f444e43ff30f6780b3b1f
+head: 3dbc9138de308e87e1c55c8a56bd8565bbefdc7c
+language: TypeScript
+title: Add `.exactOptional()`
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: packages/zod/src/v4/core/schemas.ts
+  start_line: 1718
+  end_line: 1718
+  title: This commented code needs to be uncommented and implemented. The JIT path (lines 1956-1976) properly ignores
+    errors on a
+  description: 'This commented code needs to be uncommented and implemented. The JIT path (lines 1956-1976) properly
+    ignores errors on absent keys for `optout: "optional"` schemas, but the non-JIT path doesn''t. This means `z.object({a:
+    z.string().exactOptional()}).parse({})` will fail in jitless mode but succeed in JIT mode. The parameter `isOptionalOut`
+    should be computed from `el._zod.optout === "optional"` and passed to this function.'
+  evidence_url: https://github.com/colinhacks/zod/pull/5589
+  category_confidence: keyword
+- id: c_2
+  agent: tests
+  file: packages/zod/src/v4/core/schemas.ts
+  start_line: 1902
+  end_line: 1902
+  title: This line is commented out but needs to be active. You need to compute `isOptionalOut` here and pass it
+    to `handleProper
+  description: This line is commented out but needs to be active. You need to compute `isOptionalOut` here and pass
+    it to `handlePropertyResult` so the non-JIT path matches the JIT path behavior. Without this, tests at lines
+    177-185 of optional.test.ts will fail in jitless mode.
+  evidence_url: https://github.com/colinhacks/zod/pull/5589
+  category_confidence: keyword
+- id: c_3
+  file: packages/zod/src/v4/core/schemas.ts
+  start_line: 3366
+  end_line: 3366
+  title: 'This implementation is too simplistic. While it correctly delegates to the inner type (rejecting explicit
+    `undefined`), '
+  description: This implementation is too simplistic. While it correctly delegates to the inner type (rejecting
+    explicit `undefined`), the issue is that when used in an object context, the object parser needs to know this
+    is an `exactOptional` to suppress errors on absent keys. The current approach relies on `optout === "optional"`
+    being set (which happens via parent init), but the logic to check this in the non-JIT object parser is commented
+    out. Either uncomment that logic or document why the current approach is sufficient.
+  evidence_url: https://github.com/colinhacks/zod/pull/5589
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

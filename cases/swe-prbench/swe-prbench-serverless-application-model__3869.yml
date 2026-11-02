@@ -1,0 +1,62 @@
+id: swe-prbench-serverless-application-model__3869
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/aws/serverless-application-model.git
+pr_url: https://github.com/aws/serverless-application-model/pull/3869
+base: 70e61e067fa0d7d15b64e479cd48f0ad3c3ed6c9
+head: 17d10d209dd83adf87bb8f3ee733f639751979e7
+language: Python
+title: Support intrinsic functions capacity provider vpc config nstance requirements list properties
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: tests/translator/input/capacity_provider_with_intrinsics.yaml
+  start_line: 32
+  end_line: 32
+  title: The default can be a list to give a good example
+  description: The default can be a list to give a good example
+  evidence_url: https://github.com/aws/serverless-application-model/pull/3869
+  category_confidence: keyword
+- id: c_2
+  file: tests/translator/output/aws-cn/capacity_provider_with_intrinsics.json
+  start_line: 38
+  end_line: 38
+  title: Same as the above. The default can be a list to give a good example
+  description: Same as the above. The default can be a list to give a good example
+  evidence_url: https://github.com/aws/serverless-application-model/pull/3869
+  category_confidence: keyword
+- id: c_3
+  file: tests/translator/output/aws-us-gov/capacity_provider_with_intrinsics.json
+  start_line: 38
+  end_line: 38
+  title: Same as the above. The default can be a list to give a good example
+  description: Same as the above. The default can be a list to give a good example
+  evidence_url: https://github.com/aws/serverless-application-model/pull/3869
+  category_confidence: keyword
+- id: c_4
+  file: samtranslator/internal/schema_source/aws_serverless_capacity_provider.py
+  start_line: 34
+  end_line: 34
+  title: We should make changes here and below too, to replace `List[SamIntrinsicable[str]]` with `SamIntrinsicable[List[SamIntri
+  description: We should make changes here and below too, to replace `List[SamIntrinsicable[str]]` with `SamIntrinsicable[List[SamIntrinsicable[str]]]`
+  evidence_url: https://github.com/aws/serverless-application-model/pull/3869
+  category_confidence: keyword
+- id: c_5
+  file: tests/translator/output/aws-us-gov/capacity_provider_with_intrinsics.json
+  start_line: 15
+  end_line: 15
+  title: If we're sending just one value, let's have type as `string` in place of `List<string>` here
+  description: If we're sending just one value, let's have type as `string` in place of `List<string>` here
+  evidence_url: https://github.com/aws/serverless-application-model/pull/3869
+  category_confidence: keyword
+- id: c_6
+  file: tests/translator/output/aws-cn/capacity_provider_with_intrinsics.json
+  start_line: 15
+  end_line: 15
+  title: Let's correct the type here too. To have `String` instead of `List<string>`
+  description: Let's correct the type here too. To have `String` instead of `List<string>`
+  evidence_url: https://github.com/aws/serverless-application-model/pull/3869
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

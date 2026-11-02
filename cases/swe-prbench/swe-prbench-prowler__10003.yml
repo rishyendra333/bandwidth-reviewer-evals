@@ -1,0 +1,42 @@
+id: swe-prbench-prowler__10003
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/prowler-cloud/prowler.git
+pr_url: https://github.com/prowler-cloud/prowler/pull/10003
+base: 4d569d5b795d17367d32b5e4cb6b1b9c9f5a55be
+head: 4d85ebcf8bfd2a1a3e87693dd557d784c21aaa0c
+language: Python
+title: 'feat(api): add OpenStack provider support'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: tests
+  file: api/src/backend/config/django/testing.py
+  start_line: 21
+  end_line: 21
+  title: This could mask pagination errors in the future. I think you can override it for the tests you need.
+  description: This could mask pagination errors in the future. I think you can override it for the tests you need.
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/10003
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: api/src/backend/api/utils.py
+  start_line: 223
+  end_line: 223
+  title: I think a comment would be nice here.
+  description: I think a comment would be nice here.
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/10003
+  category_confidence: keyword
+- id: c_3
+  agent: security
+  file: prowler/providers/openstack/openstack_provider.py
+  start_line: 232
+  end_line: 232
+  title: Maybe this file could have harder permissions, like `600`. Check the `api/src/backend/api/apps.py:_write_key_file`.
+  description: Maybe this file could have harder permissions, like `600`. Check the `api/src/backend/api/apps.py:_write_key_file`.
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/10003
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

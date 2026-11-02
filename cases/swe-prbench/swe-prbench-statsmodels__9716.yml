@@ -1,0 +1,31 @@
+id: swe-prbench-statsmodels__9716
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/statsmodels/statsmodels.git
+pr_url: https://github.com/statsmodels/statsmodels/pull/9716
+base: b22e9bae2cab3b42d4c3fdaed8624a364561aaac
+head: 00777ca87ded0ef22fb6f5243171a0607637b88f
+language: Python
+title: 'TST: run nonparametric tests in parallel on CI '
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: tests
+  file: tools/ci/azure/azure_template_posix.yml
+  start_line: 201
+  end_line: 201
+  title: Didn't seem to run any tests in the CI run.
+  description: Didn't seem to run any tests in the CI run.
+  evidence_url: https://github.com/statsmodels/statsmodels/pull/9716
+  category_confidence: keyword
+- id: c_2
+  file: statsmodels/nonparametric/tests/test_kernel_regression.py
+  start_line: 268
+  end_line: 268
+  title: Could we just use a RandomState instance here?
+  description: Could we just use a RandomState instance here?
+  evidence_url: https://github.com/statsmodels/statsmodels/pull/9716
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

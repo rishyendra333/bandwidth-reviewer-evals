@@ -1,0 +1,20 @@
+id: mined-getsentry-sentry-18825-ba1505fc
+source: mined
+label_quality: weak
+split: test
+repo: https://github.com/getsentry/sentry.git
+pr_url: https://github.com/getsentry/sentry/pull/18825
+base: 25a40a76b33fab47f038f4975f2630699cb62176
+head: ba1505fcea25ed6db13dfb8ed3ef29f358990a64
+title: 'ref(ui): Updated breadcrumbs toggle logic'
+expected:
+- id: c435093621
+  file: src/sentry/static/sentry/app/components/events/interfaces/breadcrumbsV2/breadcrumbs.tsx
+  start_line: 96
+  end_line: 96
+  title: "```suggestion\r"
+  description: "```suggestion\r\n```\r\n\r\nCan we get rid of this? I don't see the use of animating the scroll\
+    \ it just takes longer and looks odd."
+  evidence_url: https://github.com/getsentry/sentry/pull/18825#discussion_r435093621
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

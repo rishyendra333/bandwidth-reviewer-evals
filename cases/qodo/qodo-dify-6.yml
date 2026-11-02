@@ -1,0 +1,71 @@
+id: qodo-dify-6
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/dify.git
+pr_url: https://github.com/agentic-review-benchmarks/dify/pull/6
+head: refs/pull/6/head
+title: dify
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: api/libs/smtp.py
+  start_line: 27
+  end_line: 30
+  rule: Python Backend Must Use Deterministic Control Flow
+  title: Obfuscated SMTP class selection logic
+  description: The rule requires code to maintain readable control flow and avoid clever hacks. The code uses a
+    ternary expression to dynamically select and instantiate an SMTP class in a single line, making the logic harder
+    to understand and maintain compared to a straightforward if-else structure.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/6
+- id: q2
+  file: api/libs/smtp.py
+  start_line: 33
+  end_line: 36
+  title: Incorrect EHLO hostname parameter in opportunistic TLS mode
+  description: When opportunistic TLS is enabled, the code passes `local_host` (which can be None or an empty string)
+    to the EHLO command instead of using `self.server`. According to RFC 5321, the EHLO command should identify
+    the client using its fully qualified domain name. The original code correctly used `self.server` as the EHLO
+    identifier before this PR. This bug will cause SMTP servers that validate EHLO domains to reject the connection,
+    especially when SMTP_LOCAL_HOSTNAME is not configured or is empty.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/6
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: api/libs/smtp.py
+  start_line: 25
+  end_line: 25
+  title: Empty string fallback breaks SMTP local_hostname default behavior
+  description: The code uses `dify_config.SMTP_LOCAL_HOSTNAME or ""` which converts None to an empty string. However,
+    the smtplib library expects None (not an empty string) when no custom hostname is specified, allowing it to
+    use the system's FQDN as a default. By providing an empty string instead of None, the SMTP connection will fail
+    to properly identify itself during the HELO/EHLO handshake when SMTP_LOCAL_HOSTNAME is not configured. This
+    breaks the intended fallback behavior and can cause mail delivery failures on servers that validate client hostnames.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/6
+  category_confidence: keyword
+- id: q4
+  file: api/libs/smtp.py
+  start_line: 28
+  end_line: 30
+  title: Redundant empty string to None conversion defeats purpose of hostname override
+  description: After converting None to empty string on line 25, the code then converts empty string back to None
+    using `local_host or None` when passing to the SMTP constructor. This double conversion defeats the entire purpose
+    of the SMTP_LOCAL_HOSTNAME feature. When a user explicitly sets SMTP_LOCAL_HOSTNAME to an empty string (perhaps
+    to force default behavior), this logic will pass None to smtplib instead of respecting the user's configuration.
+    The redundant `or None` should be removed, and the initial conversion to empty string is also problematic as
+    explained in the previous issue.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/6
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: api/configs/feature/__init__.py
+  start_line: 949
+  end_line: 955
+  rule: Python Backend Files Must Not Exceed 800 Lines
+  title: Backend config module exceeds 800 lines
+  description: This backend Python file is already well beyond the 800-line limit (the diff context shows changes
+    around line ~949). Adding more code here violates the rule requiring backend Python files under 800 lines; the
+    module should be split into smaller files.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/6
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

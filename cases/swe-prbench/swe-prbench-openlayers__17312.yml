@@ -1,0 +1,233 @@
+id: swe-prbench-openlayers__17312
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/openlayers/openlayers.git
+pr_url: https://github.com/openlayers/openlayers/pull/17312
+base: 1e5fd597f4236c1ad820463e027a5e41a87461e1
+head: 47776f8ea00f1279cd9a6e4393f1cce4e8e84ade
+language: JavaScript
+title: referrer policy
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: src/ol/source/OSM.js
+  start_line: 77
+  end_line: 77
+  title: since both the service url and the tileLoadFunction can be given as parameters in the options this should
+    be parametrise
+  description: since both the service url and the tileLoadFunction can be given as parameters in the options this
+    should be parametrised as well with a default value that matches  whatever OSM requires
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+- id: c_2
+  file: src/ol/source/arcgisRest.js
+  start_line: 96
+  end_line: 96
+  title: Let's not use null as default for simple types. Please change to just options.referrerPolicy. Otherwise
+    the check for `u
+  description: "Let's not use null as default for simple types. Please change to just options.referrerPolicy. Otherwise\
+    \ the check for `undefined` down below would not make any sense either.\n  \n\n```suggestion\n  const referrerPolicy\
+    \ = options.referrerPolicy;\n```"
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+- id: c_3
+  file: src/ol/source/mapguide.js
+  start_line: 100
+  end_line: 100
+  title: Also no `null` her please, same as above.
+  description: "Also no `null` her please, same as above.\n```suggestion\n  const referrerPolicy = options.referrerPolicy;\n\
+    ```"
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+- id: c_4
+  file: src/ol/source/OSM.js
+  start_line: 77
+  end_line: 77
+  title: 'This removes the `anonymous` default. Please leave the `crossOrigin` value as it was before this pull
+    request:'
+  description: "This removes the `anonymous` default. Please leave the `crossOrigin` value as it was before this\
+    \ pull request:\n\n\n```suggestion\n      crossOrigin: options.crossOrigin !== undefined ? options.crossOrigin\
+    \ : 'anonymous',\n```"
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+- id: c_5
+  file: src/ol/source/OSM.js
+  start_line: 89
+  end_line: 89
+  title: 'You should remove the whole function definition here and the `defaultTileLoadFunction` import, to go back
+    to how things '
+  description: "You should remove the whole function definition here and the `defaultTileLoadFunction` import, to\
+    \ go back to how things were before f21839a90138b5f83dee422394a82cc858e3a24f:\n\n\n```suggestion\n        tileLoadFunction:\
+    \ options.tileLoadFunction,\n```"
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+- id: c_6
+  agent: conventions
+  file: src/ol/source/Zoomify.js
+  start_line: 26
+  end_line: 26
+  title: Interesting to see that our linter does not catch this, but properties in OpenLayers are camelCase.
+  description: "Interesting to see that our linter does not catch this, but properties in OpenLayers are camelCase.\n\
+    \n\n```suggestion\n   * @param {import('../dom.js').ImageAttributes} imageAttributes Image attributes options.\n\
+    ```"
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+- id: c_7
+  file: src/ol/source/Zoomify.js
+  start_line: 35
+  end_line: 35
+  title: '```suggestion'
+  description: "```suggestion\n    imageAttributes,\n```"
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+- id: c_8
+  file: src/ol/source/Zoomify.js
+  start_line: 39
+  end_line: 39
+  title: '```suggestion'
+  description: "```suggestion\n    super(tileCoord, state, src, imageAttributes, tileLoadFunction, options);\n```"
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+- id: c_9
+  agent: conventions
+  file: src/ol/style/IconImage.js
+  start_line: 27
+  end_line: 27
+  title: Using an `ImageAttributes` object here as well would make things more consistent, and not require an additional
+    argument
+  description: Using an `ImageAttributes` object here as well would make things more consistent, and not require
+    an additional argument.
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+- id: c_10
+  file: src/ol/style/IconImage.js
+  start_line: 322
+  end_line: 322
+  title: '```suggestion'
+  description: "```suggestion\n * @param {import('../dom.js').ImageAttributes} imageAttributes Image attributes\
+    \ options.\n```"
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+- id: c_11
+  file: src/ol/style/IconImage.js
+  start_line: 329
+  end_line: 329
+  title: This will no longer be necessary when you change the `IconImage` constructor to receive `imageOptions`
+    as 3rd argument.
+  description: 'This will no longer be necessary when you change the `IconImage` constructor to receive `imageOptions`
+    as 3rd argument.
+
+
+
+    ```suggestion
+
+    ```'
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+- id: c_12
+  file: src/ol/style/IconImage.js
+  start_line: 328
+  end_line: 328
+  title: '```suggestion'
+  description: '```suggestion
+
+    export function get(image, src, imageAttributes, imageState, color, pattern) {
+
+    ```'
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+- id: c_13
+  file: src/ol/style/IconImage.js
+  start_line: 337
+  end_line: 337
+  title: '```suggestion'
+  description: "```suggestion\n      imageAttributes,\n```"
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+- id: c_14
+  file: src/ol/colorlike.js
+  start_line: 90
+  end_line: 90
+  title: '`undefined` should continue to work, and would not require a `{}` allocation.'
+  description: '`undefined` should continue to work, and would not require a `{}` allocation.'
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+- id: c_15
+  file: src/ol/ImageTile.js
+  start_line: 15
+  end_line: 15
+  title: '```suggestion'
+  description: "```suggestion\n   * @param {import('./dom.js').ImageAttributes} imageAttributes Image attributes\
+    \ options.\n```"
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+- id: c_16
+  file: src/ol/ImageTile.js
+  start_line: 23
+  end_line: 23
+  title: '```suggestion'
+  description: "```suggestion\n    imageAttributes,\n```"
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+- id: c_17
+  file: src/ol/ImageTile.js
+  start_line: 33
+  end_line: 33
+  title: '```suggestion'
+  description: "```suggestion\n    this.crossOrigin_ = imageAttributes?.crossOrigin;\n```"
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+- id: c_18
+  file: src/ol/ImageTile.js
+  start_line: 39
+  end_line: 39
+  title: '```suggestion'
+  description: "```suggestion\n    this.referrerPolicy_ = imageAttributes?.referrerPolicy;\n```"
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+- id: c_19
+  file: test/browser/spec/ol/reproj/tile.test.js
+  start_line: 51
+  end_line: 51
+  title: 'This should also work without allocating an empty object literal:'
+  description: "This should also work without allocating an empty object literal:\n\n\n```suggestion\n         \
+    \ null,\n```"
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+- id: c_20
+  file: src/ol/style/RegularShape.js
+  start_line: 259
+  end_line: 259
+  title: With the IconImage constructor's 4th argument changed to an `ImageOptions` object, this change is not necessary.
+  description: With the IconImage constructor's 4th argument changed to an `ImageOptions` object, this change is
+    not necessary.
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+- id: c_21
+  file: test/browser/spec/ol/imagetile.test.js
+  start_line: 14
+  end_line: 14
+  title: Should continue to work with `null`
+  description: Should continue to work with `null`
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+- id: c_22
+  file: test/browser/spec/ol/imagetile.test.js
+  start_line: 39
+  end_line: 39
+  title: Should continue to work with `null`.
+  description: Should continue to work with `null`.
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+- id: c_23
+  file: test/browser/spec/ol/tilequeue.test.js
+  start_line: 38
+  end_line: 38
+  title: Should continue to work with `null`.
+  description: Should continue to work with `null`.
+  evidence_url: https://github.com/openlayers/openlayers/pull/17312
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

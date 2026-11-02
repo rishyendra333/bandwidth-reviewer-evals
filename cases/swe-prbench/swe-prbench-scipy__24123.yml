@@ -1,0 +1,298 @@
+id: swe-prbench-scipy__24123
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/scipy/scipy.git
+pr_url: https://github.com/scipy/scipy/pull/24123
+base: 29067d8fcaf316d7d89a87e5df6e885665a8168c
+head: d88761ac79b9de629675dca74481e4eb3010d782
+language: Python
+title: 'ENH: linalg.solve: implement banded solver in cpp'
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: scipy/linalg/src/_common_array_utils.hh
+  start_line: 675
+  end_line: 675
+  title: 'We have at least two similar routines, in this file: `swap_c_f` and `copy_slice_???` variants. It''d be
+    better to reuse o'
+  description: 'We have at least two similar routines, in this file: `swap_c_f` and `copy_slice_???` variants. It''d
+    be better to reuse one of them if at all possible.'
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_2
+  file: scipy/linalg/src/_linalg_solve.hh
+  start_line: 217
+  end_line: 217
+  title: Need to double-check that the malloc-ed size of `work` is large enough for the intended use of `ab`, which
+    is `(2*ku + k
+  description: Need to double-check that the malloc-ed size of `work` is large enough for the intended use of `ab`,
+    which is `(2*ku + kl + 1) * n` IIUC. This limits the usable values of kl and ku?
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_3
+  file: scipy/linalg/src/_linalg_solve.hh
+  start_line: 231
+  end_line: 231
+  title: 'This needs to handle the case of `info < 0`, too:  cf https://www.netlib.org/lapack/explore-html/db/df8/group__gbsv_gaff'
+  description: 'This needs to handle the case of `info < 0`, too:  cf https://www.netlib.org/lapack/explore-html/db/df8/group__gbsv_gaff55317eb3aed2278a85919a488fec07.html#gaff55317eb3aed2278a85919a488fec07'
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_4
+  agent: infra
+  file: scipy/linalg/src/_linalg_solve.hh
+  start_line: 428
+  end_line: 428
+  title: This is new relative to to main (which skips "banded" in the structure structure detection), and it goes
+    against @ilayn'
+  description: "This is new relative to to main (which skips \"banded\" in the structure structure detection), and\
+    \ it goes against @ilayn's suggestion at https://github.com/scipy/scipy/issues/23774#issuecomment-3631006935\r\
+    \n\r\nThe rest of `solve` mainly follows Matlab's mldivide, cf the \"dense inputs\" block-scheme in https://www.mathworks.com/help/matlab/ref/double.mldivide.html\
+    \ which does not have \"banded\"\r\n\r\nSo this probably needs to be removed in the end. Meanwhile I'm curious\
+    \ what the performance characteristics are for few bands (e.g. N=100 and n_bands=5). So could you\r\n- add \
+    \ a benchmark to https://github.com/scipy/scipy/blob/main/benchmarks/benchmarks/linalg.py#L105\r\n- run it with\
+    \ `$ spin bench --compare main -t BatchedSolveBench` and report the results here\r\n- remove this in a separate\
+    \ commit to simplify further experimentation.\r\n\r\n"
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_5
+  file: scipy/linalg/src/_linalg_solve.hh
+  start_line: 493
+  end_line: 493
+  title: One simple way would be to initialize `lower_band` and `upper_band` to `-1` and guard the `bandwidth` call
+    with an `if`.
+  description: "One simple way would be to initialize `lower_band` and `upper_band` to `-1` and guard the `bandwidth`\
+    \ call with an `if`.\r\n\r\n"
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_6
+  agent: conventions
+  file: scipy/linalg/src/_linalg_solve.hh
+  start_line: 623
+  end_line: 623
+  title: 'Minor nit: `free(NULL)` is a no-op, so there''s no need to `if (kls != NULL)`.'
+  description: 'Minor nit: `free(NULL)` is a no-op, so there''s no need to `if (kls != NULL)`.'
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_7
+  agent: conventions
+  file: scipy/linalg/src/_linalg_solve.hh
+  start_line: 396
+  end_line: 396
+  title: The comment is stale, there's no banded structure detection anymore?
+  description: The comment is stale, there's no banded structure detection anymore?
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_8
+  file: scipy/linalg/src/_linalg_solve.hh
+  start_line: 324
+  end_line: 324
+  title: ISTM it will be cleaner to have a separate `_solve`-like function just for the banded mode. Then you just
+    allocate exact
+  description: 'ISTM it will be cleaner to have a separate `_solve`-like function just for the banded mode. Then
+    you just allocate exactly what needs allocating, you know exactly the structure etc. The code duplication will
+    be relatively mild; the code will be simpler and easier to reason about.  '
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_9
+  agent: conventions
+  file: scipy/linalg/tests/test_basic.py
+  start_line: 1160
+  end_line: 1160
+  title: 'Nit: it''s generally better to fix some explicit tolerance, `atol=1e-14` essentially says "equal in floating
+    point modulo'
+  description: 'Nit: it''s generally better to fix some explicit tolerance, `atol=1e-14` essentially says "equal
+    in floating point modulo some modest error accumulation"'
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_10
+  file: scipy/linalg/src/_linalg_solve.hh
+  start_line: 456
+  end_line: 456
+  title: "This is a strange place to branch into `_solve_assume_banded`, in a middle of the `lwork` computation.\r"
+  description: "This is a strange place to branch into `_solve_assume_banded`, in a middle of the `lwork` computation.\r\
+    \nPlease move the branching to happen earlier. \r\nAlso, it might be cleaner if `_solve_assume_banded` received\
+    \ a pair of `PyArrayObject *`s instead of 17 positional arguments, the majority of which are derived from said\
+    \ `PyArrayObject *`s. "
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_11
+  agent: tests
+  file: scipy/linalg/src/_linalg_solve.hh
+  start_line: 529
+  end_line: 529
+  title: "Could you please roll back this change? It is unrelated to the banded solver, so let's keep the scope.\r"
+  description: "Could you please roll back this change? It is unrelated to the banded solver, so let's keep the\
+    \ scope.\r\n\r\nWe had a discussion with @ilayn several months ago about this part, and IIRC and IIUC @ilayn's\
+    \ statement is that this two-step copy-then-transpose can be faster than a single-step `copy_to_F_order`. My\
+    \ quick-and-dirty testing seemed to indicate that the latter is actually faster, but I did not do any systematic\
+    \ investigation. So let's keep it for a separate PR/issue/discussion (and make sure it includes Ilhan).\r\n "
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_12
+  file: scipy/linalg/src/_linalg_solve.hh
+  start_line: 323
+  end_line: 323
+  title: What are these `kls` and `kus` arrays, and why they are `npy_intp` not `CBLAS_INT`?  Naively I'd expect
+    that "everything
+  description: What are these `kls` and `kus` arrays, and why they are `npy_intp` not `CBLAS_INT`?  Naively I'd
+    expect that "everything integer related to the matrix is CBLAS_INT" is easier to reason about.
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_13
+  file: scipy/linalg/src/_linalg_solve.hh
+  start_line: 335
+  end_line: 335
+  title: Got to admit this looks very strange. The information about the ordering of the original array typically
+    gets handled wa
+  description: Got to admit this looks very strange. The information about the ordering of the original array typically
+    gets handled way earlier. You can probably handle it together with the `trans` argument.
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_14
+  agent: conventions
+  file: scipy/linalg/src/_common_array_utils.hh
+  start_line: 519
+  end_line: 519
+  title: 'minor: per discussion in https://github.com/scipy/scipy/pull/23919#discussion_r2687504942, let''s rename
+    the overloads to'
+  description: "minor: per discussion in https://github.com/scipy/scipy/pull/23919#discussion_r2687504942, let's\
+    \ rename the overloads to `call_gbtrf`, same for other routines. \r\n(The macros I think can keep as is---or\
+    \ expand manually, up to you)."
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_15
+  file: scipy/linalg/src/_linalg_solve.hh
+  start_line: 345
+  end_line: 345
+  title: "Minor, trivial: `ks` is NULL in this branch\r"
+  description: "Minor, trivial: `ks` is NULL in this branch\r\n```suggestion\r\n```"
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_16
+  file: scipy/linalg/src/_linalg_solve.hh
+  start_line: 379
+  end_line: 379
+  title: "Optional: this logic was recently extracted into `compute_slice_ptr`,\r"
+  description: "Optional: this logic was recently extracted into `compute_slice_ptr`,\r\nhttps://github.com/scipy/scipy/blob/main/scipy/linalg/src/_common_array_utils.hh#L831,\
+    \ can reuse here and elsewhere (below and `detect_bandwidth`).\r\n"
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_17
+  file: scipy/linalg/src/_linalg_solve.hh
+  start_line: 367
+  end_line: 367
+  title: 'Trivial: `work2` name makes me look for `work` or `work1` variable and think of a reason there''s a need
+    for two work buf'
+  description: 'Trivial: `work2` name makes me look for `work` or `work1` variable and think of a reason there''s
+    a need for two work buffers.'
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_18
+  agent: infra
+  file: scipy/linalg/src/_linalg_solve.hh
+  start_line: 397
+  end_line: 397
+  title: 'Note to self: the loop is only using single elements from the `kls` and `kus` arrays. Where are full arrays
+    used (if thi'
+  description: "Note to self: the loop is only using single elements from the `kls` and `kus` arrays. Where are\
+    \ full arrays used (if this is a memory optimization really, and all extra memory is O(N), can we lower the\
+    \ prefactor).\r\n\r\nEDIT: Ah, OK, we need `kl_max` and `ku_max` to allocate `ab`, and each bandwidth detection\
+    \ is $O(N^2)$ , so we cannot rerun it for each slice. Best add a comment to this effect somewhere."
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_19
+  file: scipy/linalg/src/_linalg_solve.hh
+  start_line: 340
+  end_line: 340
+  title: 'Note to self: elements of `ks` are implicitly cast to CBLAS_INT in the `solve_slice_banded` call'
+  description: 'Note to self: elements of `ks` are implicitly cast to CBLAS_INT in the `solve_slice_banded` call'
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_20
+  file: scipy/linalg/src/_linalg_solve.hh
+  start_line: 6
+  end_line: 6
+  title: include not needed AFAICS. Same for `ndarraytypes` below.
+  description: include not needed AFAICS. Same for `ndarraytypes` below.
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_21
+  agent: conventions
+  file: scipy/linalg/src/_common_array_utils.hh
+  start_line: 1079
+  end_line: 1079
+  title: "Normalizing the strides? \r"
+  description: "Normalizing the strides? \r\nTo check my understanding: this receives a dense strided array in `data`\
+    \ with the size of `n`-by-`n`, and strides `s1` and `s2`, and extracts `kl + ku + 1` diagonals into a pre-allocated\
+    \ banded storage of size `ldab`-by-`n`; Also, it cannot receive the original numpy array because it only operates\
+    \ on a single 2D slice. Is this correct?\r\nPlease tweak the \"normalize the strides\" comment if so.\r\n"
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_22
+  agent: conventions
+  file: scipy/linalg/src/_common_array_utils.hh
+  start_line: 1093
+  end_line: 1093
+  title: can slightly improve readability by computing `s1 / sizeof(T)` and `s2  / sizeof(T)` once.
+  description: can slightly improve readability by computing `s1 / sizeof(T)` and `s2  / sizeof(T)` once.
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_23
+  agent: conventions
+  file: scipy/linalg/src/_common_array_utils.hh
+  start_line: 1271
+  end_line: 1271
+  title: Please rename the function into `bandwidth_strided`, compute `s1 / sizeof(T)` once so that repeated `sizeof(T)`
+    does not
+  description: "Please rename the function into `bandwidth_strided`, compute `s1 / sizeof(T)` once so that repeated\
+    \ `sizeof(T)` does not obscure the logic, and reword the comment to just state that it's the analog of `bandwidth`\
+    \ for a strided input.\r\n\r\nAs an alternative, can use a single `bandwidth` function with default `s1=1, s2=1`\
+    \ and reuse it everywhere else. That would require checking the generated code / profiling / benchmarking to\
+    \ make sure other `bandwidth`-using code does not regress. So probably best leave this to a follow-up if at\
+    \ all. "
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_24
+  file: scipy/linalg/tests/test_basic.py
+  start_line: 928
+  end_line: 928
+  title: 'Note to self: this is OK because banded was duplicated three lines above.'
+  description: 'Note to self: this is OK because banded was duplicated three lines above.'
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_25
+  file: scipy/linalg/tests/test_basic.py
+  start_line: 1201
+  end_line: 1201
+  title: Nice!
+  description: Nice!
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_26
+  file: scipy/linalg/src/_common_array_utils.hh
+  start_line: 7
+  end_line: 7
+  title: 'minor: what is this include and why it is needed? '
+  description: 'minor: what is this include and why it is needed? '
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_27
+  file: scipy/linalg/src/_linalg_solve.hh
+  start_line: 323
+  end_line: 323
+  title: "```suggestion\r"
+  description: "```suggestion\r\n    if constexpr (type_traits<T>::is_complex) {\r\n```"
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+- id: c_28
+  file: scipy/linalg/src/_linalg_solve.hh
+  start_line: 391
+  end_line: 391
+  title: "Minor, optional: can reuse the `if (_detect_problems(slice_status, vec_status) != 0)` shorthand of\r"
+  description: "Minor, optional: can reuse the `if (_detect_problems(slice_status, vec_status) != 0)` shorthand\
+    \ of\r\nhttps://github.com/scipy/scipy/blob/main/scipy/linalg/src/_linalg_solve.hh#L422"
+  evidence_url: https://github.com/scipy/scipy/pull/24123
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,22 @@
+id: swe-prbench-sqlfluff__7329
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/sqlfluff/sqlfluff.git
+pr_url: https://github.com/sqlfluff/sqlfluff/pull/7329
+base: 2d798cbb6c4d3db8936be3abeba11c84997a5818
+head: b3f2784e0bd532f98ad9291ef9b164aa5347daee
+language: Python
+title: 'TSQL: Add support for OPENROWSET(BULK) multiple file paths'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/sqlfluff/dialects/dialect_tsql.py
+  start_line: 5165
+  end_line: 5165
+  title: 'I think it''d be cleaner to do '
+  description: "I think it'd be cleaner to do \nOptionallyBracketed(\n  Delimited(\n     ...\n  )\n)"
+  evidence_url: https://github.com/sqlfluff/sqlfluff/pull/7329
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

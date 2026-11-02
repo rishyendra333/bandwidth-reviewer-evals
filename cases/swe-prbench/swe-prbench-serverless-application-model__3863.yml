@@ -1,0 +1,136 @@
+id: swe-prbench-serverless-application-model__3863
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/aws/serverless-application-model.git
+pr_url: https://github.com/aws/serverless-application-model/pull/3863
+base: f20277650171b431d7a34b311e8736ddf030ae69
+head: 311dd700afa1c89cd113804b31fe272d875d2dd8
+language: Python
+title: add integration test for LMI functions
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: integration/combination/test_function_with_capacity_provider.py
+  start_line: 45
+  end_line: 45
+  title: 'Remove this note (also: 2024???)'
+  description: 'Remove this note (also: 2024???)'
+  evidence_url: https://github.com/aws/serverless-application-model/pull/3863
+  category_confidence: keyword
+- id: c_2
+  file: integration/resources/templates/combination/function_lmi_custom.yaml
+  start_line: 27
+  end_line: 27
+  title: Operator role doesn't need `ec2:TerminateInstances` anymore, since the instances will be terminated by
+    the service-linke
+  description: Operator role doesn't need `ec2:TerminateInstances` anymore, since the instances will be terminated
+    by the service-linked role.,
+  evidence_url: https://github.com/aws/serverless-application-model/pull/3863
+  category_confidence: keyword
+- id: c_3
+  file: integration/resources/templates/combination/function_lmi_custom.yaml
+  start_line: 47
+  end_line: 47
+  title: Any reason to not have these in alphabetical order? (`DescribeInstances` before `DescribeInstanceTypes`
+    for example) (or
+  description: Any reason to not have these in alphabetical order? (`DescribeInstances` before `DescribeInstanceTypes`
+    for example) (or at least to have all the `DescribeInstance<Something>` together).
+  evidence_url: https://github.com/aws/serverless-application-model/pull/3863
+  category_confidence: keyword
+- id: c_4
+  file: integration/resources/templates/combination/function_lmi_default.yaml
+  start_line: 19
+  end_line: 19
+  title: 'Should we have a Capacity provider **without** KmsKeyArn too, since it''s not needed?  '
+  description: 'Should we have a Capacity provider **without** KmsKeyArn too, since it''s not needed?  '
+  evidence_url: https://github.com/aws/serverless-application-model/pull/3863
+  category_confidence: keyword
+- id: c_5
+  agent: tests
+  file: integration/combination/test_function_with_capacity_provider.py
+  start_line: 26
+  end_line: 26
+  title: Maybe take this functionality out to its own function?  (to reuse it in both tests?)
+  description: "Maybe take this functionality out to its own function?  (to reuse it in both tests?)\n\nlike\n```\n\
+    \        parameters = self.generate_lmi_parameters()\n        \n...\n...\n\n    def generate_lmi_parameters(self):\n\
+    \        return [\n            self.generate_parameter(\"SubnetId\", self.companion_stack_outputs[\"LMISubnetId\"\
+    ]),\n            self.generate_parameter(\"SecurityGroup\", self.companion_stack_outputs[\"LMISecurityGroupId\"\
+    ]),\n            self.generate_parameter(\"KMSKeyArn\", self.companion_stack_outputs[\"LMIKMSKeyArn\"]),\n \
+    \       ]\n```"
+  evidence_url: https://github.com/aws/serverless-application-model/pull/3863
+  category_confidence: keyword
+- id: c_6
+  file: integration/combination/test_function_with_capacity_provider.py
+  start_line: 61
+  end_line: 61
+  title: These type of checks are already done inside `verify_stack` (it compares the results with the resources
+    in the file unde
+  description: These type of checks are already done inside `verify_stack` (it compares the results with the resources
+    in the file under `resources/expected/combination/`). If we want to check something here it should be actual
+    information about the resources.. like particular values of fields.. But checking the types is just duplicating
+    the same checks that are already done. (we can also just delete these lines and keep only the `create_and_verify_stack`)
+  evidence_url: https://github.com/aws/serverless-application-model/pull/3863
+  category_confidence: keyword
+- id: c_7
+  agent: infra
+  file: integration/setup/companion-stack.yaml
+  start_line: 143
+  end_line: 143
+  title: How much do we need this VPC Endpoint? How long does it take to create one?
+  description: 'How much do we need this VPC Endpoint? How long does it take to create one?
+
+
+    My understanding is that they''re not free (although they''re not very expensive). So if we''re not really going
+    to use it much, can we just not have it? (maybe create it every time?)'
+  evidence_url: https://github.com/aws/serverless-application-model/pull/3863
+  category_confidence: keyword
+- id: c_8
+  file: integration/combination/test_function_with_capacity_provider.py
+  start_line: 113
+  end_line: 113
+  title: You can use the same `self.get_physical_id_by_logical_id` in these two, right? (changing inside `get_lambda_capacity_pro
+  description: You can use the same `self.get_physical_id_by_logical_id` in these two, right? (changing inside `get_lambda_capacity_provider_config`
+    to just use the parameter instead of having to take the physical id from it)
+  evidence_url: https://github.com/aws/serverless-application-model/pull/3863
+  category_confidence: keyword
+- id: c_9
+  agent: tests
+  file: integration/combination/test_function_with_capacity_provider.py
+  start_line: 151
+  end_line: 151
+  title: It looks like all these basic checks are being repeated for the advanced capacity provider. Can we take
+    them out to a se
+  description: It looks like all these basic checks are being repeated for the advanced capacity provider. Can we
+    take them out to a separate function so can just reuse the same checks in both places instead of duplicating
+    the code? (and it can be used in the previous tests too)
+  evidence_url: https://github.com/aws/serverless-application-model/pull/3863
+  category_confidence: keyword
+- id: c_10
+  agent: security
+  file: integration/combination/test_function_with_capacity_provider.py
+  start_line: 160
+  end_line: 160
+  title: 'You can do much better, by just doing '
+  description: "You can do much better, by just doing \n\n```suggestion\n        self.verify_capacity_provider_vpc_config(simple_cp_config,\
+    \ \"SimpleCapacityProvider\")\n```\n\nand do the `.get(\"VpcConfig\")` inside that method instead of outside..\n\
+    \nSame for the `PermissionsConfig` (and then the same for the \"Advanced\"). It just so much cleaner\n\nYou\
+    \ could even move these two calls to be inside the `verify_capacity_provider_basic_config`, but I'm not so strong\
+    \ about that. "
+  evidence_url: https://github.com/aws/serverless-application-model/pull/3863
+  category_confidence: keyword
+- id: c_11
+  agent: conventions
+  file: integration/combination/test_function_with_capacity_provider.py
+  start_line: 170
+  end_line: 170
+  title: Also I really dislike all these types of comments, just saying the exact same thing that you can see on
+    the really simpl
+  description: Also I really dislike all these types of comments, just saying the exact same thing that you can
+    see on the really simple code that comes after, but that just might be me, so if you think the comments really
+    are useful, then you can keep them. (But refactoring this code is harder because you need to change or move
+    every comment every time you change the code)
+  evidence_url: https://github.com/aws/serverless-application-model/pull/3863
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

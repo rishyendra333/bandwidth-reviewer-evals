@@ -1,0 +1,68 @@
+id: swe-prbench-agents__3948
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/livekit/agents.git
+pr_url: https://github.com/livekit/agents/pull/3948
+base: 058e5924f2edd3e0985bf6dbe6fe3d354b60b8f9
+head: 7cd838bd5349d7e1bdc6e639485870ab2075ad5b
+language: Python
+title: heygen liveavatar plugin
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  agent: infra
+  file: livekit-plugins/livekit-plugins-heygen/livekit/plugins/heygen/avatar.py
+  start_line: 147
+  end_line: 147
+  title: 'add the message to the msg_queue (`aio.Chan`) and send the message in `async def _send_task()` in a for
+    loop. otherwise '
+  description: 'add the message to the msg_queue (`aio.Chan`) and send the message in `async def _send_task()` in
+    a for loop. otherwise the order of the message sent by `asyncio.create_task(ws_conn.send_json(data=msg))` is
+    not guaranteed.
+
+
+    btw, every created task should be tracked, to make sure it''s done or cancelled at the end.'
+  evidence_url: https://github.com/livekit/agents/pull/3948
+  category_confidence: keyword
+- id: c_2
+  file: livekit-plugins/livekit-plugins-heygen/livekit/plugins/heygen/avatar.py
+  start_line: 177
+  end_line: 177
+  title: audio should be added to the same `msg_queue`, similar to the OAI realtime API implementation.
+  description: audio should be added to the same `msg_queue`, similar to the OAI realtime API implementation.
+  evidence_url: https://github.com/livekit/agents/pull/3948
+  category_confidence: keyword
+- id: c_3
+  file: livekit-plugins/livekit-plugins-heygen/livekit/plugins/heygen/avatar.py
+  start_line: 131
+  end_line: 131
+  title: I'm curious will the heygen avatar publish the audio track to the room? if so are there two audio tracks?
+  description: I'm curious will the heygen avatar publish the audio track to the room? if so are there two audio
+    tracks?
+  evidence_url: https://github.com/livekit/agents/pull/3948
+  category_confidence: keyword
+- id: c_4
+  file: livekit-plugins/livekit-plugins-heygen/livekit/plugins/heygen/avatar.py
+  start_line: 137
+  end_line: 137
+  title: yeah I think we need decide the input rate dynamically.
+  description: yeah I think we need decide the input rate dynamically.
+  evidence_url: https://github.com/livekit/agents/pull/3948
+  category_confidence: keyword
+- id: c_5
+  agent: security
+  file: examples/avatar_agents/heygen/README.md
+  start_line: 12
+  end_line: 12
+  title: Small nudge if we could rename this (and below) to LIVEAVATAR_API_KEY? A HeyGen API key is something else
+    entirely and i
+  description: "Small nudge if we could rename this (and below) to LIVEAVATAR_API_KEY? A HeyGen API key is something\
+    \ else entirely and is completely incompatible with LiveAvatar. It could lead to confusion with users. \n\n\
+    A quick find and replace for a lot of \"HeyGen\" to \"LiveAvatar\" would probably save both our developers some\
+    \ headache. "
+  evidence_url: https://github.com/livekit/agents/pull/3948
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,81 @@
+id: qodo-firefox-ios-10
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/firefox-ios.git
+pr_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/10
+head: refs/pull/10/head
+title: firefox-ios
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: BrowserKit/Sources/ExecutableContentBlockingGenerator/MainContentBlockerGenerator.swift
+  start_line: 1
+  end_line: 1
+  rule: All Swift Files Must Include Mozilla Public License Header
+  title: Missing Mozilla Public License header
+  description: The rule requires that every .swift file begins with the exact Mozilla Public License header comment
+    block at the top of the file. This file is missing the required header entirely.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/10
+- id: q2
+  agent: tests
+  file: BrowserKit/Tests/SiteImageViewTests/SVGImageProcessorTests.swift
+  start_line: 12
+  end_line: 37
+  title: Test completes without waiting for async image download
+  description: The test was converted from async to synchronous but the expectation and wait statement were removed.
+    This causes the test to complete immediately without waiting for the asynchronous image download callback to
+    execute. The XCTAssert statements inside the completion handler will never be verified, resulting in false positive
+    test passes even if the image download fails or produces incorrect results. This is a critical testing bug that
+    undermines test reliability.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/10
+  category_confidence: keyword
+- id: q3
+  agent: security
+  file: firefox-ios/Client/Frontend/Home/Homepage/SectionHeader/LabelButtonHeaderView.swift
+  start_line: 95
+  end_line: 115
+  title: Closure wrapper loses @Sendable annotation causing concurrency safety violation
+  description: The moreButtonAction parameter is marked as @Sendable @MainActor to ensure thread-safe access in
+    Swift 6 concurrency mode. However, the wrappedAction closure that wraps this action drops the @Sendable annotation,
+    only keeping @MainActor. This breaks the sendability guarantee required by Swift 6, potentially allowing non-Sendable
+    types to be captured and accessed from multiple threads unsafely. In Swift 6 strict concurrency mode, this will
+    cause compiler errors or runtime crashes when the closure captures non-Sendable state.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/10
+  category_confidence: keyword
+- id: q4
+  agent: security
+  file: BrowserKit/Tests/WebEngineTests/WKUIHandlerTests.swift
+  start_line: 35
+  end_line: 43
+  title: Async test assertion never verified due to missing expectation
+  description: The test was updated to use @Sendable closures for Swift 6 concurrency compliance, but the expectation
+    and wait statements were removed. The test now completes immediately without waiting for the asynchronous requestMediaCapturePermission
+    callback. The XCTAssertEqual inside the decisionHandler closure will never execute, causing the test to always
+    pass even when the media capture permission logic is broken. This is particularly problematic because this test
+    validates critical permission handling behavior.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/10
+  category_confidence: keyword
+- id: q5
+  agent: security
+  title: Unsafe concurrency annotation on non-thread-safe static property
+  description: The static generator property is marked with nonisolated(unsafe) despite the comment explicitly stating
+    'ContentBlockerGenerator is not thread safe'. This annotation bypasses Swift 6's concurrency safety checks and
+    allows the non-thread-safe ContentBlockerGenerator to be accessed from multiple isolation domains without protection.
+    This creates a potential data race condition where multiple threads could access the generator simultaneously,
+    leading to undefined behavior, crashes, or data corruption. The unsafe annotation should only be used when the
+    developer can guarantee thread safety through other means, which the comment explicitly contradicts.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/10
+  category_confidence: keyword
+- id: q6
+  agent: conventions
+  file: BrowserKit/Sources/ExecutableContentBlockingGenerator/MainContentBlockerGenerator.swift
+  start_line: 6
+  end_line: 7
+  rule: 'Rule 11: Properties and Methods Must Have Appropriate Access Control'
+  title: Static property missing explicit access control modifier
+  description: Rule 11 requires explicit access control on properties/methods. The modified static property `generator`
+    is declared without an explicit access modifier (e.g., `private`, `internal`, `public`).
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/10
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

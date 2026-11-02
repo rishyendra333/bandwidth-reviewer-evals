@@ -1,0 +1,71 @@
+id: qodo-redis-3
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/redis.git
+pr_url: https://github.com/agentic-review-benchmarks/redis/pull/3
+head: refs/pull/3/head
+title: redis
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/cluster.c
+  start_line: 1109
+  end_line: 1124
+  rule: Use zmalloc/zfree Wrappers Instead of Direct malloc/free
+  title: Direct malloc/free instead of zmalloc/zfree
+  description: The rule requires using zmalloc() and zfree() wrappers for memory allocation instead of direct malloc()
+    and free() calls outside of the zmalloc implementation
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/3
+- id: q2
+  agent: infra
+  file: src/cluster.c
+  start_line: 1112
+  end_line: 1123
+  title: Off-by-one error causing buffer overflow in extractSlotFromKeysResult
+  description: The loop condition in extractSlotFromKeysResult uses `j <= keys_result->numkeys` instead of `j <
+    keys_result->numkeys`, causing an off-by-one error. This results in accessing one element beyond the valid range
+    of both the `keys_result->keys` array and the `slot_buffer` array. When numkeys is N, valid indices are 0 to
+    N-1, but the loop accesses index N, leading to out-of-bounds memory access. This can cause crashes, memory corruption,
+    or unpredictable behavior when processing multi-key commands in cluster mode.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/3
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: src/server.c
+  start_line: 4141
+  end_line: 4147
+  title: Incorrect condition causes cross-slot check for keyless commands
+  description: The condition was changed from `num_keys > 0` to `num_keys >= 0`, which incorrectly includes the
+    case where num_keys equals 0. For keyless commands (num_keys == 0), the slot value may be uninitialized or contain
+    arbitrary data from extractKeysAndSlot. The code will then spuriously check if this uninitialized slot equals
+    CLUSTER_CROSSSLOT, potentially causing false positive cross-slot errors for legitimate keyless commands. This
+    breaks the handling of keyless commands like PING, INFO, or SELECT in cluster mode.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/3
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: src/db.c
+  start_line: 3201
+  end_line: 3203
+  title: Uninitialized slot value for keyless commands due to missing assignment
+  description: The function extractKeysAndSlot now only sets the slot value when `num_keys > 0`, leaving the slot
+    pointer uninitialized when num_keys is 0 (keyless commands). The caller (preprocessCommand in server.c) expects
+    the slot to always be set by this function. For keyless commands, the slot will contain garbage data or whatever
+    value was previously at that memory location, leading to unpredictable behavior in downstream slot validation
+    logic and potentially causing commands to be incorrectly routed or rejected in cluster mode.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/3
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: src/db.c
+  start_line: 444
+  end_line: 444
+  rule: 'Rule 4: Build Must Compile Without Warnings When -Werror is Enabled'
+  title: Call to extractSlotFromKeysResult without a visible prototype (implicit declaration)
+  description: src/db.c now calls extractSlotFromKeysResult(), but the diff does not add a function prototype in
+    any included header. In C99+ (as used by Redis), calling a function without a prior declaration results in an
+    implicit function declaration diagnostic, which will fail the build when compiling with -Werror.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/3
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

@@ -1,0 +1,107 @@
+id: swe-prbench-espnet__6340
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/espnet/espnet.git
+pr_url: https://github.com/espnet/espnet/pull/6340
+base: 8dd980a698e9541c5bfc4c7b76728e6cb832f190
+head: 8b5de6137a9f8522b155467ceb7b18277235ef75
+language: Python
+title: '[POWSM] Improve data prep for powsm'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: blast-radius
+  file: egs2/powsm/s2t1/local/process_ipapack.py
+  start_line: 45
+  end_line: 45
+  title: '![critical](https://www.gstatic.com/codereviewagent/critical.svg)'
+  description: '![critical](https://www.gstatic.com/codereviewagent/critical.svg)
+
+
+    The `main` function signature includes `lang_dist_json`, but this parameter is no longer used in the function
+    body and has been removed from the `ArgumentParser`. This will cause a `TypeError` at runtime when `main(**vars(args))`
+    is called on line 133. The signature should be updated to remove the unused parameter.
+
+
+    ```suggestion
+
+    def main(root_dir, output_dir):
+
+    ```'
+  evidence_url: https://github.com/espnet/espnet/pull/6340
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: egs2/powsm/s2t1/local/process_ipapack.py
+  start_line: 99
+  end_line: 99
+  title: '![critical](https://www.gstatic.com/codereviewagent/critical.svg)'
+  description: "![critical](https://www.gstatic.com/codereviewagent/critical.svg)\n\nThere is a critical typo here.\
+    \ The `f` before `{newfile}` will be treated as part of the filename for redirection, resulting in an attempt\
+    \ to write to `f/path/to/newfile`. This will likely fail and is not the intended behavior.\n\nAdditionally,\
+    \ using `os.system` with string formatting can be a security risk and is not portable. Consider implementing\
+    \ this logic in Python for better safety and readability.\n\n```suggestion\n                        f\"{oldfile}\
+    \ >> {newfile}\"\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6340
+  category_confidence: keyword
+- id: c_3
+  agent: infra
+  file: egs2/powsm/s2t1/local/data_prep.py
+  start_line: 374
+  end_line: 374
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)
+
+
+    This block of code, and the corresponding `close()` calls at the end of the function, manually manages file
+    resources. This is not robust and is prone to errors. If an exception occurs during the processing loop, some
+    files might not be closed, leading to resource leaks or data corruption. It is highly recommended to use `with`
+    statements to ensure files are automatically and safely closed. For managing a variable number of files as in
+    this case, `contextlib.ExitStack` is a great tool.'
+  evidence_url: https://github.com/espnet/espnet/pull/6340
+  category_confidence: keyword
+- id: c_4
+  file: egs2/powsm/s2t1/local/process_ipapack.py
+  start_line: 40
+  end_line: 40
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: "![high](https://www.gstatic.com/codereviewagent/high-priority.svg)\n\nUsing a bare `except:` clause\
+    \ is discouraged as it catches all exceptions, including system-exiting ones like `SystemExit` or `KeyboardInterrupt`,\
+    \ making it hard to interrupt the program. It's better to catch specific exceptions. In this case, `langcodes.get()`\
+    \ and `langcodes.find()` raise `LookupError` for unknown languages.\n\n```suggestion\n    except LookupError:\n\
+    ```"
+  evidence_url: https://github.com/espnet/espnet/pull/6340
+  category_confidence: keyword
+- id: c_5
+  file: egs2/powsm/s2t1/local/process_ipapack.py
+  start_line: 63
+  end_line: 63
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)
+
+
+    This block of code opens multiple files without using `with` statements. This is not a robust practice. If an
+    error occurs while processing the CSV, these files may not be closed properly, which can lead to resource leaks
+    or incomplete/corrupted output files. Please use `with` statements, possibly in conjunction with `contextlib.ExitStack`,
+    to ensure that file resources are managed safely.'
+  evidence_url: https://github.com/espnet/espnet/pull/6340
+  category_confidence: keyword
+- id: c_6
+  agent: blast-radius
+  file: egs2/powsm/s2t1/local/process_ipapack.py
+  start_line: 71
+  end_line: 71
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: "![high](https://www.gstatic.com/codereviewagent/high-priority.svg)\n\nParsing CSV rows by positional\
+    \ tuple unpacking is fragile. If the columns in `transcript_normalized.csv` are reordered or new columns are\
+    \ added, this code will break in subtle ways. Using `csv.DictReader` to access columns by name would make the\
+    \ code more robust and readable.\n\nFor example:\n```python\nimport csv\n# ...\n    with open(os.path.join(ROOT_DF_DIR,\
+    \ \"transcript_normalized.csv\"), \"r\") as f:\n        reader = csv.DictReader(f)\n        # ...\n        for\
+    \ row in reader:\n            split = row[\"split\"]\n            if split not in splits_to_process:\n     \
+    \           continue\n            utt_id = row[\"utt_id\"]\n            lang = get_lang(row[\"lang\"])\n   \
+    \         # etc.\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6340
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

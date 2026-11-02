@@ -1,0 +1,68 @@
+id: swe-prbench-vega__4219
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/vega/vega.git
+pr_url: https://github.com/vega/vega/pull/4219
+base: 51dea6fcfb3053f2e2c2bdcfb40b16bd296b8e57
+head: 50dc5f56f18a435529a8154d41e2db2408650c21
+language: JavaScript
+title: 'refactor(vega-util): Make `transform` functions typesafe'
+tags:
+- refactor
+- Type1_Direct
+expected:
+- id: c_1
+  agent: blast-radius
+  file: packages/vega-util/src/transform.ts
+  start_line: 10
+  end_line: 10
+  title: 'This type guard is new vs the old version, but I felt it was worthwhile, otherwise `(x: number) => number`
+    signature wou'
+  description: 'This type guard is new vs the old version, but I felt it was worthwhile, otherwise `(x: number)
+    => number` signature would have to handle `null/undefined` .  It could be rolled back if we don''t want to provide
+    this kind of defensive programming overhead'
+  evidence_url: https://github.com/vega/vega/pull/4219
+  category_confidence: keyword
+- id: c_2
+  file: packages/vega-util/src/transform.ts
+  start_line: 31
+  end_line: 31
+  title: "In the context of this file, returning 0 should be safe (everywhere that `lift()` is called)\r"
+  description: "In the context of this file, returning 0 should be safe (everywhere that `lift()` is called)\r\n\
+    \r\nIf we don't make this change, we'll have to relax the types on all the other functions to indicate that\
+    \ `d0` / `d1` could sometimes be `undefined/null` instead of numbers."
+  evidence_url: https://github.com/vega/vega/pull/4219
+  category_confidence: keyword
+- id: c_3
+  file: packages/vega-util/src/transform.ts
+  start_line: 32
+  end_line: 32
+  title: Technically this exists in a form that involves patching the function with a property, but this code doesn't
+    need that e
+  description: "Technically this exists in a form that involves patching the function with a property, but this\
+    \ code doesn't need that extra property, and that function has a looser type that what I can provide inline\
+    \ here.\r\n\r\nhttps://github.com/vega/vega/blob/50dc5f56f18a435529a8154d41e2db2408650c21/packages/vega-util/src/accessors.ts#L6"
+  evidence_url: https://github.com/vega/vega/pull/4219
+  category_confidence: keyword
+- id: c_4
+  file: packages/vega-util/src/transform.ts
+  start_line: 35
+  end_line: 35
+  title: The code will give bad results if domain does not have at least 1 element, so I opted to add a runtime
+    error here.
+  description: The code will give bad results if domain does not have at least 1 element, so I opted to add a runtime
+    error here.
+  evidence_url: https://github.com/vega/vega/pull/4219
+  category_confidence: keyword
+- id: c_5
+  file: packages/vega-util/src/transform.ts
+  start_line: 64
+  end_line: 64
+  title: The code will give bad results if domain does not have at least 1 element, so I opted to add a runtime
+    error here.
+  description: The code will give bad results if domain does not have at least 1 element, so I opted to add a runtime
+    error here.
+  evidence_url: https://github.com/vega/vega/pull/4219
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

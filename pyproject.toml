@@ -1,0 +1,27 @@
+[project]
+name = "bandwidth-evals"
+version = "0.1.0"
+description = "Eval harness for the Bandwidth AI code reviewer agents"
+readme = "README.md"
+authors = [
+    { name = "Rishyendra Medamanuri", email = "rmedamanuri@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "huggingface-hub>=2.4.0",
+    "pydantic>=2.14.2",
+    "pyyaml>=6.0.3",
+]
+
+[project.optional-dependencies]
+judge = ["boto3>=1.35"]
+
+[project.scripts]
+evals = "bandwidth_evals.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.11.17,<0.12.0"]
+build-backend = "uv_build"

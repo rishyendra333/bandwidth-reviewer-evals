@@ -1,0 +1,56 @@
+id: qodo-tauri-6
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/tauri.git
+pr_url: https://github.com/agentic-review-benchmarks/tauri/pull/6
+head: refs/pull/6/head
+title: tauri
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: crates/tauri/src/app/plugin.rs
+  start_line: 139
+  end_line: 140
+  rule: Rust Code Must Pass Clippy Linting with Warnings Denied
+  title: Needless borrow and dereference pattern
+  description: The code creates an unnecessary reference and then immediately dereferences it, which clippy detects
+    as redundant code that should be simplified
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/6
+- id: q2
+  file: crates/tauri/mobile/android/src/main/java/app/tauri/AppPlugin.kt
+  start_line: 49
+  end_line: 52
+  title: Exit command resolves after activity termination
+  description: The exit command calls `activity.finish()` before `invoke.resolve()`. This creates a race condition
+    where the activity lifecycle may terminate before the JavaScript callback receives the resolution response.
+    This can lead to lost responses, potential crashes in the JavaScript layer when expecting a resolution that
+    never arrives, and unreliable exit behavior. The resolution should occur before finishing the activity to ensure
+    the response is sent back to the frontend before the Android activity is destroyed.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/6
+  category_confidence: keyword
+- id: q3
+  file: crates/tauri/mobile/android-codegen/TauriActivity.kt
+  start_line: 13
+  end_line: 15
+  title: Back navigation handled by both framework and plugin
+  description: Setting `handleBackNavigation` to `true` in TauriActivity causes the Wry framework to handle back
+    navigation, which conflicts with the AppPlugin's custom OnBackPressedCallback implementation. This creates competing
+    back button handlers where both the framework's default behavior and the plugin's custom logic attempt to process
+    back button events. This can result in double back navigation, skipped history entries, or inconsistent behavior
+    when users press the back button. The value should remain `false` to allow the AppPlugin to be the sole handler
+    of back button events as designed in the PR.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/6
+  category_confidence: keyword
+- id: q4
+  agent: security
+  title: Exit command not registered in build.rs permissions
+  description: The Android exit command is implemented in AppPlugin.kt but is not registered in the Rust build.rs
+    file under the core:app plugin commands list. Without registration in the PLUGINS constant, the exit command
+    will not be accessible through the Tauri IPC bridge, making the exit functionality completely non-functional.
+    All Tauri commands must be registered in build.rs to be callable from the frontend, as evidenced by the pattern
+    used for register_listener and remove_listener commands which were properly added to the same list.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/6
+  category_confidence: keyword
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

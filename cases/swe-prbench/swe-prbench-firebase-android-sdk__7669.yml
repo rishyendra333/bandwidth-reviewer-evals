@@ -1,0 +1,99 @@
+id: swe-prbench-firebase-android-sdk__7669
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/firebase/firebase-android-sdk.git
+pr_url: https://github.com/firebase/firebase-android-sdk/pull/7669
+base: 55b852df698327cc7e2e7ebc66a883f0663ff509
+head: 826d42933162511faad65ef9c3ff8f14c42b3e14
+language: Java
+title: '[Firestore] Add support for `regexFind` and `regexFindAll`'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: firebase-firestore/src/main/java/com/google/firebase/firestore/pipeline/evaluation/Strings.kt
+  start_line: 332
+  end_line: 332
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: "![high](https://www.gstatic.com/codereviewagent/high-priority.svg)\n\nThe `pattern.matcher(value.toByteArray())`\
+    \ call might lead to unexpected behavior for Unicode strings. The `Pattern.compile` method typically expects\
+    \ to match against `CharSequence` (like `String`), not raw `byte[]`. Converting the string to bytes before matching\
+    \ can cause issues with multi-byte characters or if the regex uses Unicode-aware constructs. It's generally\
+    \ safer and more idiomatic to use `pattern.matcher(value)` directly when `value` is a `String`.\n\n```suggestion\n\
+    \      else EvaluateResult.value(RegexUtils.handleMatch(pattern.matcher(value)))\n```"
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7669
+  category_confidence: keyword
+- id: c_2
+  file: firebase-firestore/src/main/java/com/google/firebase/firestore/pipeline/evaluation/Strings.kt
+  start_line: 355
+  end_line: 355
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: "![high](https://www.gstatic.com/codereviewagent/high-priority.svg)\n\nSimilar to the `evaluateRegexFind`\
+    \ function, using `pattern.matcher(value.toByteArray())` here for `regexFindAll` might cause issues with Unicode\
+    \ strings. It's recommended to use `pattern.matcher(value)` directly for character-based regex matching.\n\n\
+    ```suggestion\n        val matcher = pattern.matcher(value)\n```"
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7669
+  category_confidence: keyword
+- id: c_3
+  agent: tests
+  file: firebase-firestore/src/main/java/com/google/firebase/firestore/util/RegexUtils.kt
+  start_line: 22
+  end_line: 22
+  title: '![medium](https://www.gstatic.com/codereviewagent/medium-priority.svg)'
+  description: "![medium](https://www.gstatic.com/codereviewagent/medium-priority.svg)\n\nUsing `assert` for validating\
+    \ user-provided regex patterns (e.g., `matcher.groupCount() <= 1`) is not ideal for a public API. `assert` statements\
+    \ are typically for internal developer errors and are often compiled out in release builds, which could lead\
+    \ to unexpected runtime behavior or crashes if a user provides a pattern with more than one capturing group.\
+    \ It would be better to throw a more specific exception (e.g., `IllegalArgumentException`) or return an `EvaluateResultError`\
+    \ to gracefully handle invalid user input.\n\n```kotlin\n      if (matcher.groupCount() > 1) {\n        throw\
+    \ IllegalArgumentException(\"Regex patterns with more than one capturing group are not supported.\")\n     \
+    \ }\n```"
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7669
+  category_confidence: keyword
+- id: c_4
+  agent: tests
+  file: firebase-firestore/src/main/java/com/google/firebase/firestore/util/RegexUtils.kt
+  start_line: 19
+  end_line: 19
+  title: '![medium](https://www.gstatic.com/codereviewagent/medium-priority.svg)'
+  description: "![medium](https://www.gstatic.com/codereviewagent/medium-priority.svg)\n\nThe Javadoc states `@throws\
+    \ AssertionError` for the case where the pattern contains more than one capturing group, but the implementation\
+    \ throws `IllegalArgumentException`. Please update the Javadoc to reflect the actual exception thrown.\n\n```suggestion\n\
+    \     * @throws IllegalArgumentException if the pattern contains more than one capturing group.\n```"
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7669
+  category_confidence: keyword
+- id: c_5
+  file: firebase-firestore/src/main/java/com/google/firebase/firestore/pipeline/evaluation/Strings.kt
+  start_line: 328
+  end_line: 328
+  title: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)'
+  description: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)
+
+
+    Consider being more specific with the exception caught here. `Pattern.compile` typically throws `PatternSyntaxException`
+    for invalid regex patterns. Catching `PatternSyntaxException` instead of the general `Exception` would make
+    the error handling more precise.'
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7669
+  category_confidence: keyword
+- id: c_6
+  file: firebase-firestore/src/main/java/com/google/firebase/firestore/pipeline/evaluation/Strings.kt
+  start_line: 360
+  end_line: 360
+  title: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)'
+  description: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)
+
+
+    Similar to `evaluateRegexFind`, consider catching `PatternSyntaxException` specifically for invalid regex patterns
+    instead of the general `Exception`.'
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7669
+  category_confidence: keyword
+- id: c_7
+  file: firebase-firestore/src/androidTest/java/com/google/firebase/firestore/PipelineTest.java
+  start_line: 948
+  end_line: 948
+  title: Is this line redundant?
+  description: Is this line redundant?
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7669
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

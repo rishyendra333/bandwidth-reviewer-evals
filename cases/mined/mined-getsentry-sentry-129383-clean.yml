@@ -1,0 +1,13 @@
+id: mined-getsentry-sentry-129383-clean
+source: mined
+label_quality: weak
+split: test
+repo: https://github.com/getsentry/sentry.git
+pr_url: https://github.com/getsentry/sentry/pull/129383
+base: a14338a271d8d769ced5014613f13360b2c2aeec
+head: 0db4b2d397f3bccda61f71a6118178e98be5454a
+title: 'docs(apidocs): Document statsPeriodStart and statsPeriodEnd on date-r…'
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

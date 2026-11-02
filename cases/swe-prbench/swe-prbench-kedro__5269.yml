@@ -1,0 +1,22 @@
+id: swe-prbench-kedro__5269
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/kedro-org/kedro.git
+pr_url: https://github.com/kedro-org/kedro/pull/5269
+base: 3ab5d23ef4ea1510e1cc6024cf8d7e1e2e13eeef
+head: 3675482cd41d490c9d57a74303982f293d592ed7
+language: Python
+title: '(docs): Fix `Vale` warnings in tutorial docs'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: docs/tutorials/add_another_pipeline.md
+  start_line: 248
+  end_line: 248
+  title: 'Is it turned off and on because it''s noisy on the code sections? '
+  description: 'Is it turned off and on because it''s noisy on the code sections? '
+  evidence_url: https://github.com/kedro-org/kedro/pull/5269
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

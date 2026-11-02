@@ -1,0 +1,151 @@
+id: swe-prbench-pipecat__2937
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/2937
+base: 493d6bf91e42f50768c7ce990f5f89456caa9aeb
+head: 9d509bb40956c7ebcbf8a3d478a7a19038c047fc
+language: Python
+title: Add Speechmatics TTS
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/pipecat/services/speechmatics/tts.py
+  start_line: 59
+  end_line: 59
+  title: Do you support multiple sample rates? If so, this should be set to `None`, so that Pipecat can set this
+    value from the S
+  description: "Do you support multiple sample rates? If so, this should be set to `None`, so that Pipecat can set\
+    \ this value from the StartFrame. Note: the StartFrame carries the audio_input_sample_rate and audio_output_sample_rate,\
+    \ so that all processors can be set with the same sample rate. This avoids typos or misconfigurations.\r\n\r\
+    \nThen, you would:\r\n1. Set `super().__init__(sample_rate=sample_rate, **kwargs)`, which you're doing already\r\
+    \n2. Use the `self.sample_rate` property, which comes from the TTSService base class. I see that in use already."
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2937
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: src/pipecat/services/speechmatics/tts.py
+  start_line: 51
+  end_line: 51
+  title: It would make sense to move the voice arg to the constructor and rename it to `voice_id` to follow the
+    pattern from othe
+  description: It would make sense to move the voice arg to the constructor and rename it to `voice_id` to follow
+    the pattern from other services. Then, as you support other features, those can appear in the InputParams.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2937
+  category_confidence: keyword
+- id: c_3
+  agent: security
+  file: src/pipecat/services/speechmatics/tts.py
+  start_line: 78
+  end_line: 78
+  title: "The pattern to follow is allowing developers to just specify their own env var name.\r"
+  description: "The pattern to follow is allowing developers to just specify their own env var name.\r\n\r\n```suggestion\r\
+    \n        self._api_key: str = api_key\r\n```\r\n\r\nThen, for the `api_key` arg, update to:\r\n```\r\napi_key:\
+    \ str,\r\n```\r\n\r\nMaking it required."
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2937
+  category_confidence: keyword
+- id: c_4
+  agent: conventions
+  file: src/pipecat/services/speechmatics/tts.py
+  start_line: 79
+  end_line: 79
+  title: "Nit: Update to:\r"
+  description: "Nit: Update to:\r\n\r\n```suggestion\r\n        self._base_url: str = base_url\r\n```\r\n\r\nThen,\
+    \ for the `base_url` arg, update it to:\r\n```\r\nbase_url: str = \"https://preview.tts.speechmatics.com\",\r\
+    \n```\r\n"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2937
+  category_confidence: keyword
+- id: c_5
+  agent: security
+  file: src/pipecat/services/speechmatics/tts.py
+  start_line: 56
+  end_line: 56
+  title: "Required. See the comment below.\r"
+  description: "Required. See the comment below.\r\n\r\n```suggestion\r\n        api_key: str,\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2937
+  category_confidence: keyword
+- id: c_6
+  agent: conventions
+  file: src/pipecat/services/speechmatics/tts.py
+  start_line: 57
+  end_line: 57
+  title: "Required. See the comment below.\r"
+  description: "Required. See the comment below.\r\n\r\n```suggestion\r\n        base_url: str = \"https://preview.tts.speechmatics.com\"\
+    ,\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2937
+  category_confidence: keyword
+- id: c_7
+  file: src/pipecat/services/speechmatics/tts.py
+  start_line: 58
+  end_line: 58
+  title: "Required.\r"
+  description: "Required.\r\n\r\n```suggestion\r\n        aiohttp_session: aiohttp.ClientSession,\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2937
+  category_confidence: keyword
+- id: c_8
+  file: src/pipecat/services/speechmatics/tts.py
+  start_line: 60
+  end_line: 60
+  title: "Should be:\r"
+  description: "Should be:\r\n\r\n```suggestion\r\n        params: Optional[InputParams] = None,\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2937
+  category_confidence: keyword
+- id: c_9
+  file: src/pipecat/services/speechmatics/tts.py
+  start_line: 80
+  end_line: 80
+  title: "Aligning with the change above.\r"
+  description: "Aligning with the change above.\r\n\r\n```suggestion\r\n        self._session = aiohttp_session\r\
+    \n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2937
+  category_confidence: keyword
+- id: c_10
+  file: src/pipecat/services/speechmatics/tts.py
+  start_line: 85
+  end_line: 85
+  title: We can remove this check if you agree that we should provide a default base_url in the `base_url` arg.
+  description: We can remove this check if you agree that we should provide a default base_url in the `base_url`
+    arg.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2937
+  category_confidence: keyword
+- id: c_11
+  agent: tests
+  file: src/pipecat/services/speechmatics/tts.py
+  start_line: 174
+  end_line: 174
+  title: Is this needed? I did a bit of testing and see that all chunks appear to be emitted and this logic doesn't
+    ever result i
+  description: "Is this needed? I did a bit of testing and see that all chunks appear to be emitted and this logic\
+    \ doesn't ever result in yielding a frame.\r\n\r\nIf it's not needed, we can simplify the code to something\
+    \ like this:\r\n```\r\n# Process the response in streaming chunks\r\nfirst_chunk = True\r\nbuffer = b\"\"\r\n\
+    \r\nasync for chunk in response.content.iter_any():\r\n    if not chunk:\r\n        continue\r\n    if first_chunk:\r\
+    \n        await self.stop_ttfb_metrics()\r\n        first_chunk = False\r\n\r\n    buffer += chunk\r\n\r\n \
+    \   # Emit all complete 2-byte int16 samples from buffer\r\n    if len(buffer) >= 2:\r\n        complete_samples\
+    \ = len(buffer) // 2\r\n        complete_bytes = complete_samples * 2\r\n\r\n        audio_data = buffer[:complete_bytes]\r\
+    \n        buffer = buffer[complete_bytes:]  # Keep remaining bytes for next iteration\r\n\r\n        yield TTSAudioRawFrame(\r\
+    \n            audio=audio_data,\r\n            sample_rate=self.sample_rate,\r\n            num_channels=1,\r\
+    \n        )\r\n```\r\n\r\nI tested this exact thing and it seems to work well."
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2937
+  category_confidence: keyword
+- id: c_12
+  agent: security
+  file: examples/foundational/07a-interruptible-speechmatics.py
+  start_line: 95
+  end_line: 95
+  title: "With the change suggested, you'll need to update the example to pass an aiohttp session:\r"
+  description: "With the change suggested, you'll need to update the example to pass an aiohttp session:\r\n\r\n\
+    ```\r\n    async with aiohttp.ClientSession() as session:\r\n        stt = SpeechmaticsSTTService(\r\n     \
+    \       api_key=os.getenv(\"SPEECHMATICS_API_KEY\"),\r\n            params=SpeechmaticsSTTService.InputParams(\r\
+    \n                language=Language.EN,\r\n                enable_diarization=True,\r\n                end_of_utterance_silence_trigger=0.5,\r\
+    \n                speaker_active_format=\"<{speaker_id}>{text}</{speaker_id}>\",\r\n            ),\r\n     \
+    \   )\r\n\r\n        tts = SpeechmaticsTTSService(\r\n            api_key=os.getenv(\"SPEECHMATICS_API_KEY\"\
+    ),\r\n            params=SpeechmaticsTTSService.InputParams(\r\n                voice=\"sarah\",\r\n       \
+    \     ),\r\n            aiohttp_session=session,\r\n        )\r\n\r\n        llm = OpenAILLMService(\r\n   \
+    \         api_key=os.getenv(\"OPENAI_API_KEY\"),\r\n            params=BaseOpenAILLMService.InputParams(temperature=0.75),\r\
+    \n        )\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2937
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

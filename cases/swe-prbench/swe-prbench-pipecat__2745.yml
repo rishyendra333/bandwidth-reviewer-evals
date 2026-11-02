@@ -1,0 +1,58 @@
+id: swe-prbench-pipecat__2745
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/2745
+base: 029d76033dd0aa454dd7139d930c5cadb5611f61
+head: ad507ce23da59f93acaf821838582d53423bb4b8
+language: Python
+title: transport message frames deprecations
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/pipecat/frames/frames.py
+  start_line: 675
+  end_line: 675
+  title: Is it important to specify the direction of the Frame? Before transport was used for input and output,
+    I think.
+  description: Is it important to specify the direction of the Frame? Before transport was used for input and output,
+    I think.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2745
+  category_confidence: keyword
+- id: c_2
+  file: src/pipecat/processors/frameworks/rtvi.py
+  start_line: 1424
+  end_line: 1424
+  title: This frame type is deprecated in frames.py. Should be `InputTransportMessageFrame`.
+  description: This frame type is deprecated in frames.py. Should be `InputTransportMessageFrame`.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2745
+  category_confidence: keyword
+- id: c_3
+  file: src/pipecat/processors/frameworks/rtvi.py
+  start_line: 1487
+  end_line: 1487
+  title: Same here. Should be `InputTransportMessageFrame`.
+  description: Same here. Should be `InputTransportMessageFrame`.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2745
+  category_confidence: keyword
+- id: c_4
+  agent: security
+  file: src/pipecat/serializers/protobuf.py
+  start_line: 138
+  end_line: 138
+  title: This is for deserializing. Should it be an `InputTransportMessageFrame`?
+  description: This is for deserializing. Should it be an `InputTransportMessageFrame`?
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2745
+  category_confidence: keyword
+- id: c_5
+  file: src/pipecat/serializers/protobuf.py
+  start_line: 141
+  end_line: 141
+  title: Same here. Should it be an `InputTransportMessageFrame`?
+  description: Same here. Should it be an `InputTransportMessageFrame`?
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2745
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

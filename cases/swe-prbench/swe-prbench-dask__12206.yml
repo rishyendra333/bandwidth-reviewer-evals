@@ -1,0 +1,24 @@
+id: swe-prbench-dask__12206
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/dask/dask.git
+pr_url: https://github.com/dask/dask/pull/12206
+base: 08ecad3eaf831804bd2ba58fb80cb1d5ff4f4115
+head: 890f9f831ecb3773ca9dd2d1be3798e8dd56fc97
+language: Python
+title: Fix pickle compatibility for Python 3.14
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: dask/bag/core.py
+  start_line: 2657
+  end_line: 2657
+  title: This comment about copy seems important. is it necessary to remove the copy?
+  description: This comment about copy seems important. is it necessary to remove the copy?
+  evidence_url: https://github.com/dask/dask/pull/12206
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,152 @@
+id: swe-prbench-kedro__5225
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/kedro-org/kedro.git
+pr_url: https://github.com/kedro-org/kedro/pull/5225
+base: 8eff1563511a9778013b1900e99251bca448ab11
+head: 7a4845fdeb6b4c587294cd3a68fc542352d9a89a
+language: Python
+title: '(docs): Fix vale warnings'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: docs/catalog-data/data_catalog.md
+  start_line: 15
+  end_line: 15
+  title: '```suggestion'
+  description: '```suggestion
+
+    The example below registers two `csv` datasets and one `xlsx` dataset. To load or save a file within the local
+    file system you must provide the dataset name (`key`), specify the dataset class through `type`, and set the
+    file location using `filepath`.
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5225
+  category_confidence: keyword
+- id: c_2
+  file: docs/catalog-data/lazy_loading.md
+  start_line: 45
+  end_line: 45
+  title: '```suggestion'
+  description: '```suggestion
+
+    This lazy loading mechanism is useful before runtime, during the warm-up phase of a pipeline. You can force
+    materialisation of all datasets early on to:
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5225
+  category_confidence: keyword
+- id: c_3
+  file: docs/create/minimal_kedro_project.md
+  start_line: 53
+  end_line: 53
+  title: '```suggestion'
+  description: '```suggestion
+
+    - Integration with Plugins: If you are using Kedro plugins, `settings.py` can also be utilised to configure
+    them appropriately.
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5225
+  category_confidence: keyword
+- id: c_4
+  file: docs/build/pipeline_introduction.md
+  start_line: 259
+  end_line: 259
+  title: '```suggestion'
+  description: '```suggestion
+
+    When managing your Kedro project, we recommend grouping related tasks into individual pipelines to achieve modularity.
+    A project typically contains several tasks, and organising frequently executed tasks together into separate
+    pipelines helps maintain order and efficiency. Each pipeline should ideally be organised in its own folder,
+    promoting copying and reuse within the project. In short: one pipeline, one folder. To assist with this, Kedro
+    introduces the concept of [Modular Pipelines](modular_pipelines.md), which are described in the next section.
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5225
+  category_confidence: keyword
+- id: c_5
+  file: docs/catalog-data/advanced_data_catalog_usage.md
+  start_line: 109
+  end_line: 109
+  title: '```suggestion'
+  description: '```suggestion
+
+    `DataCatalog` supports iteration over dataset names (keys), datasets (values), and both (items). Iteration defaults
+    to dataset names, mirroring standard Python dictionaries:
+
+    ```'
+  evidence_url: https://github.com/kedro-org/kedro/pull/5225
+  category_confidence: keyword
+- id: c_6
+  agent: blast-radius
+  file: docs/configure/advanced_configuration.md
+  start_line: 228
+  end_line: 228
+  title: "```suggestion\r"
+  description: "```suggestion\r\nYou can still use `globals` and `runtime_params` by specifying `globals` as a default\
+    \ value to be used in case the runtime parameter is not passed.\r\n```"
+  evidence_url: https://github.com/kedro-org/kedro/pull/5225
+  category_confidence: keyword
+- id: c_7
+  agent: security
+  file: docs/configure/advanced_configuration.md
+  start_line: 324
+  end_line: 324
+  title: "```suggestion\r"
+  description: "```suggestion\r\n    You can use this resolver solely in `credentials.yml`, not in catalog or parameter\
+    \ files, as environment variables are typically reserved for credentials.\r\n```"
+  evidence_url: https://github.com/kedro-org/kedro/pull/5225
+  category_confidence: keyword
+- id: c_8
+  agent: conventions
+  file: docs/configure/config_loader_migration.md
+  start_line: 41
+  end_line: 41
+  title: "```suggestion\r"
+  description: "```suggestion\r\n`OmegaConfigLoader` supports `yaml` and `json` file formats. Make sure that all\
+    \ your configuration files use one of these formats. If you relied on other formats with `ConfigLoader`, convert\
+    \ them to `yaml` or `json`.\r\n```"
+  evidence_url: https://github.com/kedro-org/kedro/pull/5225
+  category_confidence: keyword
+- id: c_9
+  file: docs/build/nodes.md
+  start_line: 171
+  end_line: 171
+  title: "```suggestion\r"
+  description: "```suggestion\r\n    Node or tag names must ONLY contain letters, digits, hyphens, underscores,\
+    \ and periods. Other symbols are not permitted.\r\n```\r\nOxford commas?"
+  evidence_url: https://github.com/kedro-org/kedro/pull/5225
+  category_confidence: keyword
+- id: c_10
+  file: docs/catalog-data/data_catalog.md
+  start_line: 213
+  end_line: 213
+  title: "```suggestion\r"
+  description: "```suggestion\r\n   HTTP(S) is a supported file system in the dataset implementations, but it cannot\
+    \ be combined with versioning.\r\n```\r\n\r\nProbably don't need this as it'll be in a note admonition already"
+  evidence_url: https://github.com/kedro-org/kedro/pull/5225
+  category_confidence: keyword
+- id: c_11
+  file: docs/configure/parameters.md
+  start_line: 7
+  end_line: 7
+  title: "```suggestion\r"
+  description: "```suggestion\r\nIf you have a group of parameters that determine the hyperparameters of your model,\
+    \ define them in a single location such as `conf/base/parameters.yml`. Keeping everything together reduces the\
+    \ chances of missing an update elsewhere in the codebase.\r\n```"
+  evidence_url: https://github.com/kedro-org/kedro/pull/5225
+  category_confidence: keyword
+- id: c_12
+  file: docs/integrations-and-plugins/pyspark_integration.md
+  start_line: 50
+  end_line: 50
+  title: "```suggestion\r"
+  description: "```suggestion\r\nYou should modify this code to match your cluster configuration, for example, by\
+    \ setting the master to `yarn` if your Spark cluster runs on [YARN](https://spark.apache.org/docs/latest/running-on-yarn.html).\r\
+    \n```"
+  evidence_url: https://github.com/kedro-org/kedro/pull/5225
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

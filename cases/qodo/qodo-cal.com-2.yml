@@ -1,0 +1,68 @@
+id: qodo-cal.com-2
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/cal.com.git
+pr_url: https://github.com/agentic-review-benchmarks/cal.com/pull/2
+head: refs/pull/2/head
+title: cal.com
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: apps/web/app/(use-page-wrapper)/onboarding/getting-started/page.tsx
+  start_line: 35
+  end_line: 35
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Single quotes instead of double quotes
+  description: The rule requires using double quotes for all strings in TypeScript/JavaScript files, but single
+    quotes were used for the empty string assignment.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/2
+- id: q2
+  agent: blast-radius
+  file: packages/features/membership/repositories/MembershipRepository.ts
+  start_line: 584
+  end_line: 595
+  title: Logic inversion in hasPendingInviteByUserId method
+  description: The hasPendingInviteByUserId method checks for accepted:true memberships instead of accepted:false
+    (pending invites). This inverts the method's logic - it will return true when users have accepted team memberships
+    rather than pending invites. This breaks the onboarding flow for users with team invites, causing users with
+    accepted memberships to be redirected to personal onboarding instead of users with pending invites. The method
+    name and its intended purpose clearly indicate it should check for pending (non-accepted) invites.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/2
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: packages/features/auth/lib/onboardingUtils.ts
+  start_line: 64
+  end_line: 74
+  title: Incorrect conditional operator in onboarding redirect logic
+  description: The conditional logic for redirecting users with pending invites uses OR (||) instead of AND (&&).
+    This means users will be redirected to '/onboarding/personal/settings' if they have a pending invite OR if onboarding-v3
+    is enabled, rather than requiring both conditions. This breaks the normal onboarding flow - any user with onboarding-v3
+    enabled will be incorrectly redirected to personal settings regardless of whether they have pending invites.
+    The intended behavior was to only redirect users who have both onboarding-v3 enabled AND a pending invite.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/2
+  category_confidence: keyword
+- id: q4
+  agent: conventions
+  file: apps/web/app/(use-page-wrapper)/onboarding/getting-started/page.tsx
+  start_line: 29
+  end_line: 29
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Line exceeds 110 character width
+  description: Biome formatting requires a max line width of 110 characters. This newly added line appears to exceed
+    that limit and should be wrapped across multiple lines.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/2
+- id: q5
+  agent: conventions
+  file: packages/features/membership/repositories/MembershipRepository.ts
+  start_line: 563
+  end_line: 563
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Line exceeds 110 character width
+  description: Biome formatting requires a max line width of 110 characters. This reformatted method signature is
+    on a single line and appears to exceed the configured line width; it should be wrapped.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/2
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

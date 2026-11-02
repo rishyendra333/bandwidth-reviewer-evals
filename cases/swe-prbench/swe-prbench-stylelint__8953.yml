@@ -1,0 +1,88 @@
+id: swe-prbench-stylelint__8953
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/stylelint/stylelint.git
+pr_url: https://github.com/stylelint/stylelint/pull/8953
+base: bc66fe5bddd9efe0f2076a08760d2ff33ad927e3
+head: 6a23b3b504ccbc38c8f19dd98346d7abe0ecffd7
+language: JavaScript
+title: Fix `no-duplicate-selectors` false negatives for matching escaped selectors
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: security
+  file: lib/utils/normalizeSelector.mjs
+  start_line: 18
+  end_line: 18
+  title: "For performance, we could skip nodes without escapes by checking `node.raws.value`.\r"
+  description: "For performance, we could skip nodes without escapes by checking `node.raws.value`.\r\n\r\n```suggestion\r\
+    \n\t\t// @ts-expect-error -- raws.value exists at runtime but not in type definition\r\n\t\tif (!node.raws?.value)\
+    \ return;\r\n\t\t// eslint-disable-next-line no-self-assign -- Intentional: setter normalizes escaping\r\n\t\
+    \tnode.value = node.value;\r\n```"
+  evidence_url: https://github.com/stylelint/stylelint/pull/8953
+  category_confidence: keyword
+- id: c_2
+  file: lib/utils/normalizeSelector.mjs
+  start_line: 16
+  end_line: 16
+  title: "[Q] Is this PR scoped to ClassName only?\r"
+  description: "[Q] Is this PR scoped to ClassName only?\r\nIt might be difficult to support ID and attribute selectors\
+    \ due to limitations in `postcss-selector-parser` \U0001F914\r\n\r\n"
+  evidence_url: https://github.com/stylelint/stylelint/pull/8953
+  category_confidence: keyword
+- id: c_3
+  agent: security
+  file: lib/utils/normalizeSelector.mjs
+  start_line: 17
+  end_line: 17
+  title: '[suggestion] Can you suppress the type error by leaving a justification comment?'
+  description: "[suggestion] Can you suppress the type error by leaving a justification comment?\n\nE.g.\n\n```suggestion\n\
+    \t\t// @ts-expect-error -- The `raws` property exists, but isn't exposed in the type. This check provides a\
+    \ performance benefit by avoiding extra escaping.\n\t\tif (!node.raws?.value) return;\n```"
+  evidence_url: https://github.com/stylelint/stylelint/pull/8953
+  category_confidence: keyword
+- id: c_4
+  file: lib/utils/normalizeSelector.mjs
+  start_line: 14
+  end_line: 14
+  title: '[suggestion] Can you move the `normalizeNodeEscaping()` definition to the last of this file, like other
+    module-private f'
+  description: '[suggestion] Can you move the `normalizeNodeEscaping()` definition to the last of this file, like
+    other module-private functions?'
+  evidence_url: https://github.com/stylelint/stylelint/pull/8953
+  category_confidence: keyword
+- id: c_5
+  agent: infra
+  file: lib/utils/normalizeSelector.mjs
+  start_line: 38
+  end_line: 38
+  title: '[suggestion]'
+  description: "[suggestion]\n\n- Remove the extra comment `Normalize CSS ...`. The function name clearly describes\
+    \ what it does.\n- Reduce the number of `node.walk()` calls for performance.\n\n```suggestion\n\tnormalizeNodeEscaping(node);\n\
+    \tnormalizeSelectorNodeWhitespaceAndComments(node);\n\n\tnode.walk((child) => {\n\t\tnormalizeNodeEscaping(child);\n\
+    \t\tnormalizeSelectorNodeWhitespaceAndComments(child);\n\t});\n```"
+  evidence_url: https://github.com/stylelint/stylelint/pull/8953
+  category_confidence: keyword
+- id: c_6
+  file: .changeset/fix-escaped-selector-duplicates.md
+  start_line: 2
+  end_line: 2
+  title: For false negatives, it should be minor, not patch. Can you fix it?
+  description: For false negatives, it should be minor, not patch. Can you fix it?
+  evidence_url: https://github.com/stylelint/stylelint/pull/8953
+  category_confidence: keyword
+- id: c_7
+  file: .changeset/fix-escaped-selector-duplicates.md
+  start_line: 2
+  end_line: 2
+  title: '```suggestion'
+  description: '```suggestion
+
+    "stylelint": minor
+
+    ```'
+  evidence_url: https://github.com/stylelint/stylelint/pull/8953
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,47 @@
+id: swe-prbench-deepchem__4539
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/deepchem/deepchem.git
+pr_url: https://github.com/deepchem/deepchem/pull/4539
+base: f03bc1db7f0183c56fa202b38f2bbc46b6a468df
+head: 6f1cc93de1e6aab4ea4e1eed1999dbb43ded9e06
+language: Python
+title: Implementing Deepchem Model for LNN
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: tests
+  file: deepchem/models/torch_models/tests/test_lnn.py
+  start_line: 86
+  end_line: 86
+  title: Can you please test `save` method first, before restore?
+  description: Can you please test `save` method first, before restore?
+  evidence_url: https://github.com/deepchem/deepchem/pull/4539
+  category_confidence: keyword
+- id: c_2
+  file: deepchem/models/torch_models/lnn.py
+  start_line: 205
+  end_line: 205
+  title: Spacing
+  description: Spacing
+  evidence_url: https://github.com/deepchem/deepchem/pull/4539
+  category_confidence: keyword
+- id: c_3
+  file: deepchem/models/torch_models/lnn.py
+  start_line: 216
+  end_line: 216
+  title: Spacing
+  description: Spacing
+  evidence_url: https://github.com/deepchem/deepchem/pull/4539
+  category_confidence: keyword
+- id: c_4
+  file: docs/source/api_reference/models.rst
+  start_line: 669
+  end_line: 669
+  title: Please add this to the model cheatsheet (you can do a follow up PR)
+  description: Please add this to the model cheatsheet (you can do a follow up PR)
+  evidence_url: https://github.com/deepchem/deepchem/pull/4539
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

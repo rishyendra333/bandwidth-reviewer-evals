@@ -1,0 +1,58 @@
+id: swe-prbench-datasette__2562
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/simonw/datasette.git
+pr_url: https://github.com/simonw/datasette/pull/2562
+base: b7ef968c6ff707f4c452f1da17c969b733d73dc8
+head: e3f40f42d53ad69d8de6460ad0337fa812bedd0e
+language: Python
+title: Add keyset pagination to allowed_resources()
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: datasette/views/index.py
+  start_line: 34
+  end_line: 34
+  title: This could get painful if a Datasette instance ever has 1000s of databases. I imagine there will be all
+    sorts of other p
+  description: This could get painful if a Datasette instance ever has 1000s of databases. I imagine there will
+    be all sorts of other problems for us to look at then though, so happy to punt on that for the moment.
+  evidence_url: https://github.com/simonw/datasette/pull/2562
+  category_confidence: keyword
+- id: c_2
+  file: datasette/views/index.py
+  start_line: 42
+  end_line: 42
+  title: I'm not happy with this. We fetch ALL tables, but actually the current design of the homepage only shows
+    a max of 5 (and
+  description: I'm not happy with this. We fetch ALL tables, but actually the current design of the homepage only
+    shows a max of 5 (and a ... if there are more than that) per database.
+  evidence_url: https://github.com/simonw/datasette/pull/2562
+  category_confidence: keyword
+- id: c_3
+  file: datasette/views/special.py
+  start_line: 280
+  end_line: 280
+  title: Need to review this.
+  description: Need to review this.
+  evidence_url: https://github.com/simonw/datasette/pull/2562
+  category_confidence: keyword
+- id: c_4
+  file: datasette/views/special.py
+  start_line: 638
+  end_line: 638
+  title: Review this too.
+  description: Review this too.
+  evidence_url: https://github.com/simonw/datasette/pull/2562
+  category_confidence: keyword
+- id: c_5
+  file: docs/internals.rst
+  start_line: 415
+  end_line: 415
+  title: Says "under the hood" twice.
+  description: Says "under the hood" twice.
+  evidence_url: https://github.com/simonw/datasette/pull/2562
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

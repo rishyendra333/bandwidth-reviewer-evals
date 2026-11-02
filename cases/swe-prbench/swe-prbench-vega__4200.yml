@@ -1,0 +1,53 @@
+id: swe-prbench-vega__4200
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/vega/vega.git
+pr_url: https://github.com/vega/vega/pull/4200
+base: a3e1af73dd0324ce90c431626ef256eacfe6a114
+head: 8f5b7c6fe71941422c8e0e245be164fb8d71da90
+language: JavaScript
+title: 'chore: migrate low-risk vega-util to TypeScript (Wave 1 of 3)'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: packages/vega-util/src/flush.ts
+  start_line: 23
+  end_line: 23
+  title: This is a behavior change from before. It shouldn't happen if range contains at least 1 member, but it
+    will happen if ra
+  description: This is a behavior change from before. It shouldn't happen if range contains at least 1 member, but
+    it will happen if range is an empty array.
+  evidence_url: https://github.com/vega/vega/pull/4200
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: packages/vega-util/src/hasOwnProperty.ts
+  start_line: 2
+  end_line: 2
+  title: We can dismiss this comment if we change our lib target to es2022
+  description: We can dismiss this comment if we change our lib target to es2022
+  evidence_url: https://github.com/vega/vega/pull/4200
+  category_confidence: keyword
+- id: c_3
+  file: packages/vega-util/src/lerp.ts
+  start_line: 8
+  end_line: 8
+  title: This is also a behavior change for cases where the array is empty. LMK if the previous behavior (allow
+    subtracting undef
+  description: This is also a behavior change for cases where the array is empty. LMK if the previous behavior (allow
+    subtracting undefined - undefined = NaN ) is preferred
+  evidence_url: https://github.com/vega/vega/pull/4200
+  category_confidence: keyword
+- id: c_4
+  agent: conventions
+  file: packages/vega-util/src/peek.ts
+  start_line: 2
+  end_line: 2
+  title: Added a docstring since the old name wasn't self-explanatory to me
+  description: Added a docstring since the old name wasn't self-explanatory to me
+  evidence_url: https://github.com/vega/vega/pull/4200
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

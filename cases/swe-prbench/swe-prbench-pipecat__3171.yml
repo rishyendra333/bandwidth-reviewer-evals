@@ -1,0 +1,191 @@
+id: swe-prbench-pipecat__3171
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/3171
+base: cd231cf829a684ed01e74306d18586dcdef16b40
+head: 8cf4267d87ec849ee5df3a4ee8a2f1579e639be5
+language: Python
+title: Gradium integration.
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/pipecat/services/gradium/tts.py
+  start_line: 20
+  end_line: 20
+  title: "Remove the unused import:\r"
+  description: "Remove the unused import:\r\n```suggestion\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3171
+  category_confidence: keyword
+- id: c_2
+  file: src/pipecat/services/gradium/tts.py
+  start_line: 112
+  end_line: 112
+  title: The request_id isn't used for anything. For now, it should be safe to remove.
+  description: The request_id isn't used for anything. For now, it should be safe to remove.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3171
+  category_confidence: keyword
+- id: c_3
+  file: src/pipecat/services/gradium/tts.py
+  start_line: 58
+  end_line: 58
+  title: What's the difference between `voice` and `voice_id`? Are both used/useful?
+  description: What's the difference between `voice` and `voice_id`? Are both used/useful?
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3171
+  category_confidence: keyword
+- id: c_4
+  file: src/pipecat/services/gradium/tts.py
+  start_line: 119
+  end_line: 119
+  title: 'If `voice` and `voice_id` are both ways to specify the voice to use, I think you''ll need to add `voice`
+    here as well to '
+  description: If `voice` and `voice_id` are both ways to specify the voice to use, I think you'll need to add `voice`
+    here as well to change the voice.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3171
+  category_confidence: keyword
+- id: c_5
+  file: src/pipecat/services/gradium/tts.py
+  start_line: 256
+  end_line: 256
+  title: "It probably makes sense to remove most trace logging.\r"
+  description: "It probably makes sense to remove most trace logging.\r\n```suggestion\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3171
+  category_confidence: keyword
+- id: c_6
+  agent: infra
+  file: src/pipecat/services/gradium/tts.py
+  start_line: 322
+  end_line: 322
+  title: Related to above, just remove `self._request_id`. The request ID (or context ID in other classes) is used
+    to track turns
+  description: Related to above, just remove `self._request_id`. The request ID (or context ID in other classes)
+    is used to track turns. But it's only useful in the case where you can send an ID to the TTS service to produce
+    audio consistent across an ID. Here, it looks like it's just set in memory but doesn't affect the service.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3171
+  category_confidence: keyword
+- id: c_7
+  file: src/pipecat/services/gradium/tts.py
+  start_line: 331
+  end_line: 331
+  title: We recently updated how error handling works, so you'll need to make a few changes to align. The benefit
+    is that by foll
+  description: "We recently updated how error handling works, so you'll need to make a few changes to align. The\
+    \ benefit is that by following this pattern, an ErrorFrame will be emitted which developers can hook into via\
+    \ the `on_error` event.\r\n```suggestion\r\n                yield ErrorFrame(error=f\"Unknown error occurred:\
+    \ {e}\")\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3171
+  category_confidence: keyword
+- id: c_8
+  file: src/pipecat/services/gradium/tts.py
+  start_line: 338
+  end_line: 338
+  title: "Here too:\r"
+  description: "Here too:\r\n\r\n```suggestion\r\n            yield ErrorFrame(error=f\"Unknown error occurred:\
+    \ {e}\")\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3171
+  category_confidence: keyword
+- id: c_9
+  file: src/pipecat/services/gradium/tts.py
+  start_line: 226
+  end_line: 226
+  title: "```suggestion\r"
+  description: "```suggestion\r\n            await self.push_error(error_msg=f\"Unknown error occurred: {e}\", exception=e)\r\
+    \n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3171
+  category_confidence: keyword
+- id: c_10
+  file: src/pipecat/services/gradium/tts.py
+  start_line: 293
+  end_line: 293
+  title: "```suggestion\r"
+  description: "```suggestion\r\n                await self.push_error(error_msg=f\"Error: {msg['message']}\"))\r\
+    \n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3171
+  category_confidence: keyword
+- id: c_11
+  file: src/pipecat/services/gradium/tts.py
+  start_line: 290
+  end_line: 290
+  title: "`push_error()` will also call `logger.error()`, so we can remove here:\r"
+  description: "`push_error()` will also call `logger.error()`, so we can remove here:\r\n```suggestion\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3171
+  category_confidence: keyword
+- id: c_12
+  file: src/pipecat/services/gradium/stt.py
+  start_line: 13
+  end_line: 13
+  title: "Remove unused import:\r"
+  description: "Remove unused import:\r\n```suggestion\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3171
+  category_confidence: keyword
+- id: c_13
+  file: src/pipecat/services/gradium/stt.py
+  start_line: 66
+  end_line: 66
+  title: "`language` is not included in `__init__`, so remove from here:\r"
+  description: "`language` is not included in `__init__`, so remove from here:\r\n```suggestion\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3171
+  category_confidence: keyword
+- id: c_14
+  file: src/pipecat/services/gradium/stt.py
+  start_line: 99
+  end_line: 99
+  title: "Use `self.sample_rate` to reference to property from `super()`.\r"
+  description: "Use `self.sample_rate` to reference to property from `super()`.\r\n```suggestion\r\n        self._chunk_size_bytes\
+    \ = int(self._chunk_size_ms * self.sample_rate * 2 / 1000)\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3171
+  category_confidence: keyword
+- id: c_15
+  file: src/pipecat/services/gradium/stt.py
+  start_line: 227
+  end_line: 227
+  title: "This seems like an unexpected thing to happen from a service. What case are you trying to handle?\r"
+  description: "This seems like an unexpected thing to happen from a service. What case are you trying to handle?\r\
+    \n\r\nInstead, perhaps an ErrorFrame should be pushed. Since Pipecat supports a `ServiceSwitcher` class, it's\
+    \ not a good assumption to assume that a service stopping or failing will mean that the pipeline should not\
+    \ run. Instead, I would push an error here:\r\n\r\n```\r\nawait self.push_error(error_msg=f\"Received end of\
+    \ stream from Gradium server\")\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3171
+  category_confidence: keyword
+- id: c_16
+  agent: conventions
+  file: src/pipecat/services/gradium/stt.py
+  start_line: 141
+  end_line: 141
+  title: "I tihnk you can remove the `process_frame()` method all together.\r"
+  description: "I tihnk you can remove the `process_frame()` method all together.\r\n\r\nInstead, just add:\r\n\
+    ```\r\n        await self.start_ttfb_metrics()\r\n        await self.start_processing_metrics()\r\n```\r\n\r\
+    \nto the `run_stt()` method. We have work to do to improve the STT metrics anyway. But putting them in run_stt\
+    \ will be more consistent."
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3171
+  category_confidence: keyword
+- id: c_17
+  file: src/pipecat/services/gradium/stt.py
+  start_line: 194
+  end_line: 194
+  title: "Error handling updates here too:\r"
+  description: "Error handling updates here too:\r\n\r\n```suggestion\r\n            await self.push_error(error_msg=f\"\
+    Unknown error occurred: {e}\", exception=e)\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3171
+  category_confidence: keyword
+- id: c_18
+  file: src/pipecat/services/gradium/stt.py
+  start_line: 210
+  end_line: 210
+  title: "```suggestion\r"
+  description: "```suggestion\r\n            await self.push_error(error_msg=f\"Unknown error occurred: {e}\", exception=e)\r\
+    \n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3171
+  category_confidence: keyword
+- id: c_19
+  file: src/pipecat/services/gradium/stt.py
+  start_line: 241
+  end_line: 241
+  title: "```suggestion\r"
+  description: "```suggestion\r\n            await self.push_error(error_msg=f\"Error: {msg}\")\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3171
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,45 @@
+id: swe-prbench-pipecat__3214
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/3214
+base: c8a86059fbaaeedc82c99fd1537ce447e4cc7d11
+head: cdd6f5aa6a7c19047e56f8640d9766385d08776e
+language: Python
+title: Update run_inference to use the provided LLM configuration params
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: src/pipecat/services/anthropic/llm.py
+  start_line: 285
+  end_line: 285
+  title: 'Since this PR was opened, we have new params:'
+  description: 'Since this PR was opened, we have new params:
+
+    - "thinking"
+
+    - "betas"'
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3214
+  category_confidence: keyword
+- id: c_2
+  file: src/pipecat/services/google/llm.py
+  start_line: 853
+  end_line: 853
+  title: Since this PR was opened, we have a new "thinking" param.
+  description: Since this PR was opened, we have a new "thinking" param.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3214
+  category_confidence: keyword
+- id: c_3
+  file: src/pipecat/services/anthropic/llm.py
+  start_line: 306
+  end_line: 306
+  title: When extended thinking is enabled, `content[0]` doesn't necessarily contain `text`. It may be the thinking
+    block.
+  description: When extended thinking is enabled, `content[0]` doesn't necessarily contain `text`. It may be the
+    thinking block.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3214
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

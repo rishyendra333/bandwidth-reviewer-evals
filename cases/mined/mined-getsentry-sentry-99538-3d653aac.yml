@@ -1,0 +1,19 @@
+id: mined-getsentry-sentry-99538-3d653aac
+source: mined
+label_quality: weak
+split: test
+repo: https://github.com/getsentry/sentry.git
+pr_url: https://github.com/getsentry/sentry/pull/99538
+base: c1659a89be8e194283abbb8407c9355f4d054f49
+head: 3d653aac888910a0c54bbbbdca86f0fd9d13cbb9
+title: Update log startup for React Native
+expected:
+- id: c2351747931
+  file: static/app/gettingStartedDocs/react-native/react-native.tsx
+  start_line: 195
+  end_line: 195
+  title: "I will leave this up to the Reviewers\r"
+  description: "I will leave this up to the Reviewers\r\n```suggestion\r\n```"
+  evidence_url: https://github.com/getsentry/sentry/pull/99538#discussion_r2351747931
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

@@ -1,0 +1,43 @@
+id: swe-prbench-vitest__9588
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/vitest-dev/vitest.git
+pr_url: https://github.com/vitest-dev/vitest/pull/9588
+base: 9cb80c0279c49edff733d5ad6b83f54782d5dc33
+head: 32c1500289bc8d673d2cff369b644a9f04faec37
+language: TypeScript
+title: 'feat: store failure screenshots using artifacts API'
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: packages/browser/src/node/plugin.ts
+  start_line: 104
+  end_line: 104
+  title: This should not be needed anymore since the image is fetched as an attachment
+  description: This should not be needed anymore since the image is fetched as an attachment
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9588
+  category_confidence: keyword
+- id: c_2
+  file: packages/ui/client/components/FailureScreenshot.vue
+  start_line: 59
+  end_line: 59
+  title: 'The screenshot is visible in the report, but we can''t open the screenshot in the editor since we don''t
+    have a server to '
+  description: The screenshot is visible in the report, but we can't open the screenshot in the editor since we
+    don't have a server to handle the open action
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9588
+  category_confidence: keyword
+- id: c_3
+  file: packages/vitest/src/node/reporters/base.ts
+  start_line: 865
+  end_line: 865
+  title: Should this show the artifact's path (in `.vitest-attachments`) or the screenshot path (in `__screenshots__`)?
+    🤔
+  description: Should this show the artifact's path (in `.vitest-attachments`) or the screenshot path (in `__screenshots__`)?
+    🤔
+  evidence_url: https://github.com/vitest-dev/vitest/pull/9588
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

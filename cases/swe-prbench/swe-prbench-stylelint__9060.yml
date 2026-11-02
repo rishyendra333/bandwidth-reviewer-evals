@@ -1,0 +1,23 @@
+id: swe-prbench-stylelint__9060
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/stylelint/stylelint.git
+pr_url: https://github.com/stylelint/stylelint/pull/9060
+base: f3ba4abcabdb3db79241b94b559a47c0aaa8f19d
+head: 4d2a7d650f955b048d519d2413481f86ac6bf8f7
+language: JavaScript
+title: Fix `time-min-milliseconds` performance
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: lib/rules/time-min-milliseconds/index.mjs
+  start_line: 26
+  end_line: 26
+  title: "```suggestion\r"
+  description: "```suggestion\r\nconst HAS_TIME = /\\d(?:m?)s/i;\r\n```\r\n\r\nSlightly simpler regex that should\
+    \ also be slightly faster?"
+  evidence_url: https://github.com/stylelint/stylelint/pull/9060
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

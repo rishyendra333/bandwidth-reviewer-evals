@@ -1,0 +1,41 @@
+id: swe-prbench-ragas__2376
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/vibrantlabsai/ragas.git
+pr_url: https://github.com/vibrantlabsai/ragas/pull/2376
+base: 58f20a6aeb44274a58c5353b07c14a153aea396a
+head: a4397323f1c2056fdcbb7b92c927241e3c121ec6
+language: Python
+title: Migrate SummaryScore
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/ragas/metrics/collections/_summary_score.py
+  start_line: 136
+  end_line: 136
+  title: Shouldn't we raise error here instead of perfect score?
+  description: 'Shouldn''t we raise error here instead of perfect score?
+
+    Or at least log it?'
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2376
+  category_confidence: keyword
+- id: c_2
+  file: src/ragas/metrics/collections/_summary_score.py
+  start_line: 143
+  end_line: 143
+  title: Same as above, to raise or at least log it.
+  description: Same as above, to raise or at least log it.
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2376
+  category_confidence: keyword
+- id: c_3
+  file: src/ragas/metrics/collections/_summary_score.py
+  start_line: 120
+  end_line: 120
+  title: Should add validation here to check if `reference_contexts` or `response` is empty.
+  description: Should add validation here to check if `reference_contexts` or `response` is empty.
+  evidence_url: https://github.com/vibrantlabsai/ragas/pull/2376
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,139 @@
+id: swe-prbench-dagster__33243
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/dagster-io/dagster.git
+pr_url: https://github.com/dagster-io/dagster/pull/33243
+base: eb49cf565d5c347d9133b7352246d05871742fea
+head: a5cd5b372457ff9e92d844af417975513a60d858
+language: Python
+title: '[pac] add AssetCheckState'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: blast-radius
+  file: python_modules/dagster/dagster/_core/asset_graph_view/asset_graph_view.py
+  start_line: 665
+  end_line: 665
+  title: The else branch returns all partitions with the specified status without intersecting with `from_subset`.
+    This breaks th
+  description: "The else branch returns all partitions with the specified status without intersecting with `from_subset`.\
+    \ This breaks the contract of the method since `from_subset` parameter is meant to restrict which partitions\
+    \ to consider.\n\nThe old implementation correctly did:\n```python\nreturn from_subset.compute_intersection_with_partition_keys(matching_partitions)\n\
+    ```\n\nThe fix should intersect the result with `from_subset`:\n```python\nelse:\n    serializable_subset =\
+    \ cache_value.subsets.get(status)\n    if serializable_subset is None:\n        return self.get_empty_subset(key=key)\n\
+    \    subset = self.get_subset_from_serializable_subset(\n        serializable_subset\n    ) or self.get_empty_subset(key=key)\n\
+    \    return from_subset.compute_intersection(subset)\n```\n```suggestion\n        else:\n            serializable_subset\
+    \ = cache_value.subsets.get(status)\n            if serializable_subset is None:\n                return self.get_empty_subset(key=key)\n\
+    \            subset = self.get_subset_from_serializable_subset(\n                serializable_subset\n     \
+    \       ) or self.get_empty_subset(key=key)\n            return from_subset.compute_intersection(subset)\n```\n\
+    \  \n\n*Spotted by [Graphite Agent](https://app.graphite.com/diamond/?org=dagster-io&ref=ai-review-comment)*<i\
+    \ class='graphite__hidden'><br /><br /><a href=\"https://app.graphite.com/github/pr/dagster-io/dagster/33243?chatWithGeneratedComment=12009cf4-b1eb-4f24-9326-312570d40e38\"\
+    ><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.graphite.dev/github-diamond-fix-in-graphite-dark.svg\"\
+    ><source media=\"(prefers-color-scheme: light)\" srcset=\"https://static.graphite.dev/github-diamond-fix-in-graphite-light.svg\"\
+    ><img alt=\"Fix in Graphite\" src=\"https://static.graphite.dev/github-diamond-fix-in-graphite-dark.svg\"></picture></a></i><i\
+    \ class='graphite__hidden'><br /><br />Is this helpful? React \U0001F44D or \U0001F44E to let us know.</i>"
+  evidence_url: https://github.com/dagster-io/dagster/pull/33243
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: python_modules/dagster/dagster/_core/storage/asset_check_state.py
+  start_line: 261
+  end_line: 261
+  title: '**KeyError when resolving in-progress runs across multiple checks**'
+  description: "**KeyError when resolving in-progress runs across multiple checks**\n\nThe function receives `run_statuses`\
+    \ containing runs from ALL checks (line 119-126 in `bulk_update_asset_check_state`), but only checks if the\
+    \ run_id exists in the current check's `in_progress_runs`. This causes a KeyError when a run belongs to a different\
+    \ check.\n\n```python\n# Fix: Check if run_id exists before accessing\nfor run_id, run_status in run_statuses.items():\n\
+    \    if run_status in FINISHED_STATUSES and run_id in in_progress_runs:\n        resolved_run_ids.add(run_id)\n\
+    \        run_subset = in_progress_runs[run_id]\n        if run_status == DagsterRunStatus.FAILURE:\n       \
+    \     delta_execution_failed = delta_execution_failed.compute_union(run_subset)\n        else:\n           \
+    \ delta_skipped = delta_skipped.compute_union(run_subset)\n```\n```suggestion\n    for run_id, run_status in\
+    \ run_statuses.items():\n        if run_status in FINISHED_STATUSES and run_id in in_progress_runs:\n      \
+    \      resolved_run_ids.add(run_id)\n            run_subset = in_progress_runs[run_id]\n            if run_status\
+    \ == DagsterRunStatus.FAILURE:\n                delta_execution_failed = delta_execution_failed.compute_union(run_subset)\n\
+    \            else:\n                delta_skipped = delta_skipped.compute_union(run_subset)\n```\n  \n\n*Spotted\
+    \ by [Graphite Agent](https://app.graphite.com/diamond/?org=dagster-io&ref=ai-review-comment)*<i class='graphite__hidden'><br\
+    \ /><br /><a href=\"https://app.graphite.com/github/pr/dagster-io/dagster/33243?chatWithGeneratedComment=945b1afc-d222-4a02-aa2f-f48aa43055fb\"\
+    ><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.graphite.dev/github-diamond-fix-in-graphite-dark.svg\"\
+    ><source media=\"(prefers-color-scheme: light)\" srcset=\"https://static.graphite.dev/github-diamond-fix-in-graphite-light.svg\"\
+    ><img alt=\"Fix in Graphite\" src=\"https://static.graphite.dev/github-diamond-fix-in-graphite-dark.svg\"></picture></a></i><i\
+    \ class='graphite__hidden'><br /><br />Is this helpful? React \U0001F44D or \U0001F44E to let us know.</i>"
+  evidence_url: https://github.com/dagster-io/dagster/pull/33243
+  category_confidence: keyword
+- id: c_3
+  agent: conventions
+  file: python_modules/dagster/dagster/_core/storage/asset_check_state.py
+  start_line: 102
+  end_line: 102
+  title: 'This line will raise `ValueError: min() arg is an empty sequence` if `initial_states` is empty (i.e.,
+    when `keys` is an '
+  description: "This line will raise `ValueError: min() arg is an empty sequence` if `initial_states` is empty (i.e.,\
+    \ when `keys` is an empty sequence). The function should handle the case where no keys are provided.\n\n```python\n\
+    storage_id = min(\n    (state.latest_storage_id for state in initial_states.values()),\n    default=0\n)\n```\n\
+    ```suggestion\nstorage_id = min((state.latest_storage_id for state in initial_states.values()), default=0)\n\
+    ```\n  \n\n*Spotted by [Graphite Agent](https://app.graphite.com/diamond/?org=dagster-io&ref=ai-review-comment)*<i\
+    \ class='graphite__hidden'><br /><br /><a href=\"https://app.graphite.com/github/pr/dagster-io/dagster/33243?chatWithGeneratedComment=4f570c45-7f54-4e68-845e-cf71925198a8\"\
+    ><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.graphite.dev/github-diamond-fix-in-graphite-dark.svg\"\
+    ><source media=\"(prefers-color-scheme: light)\" srcset=\"https://static.graphite.dev/github-diamond-fix-in-graphite-light.svg\"\
+    ><img alt=\"Fix in Graphite\" src=\"https://static.graphite.dev/github-diamond-fix-in-graphite-dark.svg\"></picture></a></i><i\
+    \ class='graphite__hidden'><br /><br />Is this helpful? React \U0001F44D or \U0001F44E to let us know.</i>"
+  evidence_url: https://github.com/dagster-io/dagster/pull/33243
+  category_confidence: keyword
+- id: c_4
+  file: python_modules/dagster/dagster/_core/storage/asset_check_state.py
+  start_line: 32
+  end_line: 32
+  title: as you know we have no shortage of check record classes so if there is anything to namespace this more
+    and differentiate
+  description: "as you know we have no shortage of check record classes so if there is anything to namespace this\
+    \ more and differentiate it from its siblings we could consider that  \n  \nAssetCheckStatusState comes to mind"
+  evidence_url: https://github.com/dagster-io/dagster/pull/33243
+  category_confidence: keyword
+- id: c_5
+  file: python_modules/dagster/dagster/_core/storage/asset_check_state.py
+  start_line: 85
+  end_line: 85
+  title: 'sounds from our conversation that there will additionally be the capability to tail run status events
+    to make this need '
+  description: sounds from our conversation that there will additionally be the capability to tail run status events
+    to make this need to check runs by status more of a fallback when needed
+  evidence_url: https://github.com/dagster-io/dagster/pull/33243
+  category_confidence: keyword
+- id: c_6
+  file: python_modules/dagster/dagster/_core/storage/asset_check_state.py
+  start_line: 101
+  end_line: 101
+  title: hm is this going to be dicey if you are fetching multiple keys and one of them hasn't been updated in a
+    long time but th
+  description: hm is this going to be dicey if you are fetching multiple keys and one of them hasn't been updated
+    in a long time but the rest of them have?
+  evidence_url: https://github.com/dagster-io/dagster/pull/33243
+  category_confidence: keyword
+- id: c_7
+  file: python_modules/dagster/dagster/_core/storage/asset_check_state.py
+  start_line: 57
+  end_line: 57
+  title: one assumes this gnarly logic is tested in detail elsewhere in the stack
+  description: one assumes this gnarly logic is tested in detail elsewhere in the stack
+  evidence_url: https://github.com/dagster-io/dagster/pull/33243
+  category_confidence: keyword
+- id: c_8
+  file: python_modules/dagster/dagster/_core/storage/asset_check_state.py
+  start_line: 132
+  end_line: 132
+  title: how about the dreaded run deletion mid-execution case?
+  description: how about the dreaded run deletion mid-execution case?
+  evidence_url: https://github.com/dagster-io/dagster/pull/33243
+  category_confidence: keyword
+- id: c_9
+  file: python_modules/dagster/dagster/_core/storage/event_log/base.py
+  start_line: 674
+  end_line: 674
+  title: could consider get_up_to_date_asset_check_state, but meh
+  description: could consider get_up_to_date_asset_check_state, but meh
+  evidence_url: https://github.com/dagster-io/dagster/pull/33243
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

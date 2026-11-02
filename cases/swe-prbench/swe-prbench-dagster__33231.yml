@@ -1,0 +1,265 @@
+id: swe-prbench-dagster__33231
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/dagster-io/dagster.git
+pr_url: https://github.com/dagster-io/dagster/pull/33231
+base: 5820956e56a45a4adae83fef2468a7b5482bca6b
+head: edf81e0395002bb350cc4fdffca34ac1acfa0228
+language: Python
+title: '[pac] Add partitions_subset to AssetCheckEvaluationPlanned, partition to AssetCheckEvaluation/AssetCheckEvaluationRecord'
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: python_modules/dagster/dagster/_core/storage/event_log/sql_event_log.py
+  start_line: 3174
+  end_line: 3174
+  title: 'this is a bit tricky but basically wanted to be able to make this method possible to use in 3 different
+    ways:'
+  description: 'this is a bit tricky but basically wanted to be able to make this method possible to use in 3 different
+    ways:
+
+
+    1. (default) just return the latest overall asset check execution record regardless of if it''s partitioned
+    or not
+
+    2. return the latest asset check execution record that is specifically unpartitioned
+
+    3. return the latest asset check execution record for a specific partition key'
+  evidence_url: https://github.com/dagster-io/dagster/pull/33231
+  category_confidence: keyword
+- id: c_2
+  file: python_modules/dagster/dagster/_core/instance/runs/run_domain.py
+  start_line: 835
+  end_line: 835
+  title: is this supposed to be if asset_graph.has(asset_check_key)? .get raises if its not there
+  description: is this supposed to be if asset_graph.has(asset_check_key)? .get raises if its not there
+  evidence_url: https://github.com/dagster-io/dagster/pull/33231
+  category_confidence: keyword
+- id: c_3
+  file: python_modules/dagster/dagster/_core/storage/dagster_run.py
+  start_line: 380
+  end_line: 380
+  title: ah yes this should have existed a long time ago
+  description: ah yes this should have existed a long time ago
+  evidence_url: https://github.com/dagster-io/dagster/pull/33231
+  category_confidence: keyword
+- id: c_4
+  file: python_modules/dagster/dagster/_core/instance/runs/run_domain.py
+  start_line: 834
+  end_line: 834
+  title: note that runs can be created with both a workspace scoped asset graph or a repo scoped asset graph - some
+    of the same r
+  description: note that runs can be created with both a workspace scoped asset graph or a repo scoped asset graph
+    - some of the same reasoning that prompted using _get_repo_scoped_asset_node in https://github.com/dagster-io/dagster/pull/31589
+    may apply here if its a workspace scoped asset graph (it shouldn't be possible to have two different repos with
+    the same asset check key, but if such a thing is happening, we would prefer to pull the one for the correct
+    repo here)
+  evidence_url: https://github.com/dagster-io/dagster/pull/33231
+  category_confidence: keyword
+- id: c_5
+  file: python_modules/dagster/dagster/_core/instance/runs/run_domain.py
+  start_line: 913
+  end_line: 913
+  title: can we keep the property we had before where we only fetched this if there were partitions to worry about?
+    No need to fe
+  description: can we keep the property we had before where we only fetched this if there were partitions to worry
+    about? No need to fetch it if we're not going to use it, its not always free
+  evidence_url: https://github.com/dagster-io/dagster/pull/33231
+  category_confidence: keyword
+- id: c_6
+  agent: conventions
+  file: python_modules/dagster/dagster/_core/storage/asset_check_execution_record.py
+  start_line: 60
+  end_line: 60
+  title: '<!--__GRAPHITE_HTML_TAG_START__--><p class=''graphite__hidden''><i>[Re: line +50]</i></p><!--__GRAPHITE_HTML_TAG_END__-->'
+  description: '<!--__GRAPHITE_HTML_TAG_START__--><p class=''graphite__hidden''><i>[Re: line +50]</i></p><!--__GRAPHITE_HTML_TAG_END__-->
+
+    hm ok so as per our convo earlier we are likely going to end up with a separate class (analagous to the AssetRecord
+    class) capturing the overall state of the asset check not neccesarily specific to a given partition? And this
+    one specifcially represents a particular execution for a particular partition
+
+    <!--__GRAPHITE_HTML_TAG_START__--><p class=''graphite__hidden''>See this comment inline on <a href="https://app.graphite.com/github/pr/dagster-io/dagster/33231?utm_source=unchanged-line-comment">Graphite</a>.</p><!--__GRAPHITE_HTML_TAG_END__-->'
+  evidence_url: https://github.com/dagster-io/dagster/pull/33231
+  category_confidence: keyword
+- id: c_7
+  agent: conventions
+  file: python_modules/dagster/dagster/_core/storage/event_log/base.py
+  start_line: 646
+  end_line: 646
+  title: '<!--__GRAPHITE_HTML_TAG_START__--><p class=''graphite__hidden''><i>[Re: lines +631 to +646]</i></p><!--__GRAPHITE_HTML_TAG'
+  description: '<!--__GRAPHITE_HTML_TAG_START__--><p class=''graphite__hidden''><i>[Re: lines +631 to +646]</i></p><!--__GRAPHITE_HTML_TAG_END__-->
+
+    does any of this change as a result of our discussion this morning about which record classes we store and expose
+
+    <!--__GRAPHITE_HTML_TAG_START__--><p class=''graphite__hidden''>See this comment inline on <a href="https://app.graphite.com/github/pr/dagster-io/dagster/33231?utm_source=unchanged-line-comment">Graphite</a>.</p><!--__GRAPHITE_HTML_TAG_END__-->'
+  evidence_url: https://github.com/dagster-io/dagster/pull/33231
+  category_confidence: keyword
+- id: c_8
+  file: python_modules/dagster/dagster_tests/storage_tests/utils/event_log_storage.py
+  start_line: 7039
+  end_line: 7039
+  title: just confirming understanding - this specific change doesn't actually make us start automatically assuming
+    checks are pa
+  description: just confirming understanding - this specific change doesn't actually make us start automatically
+    assuming checks are partitioned or anythign like that, it just affects what happens when other parts of the
+    stack start using these storage methods
+  evidence_url: https://github.com/dagster-io/dagster/pull/33231
+  category_confidence: keyword
+- id: c_9
+  agent: conventions
+  file: python_modules/dagster/dagster/_core/storage/dagster_run.py
+  start_line: 445
+  end_line: 445
+  title: Missing validation for mutually exclusive partition tags. The old code in `run_domain.py` (lines 897-902)
+    had a check to
+  description: "Missing validation for mutually exclusive partition tags. The old code in `run_domain.py` (lines\
+    \ 897-902) had a check to ensure `PARTITION_NAME_TAG` and `ASSET_PARTITION_RANGE_START_TAG`/`ASSET_PARTITION_RANGE_END_TAG`\
+    \ are not set together:\n\n```python\nif partition_tag and (partition_range_start or partition_range_end):\n\
+    \    raise DagsterInvariantViolationError(...)\n```\n\nThis validation was removed when the logic was extracted\
+    \ to `get_resolved_partitions_subset()`. Without this check, if both tags are set, the code will silently process\
+    \ the range tags and ignore the single partition tag (since the range case at lines 418-439 returns early),\
+    \ leading to incorrect partition resolution. The validation should be added after line 417:\n\n```python\nif\
+    \ partition_tag and (partition_range_start or partition_range_end):\n    raise DagsterInvariantViolationError(\n\
+    \        f\"Cannot have {ASSET_PARTITION_RANGE_START_TAG} or\"\n        f\" {ASSET_PARTITION_RANGE_END_TAG}\
+    \ set along with\"\n        f\" {PARTITION_NAME_TAG}\"\n    )\n```\n```suggestion\n    def get_resolved_partitions_subset(\n\
+    \        self, partitions_def: Optional[\"PartitionsDefinition\"]\n    ) -> Optional[PartitionsSubset]:\n  \
+    \      \"\"\"Get the partitions subset targeted by a run based on its partition tags.\"\"\"\n        from dagster._core.definitions.partitions.definition\
+    \ import DynamicPartitionsDefinition\n        from dagster._core.definitions.partitions.partition_key_range\
+    \ import PartitionKeyRange\n        from dagster._core.errors import DagsterInvariantViolationError\n      \
+    \  from dagster._core.storage.tags import (\n            ASSET_PARTITION_RANGE_END_TAG,\n            ASSET_PARTITION_RANGE_START_TAG,\n\
+    \            PARTITION_NAME_TAG,\n        )\n\n        # some runs store this information directly\n       \
+    \ if self.partitions_subset is not None:\n            return self.partitions_subset\n\n        # otherwise,\
+    \ fetch information from the tags\n        partition_tag = self.tags.get(PARTITION_NAME_TAG)\n        partition_range_start\
+    \ = self.tags.get(ASSET_PARTITION_RANGE_START_TAG)\n        partition_range_end = self.tags.get(ASSET_PARTITION_RANGE_END_TAG)\n\
+    \n        if partition_tag and (partition_range_start or partition_range_end):\n            raise DagsterInvariantViolationError(\n\
+    \                f\"Cannot have {ASSET_PARTITION_RANGE_START_TAG} or\"\n                f\" {ASSET_PARTITION_RANGE_END_TAG}\
+    \ set along with\"\n                f\" {PARTITION_NAME_TAG}\"\n            )\n\n        if partition_range_start\
+    \ or partition_range_end:\n            if not partition_range_start or not partition_range_end:\n          \
+    \      raise DagsterInvariantViolationError(\n                    f\"Cannot have {ASSET_PARTITION_RANGE_START_TAG}\
+    \ or\"\n                    f\" {ASSET_PARTITION_RANGE_END_TAG} set without the other\"\n                )\n\
+    \n            if (\n                isinstance(partitions_def, DynamicPartitionsDefinition)\n              \
+    \  and partitions_def.name is None\n            ):\n                raise DagsterInvariantViolationError(\n\
+    \                    \"Creating a run targeting a partition range is not supported for assets \"\n         \
+    \           \"partitioned with function-based dynamic partitions\"\n                )\n\n            if partitions_def\
+    \ is not None:\n                return partitions_def.subset_with_partition_keys(\n                    partitions_def.get_partition_keys_in_range(\n\
+    \                        PartitionKeyRange(partition_range_start, partition_range_end),\n                  \
+    \  )\n                ).to_serializable_subset()\n        elif partition_tag and partitions_def is not None:\n\
+    \            return partitions_def.subset_with_partition_keys(\n                [partition_tag]\n          \
+    \  ).to_serializable_subset()\n\n        return None\n```\n  \n\n*Spotted by [Graphite Agent](https://app.graphite.com/diamond/?org=dagster-io&ref=ai-review-comment)*<i\
+    \ class='graphite__hidden'><br /><br /><a href=\"https://app.graphite.com/github/pr/dagster-io/dagster/33231?chatWithGeneratedComment=91dcba30-b09e-4918-9f4a-602114b8a861\"\
+    ><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.graphite.dev/github-diamond-fix-in-graphite-dark.svg\"\
+    ><source media=\"(prefers-color-scheme: light)\" srcset=\"https://static.graphite.dev/github-diamond-fix-in-graphite-light.svg\"\
+    ><img alt=\"Fix in Graphite\" src=\"https://static.graphite.dev/github-diamond-fix-in-graphite-dark.svg\"></picture></a></i><i\
+    \ class='graphite__hidden'><br /><br />Is this helpful? React \U0001F44D or \U0001F44E to let us know.</i>"
+  evidence_url: https://github.com/dagster-io/dagster/pull/33231
+  category_confidence: keyword
+- id: c_10
+  file: python_modules/dagster-graphql/dagster_graphql/schema/roots/query.py
+  start_line: 1379
+  end_line: 1379
+  title: this is a little brutal, what's the effect of not just passing through the partition arg directly in practice?
+  description: 'this is a little brutal, what''s the effect of not just passing through the partition arg directly
+    in practice?
+
+
+    so assetCheckExecutions with no partition means you want all executions, assetCheckExecutions with a partition
+    means you want the subset of executions for that particular partition
+
+
+
+
+    Is the idea that for a partitioned asset you might still want execution for all partiitons in some views (that''s
+    the ... case), but the ''...'' case and the None case are identical fro non-partitioend assets anyway?
+
+
+
+
+    It seems like what this means is that for partitioned assets, you need to be pretty careful with the difference
+    between None (will never return anything for a partitioned asset)
+
+
+    Just kind of thinking out loud here and i don''t have a concrete suggestion but if there were a way to stay
+    closer to the pit of success here that would be good
+
+
+    '
+  evidence_url: https://github.com/dagster-io/dagster/pull/33231
+  category_confidence: keyword
+- id: c_11
+  file: python_modules/dagster/dagster/_core/definitions/assets/graph/remote_asset_graph.py
+  start_line: 753
+  end_line: 753
+  title: is there a path to having this typed correctly?
+  description: is there a path to having this typed correctly?
+  evidence_url: https://github.com/dagster-io/dagster/pull/33231
+  category_confidence: keyword
+- id: c_12
+  file: python_modules/dagster/dagster/_core/instance/runs/run_domain.py
+  start_line: 823
+  end_line: 823
+  title: entity_node or something technically
+  description: entity_node or something technically
+  evidence_url: https://github.com/dagster-io/dagster/pull/33231
+  category_confidence: keyword
+- id: c_13
+  agent: blast-radius
+  file: python_modules/dagster/dagster/_core/instance/runs/run_domain.py
+  start_line: 866
+  end_line: 866
+  title: i do not think this is neccesarily a deal breaker, but just flagging that it is still an additional data
+    fetch on all ru
+  description: 'i do not think this is neccesarily a deal breaker, but just flagging that it is still an additional
+    data fetch on all run launches that was not there before (loading the check node to check if there are partitions).
+    That data is also cached so I''m not overly concerned. However there is a test called
+
+
+    ```
+
+    test_launch_asset_materialization_run_asset_data_in_cache
+
+    ```
+
+
+    in internal and I would recommend augmenting that to ensure that it includes at least one targeted asset check
+    as well to make sure that we are not regressing anything there and our cache keys and cache warming code is
+    working as expected (what we want to avoid is having to load the full asset graph during a run launch when everything
+    is sitting in cache already)'
+  evidence_url: https://github.com/dagster-io/dagster/pull/33231
+  category_confidence: keyword
+- id: c_14
+  file: python_modules/dagster/dagster/_core/instance/runs/run_domain.py
+  start_line: 929
+  end_line: 929
+  title: shoudl this be inside the partition_loading_context
+  description: shoudl this be inside the partition_loading_context
+  evidence_url: https://github.com/dagster-io/dagster/pull/33231
+  category_confidence: keyword
+- id: c_15
+  agent: tests
+  file: python_modules/dagster/dagster/_core/storage/dagster_run.py
+  start_line: 396
+  end_line: 396
+  title: worth some quick unit-y tests on this method specifically?
+  description: worth some quick unit-y tests on this method specifically?
+  evidence_url: https://github.com/dagster-io/dagster/pull/33231
+  category_confidence: keyword
+- id: c_16
+  file: python_modules/dagster/dagster/_core/storage/event_log/sql_event_log.py
+  start_line: 2998
+  end_line: 2998
+  title: this also needs to be in a partition loading context right? did you do a quick callsite audit?
+  description: this also needs to be in a partition loading context right? did you do a quick callsite audit?
+  evidence_url: https://github.com/dagster-io/dagster/pull/33231
+  category_confidence: keyword
+- id: c_17
+  file: python_modules/dagster/dagster_tests/storage_tests/utils/event_log_storage.py
+  start_line: 7006
+  end_line: 7006
+  title: somethign with dynamic here would exercise the partition context stuff
+  description: somethign with dynamic here would exercise the partition context stuff
+  evidence_url: https://github.com/dagster-io/dagster/pull/33231
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

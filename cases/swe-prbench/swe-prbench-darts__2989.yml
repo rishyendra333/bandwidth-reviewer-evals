@@ -1,0 +1,54 @@
+id: swe-prbench-darts__2989
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/unit8co/darts.git
+pr_url: https://github.com/unit8co/darts/pull/2989
+base: 807d22c7c62247dae2628010f94d694796f04ec9
+head: 5bb4013c5ac684b9e9241b44c4cde8d2237e7695
+language: Python
+title: 'Fix: StaticCovariatesTransformer cols_cat order differing from column order'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: darts/dataprocessing/transformers/static_covariates_transformer.py
+  title: Looks great @brunnedu! I agree with @jakubchlapek that it would be more robust for the future if we performed
+    the same o
+  description: "Looks great @brunnedu! I agree with @jakubchlapek that it would be more robust for the future if\
+    \ we performed the same operation for both `cols_num` and `cols_cat`. I would suggest to combine `_infer_static_cov_dtypes()`\
+    \ and `_create_component_masks()` into one method (and remove the old ones) that returns both processed column\
+    \ names and masks.\r\n\r\ne.g. something like below:\r\n\r\n```\r\n    @staticmethod\r\n    def _process_static_cov_columns(\r\
+    \n        stat_covs: pd.DataFrame,\r\n        cols_num: Optional[Sequence[str]],\r\n        cols_cat: Optional[Sequence[str]],\r\
+    \n    ) -> tuple[list[str], list[str], np.ndarray, np.ndarray]:\r\n        \"\"\"\r\n        Extracts numerical\
+    \ and categorical static covariate (component / columns) names and their component masks \r\n        in order\
+    \ of the input data.\r\n        \"\"\"\r\n        if cols_num is None:\r\n            mask_num = stat_covs.columns.isin(\r\
+    \n                stat_covs.select_dtypes(include=np.number).columns\r\n            )\r\n        else:\r\n \
+    \           mask_num = stat_covs.columns.isin(cols_num)\r\n        cols_num = stat_covs.columns[mask_num].tolist()\r\
+    \n\r\n        if cols_cat is None:\r\n            mask_cat = stat_covs.columns.isin(\r\n                stat_covs.select_dtypes(exclude=np.number).columns\r\
+    \n            )\r\n        else:\r\n            mask_cat = stat_covs.columns.isin(cols_cat)\r\n        cols_cat\
+    \ = stat_covs.columns[mask_cat].tolist()\r\n        return cols_num, cols_cat, mask_num, mask_cat\r\n```\r\n\
+    \r\nThat would simplify things a bit and we can also revert all changes below"
+  evidence_url: https://github.com/unit8co/darts/pull/2989
+  category_confidence: keyword
+- id: c_2
+  file: darts/tests/dataprocessing/transformers/test_static_covariates_transformer.py
+  start_line: 231
+  end_line: 231
+  title: Instead of comparing two sets of columns, we should rather check that both series have the expected column
+    order (e.g. c
+  description: Instead of comparing two sets of columns, we should rather check that both series have the expected
+    column order (e.g. compare lists)
+  evidence_url: https://github.com/unit8co/darts/pull/2989
+  category_confidence: keyword
+- id: c_3
+  agent: tests
+  file: darts/tests/dataprocessing/transformers/test_static_covariates_transformer.py
+  start_line: 244
+  end_line: 244
+  title: "These could also be simplified to (might be easier to compare the two series)\r"
+  description: "These could also be simplified to (might be easier to compare the two series)\r\n\r\n```suggestion\r\
+    \n    assert first_static_covs.iloc[0].tolist() == [1.0, 0.0, 1.0, 0.0]\r\n```"
+  evidence_url: https://github.com/unit8co/darts/pull/2989
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

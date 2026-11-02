@@ -1,0 +1,99 @@
+id: swe-prbench-Detox__4812
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/wix/Detox.git
+pr_url: https://github.com/wix/Detox/pull/4812
+base: 519459ec2571e77d1d0f6995ec3d3ba3bd889b00
+head: 2f24cc70e8d7c2bc23edf480059cd8a5256ed53f
+language: JavaScript
+title: Support React Native 0.80
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: detox/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/network/NetworkingModuleReflected.kt
+  start_line: 14
+  end_line: 14
+  title: Ambiguous and confusing. How does this sound?
+  description: 'Ambiguous and confusing. How does this sound?
+
+    ```suggestion
+
+    private const val FIELD_OKHTTP_CLIENT_PRE_RN80 = "mClient"
+
+    ```'
+  evidence_url: https://github.com/wix/Detox/pull/4812
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: detox/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/network/NetworkingModuleReflected.kt
+  start_line: 21
+  end_line: 21
+  title: typo
+  description: "typo\n```suggestion\n            val fieldName = if ( ReactNativeInfo.rnVersion().minor > 79) {\n\
+    ```"
+  evidence_url: https://github.com/wix/Detox/pull/4812
+  category_confidence: keyword
+- id: c_3
+  file: detox/src/configuration/loadExternalConfig.test.js
+  start_line: 112
+  end_line: 112
+  title: wth
+  description: wth
+  evidence_url: https://github.com/wix/Detox/pull/4812
+  category_confidence: keyword
+- id: c_4
+  file: detox/test/src/Screens/ActionsScreen.js
+  start_line: 190
+  end_line: 190
+  title: why?
+  description: why?
+  evidence_url: https://github.com/wix/Detox/pull/4812
+  category_confidence: keyword
+- id: c_5
+  file: examples/demo-plugin/package.json
+  start_line: 3
+  end_line: 3
+  title: please don't merge those to master, tho
+  description: please don't merge those to master, tho
+  evidence_url: https://github.com/wix/Detox/pull/4812
+  category_confidence: keyword
+- id: c_6
+  file: scripts/ci.android.sh
+  start_line: 26
+  end_line: 26
+  title: But in the issue they didn't say it was fixed (or have they?)
+  description: But in the issue they didn't say it was fixed (or have they?)
+  evidence_url: https://github.com/wix/Detox/pull/4812
+  category_confidence: keyword
+- id: c_7
+  agent: conventions
+  file: detox/android/rninfo.gradle
+  start_line: 45
+  end_line: 45
+  title: 'how about adding a method:'
+  description: 'how about adding a method:
+
+    ```
+
+    ext.rnInfo.gte(79)
+
+    ```
+
+    (gte = Greater Than / Equal)
+
+
+    Naming not that important here'
+  evidence_url: https://github.com/wix/Detox/pull/4812
+  category_confidence: keyword
+- id: c_8
+  file: detox/android/detox/src/full/java/com/wix/detox/reactnative/idlingresources/timers/JavaTimersReflected.kt
+  start_line: 28
+  end_line: 28
+  title: '```suggestion'
+  description: "```suggestion\n        val javaTimerManagerFieldName = if (ReactNativeInfo.rnVersion().minor > 79)\
+    \ {\n```"
+  evidence_url: https://github.com/wix/Detox/pull/4812
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

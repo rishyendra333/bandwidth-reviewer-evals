@@ -1,0 +1,64 @@
+id: swe-prbench-vega__4202
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/vega/vega.git
+pr_url: https://github.com/vega/vega/pull/4202
+base: 919301a4b9d6b9dc30acef089dbfc029ee158e4c
+head: 0d969c90a1342cc005783b6577a53db27ec54eb6
+language: JavaScript
+title: 'chore(vega-util): migrate type-only files to TypeScript (Wave 2a)'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: packages/vega-util/src/extent.ts
+  start_line: 16
+  end_line: 16
+  title: Commented these verbosely with examples in hopes that someone who hasn't worked with generics before would
+    find this hel
+  description: "Commented these verbosely with examples in hopes that someone who hasn't worked with generics before\
+    \ would find this helpful\r\n\r\nI can remove the overload definitions if they are more confusing than helpful."
+  evidence_url: https://github.com/vega/vega/pull/4202
+  category_confidence: keyword
+- id: c_2
+  file: packages/vega-util/src/accessor.ts
+  start_line: 8
+  end_line: 8
+  title: "Mutating `fn` is a bit unconventional for typescript, using `Object.assign` made the intent a bit clearer\
+    \ here.\r"
+  description: "Mutating `fn` is a bit unconventional for typescript, using `Object.assign` made the intent a bit\
+    \ clearer here.\r\n\r\nNote that Object.assign is not returning the input fn, it _is_ still mutating the input\
+    \ `fn`, so there shouldn't be an observable functional change as a result of switching from setting` fn.fields`\
+    \ directly"
+  evidence_url: https://github.com/vega/vega/pull/4202
+  category_confidence: keyword
+- id: c_3
+  file: packages/vega-util/src/merge.ts
+  start_line: 23
+  end_line: 23
+  title: "The old code looked like this: \r"
+  description: "The old code looked like this: \r\n\r\n```\r\nconst merged = output || new array0.constructor(n0\
+    \ + n1);\r\n```\r\n\r\nUnfortunately if the input array was _not_ actually an array but an object `{ constructor:\
+    \ someBadFunction }`, this path could be used for bad purposes. Ensuring the array is either a valid Array or\
+    \ TypedArray prevents abuse from happening through this function. "
+  evidence_url: https://github.com/vega/vega/pull/4202
+  category_confidence: keyword
+- id: c_4
+  file: packages/vega-util/src/merge.ts
+  start_line: 6
+  end_line: 6
+  title: "Cheap way to check if the constructor is a typed array\r"
+  description: "Cheap way to check if the constructor is a typed array\r\n\r\nhttps://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer/isView"
+  evidence_url: https://github.com/vega/vega/pull/4202
+  category_confidence: keyword
+- id: c_5
+  file: packages/vega-util/src/toDate.ts
+  start_line: 6
+  end_line: 6
+  title: I don't like to put `as` without explaining why
+  description: I don't like to put `as` without explaining why
+  evidence_url: https://github.com/vega/vega/pull/4202
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

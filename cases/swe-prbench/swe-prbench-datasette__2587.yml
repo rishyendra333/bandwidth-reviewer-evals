@@ -1,0 +1,32 @@
+id: swe-prbench-datasette__2587
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/simonw/datasette.git
+pr_url: https://github.com/simonw/datasette/pull/2587
+base: 1df4028d783f27a88bd304d47990ae4d0e7147bb
+head: b189959b8bf0f7070195c1ecdb8f12d3f13b1f6b
+language: Python
+title: Add schema viewing endpoints with permissions
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: datasette/views/special.py
+  start_line: 764
+  end_line: 764
+  title: I removed this because it doesn't make sense unless you are running the `datasette-visible-internal-dbs`
+    plugin, in whic
+  description: I removed this because it doesn't make sense unless you are running the `datasette-visible-internal-dbs`
+    plugin, in which case you probably DO want to see this.
+  evidence_url: https://github.com/simonw/datasette/pull/2587
+  category_confidence: keyword
+- id: c_2
+  file: tests/test_schema_endpoints.py
+  start_line: 230
+  end_line: 230
+  title: This should be a 404
+  description: This should be a 404
+  evidence_url: https://github.com/simonw/datasette/pull/2587
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

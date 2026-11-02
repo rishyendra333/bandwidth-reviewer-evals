@@ -1,0 +1,23 @@
+id: swe-prbench-nessie__11886
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/projectnessie/nessie.git
+pr_url: https://github.com/projectnessie/nessie/pull/11886
+base: 852c9c83e56424a409ecaeebfe8efb54125ae322
+head: 67484cc99371e215380523da2a124900184d4bd1
+language: Java
+title: 'Errorprone: charset + locale'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: tools/network/src/main/java/org/projectnessie/nessie/networktools/ResolvConf.java
+  start_line: 59
+  end_line: 59
+  title: I tend to think that reading `resolve.conf` using the platform default encoding is correct.
+  description: I tend to think that reading `resolve.conf` using the platform default encoding is correct.
+  evidence_url: https://github.com/projectnessie/nessie/pull/11886
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

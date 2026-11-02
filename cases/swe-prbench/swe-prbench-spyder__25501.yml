@@ -1,0 +1,61 @@
+id: swe-prbench-spyder__25501
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/spyder-ide/spyder.git
+pr_url: https://github.com/spyder-ide/spyder/pull/25501
+base: f9426874df272eba1b057382d1f41e5a6d4a95b2
+head: 33d8296cbe6ae5f12cc44f1c8b6ec42e8528a62f
+language: Python
+title: 'PR: Fix a couple of code annotations issues (Editor)'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: spyder/plugins/editor/panels/scrollflag.py
+  start_line: 67
+  end_line: 67
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        # Keep track if todo markers are enabled.\r\n        self.todo_enabled\
+    \ = True\r\n```\r\n\r\nAdd clarifying comment."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25501
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: spyder/plugins/editor/panels/scrollflag.py
+  start_line: 245
+  end_line: 245
+  title: "```suggestion\r"
+  description: "```suggestion\r\n            # Don't paint todo's if they are not enabled.\r\n            # Fixes\
+    \ spyder-ide/spyder#24940.\r\n            if flag_type == 'todo' and not self.todo_enabled:\r\n            \
+    \    continue\r\n\r\n```\r\n\r\nAdd clarifying comment and blank line for clarity."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25501
+  category_confidence: keyword
+- id: c_3
+  file: spyder/plugins/editor/panels/scrollflag.py
+  start_line: 458
+  end_line: 458
+  title: "```suggestion\r"
+  description: "```suggestion\r\n    def set_todo_enabled(self, state):\r\n```\r\n\r\nImprove method name a bit."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25501
+  category_confidence: keyword
+- id: c_4
+  file: spyder/plugins/editor/widgets/codeeditor/codeeditor.py
+  start_line: 715
+  end_line: 715
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        self.scrollflagarea.set_todo_enabled(markers)\r\n```\r\n\r\nTo go with\
+    \ my suggestion above."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25501
+  category_confidence: keyword
+- id: c_5
+  file: spyder/plugins/editor/widgets/editorstack/editorstack.py
+  start_line: 840
+  end_line: 840
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        editor.scrollflagarea.set_todo_enabled(self.has_markers())\r\n```\r\n\r\
+    \nTo go with my suggestion above."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25501
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

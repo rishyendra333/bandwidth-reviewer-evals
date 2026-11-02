@@ -1,0 +1,20 @@
+id: fixture-go-behavior
+source: fixture
+label_quality: confirmed
+repo: ../blast-radius-demo
+base: main
+head: fixture/go-behavior
+title: Allow() now returns nil when a key is over its limit, so BulkHandler never rejects anyone.
+tags:
+- planted
+- blast-radius
+max_inline: 1
+expected:
+- id: e1
+  agent: blast-radius
+  file: gateway/limiter.go
+  symbol: gateway/limiter.go:Allow
+  affected:
+  - gateway/handler.go:BulkHandler
+  title: behavior
+notes: Allow() now returns nil when a key is over its limit, so BulkHandler never rejects anyone.

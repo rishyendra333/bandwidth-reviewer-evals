@@ -1,0 +1,70 @@
+id: qodo-tauri-7
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/tauri.git
+pr_url: https://github.com/agentic-review-benchmarks/tauri/pull/7
+head: refs/pull/7/head
+title: tauri
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: crates/tauri-bundler/src/utils/http_utils.rs
+  start_line: 97
+  end_line: 129
+  rule: Platform-Specific Code Must Use Appropriate Conditional Compilation
+  title: Windows-only Sha256 lacks platform guards
+  description: 'The HashAlgorithm::Sha256 variant is only used for Windows-specific WIX tooling downloads but lacks
+    #[cfg(target_os = "windows")] guards. Platform-specific code should use conditional compilation attributes to
+    ensure it only compiles on supported platforms.'
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/7
+- id: q2
+  agent: blast-radius
+  file: crates/tauri-bundler/src/utils/http_utils.rs
+  start_line: 45
+  end_line: 61
+  title: GitHub mirror URL ignored, always downloads from original URL
+  description: The function `generate_github_alternative_url` computes an alternative mirror URL from environment
+    variables but then returns the original GitHub URL instead of the computed mirror URL. This breaks the GitHub
+    mirror functionality that users configure via `TAURI_BUNDLER_TOOLS_GITHUB_MIRROR` or `TAURI_BUNDLER_TOOLS_GITHUB_MIRROR_TEMPLATE`
+    environment variables. When GitHub has rate limits or accessibility issues, the configured mirrors will be silently
+    ignored and downloads will fail from the original GitHub URLs. The bug occurs because `alt_url` is renamed to
+    `_alt_url` (indicating it's unused) and `url.to_owned()` is returned instead of `alt_url`.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/7
+  category_confidence: keyword
+- id: q3
+  file: crates/tauri-cli/metadata-v2.json
+  start_line: 6
+  end_line: 6
+  title: Version mismatch between CLI and Tauri core in metadata
+  description: The metadata-v2.json file incorrectly declares tauri core version as "2.9.3" when the actual Tauri
+    runtime version remains at "2.9.2" (as confirmed in Cargo.lock). This PR only updates tauri-cli and tauri-bundler
+    to 2.9.3, not the core Tauri runtime. This metadata file is used by the CLI to verify version compatibility
+    and inform users about which versions work together. The incorrect version could lead to confusion about compatibility,
+    failed version checks, or users attempting to use mismatched versions thinking they are compatible.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/7
+  category_confidence: keyword
+- id: q4
+  agent: conventions
+  file: crates/tauri-bundler/Cargo.toml
+  start_line: 1
+  end_line: 4
+  rule: Changes Requiring a Version Bump Must Include a Change File
+  title: Version bump without corresponding .changes change file in this PR
+  description: This PR bumps crate versions (and updates changelogs) but deletes all existing entries in `.changes/`
+    and does not add a new change file. Per the rule, user-facing/functional changes requiring a version bump must
+    include a covector change file under `.changes/` documenting the bump and summary.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/7
+- id: q5
+  agent: conventions
+  file: crates/tauri-cli/Cargo.toml
+  start_line: 1
+  end_line: 4
+  rule: Changes Requiring a Version Bump Must Include a Change File
+  title: Version bump without corresponding .changes change file in this PR
+  description: This PR bumps the `tauri-cli` version to 2.9.3 while removing `.changes/*` entries and not adding
+    any new change file. The version bump indicates release-relevant changes that should be accompanied by a covector
+    change file in `.changes/`.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/7
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

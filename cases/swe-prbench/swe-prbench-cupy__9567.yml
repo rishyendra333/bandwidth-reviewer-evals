@@ -1,0 +1,116 @@
+id: swe-prbench-cupy__9567
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/cupy/cupy.git
+pr_url: https://github.com/cupy/cupy/pull/9567
+base: 436db3b23fda3601b641fa86096dcfc4b7645e94
+head: af3b0045f21a6ee7e04c0395d44ac2acc39b6bf6
+language: Python
+title: Add CUDA Stream Protocol support
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: cupy/_core/core.pyx
+  start_line: 412
+  end_line: 412
+  title: I think we could just use a `_BaseStream()` also, since this is internal to avoid the warning context.
+  description: I think we could just use a `_BaseStream()` also, since this is internal to avoid the warning context.
+  evidence_url: https://github.com/cupy/cupy/pull/9567
+  category_confidence: keyword
+- id: c_2
+  file: cupy/cuda/stream.pyx
+  start_line: 529
+  end_line: 529
+  title: Would be cool to support this in `__init__` so that `Stream(external_object)` works directly.  But, I suspect
+    we might w
+  description: 'Would be cool to support this in `__init__` so that `Stream(external_object)` works directly.  But,
+    I suspect we might want to transition to kwargs only for that to look nicer.
+
+
+    So something for the future, I think. Even in such a future, a `from_external()` method makes sense.'
+  evidence_url: https://github.com/cupy/cupy/pull/9567
+  category_confidence: keyword
+- id: c_3
+  file: cupy/cuda/stream.pyx
+  start_line: 567
+  end_line: 567
+  title: I would suggest to use a `TypeError` here as well.  From the perspective of this function, the input type
+    is incorrect (
+  description: 'I would suggest to use a `TypeError` here as well.  From the perspective of this function, the input
+    type is incorrect (this is indicated by the `AttributeError`).
+
+
+    (Also change in docs, which means we can simplify it to `TypeError: If the object does not implement the CUDA
+    stream protocol.)'
+  evidence_url: https://github.com/cupy/cupy/pull/9567
+  category_confidence: keyword
+- id: c_4
+  agent: conventions
+  file: cupy/cuda/stream.pyx
+  start_line: 549
+  end_line: 549
+  title: '(NIT: but if you like, could also be `ValueError` for unsupported protocol version.)'
+  description: '(NIT: but if you like, could also be `ValueError` for unsupported protocol version.)'
+  evidence_url: https://github.com/cupy/cupy/pull/9567
+  category_confidence: keyword
+- id: c_5
+  agent: blast-radius
+  file: cupy/cuda/stream.pyx
+  start_line: 607
+  end_line: 607
+  title: I might consider honestly punting on this one for a bit. The reason is just that downstream probably can't
+    adopt the new
+  description: 'I might consider honestly punting on this one for a bit. The reason is just that downstream probably
+    can''t adopt the new protocol yet, which makes it hard to avoid the `DeprecationWarning`.
+
+
+    (But no strong opinion, `DeprecationWarnings` are not very intrusive.)'
+  evidence_url: https://github.com/cupy/cupy/pull/9567
+  category_confidence: keyword
+- id: c_6
+  file: docs/source/user_guide/interoperability.rst
+  start_line: 431
+  end_line: 431
+  title: Not if they import it to the other one via `__cuda_stream__()`, but I guess writing an example for this
+    is hard?
+  description: 'Not if they import it to the other one via `__cuda_stream__()`, but I guess writing an example for
+    this is hard?
+
+    (I.e. `torch` doesn''t have a `from_external()` type API yet.)'
+  evidence_url: https://github.com/cupy/cupy/pull/9567
+  category_confidence: keyword
+- id: c_7
+  file: tests/cupy_tests/cuda_tests/test_stream.py
+  start_line: 169
+  end_line: 169
+  title: Maybe your approach is nicer (to just inline this, IIRC, I created a decorator for it instead.)
+  description: Maybe your approach is nicer (to just inline this, IIRC, I created a decorator for it instead.)
+  evidence_url: https://github.com/cupy/cupy/pull/9567
+  category_confidence: keyword
+- id: c_8
+  agent: conventions
+  file: tests/cupy_tests/cuda_tests/test_stream.py
+  start_line: 410
+  end_line: 410
+  title: 'NIT: Would be nice to parametrize the bad `__cuda_stream__` returns, will just have to parametrize the
+    error type and me'
+  description: 'NIT: Would be nice to parametrize the bad `__cuda_stream__` returns, will just have to parametrize
+    the error type and message as well.'
+  evidence_url: https://github.com/cupy/cupy/pull/9567
+  category_confidence: keyword
+- id: c_9
+  agent: tests
+  file: tests/cupy_tests/cuda_tests/test_stream.py
+  start_line: 390
+  end_line: 390
+  title: This is a nice test, although I admit, since we already check that `_foreign_stream_ref`, I am not sure
+    it adds much.
+  description: 'This is a nice test, although I admit, since we already check that `_foreign_stream_ref`, I am not
+    sure it adds much.
+
+    (But it exists now, so no big opinion.)'
+  evidence_url: https://github.com/cupy/cupy/pull/9567
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

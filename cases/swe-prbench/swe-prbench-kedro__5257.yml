@@ -1,0 +1,24 @@
+id: swe-prbench-kedro__5257
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/kedro-org/kedro.git
+pr_url: https://github.com/kedro-org/kedro/pull/5257
+base: 5ed3758cc746ffea2115dd80c9131033907aaca8
+head: d73430190f4129b1d36c0c2e94cc339a683342ee
+language: Python
+title: '(docs): Fix `Vale` warnings for deployment docs'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: security
+  file: docs/deploy/supported-platforms/argo.md
+  start_line: 191
+  end_line: 191
+  title: "```suggestion\r"
+  description: "```suggestion\r\nBefore submitting the Argo Workflows spec you need to deploy a Kubernetes Secrets.\r\
+    \n```"
+  evidence_url: https://github.com/kedro-org/kedro/pull/5257
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

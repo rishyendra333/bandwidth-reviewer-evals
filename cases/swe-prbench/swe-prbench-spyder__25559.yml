@@ -1,0 +1,102 @@
+id: swe-prbench-spyder__25559
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/spyder-ide/spyder.git
+pr_url: https://github.com/spyder-ide/spyder/pull/25559
+base: 21b46fc15be4c7962b5e11778f0dcdd9e2dab9a2
+head: 5ba72dcf20a5857e76db3bc92514ecafe84b2517
+language: Python
+title: 'PR: Don''t give focus to last run file if another one is active (Run)'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: spyder/plugins/run/container.py
+  start_line: 274
+  end_line: 274
+  title: "```suggestion\r"
+  description: "```suggestion\r\n    def run_file(\r\n        self, selected_uuid=None, selected_executor=None,\
+    \ rerun_flag=False\r\n    ):\r\n```\r\n\r\nFix code style."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25559
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: spyder/plugins/run/container.py
+  start_line: 388
+  end_line: 388
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        self.run_file(\r\n            self.last_executed_file, selected_executor=None,\
+    \ rerun_flag=True\r\n        )\r\n```\r\n\r\nFix code style."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25559
+  category_confidence: keyword
+- id: c_3
+  agent: conventions
+  file: spyder/plugins/run/container.py
+  start_line: 395
+  end_line: 395
+  title: "```suggestion\r"
+  description: "```suggestion\r\n    def switch_focused_run_configuration(\r\n        self, uuid: Optional[str],\
+    \ rerun_flag: bool = False\r\n    ):\r\n```\r\n\r\nFix code style."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25559
+  category_confidence: keyword
+- id: c_4
+  file: spyder/plugins/run/container.py
+  start_line: 408
+  end_line: 408
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        self.metadata_model.set_current_run_configuration(uuid)\r\n\r\n```\r\n\r\
+    \nRestore blank line."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25559
+  category_confidence: keyword
+- id: c_5
+  file: spyder/plugins/run/container.py
+  start_line: 420
+  end_line: 420
+  title: "```suggestion\r"
+  description: "```suggestion\r\n                input_provider.focus_run_configuration(uuid)\r\n\r\n```\r\n\r\n\
+    For clarity."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25559
+  category_confidence: keyword
+- id: c_6
+  file: spyder/plugins/run/container.py
+  start_line: 275
+  end_line: 275
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        self, selected_uuid=None, selected_executor=None, rerun=False\r\n```"
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25559
+  category_confidence: keyword
+- id: c_7
+  file: spyder/plugins/run/container.py
+  start_line: 278
+  end_line: 278
+  title: "```suggestion\r"
+  description: "```suggestion\r\n            self.switch_focused_run_configuration(selected_uuid, rerun)\r\n```"
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25559
+  category_confidence: keyword
+- id: c_8
+  file: spyder/plugins/run/container.py
+  start_line: 390
+  end_line: 390
+  title: "```suggestion\r"
+  description: "```suggestion\r\n            self.last_executed_file, selected_executor=None, rerun=True\r\n```"
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25559
+  category_confidence: keyword
+- id: c_9
+  file: spyder/plugins/run/container.py
+  start_line: 398
+  end_line: 398
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        self, uuid: Optional[str], rerun: bool = False\r\n```"
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25559
+  category_confidence: keyword
+- id: c_10
+  file: spyder/plugins/run/container.py
+  start_line: 418
+  end_line: 418
+  title: "```suggestion\r"
+  description: "```suggestion\r\n            if not rerun:\r\n```"
+  evidence_url: https://github.com/spyder-ide/spyder/pull/25559
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

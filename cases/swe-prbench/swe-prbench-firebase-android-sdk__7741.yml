@@ -1,0 +1,39 @@
+id: swe-prbench-firebase-android-sdk__7741
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/firebase/firebase-android-sdk.git
+pr_url: https://github.com/firebase/firebase-android-sdk/pull/7741
+base: d093ee445f7d8ea3ad662481384a21d099bef420
+head: 4190e12a47efa5e4ba1dd077f2f8105306e1122b
+language: Java
+title: Fixed a race condition in test and remove null / nan related operations
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: firebase-firestore/src/androidTest/java/com/google/firebase/firestore/RealtimePipelineTest.kt
+  start_line: 997
+  end_line: 997
+  title: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)'
+  description: "![low](https://www.gstatic.com/codereviewagent/low-priority.svg)\n\nFor consistency with the other\
+    \ replacements in this file (e.g., `isNull`, `isNan`), it would be clearer to use `field(\"rating\").notEqual(nullValue())`\
+    \ here instead of the static `notEqual` method.\n\n```suggestion\n      db.realtimePipeline().collection(collRef.path).where(field(\"\
+    rating\").notEqual(nullValue()))\n```"
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7741
+  category_confidence: keyword
+- id: c_2
+  agent: tests
+  file: firebase-firestore/src/test/java/com/google/firebase/firestore/pipeline/DisjunctiveTests.kt
+  start_line: 1044
+  end_line: 1044
+  title: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)'
+  description: "![low](https://www.gstatic.com/codereviewagent/low-priority.svg)\n\nFor consistency with other test\
+    \ files in this pull request and for better readability, please consider re-adding `import com.google.firebase.firestore.pipeline.Expression.Companion.nullValue`\
+    \ and using `nullValue()` without qualification throughout this file. This would align the style with files\
+    \ like `RealtimePipelineTest.kt` and `NestedPropertiesTests.kt`.\n\n```suggestion\n        .where(or(field(\"\
+    a\").equal(constant(1L)), field(\"a\").equal(nullValue())))\n```"
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7741
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

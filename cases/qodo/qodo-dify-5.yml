@@ -1,0 +1,70 @@
+id: qodo-dify-5
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/dify.git
+pr_url: https://github.com/agentic-review-benchmarks/dify/pull/5
+head: refs/pull/5/head
+title: dify
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: web/app/components/share/text-generation/index.tsx
+  start_line: 199
+  end_line: 199
+  rule: Frontend Code Must Not Use console Statements
+  title: Console.log in production frontend code
+  description: The rule requires that production frontend code should not contain console statements (console.log,
+    console.warn, console.error) and should use proper logging mechanisms instead
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/5
+- id: q2
+  agent: blast-radius
+  file: web/app/components/share/text-generation/index.tsx
+  start_line: 257
+  end_line: 268
+  title: Missing null check for max_length causes runtime error in batch validation
+  description: The batch input validation logic at line 260 checks if a string exceeds max_length without verifying
+    that max_length is defined. When max_length is undefined (which is now allowed after removing DEFAULT_VALUE_MAX_LEN),
+    the comparison 'item[varIndex].length > varItem.max_length' will compare against undefined, resulting in a TypeError.
+    This breaks batch file upload validation and prevents users from running batch operations when variables don't
+    have explicit max_length values set.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/5
+  category_confidence: keyword
+- id: q3
+  file: web/app/components/app/configuration/debug/chat-user-input.tsx
+  start_line: 93
+  end_line: 100
+  title: Inconsistent maxLength handling for paragraph inputs in chat interface
+  description: The paragraph type textarea input now has maxLength={max_length} prop applied at line 99, but this
+    is inconsistent with the PR's intent to remove default max length constraints. When max_length is undefined,
+    the textarea will receive maxLength={undefined}, which differs from the string input behavior on line 90. This
+    creates inconsistent validation behavior between different input types in the same component and violates the
+    PR's design goal of making max_length truly optional.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/5
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: web/app/components/app/configuration/prompt-value-panel/index.tsx
+  start_line: 165
+  end_line: 174
+  title: Number input type changed to text breaks numeric validation
+  description: At line 166 in the prompt value panel, the Input component for number type variables was changed
+    from type="number" to type="text". This breaks the browser's native numeric input validation and allows users
+    to enter non-numeric characters into fields that expect numbers. The onChange handler still expects numeric
+    values, which will cause type mismatches when the input is processed downstream in the application logic.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/5
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: web/app/components/share/text-generation/index.tsx
+  start_line: 258
+  end_line: 265
+  rule: TypeScript Files Must Follow Strict TypeScript Configuration
+  title: Possible undefined used as number (max_length) under strict TS
+  description: Under strict TypeScript settings, `varItem.max_length` is likely typed as an optional value (e.g.,
+    `number | undefined`). It is used directly in a numeric comparison (`length > varItem.max_length`) and assigned
+    to `maxLength` without a fallback/null check, which will fail strict type checking (and can lead to runtime
+    NaN comparison behavior when undefined).
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/5
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

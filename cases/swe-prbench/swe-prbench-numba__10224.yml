@@ -1,0 +1,41 @@
+id: swe-prbench-numba__10224
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/numba/numba.git
+pr_url: https://github.com/numba/numba/pull/10224
+base: 54c94572d33abaa17f96c7555c86635cb398a1ea
+head: eefdef3717f24193e43761ff516643b3e6ea542a
+language: Python
+title: 'Fix: scalar handling for `np.any` overload'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: docs/upcoming_changes/10224.bug_fix.rst
+  start_line: 2
+  end_line: 2
+  title: '```suggestion'
+  description: '```suggestion
+
+    Fix scalar handling in ``np.any``
+
+    ---------------------------------
+
+    ```'
+  evidence_url: https://github.com/numba/numba/pull/10224
+  category_confidence: keyword
+- id: c_2
+  file: docs/upcoming_changes/10224.bug_fix.rst
+  start_line: 4
+  end_line: 4
+  title: '```suggestion'
+  description: '```suggestion
+
+    Fix scalar handling in ``np.any`` function. Previously, this function would
+
+    ```'
+  evidence_url: https://github.com/numba/numba/pull/10224
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

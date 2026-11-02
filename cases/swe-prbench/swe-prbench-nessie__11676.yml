@@ -1,0 +1,53 @@
+id: swe-prbench-nessie__11676
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/projectnessie/nessie.git
+pr_url: https://github.com/projectnessie/nessie/pull/11676
+base: b40ea80a82b3bba120990bf4c7e59782f3b220af
+head: 5867921d2f5dc256f6910e82006661af9b36fb00
+language: Java
+title: Add OCI friendly S3 chunked encoding toggle
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  agent: conventions
+  file: catalog/files/impl/src/main/java/org/projectnessie/catalog/files/s3/S3ClientSupplier.java
+  start_line: 86
+  end_line: 86
+  title: 'nit: this indentation change looks odd, but if it passes CI checks, it''s ok.... did you run `./gradlew
+    spotlessApply`?'
+  description: 'nit: this indentation change looks odd, but if it passes CI checks, it''s ok.... did you run `./gradlew
+    spotlessApply`?'
+  evidence_url: https://github.com/projectnessie/nessie/pull/11676
+  category_confidence: keyword
+- id: c_2
+  file: catalog/files/api/src/main/java/org/projectnessie/catalog/files/config/S3BucketOptions.java
+  start_line: 182
+  end_line: 182
+  title: 'this method is not called, apparently... I suppose there''s no need to add it. In other cases the "effective"
+    method are '
+  description: this method is not called, apparently... I suppose there's no need to add it. In other cases the
+    "effective" method are supposed to be used for internal call paths, but since we're merely transferring optional
+    config to the AWS SDK client, I see not need to formalize defaults in Nessie code.
+  evidence_url: https://github.com/projectnessie/nessie/pull/11676
+  category_confidence: keyword
+- id: c_3
+  file: servers/quarkus-server/src/main/resources/application.properties
+  start_line: 94
+  end_line: 94
+  title: The default is `true` for this setting, is it not?
+  description: The default is `true` for this setting, is it not?
+  evidence_url: https://github.com/projectnessie/nessie/pull/11676
+  category_confidence: keyword
+- id: c_4
+  file: .github/actions/patch-git/action.yml
+  start_line: 31
+  end_line: 31
+  title: not sure how this slipped in 🤔 would you mind rebasing to have a clean diff?
+  description: not sure how this slipped in 🤔 would you mind rebasing to have a clean diff?
+  evidence_url: https://github.com/projectnessie/nessie/pull/11676
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

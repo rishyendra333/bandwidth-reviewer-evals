@@ -1,0 +1,25 @@
+id: swe-prbench-mycli__1517
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/dbcli/mycli.git
+pr_url: https://github.com/dbcli/mycli/pull/1517
+base: 3cfcb28cae8e5d1e4cc4704de227262d6eb3df3f
+head: 5f76d7c24b35134660b90e08284da5e46a843b2e
+language: Python
+title: Move `ssl_mode` to `[connection]` section
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: mycli/main.py
+  start_line: 174
+  end_line: 174
+  title: 'This results in it basically ignoring the old `[main]` option since it will always either be the new `default_ssl_mode` '
+  description: This results in it basically ignoring the old `[main]` option since it will always either be the
+    new `default_ssl_mode` if it exists or `None`. So will need a little extra logic if you want to still accept
+    the old value (either a try/except without using `.get` or split it up so you get the new var, check if it's
+    `None`, and then check the old var if so).
+  evidence_url: https://github.com/dbcli/mycli/pull/1517
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

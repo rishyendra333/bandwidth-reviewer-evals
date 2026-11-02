@@ -1,0 +1,93 @@
+id: swe-prbench-pipecat__3328
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/3328
+base: 2e700c8576b1be3856529f8b43a22cab05a4327e
+head: 3e00a16f0f7a16263e796f41d6f3319ca6dee7aa
+language: Python
+title: Update to SpeechmaticsSTTService for `0.0.99`
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: src/pipecat/services/speechmatics/stt.py
+  start_line: 680
+  end_line: 680
+  title: This is the only change needed to fix the issue.
+  description: This is the only change needed to fix the issue.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3328
+  category_confidence: keyword
+- id: c_2
+  file: src/pipecat/services/speechmatics/stt.py
+  start_line: 610
+  end_line: 610
+  title: This change isn't required. If using the now deprecated `end_of_utterance_mode`, the frames pushed are
+    correct. You woul
+  description: "This change isn't required. If using the now deprecated `end_of_utterance_mode`, the frames pushed\
+    \ are correct. You would use with with:\r\n```\r\n    context_aggregator = LLMContextAggregatorPair(\r\n   \
+    \     context,\r\n        user_params=LLMUserAggregatorParams(user_turn_strategies=ExternalUserTurnStrategies()),\r\
+    \n    )\r\n```\r\n\r\nThe same is true of the `_handle_end_of_turn` change. It's not needed for the same reason."
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3328
+  category_confidence: keyword
+- id: c_3
+  file: changelog/3328.fixed.md
+  start_line: 1
+  end_line: 1
+  title: "Should be something like this:\r"
+  description: "Should be something like this:\r\n\r\n- Fixed `SpeechmaticsSTTService` to listen for `VADUserStoppedSpeakingFrame`\
+    \ in order to finalize transcription."
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3328
+  category_confidence: keyword
+- id: c_4
+  file: src/pipecat/services/speechmatics/stt.py
+  start_line: 650
+  end_line: 650
+  title: This if statement isn't needed. This handler only runs when self._enable_vad is true, which is controlled
+    earlier in the
+  description: "This if statement isn't needed. This handler only runs when self._enable_vad is true, which is controlled\
+    \ earlier in the code:\r\n```\r\n        # Add listeners for VAD\r\n        if self._enable_vad:\r\n       \
+    \     self._client.on(AgentServerMessageType.START_OF_TURN, add_message)\r\n            self._client.on(AgentServerMessageType.END_OF_TURN,\
+    \ add_message)\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3328
+  category_confidence: keyword
+- id: c_5
+  file: src/pipecat/services/speechmatics/stt.py
+  start_line: 652
+  end_line: 652
+  title: When Speechmatics is acting as the VAD, it should emit the `UserStoppedSpeakingFrame`. The previous implementation
+    was c
+  description: When Speechmatics is acting as the VAD, it should emit the `UserStoppedSpeakingFrame`. The previous
+    implementation was correct.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3328
+  category_confidence: keyword
+- id: c_6
+  agent: conventions
+  file: src/pipecat/services/speechmatics/stt.py
+  start_line: 629
+  end_line: 629
+  title: "Same comment as for the _handle_end_of_turn function.\r"
+  description: "Same comment as for the _handle_end_of_turn function.\r\n\r\nAnd, the frame ordering should be:\r\
+    \n- First: `await self.broadcast_frame(UserStartedSpeakingFrame)`\r\n- Then: `await self.push_interruption_task_frame_and_wait()`\r\
+    \n\r\nSo, no change recommended for this function."
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3328
+  category_confidence: keyword
+- id: c_7
+  file: src/pipecat/services/speechmatics/stt.py
+  start_line: 240
+  end_line: 240
+  title: Is this a new arg you're supporting? If so, I'd recommend adding to the changelog.
+  description: Is this a new arg you're supporting? If so, I'd recommend adding to the changelog.
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3328
+  category_confidence: keyword
+- id: c_8
+  file: src/pipecat/services/speechmatics/stt.py
+  start_line: 211
+  end_line: 211
+  title: '👍 '
+  description: '👍 '
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3328
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

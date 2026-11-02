@@ -1,0 +1,103 @@
+id: qodo-cal.com-15
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/cal.com.git
+pr_url: https://github.com/agentic-review-benchmarks/cal.com/pull/15
+head: refs/pull/15/head
+title: cal.com
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: packages/platform/atoms/hooks/schedules/types.ts
+  start_line: 38
+  end_line: 48
+  rule: Schema and Handler Files Must Be Separated with Type-Safe Patterns
+  title: Validation logic mixed with schema types
+  description: The rule requires that schema files contain only TypeScript types and Zod schemas, while handler
+    logic should be in separate handler files. However, the validateCreateScheduleInput function (which is handler/validation
+    logic) has been placed directly in the types.ts schema file, mixing schema definitions with handler logic.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/15
+- id: q2
+  agent: blast-radius
+  file: packages/platform/atoms/booker/types.ts
+  start_line: 17
+  end_line: 23
+  title: Type mismatch in Slot.userIds changes number[] to string[]
+  description: 'The Slot type definition has been changed from userIds?: number[] to userIds?: string[]. This breaks
+    the contract with existing code that expects numeric user IDs. Throughout the codebase, user IDs are consistently
+    represented as numbers (see SlotInfo.fromUser.id, SlotInfo.toUser.id types for reference), and any code that
+    passes numeric user IDs to slots or processes userIds from slots will now encounter type errors or runtime issues
+    when trying to perform numeric operations or comparisons with these IDs.'
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/15
+  category_confidence: keyword
+- id: q3
+  agent: security
+  file: packages/platform/atoms/booker/types.ts
+  start_line: 115
+  end_line: 128
+  title: Type inconsistency in SlotInfo.fromUser.id changes number to string
+  description: The fromUser.id field in SlotInfo has been changed from number to string, while toUser.id remains
+    as number. This creates an inconsistent data model where the same concept (user ID) has different types depending
+    on context. Code that compares fromUser.id with toUser.id, or uses these IDs interchangeably, will fail at runtime.
+    Additionally, backend APIs and database schemas typically use numeric IDs, so this type change will cause serialization/deserialization
+    issues and break any code that attempts to use fromUser.id in queries or comparisons.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/15
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: packages/platform/atoms/hooks/schedules/types.ts
+  start_line: 16
+  end_line: 30
+  title: Type mismatch in availability.days changes number[] to string[]
+  description: The days field in GetAvailabilityListHandlerReturn has been changed from number[] to string[]. Days
+    of the week are conventionally represented as numbers (0-6 for Sunday-Saturday or 1-7 for Monday-Sunday) throughout
+    calendar and scheduling systems. This type change will break any code that iterates over days for date calculations,
+    comparisons with Date.getDay(), or bitwise operations for day-of-week checks. Components consuming this data
+    will fail when attempting to use the days array for schedule calculations or when mapping days to calendar views.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/15
+  category_confidence: keyword
+- id: q5
+  agent: security
+  title: Zod schema validation replaced with unsafe manual validation
+  description: 'The original code used proper Zod schemas (ZCreateInputSchema with z.ZodType<TCreateInputSchema>)
+    for type-safe validation. The new validateCreateScheduleInput function performs only basic manual runtime checks
+    without Zod''s comprehensive validation capabilities. This violates Repository Rule #5 which requires schema
+    files to export both TypeScript types AND corresponding Zod schemas, and handlers should use these typed schemas
+    for validation. The manual validation also lacks proper validation for the optional schedule and eventTypeId
+    fields, and doesn''t validate the structure of nested objects like the schedule array.'
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/15
+  category_confidence: keyword
+- id: q6
+  agent: conventions
+  file: apps/web/test/lib/getSchedule/expects.ts
+  start_line: 1
+  end_line: 1
+  rule: All Tests Must Use Vitest Framework and UTC Timezone
+  title: Test imports Jest-specific library (jest-diff)
+  description: Rule 8 standardizes tests on Vitest and disallows Jest-specific APIs/libraries. This test file imports
+    `jest-diff`, which is part of the Jest ecosystem, violating the Vitest-only requirement.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/15
+- id: q7
+  agent: conventions
+  file: packages/platform/atoms/hooks/schedules/types.ts
+  start_line: 39
+  end_line: 47
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Uses single quotes instead of double quotes
+  description: Rule 3 requires standardized formatting including double quotes for strings. The added code uses
+    single-quoted strings in multiple places, violating the formatting rule.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/15
+- id: q8
+  agent: conventions
+  file: packages/platform/atoms/hooks/schedules/types.ts
+  start_line: 40
+  end_line: 46
+  rule: Custom Error Classes Must Use Hierarchical Structure with Typed Codes
+  title: Throws generic Error instead of typed/custom error
+  description: Rule 10 forbids throwing generic `Error` objects and requires structured/typed custom error classes
+    (e.g., extending a base error type with codes/status/context). The added validation throws plain `Error` instances.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/15
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

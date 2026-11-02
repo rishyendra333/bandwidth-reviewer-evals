@@ -1,0 +1,81 @@
+id: qodo-cal.com-12
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/cal.com.git
+pr_url: https://github.com/agentic-review-benchmarks/cal.com/pull/12
+head: refs/pull/12/head
+title: cal.com
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: packages/platform/atoms/event-types/hooks/useTeamMembersWithSegmentPlatform.tsx
+  start_line: 13
+  end_line: 13
+  rule: Prevent Circular Dependencies Between Core Packages
+  title: Atoms imports from trpc/react package
+  description: The atoms package should not import from @calcom/trpc/react as it violates the dependency hierarchy
+    where atoms is a lower-level package that should not depend on the trpc package
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/12
+- id: q2
+  agent: blast-radius
+  file: apps/web/modules/event-types/hooks/useTeamMembersWithSegment.tsx
+  start_line: 25
+  end_line: 30
+  title: Double-wrapping data structure causes matching members to be ignored
+  description: 'The useTeamMembersWithSegment hook wraps the matchingTeamMembersWithResult in an extra layer when
+    it already has a ''result'' property from the trpc query. The trpc query returns { result, troubleshooter, mainWarnings,
+    fallbackWarnings }, but the code creates { result: { result: ... } } by conditionally wrapping it again. This
+    causes useProcessTeamMembersData to receive an incorrectly nested structure where matchingTeamMembersWithResult.result
+    contains an object instead of an array, breaking the segment-based member filtering logic and causing the app
+    to show all team members instead of only those matching the attribute segment.'
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/12
+  category_confidence: keyword
+- id: q3
+  file: apps/web/modules/event-types/components/EditWeightsForAllTeamMembers.tsx
+  start_line: 303
+  end_line: 310
+  title: Search filter ignored causing all members to be displayed
+  description: The EditWeightsForAllTeamMembers component renders teamMembers instead of filteredMembers in the
+    member list. The filteredMembers variable is computed using useMemo to filter team members based on the search
+    query and assignAllTeamMembers flag, but the rendering logic uses the unfiltered teamMembers array directly.
+    This causes the search functionality to be completely non-functional - when users type in the search box, no
+    filtering occurs and all team members are still displayed, making it impossible to search through large team
+    member lists.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/12
+  category_confidence: keyword
+- id: q4
+  file: apps/web/modules/event-types/components/EditWeightsForAllTeamMembers.tsx
+  start_line: 128
+  end_line: 134
+  title: Unused isPending variable causes no loading state during data fetch
+  description: The component destructures isPending from useTeamMembersHook but never uses it to show a loading
+    state to users. When assignRRMembersUsingSegment is enabled and the component fetches matching team members
+    from the server, users see stale or incomplete data without any indication that fresh data is loading. This
+    creates a poor user experience where the UI appears unresponsive during network requests, and users may make
+    decisions based on outdated team member information before the segment filtering completes.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/12
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: apps/web/modules/event-types/hooks/useTeamMembersWithSegment.tsx
+  start_line: 27
+  end_line: 27
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Line exceeds 110 character limit (Biome formatting rule)
+  description: The added line appears to exceed the configured 110 character line width requirement, violating the
+    repo's Biome formatting standards.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/12
+- id: q6
+  agent: conventions
+  file: packages/platform/atoms/event-types/hooks/useTeamMembersWithSegmentPlatform.tsx
+  start_line: 105
+  end_line: 105
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Missing trailing newline at end of file
+  description: The diff indicates the file has no trailing newline ("\ No newline at end of file"), which violates
+    standard formatting expectations enforced by formatters/linters.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/12
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

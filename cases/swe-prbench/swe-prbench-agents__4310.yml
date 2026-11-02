@@ -1,0 +1,37 @@
+id: swe-prbench-agents__4310
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/livekit/agents.git
+pr_url: https://github.com/livekit/agents/pull/4310
+base: b3e5ce5e4703f94970c64564a120ee88c9fca2d7
+head: 42f3696dd63e2bf283a2c01dccee2a8e98dfdaee
+language: Python
+title: fix handoff to Realtime model with existing session context
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: livekit-plugins/livekit-plugins-openai/livekit/plugins/openai/realtime/realtime_model.py
+  start_line: 1346
+  end_line: 1346
+  title: '```suggestion'
+  description: '```suggestion
+
+    ```
+
+    this will remove the function calls from the chat context?'
+  evidence_url: https://github.com/livekit/agents/pull/4310
+  category_confidence: keyword
+- id: c_2
+  file: livekit-plugins/livekit-plugins-openai/livekit/plugins/openai/realtime/realtime_model_beta.py
+  start_line: 1175
+  end_line: 1175
+  title: '```suggestion'
+  description: '```suggestion
+
+    ```'
+  evidence_url: https://github.com/livekit/agents/pull/4310
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

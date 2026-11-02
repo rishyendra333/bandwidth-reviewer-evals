@@ -1,0 +1,130 @@
+id: swe-prbench-chia-blockchain__20166
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/Chia-Network/chia-blockchain.git
+pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20166
+base: 09aa4bbd276afd79ef1da5e7125b1a6f4816e470
+head: bae4615a578181e2ba98225807f6e235b25dcbf9
+language: Python
+title: CHIA-3787 Make sure the fee and cost specified in a NewTransaction match the ones from validating its spend
+  bundle
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: infra
+  file: chia/full_node/full_node_api.py
+  start_line: 230
+  end_line: 230
+  title: I don't think it's safe to assume you will have received and ingested the transaction at this point. I
+    think the only wa
+  description: I don't think it's safe to assume you will have received and ingested the transaction at this point.
+    I think the only way to do this reliably is to pass along the peer, cost and fee with the transaction request,
+    to be able to tie it back to the sender immediately after having validated it.
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20166
+  category_confidence: keyword
+- id: c_2
+  agent: infra
+  file: chia/full_node/full_node.py
+  start_line: 2834
+  end_line: 2834
+  title: 'I think `CONSENSUS_ERROR_BAN_SECONDS` is pretty reasonable here. disagreeing on cost or fee is a consensus
+    issue. and I '
+  description: I think `CONSENSUS_ERROR_BAN_SECONDS` is pretty reasonable here. disagreeing on cost or fee is a
+    consensus issue. and I think if you see rate limiter in the log, you won't think of this case
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20166
+  category_confidence: keyword
+- id: c_3
+  agent: infra
+  file: chia/full_node/full_node.py
+  start_line: 2771
+  end_line: 2771
+  title: 'I take it the tuple of `uint64` is cost and fee. Since you use a tuple instead of a class with named fields,
+    I think it '
+  description: I take it the tuple of `uint64` is cost and fee. Since you use a tuple instead of a class with named
+    fields, I think it would be good to have a comment indicating which one is which
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20166
+  category_confidence: keyword
+- id: c_4
+  file: chia/full_node/full_node.py
+  start_line: 2828
+  end_line: 2828
+  title: Just because the peer has disconnected, we can still ban it, right? To prevent it from reconnecting any
+    time soon
+  description: Just because the peer has disconnected, we can still ban it, right? To prevent it from reconnecting
+    any time soon
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20166
+  category_confidence: keyword
+- id: c_5
+  file: chia/full_node/full_node_api.py
+  start_line: 114
+  end_line: 114
+  title: I don't think this is right. If I send you an invalid transaction, you validate it and you ban me. You
+    still want to rec
+  description: 'I don''t think this is right. If I send you an invalid transaction, you validate it and you ban
+    me. You still want to record that you''ve seen it, so you don''t validate it again.
+
+
+    i.e. there''s a difference between "seen" and "I have it". I believe "seen" may also mean it''s in the queue
+    of transactions about to be validated.'
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20166
+  category_confidence: keyword
+- id: c_6
+  agent: infra
+  file: chia/full_node/full_node_api.py
+  start_line: 234
+  end_line: 234
+  title: '```suggestion'
+  description: "```suggestion\n                    existing_request = current_map.get(peer.peer_node_id)\n     \
+    \               if existing_request is not None:\n                        if existing_request.cost != transaction.cost\
+    \ or existing_request.feed != transaction.fees:\n                            # TODO: ban peer\n            \
+    \            return None\n```"
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20166
+  category_confidence: keyword
+- id: c_7
+  file: chia/full_node/full_node_api.py
+  start_line: 231
+  end_line: 231
+  title: 'I''m not sure if it''s better, but you could avoid a lookup by using `.get()` instead `in` and check if
+    what you get back '
+  description: I'm not sure if it's better, but you could avoid a lookup by using `.get()` instead `in` and check
+    if what you get back is `None` or not.
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20166
+  category_confidence: keyword
+- id: c_8
+  agent: conventions
+  file: chia/full_node/full_node_api.py
+  start_line: 96
+  end_line: 96
+  title: it's not obvious to me why you need to copy this. Could you add a comment?
+  description: it's not obvious to me why you need to copy this. Could you add a comment?
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20166
+  category_confidence: keyword
+- id: c_9
+  file: chia/full_node/full_node.py
+  start_line: 2836
+  end_line: 2836
+  title: this case isn't exercised. Is that expected?
+  description: this case isn't exercised. Is that expected?
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20166
+  category_confidence: keyword
+- id: c_10
+  agent: tests
+  file: chia/full_node/full_node_api.py
+  start_line: 257
+  end_line: 257
+  title: this case doesn't appear to be exercised by the test. Is that expected?
+  description: this case doesn't appear to be exercised by the test. Is that expected?
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20166
+  category_confidence: keyword
+- id: c_11
+  agent: tests
+  file: chia/full_node/full_node_api.py
+  start_line: 236
+  end_line: 236
+  title: this is not exercised by the test
+  description: this is not exercised by the test
+  evidence_url: https://github.com/Chia-Network/chia-blockchain/pull/20166
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

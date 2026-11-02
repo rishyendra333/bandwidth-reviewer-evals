@@ -1,0 +1,152 @@
+id: swe-prbench-dask__12153
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/dask/dask.git
+pr_url: https://github.com/dask/dask/pull/12153
+base: dce3ec521e689e9bdf0edfa3217c7a0aa5160400
+head: daf2dcd05889ead18f2b75b4429f523cc9420a37
+language: Python
+title: Support zarr sharding through create_array
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  agent: tests
+  file: dask/array/tests/test_array_core.py
+  start_line: 4968
+  end_line: 4968
+  title: can we use the [tmp_path fixture](https://docs.pytest.org/en/stable/how-to/tmp_path.html#the-tmp-path-fixture)
+    here?
+  description: can we use the [tmp_path fixture](https://docs.pytest.org/en/stable/how-to/tmp_path.html#the-tmp-path-fixture)
+    here?
+  evidence_url: https://github.com/dask/dask/pull/12153
+  category_confidence: keyword
+- id: c_2
+  file: dask/array/core.py
+  start_line: 3940
+  end_line: 3940
+  title: '```suggestion'
+  description: '```suggestion
+
+    def _setup_zarr_store(url: str, storage_options: dict[str, object] | None = None, **kwargs: object):
+
+    ```'
+  evidence_url: https://github.com/dask/dask/pull/12153
+  category_confidence: keyword
+- id: c_3
+  file: dask/array/core.py
+  start_line: 3954
+  end_line: 3954
+  title: '```suggestion'
+  description: "```suggestion\n    storage_options: dict | None, default = None\n```"
+  evidence_url: https://github.com/dask/dask/pull/12153
+  category_confidence: keyword
+- id: c_4
+  file: dask/array/core.py
+  start_line: 3983
+  end_line: 3983
+  title: '```suggestion'
+  description: "```suggestion\n    if storage_options is not None:\n        if _zarr_v3():\n            read_only\
+    \ = kwargs.pop(\"read_only\", kwargs.pop(\"mode\", \"a\") == \"r\")\n            store = storage.FsspecStore.from_url(\n\
+    \                url, read_only=read_only, storage_options=storage_options\n            )\n        else:\n \
+    \           store = storage.FSStore(url, **storage_options)\n    else:\n        store = url\n```"
+  evidence_url: https://github.com/dask/dask/pull/12153
+  category_confidence: keyword
+- id: c_5
+  file: dask/array/core.py
+  start_line: 3991
+  end_line: 3991
+  title: '@dcherian thoughts on this API?'
+  description: '@dcherian thoughts on this API?'
+  evidence_url: https://github.com/dask/dask/pull/12153
+  category_confidence: keyword
+- id: c_6
+  agent: blast-radius
+  file: dask/array/core.py
+  start_line: 137
+  end_line: 137
+  title: "**Question (non-blocking):** This is defined but not actually used in any type hints. \r"
+  description: "**Question (non-blocking):** This is defined but not actually used in any type hints. \r\n\r\nShould\
+    \ this be defined inside an `if TYPE_CHECKING` block?\r\n\r\nWhat happens if the signature changes? Is it possible\
+    \ to just derive this type from the method signature itself at type checking time?"
+  evidence_url: https://github.com/dask/dask/pull/12153
+  category_confidence: keyword
+- id: c_7
+  file: dask/array/core.py
+  start_line: 29
+  end_line: 29
+  title: '**Issue (packaging):** We don''t directly depend on `typing_extensions`. This should be imported from
+    `typing` in Python '
+  description: '**Issue (packaging):** We don''t directly depend on `typing_extensions`. This should be imported
+    from `typing` in Python 3.11+ so we only need `typing_extensions` in Python 3.10. We might want to update the
+    `pyproject.toml` to ensure this is a direct dependency for Python 3.10 otherwise some users may run into this
+    edge case if their environment is missing `typing_extensions`.'
+  evidence_url: https://github.com/dask/dask/pull/12153
+  category_confidence: keyword
+- id: c_8
+  agent: conventions
+  file: dask/array/core.py
+  start_line: 4106
+  end_line: 4106
+  title: '**Suggestion (non-blocking):** Can we open an issue to track this and include the link to the issue in
+    this comment?'
+  description: '**Suggestion (non-blocking):** Can we open an issue to track this and include the link to the issue
+    in this comment?'
+  evidence_url: https://github.com/dask/dask/pull/12153
+  category_confidence: keyword
+- id: c_9
+  file: dask/array/core.py
+  start_line: 4127
+  end_line: 4127
+  title: 'It looks like `name` can be provided twice:'
+  description: 'It looks like `name` can be provided twice:
+
+
+    ```
+
+    arr.to_zarr(component=''...'', zarr_kargs={"name": "..."})
+
+    ```
+
+
+    Should we catch that here and reraise we a clearer error message?'
+  evidence_url: https://github.com/dask/dask/pull/12153
+  category_confidence: keyword
+- id: c_10
+  file: dask/array/core.py
+  start_line: 3833
+  end_line: 3833
+  title: Maybe I'm missing it, but is this called anywhere?
+  description: Maybe I'm missing it, but is this called anywhere?
+  evidence_url: https://github.com/dask/dask/pull/12153
+  category_confidence: keyword
+- id: c_11
+  file: dask/array/core.py
+  start_line: 4104
+  end_line: 4104
+  title: Can we provide the user guidance with what to do here to avoid the warning? (rechunk the data themselves,
+    I guess?)
+  description: Can we provide the user guidance with what to do here to avoid the warning? (rechunk the data themselves,
+    I guess?)
+  evidence_url: https://github.com/dask/dask/pull/12153
+  category_confidence: keyword
+- id: c_12
+  file: dask/array/core.py
+  start_line: 4083
+  end_line: 4083
+  title: This should probably be a `FutureWarning` so that it's always visible to users.
+  description: This should probably be a `FutureWarning` so that it's always visible to users.
+  evidence_url: https://github.com/dask/dask/pull/12153
+  category_confidence: keyword
+- id: c_13
+  file: dask/array/core.py
+  start_line: 4055
+  end_line: 4055
+  title: 'Sphinx has a directive for deprecated parameters:'
+  description: "Sphinx has a directive for deprecated parameters:\n\n    .. version-deprecated: 2025.12.0\n    \
+    \   <description>"
+  evidence_url: https://github.com/dask/dask/pull/12153
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,106 @@
+id: swe-prbench-cesium__13098
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/CesiumGS/cesium.git
+pr_url: https://github.com/CesiumGS/cesium/pull/13098
+base: 4b1b05ff3866ac1444671bc8d21d9df8408fcf17
+head: 66ceaf54b9d860f3ed0aa90e4f4f047ddcb14ad7
+language: JavaScript
+title: 2d picking fixes
+tags:
+- bug_fix
+- Type2_Contextual
+expected:
+- id: c_1
+  agent: infra
+  file: packages/engine/Source/Scene/Globe.js
+  start_line: 726
+  end_line: 726
+  title: "How many iterations are performed for this loop, and how often?\r"
+  description: "How many iterations are performed for this loop, and how often?\r\n\r\nFor very large loops, I believe\
+    \ `for..of` is still slower than `for (let i = 0; ...`. Since this could be running every frame, we do need\
+    \ to consider the performance.\r\n\r\nReferences:\r\n- https://dev.to/maafaishal/benchmarking-for-while-forof-and-arrayforeach-using-performancenow-1jjg\r\
+    \n- https://waspdev.com/articles/2026-01-01/javascript-for-of-loops-are-actually-fast\r\n\r\nIn both cases,\
+    \ note the different conclusions depending on the number of iterations."
+  evidence_url: https://github.com/CesiumGS/cesium/pull/13098
+  category_confidence: keyword
+- id: c_2
+  file: packages/engine/Source/Scene/QuadtreePrimitive.js
+  start_line: 261
+  end_line: 261
+  title: As above, how many tiles are in this list? If it's a "small" number, then `for..of` is probably ok.
+  description: As above, how many tiles are in this list? If it's a "small" number, then `for..of` is probably ok.
+  evidence_url: https://github.com/CesiumGS/cesium/pull/13098
+  category_confidence: keyword
+- id: c_3
+  agent: infra
+  file: packages/engine/Source/Workers/incrementallyBuildTerrainPicker.js
+  start_line: 14
+  end_line: 14
+  title: 'Minor naming nit: we usually use "scratch" to describe some pre-allocated memory that will be overwritten
+    repeatedly (ra'
+  description: 'Minor naming nit: we usually use "scratch" to describe some pre-allocated memory that will be overwritten
+    repeatedly (rather than re-allocating it each time). In this case, I think the clamp min/max values stay constant?
+    So simply `const clampMaximum` would be clearer.'
+  evidence_url: https://github.com/CesiumGS/cesium/pull/13098
+  category_confidence: keyword
+- id: c_4
+  agent: conventions
+  file: packages/engine/Source/Workers/incrementallyBuildTerrainPicker.js
+  start_line: 111
+  end_line: 111
+  title: Can we add a little context in an inline comment? Why do values outside the clamp min/max not make sense?
+    Why do we need
+  description: Can we add a little context in an inline comment? Why do values outside the clamp min/max not make
+    sense? Why do we need to clamp? how would the values go out of range?
+  evidence_url: https://github.com/CesiumGS/cesium/pull/13098
+  category_confidence: keyword
+- id: c_5
+  file: packages/engine/Specs/Core/TerrainMeshSpec.js
+  start_line: 12
+  end_line: 12
+  title: Always good to see more specs!
+  description: Always good to see more specs!
+  evidence_url: https://github.com/CesiumGS/cesium/pull/13098
+  category_confidence: keyword
+- id: c_6
+  file: packages/engine/Source/Core/TerrainPicker.js
+  start_line: 549
+  end_line: 549
+  title: This is going to use a spherical approximation and not the true ellipsoid circumference. Is that adequate
+    for the use ca
+  description: This is going to use a spherical approximation and not the true ellipsoid circumference. Is that
+    adequate for the use case here, or should the true circumference be used?
+  evidence_url: https://github.com/CesiumGS/cesium/pull/13098
+  category_confidence: keyword
+- id: c_7
+  agent: tests
+  file: packages/engine/Specs/Core/TerrainMeshSpec.js
+  start_line: 43
+  end_line: 43
+  title: Just curious—What's the motivation on mocking this? Is the `TerrainPicker` difficult to construct or is
+    there another so
+  description: "Just curious—What's the motivation on mocking this? Is the `TerrainPicker` difficult to construct\
+    \ or is there another source of friction? \n\nGenerally speaking, it'd preferable to call through this function\
+    \ call, even if you are spying on it. (Though this doesn't need to prevent this PR from being merged—Just adding\
+    \ the unit test is already an improvement.)"
+  evidence_url: https://github.com/CesiumGS/cesium/pull/13098
+  category_confidence: keyword
+- id: c_8
+  agent: tests
+  file: packages/engine/Specs/Core/TerrainMeshSpec.js
+  start_line: 126
+  end_line: 126
+  title: While calculating a value rather than hardcoding it can make tests more resilient, in this case the function
+    computing t
+  description: 'While calculating a value rather than hardcoding it can make tests more resilient, in this case
+    the function computing the expected value is part of the [system under test](https://en.wikipedia.org/wiki/System_under_test).
+    Depending on it may lead to cases where there''s a bug somewhere in `TerrainMesh` but this unit test still passes.
+    I''d opt to hard code it, or compute it outside of `TerrainMesh` operations.
+
+
+    (Again, this doesn''t need to prevent this PR from being merged—Just adding the unit test is already an improvement.)'
+  evidence_url: https://github.com/CesiumGS/cesium/pull/13098
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

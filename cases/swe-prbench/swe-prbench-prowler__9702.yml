@@ -1,0 +1,48 @@
+id: swe-prbench-prowler__9702
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/prowler-cloud/prowler.git
+pr_url: https://github.com/prowler-cloud/prowler/pull/9702
+base: e12e0dc1aac7e77f702e2306fe31018510acd48f
+head: a7d551439037c6ba7206fa1ba35a7f0d27f5f633
+language: Python
+title: 'feat(gcp): add check to detect VMs with multiple network interfaces'
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: prowler/providers/gcp/services/compute/compute_instance_multiple_network_interfaces/compute_instance_multiple_network_interfaces.metadata.json
+  start_line: 3
+  end_line: 3
+  title: '```suggestion'
+  description: "```suggestion\n  \"CheckID\": \"compute_instance_single_network_interface\",\n```"
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9702
+  category_confidence: keyword
+- id: c_2
+  file: tests/providers/gcp/services/compute/compute_instance_multiple_network_interfaces/__init__.py
+  title: Please delete this file.
+  description: Please delete this file.
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9702
+  category_confidence: keyword
+- id: c_3
+  file: prowler/providers/gcp/services/compute/compute_service.py
+  start_line: 541
+  end_line: 541
+  title: Please replace this with an actual list of `NetworkInterface` (new model to create) objects. Maybe we need
+    them in the f
+  description: Please replace this with an actual list of `NetworkInterface` (new model to create) objects. Maybe
+    we need them in the future for new checks, so it will be more scalable. Since we don't need them right now,
+    just store the basic info, including the name. This way you can also show them in the status extended.
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9702
+  category_confidence: keyword
+- id: c_4
+  file: prowler/providers/gcp/services/compute/compute_instance_single_network_interface/compute_instance_single_network_interface.py
+  start_line: 30
+  end_line: 30
+  title: '```suggestion'
+  description: "```suggestion\n                    report.status = \"MANUAL\"\n```"
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9702
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

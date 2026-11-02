@@ -1,0 +1,24 @@
+id: swe-prbench-openbao__2301
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/openbao/openbao.git
+pr_url: https://github.com/openbao/openbao/pull/2301
+base: 03c7bfe4b96fb191b0dc00fa6b19077ed1797112
+head: ef52725c279f99937a09dbea62b154110e70c9bb
+language: Go
+title: Move to github.com/cenkalti/backoff/v5
+tags:
+- refactor
+- Type1_Direct
+expected:
+- id: c_1
+  file: builtin/logical/kubernetes/integrationtest/wal_rollback_test.go
+  start_line: 210
+  end_line: 210
+  title: I'd prefer a `//nolint:nilnil` instead (or disabling the rule alltogether). We're never using the result
+    of any of these
+  description: I'd prefer a `//nolint:nilnil` instead (or disabling the rule alltogether). We're never using the
+    result of any of these operations.
+  evidence_url: https://github.com/openbao/openbao/pull/2301
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

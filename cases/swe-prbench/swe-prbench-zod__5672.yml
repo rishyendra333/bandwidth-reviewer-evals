@@ -1,0 +1,48 @@
+id: swe-prbench-zod__5672
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/colinhacks/zod.git
+pr_url: https://github.com/colinhacks/zod/pull/5672
+base: 54902cb794f24f4ceb0cf8830e5a27b3490191f7
+head: 7a225471b954526eb594e4049b37fcbbafc450cb
+language: TypeScript
+title: 'fix (v4) : adds strict validation to httpUrl() '
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: tests
+  file: packages/zod/src/v4/core/schemas.ts
+  start_line: 485
+  end_line: 485
+  title: 'This string comparison is brittle. It only matches when `def.protocol.source` is exactly `"^https?$"`,
+    which means:'
+  description: "This string comparison is brittle. It only matches when `def.protocol.source` is exactly `\"^https?$\"\
+    `, which means:\n\n- `z.url({ protocol: /^https$/ })` still accepts `https:example.com` (I verified this)\n\
+    - `z.url({ protocol: /^http$/ })` still accepts `http:example.com`\n- Any alternative regex spelling like `/^(http|https)$/`\
+    \ won't get the fix\n\nA more robust approach would apply the `://` check whenever any protocol constraint is\
+    \ set, not just for the specific `httpUrl()` case. Something like:\n\n```ts\nif (def.protocol && !trimmed.includes('://'))\
+    \ {\n  // reject\n}\n```\n\nOr at minimum, use a regex test instead of string comparison:\n\n```ts\nif (def.protocol\
+    \ && /^\\^https?\\$$/.test(def.protocol.source)) {\n```"
+  evidence_url: https://github.com/colinhacks/zod/pull/5672
+  category_confidence: keyword
+- id: c_2
+  agent: tests
+  file: packages/zod/src/v4/core/schemas.ts
+  start_line: 486
+  end_line: 486
+  title: The capturing group `([a-zA-Z][a-zA-Z0-9+.-]*)` is unused. If you only need to verify `://` presence, a
+    simpler non-capt
+  description: 'The capturing group `([a-zA-Z][a-zA-Z0-9+.-]*)` is unused. If you only need to verify `://` presence,
+    a simpler non-capturing pattern suffices:
+
+
+    ```ts
+
+    const hasAuthority = /^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed);
+
+    ```'
+  evidence_url: https://github.com/colinhacks/zod/pull/5672
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

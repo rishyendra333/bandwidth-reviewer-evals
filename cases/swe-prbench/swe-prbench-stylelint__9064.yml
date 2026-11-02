@@ -1,0 +1,152 @@
+id: swe-prbench-stylelint__9064
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/stylelint/stylelint.git
+pr_url: https://github.com/stylelint/stylelint/pull/9064
+base: fcd18a5c6d24d7bca38c8457fde03ec51acb73ae
+head: 8434197332e0ba2031ae31b53011bc651eb139cd
+language: JavaScript
+title: Fix  `declaration-property-value-no-unknown` false negatives/positives for math functions
+tags:
+- bug_fix
+- Type2_Contextual
+expected:
+- id: c_1
+  file: .changeset/quick-bananas-play.md
+  start_line: 5
+  end_line: 5
+  title: '```suggestion'
+  description: '```suggestion
+
+    Fixed: `declaration-property-value-no-unknown` false negatives for math functions inside of non-math functions
+
+    ```'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9064
+  category_confidence: keyword
+- id: c_2
+  file: lib/rules/declaration-property-value-no-unknown/__tests__/index.mjs
+  start_line: 693
+  end_line: 693
+  title: The reported range is narrower for operations like `+`, `-`, `/`, ... but not for functions like `min()`
+    or `clamp()`.
+  description: 'The reported range is narrower for operations like `+`, `-`, `/`, ... but not for functions like
+    `min()` or `clamp()`.
+
+
+    Any result has source indices that trace back to the expression.
+
+    - for math functions this is the function itself
+
+    - for operations these are the outermost operands'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9064
+  category_confidence: keyword
+- id: c_3
+  agent: tests
+  file: lib/rules/declaration-property-value-no-unknown/__tests__/index.mjs
+  start_line: 837
+  end_line: 837
+  title: Test that the last `calc()` function is reported and not the first.
+  description: Test that the last `calc()` function is reported and not the first.
+  evidence_url: https://github.com/stylelint/stylelint/pull/9064
+  category_confidence: keyword
+- id: c_4
+  file: lib/rules/declaration-property-value-no-unknown/__tests__/index.mjs
+  start_line: 855
+  end_line: 855
+  title: These are newly reported errors.
+  description: 'These are newly reported errors.
+
+    `@csstools/css-calc` will recursively find all issues, and it will also handle expressions wrapped in parenthesis.'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9064
+  category_confidence: keyword
+- id: c_5
+  file: lib/rules/declaration-property-value-no-unknown/__tests__/index.mjs
+  start_line: 376
+  end_line: 376
+  title: 'See: https://github.com/stylelint/stylelint/issues/9066'
+  description: 'See: https://github.com/stylelint/stylelint/issues/9066'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9064
+  category_confidence: keyword
+- id: c_6
+  file: lib/rules/declaration-property-value-no-unknown/index.mjs
+  start_line: 41
+  end_line: 41
+  title: We still need the list that previously existed here.
+  description: 'We still need the list that previously existed here.
+
+
+    I''ve renamed it to make it clearer why we consider these unsupported. `@csstools/css-calc` for example does
+    support these.'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9064
+  category_confidence: keyword
+- id: c_7
+  file: lib/rules/declaration-property-value-no-unknown/index.mjs
+  start_line: 155
+  end_line: 155
+  title: Moved this check up to speedup this rule.
+  description: Moved this check up to speedup this rule.
+  evidence_url: https://github.com/stylelint/stylelint/pull/9064
+  category_confidence: keyword
+- id: c_8
+  agent: conventions
+  file: lib/rules/declaration-property-value-no-unknown/index.mjs
+  start_line: 303
+  end_line: 303
+  title: I found `skip` and `continue` to be ambiguous and I think this naming also caused an oversight in the original
+    implement
+  description: 'I found `skip` and `continue` to be ambiguous and I think this naming also caused an oversight in
+    the original implementation.
+
+
+    I''ve refactored it to cover these states:
+
+    - `valid`: the value is fine and no further checking is needed
+
+    - `invalid`: already found an issue, report and stop
+
+    - `skip-validation`: something was detected that we can''t validate, and neither can the rest of this rule,
+    stop
+
+    - `undetermined`: we don''t know, run the regular validation after this step'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9064
+  category_confidence: keyword
+- id: c_9
+  agent: blast-radius
+  file: lib/rules/declaration-property-value-no-unknown/index.mjs
+  start_line: 330
+  end_line: 330
+  title: Only handling very specific errors here.
+  description: 'Only handling very specific errors here.
+
+    This allows updates in `@csstools/css-calc` without causing new errors to be reported downstream in Stylelint.'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9064
+  category_confidence: keyword
+- id: c_10
+  agent: security
+  file: lib/rules/declaration-property-value-no-unknown/index.mjs
+  start_line: 375
+  end_line: 375
+  title: 'This allows us to trace the error:'
+  description: 'This allows us to trace the error:
+
+    `css-tree` report -> `@csstools` tokens -> original source '
+  evidence_url: https://github.com/stylelint/stylelint/pull/9064
+  category_confidence: keyword
+- id: c_11
+  agent: security
+  file: lib/rules/declaration-property-value-no-unknown/__tests__/index.mjs
+  start_line: 381
+  end_line: 381
+  title: This is converted to `10px20px` which is a dimension with value 10 and unit `px20px`.
+  description: 'This is converted to `10px20px` which is a dimension with value 10 and unit `px20px`.
+
+
+    This is quite obscure, but something that we should fix.
+
+    I am running out of time today and given that no one writes such source code it seems fine for now.
+
+
+    Need to find a way to inject some whitespace between such values.'
+  evidence_url: https://github.com/stylelint/stylelint/pull/9064
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

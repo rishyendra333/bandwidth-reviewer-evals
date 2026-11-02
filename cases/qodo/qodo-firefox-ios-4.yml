@@ -1,0 +1,81 @@
+id: qodo-firefox-ios-4
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/firefox-ios.git
+pr_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/4
+head: refs/pull/4/head
+title: firefox-ios
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: firefox-ios/firefox-ios-tests/Tests/XCUITests/ClipBoardTests.swift
+  start_line: 11
+  end_line: 41
+  rule: Properties and Methods Must Have Appropriate Access Control
+  title: Helper methods marked public inappropriately
+  description: Helper methods checkUrl(), copyUrl(), and checkCopiedUrl() are marked public but are only used internally
+    within the ClipBoardTests class. They should be marked private to minimize exposure of internal implementation
+    details.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/4
+- id: q2
+  agent: tests
+  file: firefox-ios/firefox-ios-tests/Tests/XCUITests/ClipBoardTests.swift
+  start_line: 66
+  end_line: 71
+  title: Missing clipboard verification after copy operation
+  description: The testClipboard() method copies the URL but skips the checkCopiedUrl() verification step that validates
+    the clipboard contents match the expected URL. This test previously verified that the copied URL in the clipboard
+    matches the browser's URL bar value, ensuring the copy operation worked correctly. Without this check, the test
+    cannot detect if the copy operation failed or if the clipboard contains incorrect data, allowing clipboard-related
+    bugs to pass undetected.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/4
+  category_confidence: keyword
+- id: q3
+  agent: tests
+  file: firefox-ios/firefox-ios-tests/Tests/XCUITests/DisplaySettingsTests.swift
+  start_line: 51
+  end_line: 54
+  title: Incorrect UI element verification for light theme selection
+  description: After selecting light theme mode via Action.SelectLightTheme, the test verifies the wrong UI element
+    by checking darkThemeView instead of lightThemeView. This causes the test to validate dark theme selection state
+    when it should be verifying light theme was properly selected. The bug means the test will fail when light theme
+    is correctly selected (darkThemeView will be '0' not '1'), or pass incorrectly if light theme selection fails
+    but dark theme happens to be selected.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/4
+  category_confidence: keyword
+- id: q4
+  agent: tests
+  file: firefox-ios/firefox-ios-tests/Tests/XCUITests/HomePageSettingsUITest.swift
+  start_line: 155
+  end_line: 156
+  title: Navigation timing issue in settings toggle verification
+  description: The test taps the 'Done' button before navigating to NewTabScreen, reversing the correct order of
+    operations. The navigator.goto(NewTabScreen) call expects to transition from the settings screen, but 'Done'
+    has already been tapped which dismisses the settings UI. This creates a race condition where the navigation
+    command may fail or behave unpredictably because it's operating on an already-dismissed screen. The correct
+    flow should be navigate first, then tap Done to confirm the navigation completed.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/4
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  title: Public methods lack required documentation comments
+  description: The helper methods checkUrl(), copyUrl(), and checkCopiedUrl() were changed from internal to public
+    visibility in this PR. According to AGENTS.md Rule 14, all public API elements must include triple-slash (///)
+    documentation comments describing their purpose, behavior, parameters, and return values. These methods only
+    have single-line comments (// Comment) instead of proper documentation comments (/// Comment). This violates
+    the repository's explicit compliance rules for public APIs.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/4
+  category_confidence: keyword
+- id: q6
+  agent: conventions
+  file: firefox-ios/firefox-ios-tests/Tests/XCUITests/ClipBoardTests.swift
+  start_line: 11
+  end_line: 45
+  rule: Public APIs Must Have Documentation Comments
+  title: Public helper methods lack required documentation comments
+  description: The helper methods `checkUrl()`, `copyUrl()`, and `checkCopiedUrl()` were changed to `public` but
+    do not have triple-slash (`///`) documentation comments as required for public APIs.
+  evidence_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/4
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

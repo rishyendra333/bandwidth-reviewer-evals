@@ -1,0 +1,52 @@
+id: swe-prbench-stylelint__8973
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/stylelint/stylelint.git
+pr_url: https://github.com/stylelint/stylelint/pull/8973
+base: 86d90ec437585ece71af6a4573635d7f196632ce
+head: 5b3b48cd1cad421ee70f06d098391a13316b601d
+language: JavaScript
+title: Fix resolution of configs, plugins, processors, and custom syntaxes in Yarn PnP environments
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: .changeset/eleven-regions-enjoy.md
+  start_line: 5
+  end_line: 5
+  title: '```suggestion'
+  description: '```suggestion
+
+    Fixed: resolution of configs, plugins, processors, and custom syntaxes in Yarn PnP environments
+
+    ```'
+  evidence_url: https://github.com/stylelint/stylelint/pull/8973
+  category_confidence: keyword
+- id: c_2
+  file: lib/utils/resolveSilent.mjs
+  start_line: 46
+  end_line: 46
+  title: '[suggestion] Instead of switching the implementation, does it make sense to always use the polyfill? Because:'
+  description: '[suggestion] Instead of switching the implementation, does it make sense to always use the polyfill?
+    Because:
+
+
+    - Checking the flag seems unstable and hacky
+
+    - Ensure the same behavior, regardless of whether flagged or not'
+  evidence_url: https://github.com/stylelint/stylelint/pull/8973
+  category_confidence: keyword
+- id: c_3
+  agent: tests
+  file: lib/utils/resolveSilent.mjs
+  start_line: 119
+  end_line: 119
+  title: '[question] Is the fallback to `require.resolve()` necessary?'
+  description: '[question] Is the fallback to `require.resolve()` necessary?
+
+
+    The system test on #8989 passes without the fallback.'
+  evidence_url: https://github.com/stylelint/stylelint/pull/8973
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

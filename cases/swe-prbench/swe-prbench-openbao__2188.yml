@@ -1,0 +1,24 @@
+id: swe-prbench-openbao__2188
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/openbao/openbao.git
+pr_url: https://github.com/openbao/openbao/pull/2188
+base: e4ff031082f2e5e35f5f95954055abdfd79426ef
+head: a43e32e780957830700e1d8d7e839b7c0811890b
+language: Go
+title: Fix standby namespace deletion
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: vault/namespace_store.go
+  start_line: 485
+  end_line: 485
+  title: I think now that we unlock early only if the namespace is new and perform the write _afterwards_, a subsequent
+    storage w
+  description: I think now that we unlock early only if the namespace is new and perform the write _afterwards_,
+    a subsequent storage write against the existing namespace could race against it, losing the second write?
+  evidence_url: https://github.com/openbao/openbao/pull/2188
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

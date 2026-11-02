@@ -1,0 +1,26 @@
+id: swe-prbench-litgpt__2195
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/Lightning-AI/litgpt.git
+pr_url: https://github.com/Lightning-AI/litgpt/pull/2195
+base: ac816e7729deeb459cfe1d0d00c1fedf2314c46b
+head: 33b126df4b376e99e15785f9dac0fdea00ccebe3
+language: Python
+title: 'fix: gemma-3 checkpoint conversion from litgpt to hf'
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: litgpt/scripts/convert_lit_checkpoint.py
+  start_line: 570
+  end_line: 570
+  title: Maybe we can move this part below the Gemma-2 (around line 560) to keep things consistent.
+  description: 'Maybe we can move this part below the Gemma-2 (around line 560) to keep things consistent.
+
+
+    Also, @adi776borate — do we need to set `untie_weights` here? (just checking).'
+  evidence_url: https://github.com/Lightning-AI/litgpt/pull/2195
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

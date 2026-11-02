@@ -1,0 +1,43 @@
+id: swe-prbench-firebase-android-sdk__7599
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/firebase/firebase-android-sdk.git
+pr_url: https://github.com/firebase/firebase-android-sdk/pull/7599
+base: a41dfcf12cbbe0dd269fcfb7f78bb7e69090a494
+head: 2d9dbb0063f3f75f003da47a2e3be903b042b718
+language: Java
+title: '[AI] Add support for Thinking Levels'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: firebase-ai/src/main/kotlin/com/google/firebase/ai/type/ThinkingConfig.kt
+  start_line: 57
+  end_line: 57
+  title: "It's simpler to perform this check in the `build()` function _once_, rather than _twice_ (one in each\
+    \ setter):\r"
+  description: "It's simpler to perform this check in the `build()` function _once_, rather than _twice_ (one in\
+    \ each setter):\r\n\r\n```kotlin\r\npublic fun build(): ThinkingConfig {\r\n  if (thinkingLevel != null && thinkingBudget\
+    \ != null) {\r\n    throw IllegalArgumentException(\"Cannot set both `thinkingBudget` and `thinkingLevel` in\
+    \ the same request\")\r\n  }\r\n  ThinkingConfig(\r\n    thinkingBudget = thinkingBudget,\r\n    includeThoughts\
+    \ = includeThoughts,\r\n    thinkingLevel = thinkingLevel\r\n  )\r\n}\r\n```"
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7599
+  category_confidence: keyword
+- id: c_2
+  file: firebase-ai/src/test/java/com/google/firebase/ai/GenerativeModelTesting.kt
+  start_line: 309
+  end_line: 309
+  title: Debug print should be removed
+  description: Debug print should be removed
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7599
+  category_confidence: keyword
+- id: c_3
+  file: firebase-ai/src/main/kotlin/com/google/firebase/ai/type/ThinkingConfig.kt
+  start_line: 32
+  end_line: 32
+  title: Trailing comma would be ideal here.
+  description: Trailing comma would be ideal here.
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7599
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

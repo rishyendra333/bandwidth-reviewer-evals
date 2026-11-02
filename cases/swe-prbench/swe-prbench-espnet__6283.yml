@@ -1,0 +1,144 @@
+id: swe-prbench-espnet__6283
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/espnet/espnet.git
+pr_url: https://github.com/espnet/espnet/pull/6283
+base: d93495baf1d5419df541801f2083bfd52844724c
+head: 32b16831fa130f8e16c3d512fe509d827db37bd6
+language: Python
+title: 'POWSM-2: update code for data preparation'
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  agent: conventions
+  file: egs2/powsm/s2t1/local/data_prep.py
+  start_line: 326
+  end_line: 326
+  title: '![critical](https://www.gstatic.com/codereviewagent/critical.svg)'
+  description: "![critical](https://www.gstatic.com/codereviewagent/critical.svg)\n\nThe `panphon_normalize` function\
+    \ returns a list of phone strings. However, the calling code in `write_dir` expects a space-separated string\
+    \ of phones to write to the Kaldi-style text files. This will result in incorrectly formatted data files (e.g.,\
+    \ `utt_id ['p', 'h', 'o', 'n', 'e']` instead of `utt_id p h o n e`), which will cause the training to fail.\n\
+    \n```suggestion\n    seq = [s for s in seq if s != \" \"]\n    return \" \".join(seq)\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6283
+  category_confidence: keyword
+- id: c_2
+  agent: security
+  file: egs2/powsm/s2t1/local/panphontrie.py
+  start_line: 101
+  end_line: 101
+  title: '![critical](https://www.gstatic.com/codereviewagent/critical.svg)'
+  description: "![critical](https://www.gstatic.com/codereviewagent/critical.svg)\n\nThe greedy search implementation\
+    \ in `panphon_gsearch` is buggy. It incorrectly handles out-of-vocabulary (OOV) characters that follow a valid\
+    \ phone, and the main loop iterator `i` is not correctly managed, leading to incorrect tokenization. This can\
+    \ result in wrong phone sequences and OOV reporting.\n\n```python\ndef panphon_gsearch(seq, root, with_supraseg=True):\n\
+    \    \"\"\"\n    Greedy longest-match-first search in panphon trie. \n    seq: input sequence (string)\n   \
+    \ root: root node of the trie\n    with_supraseg: if False, remove suprasegmental diacritics before search\n\
+    \    return: list of phones and set of OOV phones\n    \"\"\"\n    seq = clean(seq, with_supraseg)  # fix unicode\
+    \ and remove punctuations\n    res, oov = [], set()\n    i, N = 0, len(seq)\n    while i < N:\n        node\
+    \ = root\n        # Find longest match from current position i\n        longest_match_val = None\n        longest_match_len\
+    \ = 0\n        \n        j = i\n        temp_node = node\n        while j < N and seq[j] in temp_node.children:\n\
+    \            temp_node = temp_node.children[seq[j]]\n            j += 1\n            if temp_node.is_end_of_word:\n\
+    \                longest_match_val = temp_node.value\n                longest_match_len = j - i\n        \n\
+    \        if longest_match_val:\n            res.append(longest_match_val)\n            i += longest_match_len\n\
+    \        else:\n            # No match found starting at i. Treat as OOV.\n            # Advance until a character\
+    \ is found that can start a phone.\n            oov_start = i\n            i += 1\n            while i < N and\
+    \ seq[i] not in root.children:\n                i += 1\n            oov.add((seq[oov_start:i], None))\n    \n\
+    \    return res, oov\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6283
+  category_confidence: keyword
+- id: c_3
+  agent: blast-radius
+  file: egs2/powsm/s2t1/local/data.sh
+  start_line: 63
+  end_line: 63
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: "![high](https://www.gstatic.com/codereviewagent/high-priority.svg)\n\nDownloading a file from a\
+    \ raw GitHub URL within a script can be fragile. The URL might change, or network issues could lead to a failed\
+    \ or partial download. The current implementation doesn't handle such failures gracefully, which could break\
+    \ the data preparation process. It's better to add error handling to make the script more robust.\n\n```suggestion\n\
+    \    wget -O ipa_all.csv https://raw.githubusercontent.com/dmort27/panphon/master/panphon/data/ipa_all.csv\n\
+    \    if [ ! -s ipa_all.csv ] || ! head -n 1 ipa_all.csv | grep -q \"syl,\"; then\n        log \"ERROR: Failed\
+    \ to download or downloaded incorrect ipa_all.csv from panphon.\"\n        rm -f ipa_all.csv\n        exit 1\n\
+    \    fi\n    cut -d',' -f1 ipa_all.csv > local/panphon_ipas\n    sed -i '1d' local/panphon_ipas\n    rm ipa_all.csv\n\
+    ```"
+  evidence_url: https://github.com/espnet/espnet/pull/6283
+  category_confidence: keyword
+- id: c_4
+  agent: security
+  file: egs2/powsm/s2t1/local/data_prep.py
+  start_line: 315
+  end_line: 315
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: "![high](https://www.gstatic.com/codereviewagent/high-priority.svg)\n\nThe `clean_english` function\
+    \ modifies the `tokenised` list while iterating over it. Specifically, when the condition `phone == \"d\" and\
+    \ nextp == \"ʒ\"` is met, it modifies `tokenised[i+1]`. This causes the loop to skip processing the original\
+    \ element at index `i+1`, which is a bug. To fix this, you should use a `while` loop to have manual control\
+    \ over the loop index.\n\n```python\ndef clean_english(tokenised):\n    vowels = {\"i\", \"ɪ\", \"e\", \"ɛ\"\
+    , \"æ\", \"u\", \"ʊ\", \"o\", \"ɔ\", \"ɑ\", \"ə\", \"ɜ˞\", \"ʌ\"}\n    target_vplosives_map = {\"b\": \"p\"\
+    , \"d\": \"t\", \"ɡ\": \"k\"}\n    target_nasalvs_map = {\"i\": \"ĩ\", \"ɪ\": \"ɪ̃\", \"e\": \"ẽ\", \"ɛ\"\
+    : \"ɛ̃\", \"æ\": \"æ̃\", \n        \"u\": \"ũ\", \"ʊ\": \"ʊ̃\", \"o\": \"õ\", \"ɔ\": \"ɔ̃\", \"ɑ\": \"ɑ̃\"\
+    }\n    i = 0\n    while i < len(tokenised):\n        phone = tokenised[i]\n        prevp = tokenised[i-1] if\
+    \ i > 0 else None\n        nextp = tokenised[i+1] if i < len(tokenised) - 1 else None\n        # 1. word-initial\
+    \ voiceless plosives (p, t, k) are aspirated\n        if phone in {\"p\", \"t\", \"k\"} and prevp == \" \":\n\
+    \            tokenised[i] = phone + \"ʰ\"\n        # 2. word-initial voiced plosives (b, d, ɡ) are voiceless\n\
+    \        elif phone in target_vplosives_map and prevp == \" \":\n            if phone == \"d\" and nextp ==\
+    \ \"z\":\n                pass\n            elif phone == \"d\" and nextp == \"ʒ\":\n                tokenised[i],\
+    \ tokenised[i+1] = \"t\", \"ʃ\"\n                i += 1  # Also advance to skip next token\n            else:\n\
+    \                tokenised[i] = target_vplosives_map[phone]\n        # 3. lateral /l/ velarized at the end of\
+    \ syllables (i.e. word boundary or consonant)\n        # <=> turn \"l̴\" back to /l/ at word-initial and after\
+    \ consonant\n        elif phone == \"l̴\" and prevp not in vowels:\n            tokenised[i] = \"l\"\n     \
+    \   # 4. vowel nasalization before nasal consonants; ignore diphthongs problem?\n        elif phone in {\"m\"\
+    , \"n\", \"ŋ\"} and prevp in target_nasalvs_map:\n            tokenised[i-1] = target_nasalvs_map[prevp]\n \
+    \       i += 1\n    return tokenised\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6283
+  category_confidence: keyword
+- id: c_5
+  agent: blast-radius
+  file: egs2/powsm/s2t1/local/utils.py
+  start_line: 115
+  end_line: 115
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: "![high](https://www.gstatic.com/codereviewagent/high-priority.svg)\n\nThis module reads the `local/panphon_ipas`\
+    \ file at import time. This is considered bad practice as it creates a side effect upon module import and makes\
+    \ the module dependent on a file that might not exist when it's imported by other tools or scripts, potentially\
+    \ causing an unexpected `FileNotFoundError`. This logic should be moved to `local/generate_nlsyms.py` where\
+    \ `PHONEME_VOCABULARY` is actually used.\n\nPlease remove these lines from this file. Then, in `egs2/powsm/s2t1/local/generate_nlsyms.py`,\
+    \ remove the import of `PHONEME_VOCABULARY` from `utils` and add the loading logic inside the `if __name__ ==\
+    \ \"__main__\"` block:\n```python\n# In egs2/powsm/s2t1/local/generate_nlsyms.py\nif __name__ == \"__main__\"\
+    :\n    with open(\"local/panphon_ipas\", \"r\") as f:\n        panphon_ipas = f.readlines()\n        panphon_ipas\
+    \ = sorted([line.strip() for line in panphon_ipas])\n    PHONEME_VOCABULARY = set(panphon_ipas)\n\n    # ...\
+    \ rest of the code\n```"
+  evidence_url: https://github.com/espnet/espnet/pull/6283
+  category_confidence: keyword
+- id: c_6
+  file: egs2/powsm/s2t1/README.md
+  start_line: 44
+  end_line: 44
+  title: Do you mean that we need to install the PanPhon package?
+  description: 'Do you mean that we need to install the PanPhon package?
+
+    Is it included in this repo?'
+  evidence_url: https://github.com/espnet/espnet/pull/6283
+  category_confidence: keyword
+- id: c_7
+  file: egs2/powsm/s2t1/README.md
+  start_line: 70
+  end_line: 70
+  title: Please add your work after you submit it to your arXiv.
+  description: 'Please add your work after you submit it to your arXiv.
+
+    Add TODO'
+  evidence_url: https://github.com/espnet/espnet/pull/6283
+  category_confidence: keyword
+- id: c_8
+  file: egs2/powsm/s2t1/local/data_prep.py
+  start_line: 18
+  end_line: 18
+  title: it seems that you may need to instal panphon. Please include it in the recipe
+  description: it seems that you may need to instal panphon. Please include it in the recipe
+  evidence_url: https://github.com/espnet/espnet/pull/6283
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

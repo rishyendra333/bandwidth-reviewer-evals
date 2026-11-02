@@ -1,0 +1,80 @@
+id: swe-prbench-agents__4131
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/livekit/agents.git
+pr_url: https://github.com/livekit/agents/pull/4131
+base: 76f40843a454d7db4a7bbc983837b20db6e4f2ae
+head: 783a1281ea58c8736a32758a6a1774964914c0ec
+language: Python
+title: 'AGT-2316: refine timestamps in spans and recording alignment'
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: livekit-agents/livekit/agents/voice/recorder_io/recorder_io.py
+  start_line: 290
+  end_line: 290
+  title: if I understand correctly, the issue is the silent duration is not counted when both input and output buffers
+    are empty.
+  description: 'if I understand correctly, the issue is the silent duration is not counted when both input and output
+    buffers are empty. so it''s not only the duration after the first response to the time user enables the mic,
+    but also before the first response generated (LLM + TTS time).
+
+
+    can we record the time the `RecordIO.start` called as `last_take_time`, then modify `RecorderAudioInput.take_buf`
+    to return a silence frame with duration `current_time - last_take_time` before there is any frame added to the
+    input buffer?
+
+
+    then the total padding duration should be `started_wall_time - RecordIO.start_wall_time`
+
+    '
+  evidence_url: https://github.com/livekit/agents/pull/4131
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: livekit-agents/livekit/agents/voice/agent_activity.py
+  start_line: 1233
+  end_line: 1233
+  title: since for most of case we use seconds for the time arguments, can we keep them as seconds, and convert
+    it to ns in the `
+  description: since for most of case we use seconds for the time arguments, can we keep them as seconds, and convert
+    it to ns in the `update_user_state` and `update_agent_state` for consistency?
+  evidence_url: https://github.com/livekit/agents/pull/4131
+  category_confidence: keyword
+- id: c_3
+  file: livekit-agents/livekit/agents/voice/agent_activity.py
+  start_line: 1655
+  end_line: 1655
+  title: 'This isn''t obvious that the float inside the future was for the started_speaking_at '
+  description: 'This isn''t obvious that the float inside the future was for the started_speaking_at '
+  evidence_url: https://github.com/livekit/agents/pull/4131
+  category_confidence: keyword
+- id: c_4
+  file: livekit-agents/livekit/agents/voice/room_io/_output.py
+  start_line: 64
+  end_line: 64
+  title: 'Is there any reason to store the first_frame? '
+  description: 'Is there any reason to store the first_frame? '
+  evidence_url: https://github.com/livekit/agents/pull/4131
+  category_confidence: keyword
+- id: c_5
+  file: livekit-agents/livekit/agents/voice/room_io/_output.py
+  start_line: 117
+  end_line: 117
+  title: "I'm not sure to understand why we're doing this? \r"
+  description: "I'm not sure to understand why we're doing this? \r\nWhy do we need to wait for the first frame\
+    \ before directly pushing the rest? "
+  evidence_url: https://github.com/livekit/agents/pull/4131
+  category_confidence: keyword
+- id: c_6
+  file: livekit-agents/livekit/agents/voice/recorder_io/recorder_io.py
+  start_line: 297
+  end_line: 297
+  title: Could this be an issue if the user is muted by default?
+  description: Could this be an issue if the user is muted by default?
+  evidence_url: https://github.com/livekit/agents/pull/4131
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

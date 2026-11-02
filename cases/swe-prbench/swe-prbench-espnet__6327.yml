@@ -1,0 +1,66 @@
+id: swe-prbench-espnet__6327
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/espnet/espnet.git
+pr_url: https://github.com/espnet/espnet/pull/6327
+base: df9514742b18d7f599be6fdc0db83cba627abf44
+head: f4e7259de086955672bc00242e84e70c329c72f4
+language: Python
+title: '[espnet3-11] Directory update to espnet-3'
+tags:
+- refactor
+- Type2_Contextual
+expected:
+- id: c_1
+  file: espnet3/components/data/collect_stats.py
+  start_line: 20
+  end_line: 20
+  title: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)'
+  description: '![high](https://www.gstatic.com/codereviewagent/high-priority.svg)
+
+
+    This file''s new location under `espnet3/components/data/` introduces a dependency from the `components` package
+    to the `parallel` package. Architecturally, `components` are expected to be foundational, reusable modules that
+    should not depend on higher-level orchestration logic like the `parallel` framework. This dependency inversion
+    might make the codebase harder to maintain, which seems to contradict the goal of this refactoring.
+
+
+    Given that `collect_stats` is tightly coupled with the parallel execution logic, consider moving `collect_stats.py`
+    to a more appropriate location, such as `espnet3/parallel/` or `espnet3/utils/`, to better reflect its role
+    and dependencies.'
+  evidence_url: https://github.com/espnet/espnet/pull/6327
+  category_confidence: keyword
+- id: c_2
+  file: espnet3/components/data/collect_stats.py
+  start_line: 20
+  end_line: 20
+  title: I cannot quite understand why `task.py` is moved into the `utils` directory, which does not sound like
+    a major component
+  description: I cannot quite understand why `task.py` is moved into the `utils` directory, which does not sound
+    like a major component of the framework. Could you explain the motivation a bit?
+  evidence_url: https://github.com/espnet/espnet/pull/6327
+  category_confidence: keyword
+- id: c_3
+  file: espnet3/utils/task_utils.py
+  title: ditto
+  description: ditto
+  evidence_url: https://github.com/espnet/espnet/pull/6327
+  category_confidence: keyword
+- id: c_4
+  file: test/espnet3/components/callbacks/test_callback.py
+  start_line: 10
+  end_line: 10
+  title: This looks a bit weird to import `callbacks.callbacks`. How about renaming `callbacks.py` to something
+    like `default_cal
+  description: This looks a bit weird to import `callbacks.callbacks`. How about renaming `callbacks.py` to something
+    like `default_callbacks.py` if the directory will be extended to contain more functional callbacks?
+  evidence_url: https://github.com/espnet/espnet/pull/6327
+  category_confidence: keyword
+- id: c_5
+  file: espnet3/components/modeling/lightning_module.py
+  title: '`model.py` sounds too broad in my view. The function of this script is similar to [`espnet2/train/trainer.py`](https://g'
+  description: '`model.py` sounds too broad in my view. The function of this script is similar to [`espnet2/train/trainer.py`](https://github.com/espnet/espnet/blob/master/espnet2/train/trainer.py)
+    in ESPnet2 I think. Can this be merged with [`espnet3/components/training/trainer.py`](https://github.com/Masao-Someki/espnet/blob/011ea0ca3d5bd93c0f049745350d9c2b938360c9/espnet3/components/training/trainer.py)?'
+  evidence_url: https://github.com/espnet/espnet/pull/6327
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

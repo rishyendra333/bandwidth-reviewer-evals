@@ -1,0 +1,63 @@
+id: swe-prbench-inference__4197
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/xorbitsai/inference.git
+pr_url: https://github.com/xorbitsai/inference/pull/4197
+base: 117ba29e07a77a7534496f18b9ced1d567c0673f
+head: 613487d7c73501c5882ea6972207ba4f86782dc4
+language: Python
+title: 'FEAT: auto batch embedding'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: xinference/deploy/local.py
+  start_line: 188
+  end_line: 188
+  title: This is unnecessary change.
+  description: This is unnecessary change.
+  evidence_url: https://github.com/xorbitsai/inference/pull/4197
+  category_confidence: keyword
+- id: c_2
+  agent: infra
+  file: xinference/constants.py
+  start_line: 38
+  end_line: 38
+  title: Better to name as interval which means the checking period, timeout might be ambiguous.
+  description: Better to name as interval which means the checking period, timeout might be ambiguous.
+  evidence_url: https://github.com/xorbitsai/inference/pull/4197
+  category_confidence: keyword
+- id: c_3
+  file: xinference/core/tests/test_restful_api.py
+  start_line: 358
+  end_line: 358
+  title: Why changed the result?
+  description: Why changed the result?
+  evidence_url: https://github.com/xorbitsai/inference/pull/4197
+  category_confidence: keyword
+- id: c_4
+  file: xinference/model/embedding/llama_cpp/core.py
+  start_line: 52
+  end_line: 52
+  title: This is duplicated code, can you put this logic into the super class?
+  description: This is duplicated code, can you put this logic into the super class?
+  evidence_url: https://github.com/xorbitsai/inference/pull/4197
+  category_confidence: keyword
+- id: c_5
+  file: xinference/model/embedding/sentence_transformers/core.py
+  start_line: 36
+  end_line: 36
+  title: Ditto.
+  description: Ditto.
+  evidence_url: https://github.com/xorbitsai/inference/pull/4197
+  category_confidence: keyword
+- id: c_6
+  file: xinference/model/embedding/vllm/core.py
+  start_line: 35
+  end_line: 35
+  title: Ditto.
+  description: Ditto.
+  evidence_url: https://github.com/xorbitsai/inference/pull/4197
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

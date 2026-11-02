@@ -1,0 +1,21 @@
+id: fixture-rename-ts
+source: fixture
+label_quality: confirmed
+repo: ../blast-radius-demo
+base: main
+head: fixture/rename-ts
+title: formatPhone is renamed; index.ts is updated but contacts.ts is not.
+tags:
+- planted
+- blast-radius
+max_inline: 1
+expected:
+- id: e1
+  agent: blast-radius
+  file: web/src/format.ts
+  symbol: web/src/format.ts:formatPhoneNumber
+  affected:
+  - web/src/contacts.ts:contactLine
+  rule: blast-radius/removed-still-used
+  title: renamed
+notes: formatPhone is renamed; index.ts is updated but contacts.ts is not.

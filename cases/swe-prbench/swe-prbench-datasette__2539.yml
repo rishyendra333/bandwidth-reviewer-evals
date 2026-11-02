@@ -1,0 +1,25 @@
+id: swe-prbench-datasette__2539
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/simonw/datasette.git
+pr_url: https://github.com/simonw/datasette/pull/2539
+base: bda69ff1c96b3dbec705434cb950a1e470838a01
+head: e46ca9eb7df60e1509dd3e2040627c373e60d1b8
+language: Python
+title: Transform actor restrictions into SQL permission rules
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: datasette/default_permissions.py
+  start_line: 364
+  end_line: 364
+  title: I don't think we ever call this `add_row()` function with `allow` not set to 1, do we? If not then rename
+    it to `add_all
+  description: I don't think we ever call this `add_row()` function with `allow` not set to 1, do we? If not then
+    rename it to `add_allowed(parent, child, reason)`.
+  evidence_url: https://github.com/simonw/datasette/pull/2539
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

@@ -1,0 +1,36 @@
+id: swe-prbench-stylelint__9010
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/stylelint/stylelint.git
+pr_url: https://github.com/stylelint/stylelint/pull/9010
+base: 48f637247255b0cae796f73dbbcf74706d755116
+head: 2a9633feeb5adcf8930bae3ad3494818b4c3e7bf
+language: JavaScript
+title: Fix resolution of configs, plugins, processors, and custom syntaxes in Yarn PnP environments
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: lib/utils/resolveSilent.mjs
+  start_line: 32
+  end_line: 32
+  title: '[suggestion] Minor. This `.pnp` check is duplicated with `if (isBareSpecifier && process.versions.pnp)`.
+    Can we remove i'
+  description: "[suggestion] Minor. This `.pnp` check is duplicated with `if (isBareSpecifier && process.versions.pnp)`.\
+    \ Can we remove it?\r\n\r\n```diff\r\n-if (!process.versions.pnp) {\r\n-\treturn undefined;\r\n-}\r\n```"
+  evidence_url: https://github.com/stylelint/stylelint/pull/9010
+  category_confidence: keyword
+- id: c_2
+  file: lib/utils/resolveSilent.mjs
+  start_line: 35
+  end_line: 35
+  title: '[suggestion] This one-line `@type` is hard to read. What if switching to `@typedef` like this?'
+  description: "[suggestion] This one-line `@type` is hard to read. What if switching to `@typedef` like this?\n\
+    \n```js\n/**\n * @typedef {{\n *   resolveRequest: (request: string, issuer: string | null) => string | null;\n\
+    \ *   resolveToUnqualified: (request: string, issuer: string | null) => string | null;\n * }} PnpApi\n * @typedef\
+    \ {(lookupSource: URL | string) => PnpApi | null} FindPnpApi\n */\n\n// ...\n\nconst mod = /** @type {typeof\
+    \ module & { findPnpApi?: FindPnpApi }} */ (module);\n```"
+  evidence_url: https://github.com/stylelint/stylelint/pull/9010
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

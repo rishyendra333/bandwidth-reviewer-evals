@@ -1,0 +1,58 @@
+id: swe-prbench-firebase-android-sdk__7734
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/firebase/firebase-android-sdk.git
+pr_url: https://github.com/firebase/firebase-android-sdk/pull/7734
+base: 22b40539e9e3615322fc04251fab72cde89d7a43
+head: 80fd91ce79b6b62cd79521bb72490999b4429ac8
+language: Java
+title: Enable and test auto function calling
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: firebase-ai/src/test/java/com/google/firebase/ai/util/tests.kt
+  start_line: 280
+  end_line: 280
+  title: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)'
+  description: "![low](https://www.gstatic.com/codereviewagent/low-priority.svg)\n\nThe KDoc says this function\
+    \ loads \"the *Golden File*\" (singular), but it takes a list of responses and can load multiple files. It would\
+    \ be clearer if this was pluralized to reflect that.\n\n```suggestion\n * Loads *Golden Files* and automatically\
+    \ parses the messages from them, providing them to the\n * channel.\n```"
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7734
+  category_confidence: keyword
+- id: c_2
+  agent: tests
+  file: firebase-ai/src/test/java/com/google/firebase/ai/util/tests.kt
+  start_line: 387
+  end_line: 387
+  title: '![low](https://www.gstatic.com/codereviewagent/low-priority.svg)'
+  description: "![low](https://www.gstatic.com/codereviewagent/low-priority.svg)\n\nThe documentation for `goldenVertexUnaryFiles`\
+    \ has a couple of minor issues that could be confusing:\n\n*   The description says it loads \"the *Golden File*\"\
+    \ (singular), but it takes a list of responses and loads multiple files.\n*   The `@see` tag points to `goldenStreamingFile`,\
+    \ which seems incorrect for a function dealing with unary responses. It would be more accurate to point to `goldenUnaryFile`.\n\
+    \n```suggestion\n * Loads *Golden Files* and automatically provides them to the channel in sequence.\n *\n *\
+    \ @param responses the names and status codes of the responses in order\n * @param requestOptions An optional\
+    \ set of [RequestOptions] to use\n * @param block The test contents themselves, with a [CommonTestScope] implicitly\
+    \ provided\n * @see goldenUnaryFile\n```"
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7734
+  category_confidence: keyword
+- id: c_3
+  file: firebase-ai/src/main/kotlin/com/google/firebase/ai/type/Tool.kt
+  start_line: 49
+  end_line: 49
+  title: what are we using that requires`InternalSerializationApi` ?
+  description: what are we using that requires`InternalSerializationApi` ?
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7734
+  category_confidence: keyword
+- id: c_4
+  file: firebase-ai/src/test/java/com/google/firebase/ai/VertexAIUnarySnapshotTests.kt
+  start_line: 996
+  end_line: 996
+  title: can we verify that the right content is being send back to the model after a successful auto function calling?
+  description: can we verify that the right content is being send back to the model after a successful auto function
+    calling?
+  evidence_url: https://github.com/firebase/firebase-android-sdk/pull/7734
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

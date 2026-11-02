@@ -1,0 +1,24 @@
+id: swe-prbench-optuna__6428
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/optuna/optuna.git
+pr_url: https://github.com/optuna/optuna/pull/6428
+base: 52f6ef6ffe5a2a4c6386f8d83cd39335d7f3a2ae
+head: 3f2829a88ac04ec969fc7147e7adfdf5f168b9b6
+language: Python
+title: Fix combination between `PartialFixedSampler` and `TPESampler` with group decomposed search space
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: blast-radius
+  file: tests/samplers_tests/test_partial_fixed.py
+  start_line: 34
+  end_line: 34
+  title: I think that this assertion can be removed because it depends on the implementation of `RandomSampler`.
+  description: I think that this assertion can be removed because it depends on the implementation of `RandomSampler`.
+  evidence_url: https://github.com/optuna/optuna/pull/6428
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

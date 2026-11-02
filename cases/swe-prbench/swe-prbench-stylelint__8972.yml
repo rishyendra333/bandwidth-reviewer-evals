@@ -1,0 +1,26 @@
+id: swe-prbench-stylelint__8972
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/stylelint/stylelint.git
+pr_url: https://github.com/stylelint/stylelint/pull/8972
+base: a3e96bd1bd679fc0c70a87955a9e7f633c40b0ca
+head: 8eadf7fddafc01393acfc93cd4dc53fc4bb7436b
+language: JavaScript
+title: Fix `selector-type-no-unknown` false positives for `rb`, `rtc` and `menuitem`
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: .changeset/sour-carrots-create.md
+  start_line: 5
+  end_line: 5
+  title: '```suggestion'
+  description: '```suggestion
+
+    Fixed: `selector-type-no-unknown` false positive regressions for `rb`, `rtc` and `menuitem`
+
+    ```'
+  evidence_url: https://github.com/stylelint/stylelint/pull/8972
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

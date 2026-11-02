@@ -1,0 +1,114 @@
+id: qodo-aspnetcore-2
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/aspnetcore.git
+pr_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/2
+head: refs/pull/2/head
+title: aspnetcore
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/SignalR/server/StackExchangeRedis/test/RedisEndToEnd.cs
+  start_line: 362
+  end_line: 365
+  rule: Sealed Keyword Required for Internal Implementation Classes
+  title: Internal class missing sealed keyword
+  description: Internal implementation classes that are not designed for inheritance must be marked with the 'sealed'
+    keyword. The WebSocketWrapper class is an internal implementation class that should be sealed to prevent unintended
+    subclassing.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/2
+- id: q2
+  agent: tests
+  file: src/Components/test/E2ETest/ServerExecutionTests/WebSocketCompressionTests.cs
+  start_line: 107
+  end_line: 110
+  title: Incorrect boolean operator in regex validation
+  description: The test assertion uses AND (&&) operator instead of OR (||) when checking if the log message matches
+    either the old or new CSP error pattern. This causes the test to fail because a log message cannot simultaneously
+    match both regex patterns - they represent different browser error message formats. The original intent was
+    to accept either format, but the AND operator requires both patterns to match at the same time, which is impossible.
+    This will cause the test to fail even when receiving a valid CSP error message in either format.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/2
+  category_confidence: keyword
+- id: q3
+  agent: tests
+  file: src/SignalR/server/StackExchangeRedis/test/RedisEndToEnd.cs
+  start_line: 210
+  end_line: 214
+  title: Disposal order causing potential race condition
+  description: The connection disposal order is reversed - disposing secondConnection before the connection that
+    is still being used. In the test, 'connection' performs an InvokeAsync call and its TaskCompletionSource (tcs)
+    is awaited immediately before disposal. However, disposing secondConnection first may cause premature cleanup
+    of shared resources or message handlers since both connections share the same user ('*'). This can lead to flaky
+    test behavior where the connection's pending operations are interrupted by the disposal of secondConnection,
+    especially in distributed scenarios where both connections interact with the same Redis backplane.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/2
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: src/SignalR/server/StackExchangeRedis/test/RedisEndToEnd.cs
+  start_line: 406
+  end_line: 417
+  title: Race condition from premature TaskCompletionSource recreation
+  description: The _receiveTcs TaskCompletionSource is recreated before checking if the buffer is zero-sized, creating
+    a race condition in the WebSocketWrapper's ReceiveAsync implementation. When a zero-byte read occurs (buffer.Count
+    == 0), the method returns early with the result but the TCS has already been reset. This means if another thread
+    or the background task tries to set a result on the now-recreated TCS while this zero-byte read is in progress,
+    it will affect the next receive operation rather than completing the current one. This breaks the synchronization
+    contract and can cause message loss or out-of-order receives in the stateful reconnection test scenarios where
+    WebSocket message sequencing is critical.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/2
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: src/Components/test/E2ETest/ServerExecutionTests/WebSocketCompressionTests.cs
+  start_line: 104
+  end_line: 113
+  rule: Test Methods Must Use Arrange-Act-Assert Pattern with Comments
+  title: Test method missing Arrange/Act/Assert comments
+  description: The modified test method does not contain explicit '// Arrange', '// Act', and '// Assert' (or '//
+    Act & Assert') comments to delineate phases, violating the required AAA comment pattern.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/2
+- id: q6
+  agent: conventions
+  file: src/SignalR/server/StackExchangeRedis/test/RedisEndToEnd.cs
+  start_line: 90
+  end_line: 90
+  rule: Async Methods Must Be Named with Async Suffix
+  title: Async test method name missing Async suffix
+  description: This method returns Task and is marked async, but its name does not end with the required 'Async'
+    suffix.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/2
+- id: q7
+  agent: conventions
+  file: src/SignalR/server/StackExchangeRedis/test/RedisEndToEnd.cs
+  start_line: 90
+  end_line: 120
+  rule: Test Methods Must Use Arrange-Act-Assert Pattern with Comments
+  title: Test method missing Arrange/Act/Assert comments
+  description: The modified test method does not include explicit AAA structure comments ('// Arrange', '// Act',
+    '// Assert' or '// Act & Assert'), violating the test readability rule.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/2
+- id: q8
+  agent: conventions
+  file: src/SignalR/server/StackExchangeRedis/test/RedisEndToEnd.cs
+  start_line: 186
+  end_line: 186
+  rule: Async Methods Must Be Named with Async Suffix
+  title: Async test method name missing Async suffix
+  description: This method returns Task and is marked async, but its name does not end with the required 'Async'
+    suffix.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/2
+- id: q9
+  agent: conventions
+  file: src/SignalR/server/StackExchangeRedis/test/RedisEndToEnd.cs
+  start_line: 186
+  end_line: 235
+  rule: Test Methods Must Use Arrange-Act-Assert Pattern with Comments
+  title: Test method missing Arrange/Act/Assert comments
+  description: The modified test method does not include explicit AAA structure comments ('// Arrange', '// Act',
+    '// Assert' or '// Act & Assert'), violating the test readability rule.
+  evidence_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/2
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

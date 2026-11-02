@@ -1,0 +1,25 @@
+id: swe-prbench-stylelint__9074
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/stylelint/stylelint.git
+pr_url: https://github.com/stylelint/stylelint/pull/9074
+base: fcd18a5c6d24d7bca38c8457fde03ec51acb73ae
+head: 859595e8768f9d0631c13a2b629061ade3f77eed
+language: JavaScript
+title: Refactor to consolidate `walk*` filter regexes
+tags:
+- refactor
+- Type1_Direct
+expected:
+- id: c_1
+  file: lib/utils/regexes.mjs
+  start_line: 35
+  end_line: 35
+  title: '[suggestion] How about `containsRegexes` or `mayContainRegexes`?'
+  description: '[suggestion] How about `containsRegexes` or `mayContainRegexes`?
+
+
+    Although it''s not a strong opinion. 😅 '
+  evidence_url: https://github.com/stylelint/stylelint/pull/9074
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

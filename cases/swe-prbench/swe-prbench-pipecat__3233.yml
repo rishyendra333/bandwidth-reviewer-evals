@@ -1,0 +1,37 @@
+id: swe-prbench-pipecat__3233
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/3233
+base: 4cd971e4bd311bc1fd2f4145dc9f8d1e47fbea61
+head: 614d5e0d19efa6382aa3d528b1ceeca2276f0e76
+language: Python
+title: Improve Elevenlabs realtime transcription service
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: security
+  file: src/pipecat/services/elevenlabs/stt.py
+  start_line: 740
+  end_line: 740
+  title: "Good catch!\r"
+  description: "Good catch!\r\n\r\nWe can make this more concise and more future proof if we just check for `_error`\
+    \ in the message_type:\r\n```\r\n        elif message_type and message_type.endswith(\"_error\"):\r\n      \
+    \      # Handle all error types\r\n            error_msg = data.get(\"error\", \"Unknown error\")\r\n      \
+    \      await self.push_error(error_msg=f\"ElevenLabs {message_type}: {error_msg}\")\r\n```\r\n\r\nThis would\
+    \ replace your proposal and the individual checks for `\"error\"`, `\"auth_error\"`, and `\"quota_exceeded_error\"\
+    `."
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3233
+  category_confidence: keyword
+- id: c_2
+  file: changelog/3233.fixed.md
+  start_line: 2
+  end_line: 2
+  title: "Remove?\r"
+  description: "Remove?\r\n\r\n```suggestion\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/3233
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

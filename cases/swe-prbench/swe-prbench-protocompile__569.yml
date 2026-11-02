@@ -1,0 +1,43 @@
+id: swe-prbench-protocompile__569
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/bufbuild/protocompile.git
+pr_url: https://github.com/bufbuild/protocompile/pull/569
+base: cb175e969e9c71be3defea9fe9541cbfe5e2654b
+head: 7a1e6718ebcbfd55da94b97aa087ea387b6b20f8
+language: Go
+title: Fix state reuse for internal/toposort
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: internal/toposort/toposort.go
+  start_line: 46
+  end_line: 46
+  title: 'Need a comment explaining what this bool means. Though note that converting into a `bool` doesn''t actually
+    do anything, '
+  description: Need a comment explaining what this bool means. Though note that converting into a `bool` doesn't
+    actually do anything, because internally every `bool` is one byte wide. Maps don't do binpacking, to my knowledge.
+  evidence_url: https://github.com/bufbuild/protocompile/pull/569
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: internal/toposort/toposort.go
+  start_line: 92
+  end_line: 92
+  title: "You should include a comment explaining what this does.\r"
+  description: "You should include a comment explaining what this does.\r\n\r\nThat said, I think it might be clearer\
+    \ to just `clear(s.stack); s.state = s.state[:0]` on the way out."
+  evidence_url: https://github.com/bufbuild/protocompile/pull/569
+  category_confidence: keyword
+- id: c_3
+  file: internal/toposort/toposort.go
+  start_line: 101
+  end_line: 101
+  title: Does this change have a behavior difference? I'd drop it, because it makes the diff confusing.
+  description: Does this change have a behavior difference? I'd drop it, because it makes the diff confusing.
+  evidence_url: https://github.com/bufbuild/protocompile/pull/569
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

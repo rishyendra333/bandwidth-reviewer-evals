@@ -1,0 +1,93 @@
+id: swe-prbench-openbao__2362
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/openbao/openbao.git
+pr_url: https://github.com/openbao/openbao/pull/2362
+base: df2c7eb11b7271659e7e9fa4f3667ec3c60fabe4
+head: b517e5d1b2c1b843ad572b553edaec84c7771881
+language: Go
+title: Per-ns sealing root ACL adjustments with core stubs
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  file: vault/counters.go
+  start_line: 31
+  end_line: 31
+  title: '```suggestion'
+  description: "```suggestion\n\tallNamespaces, err := c.ListNamespaces(ctx)\n```"
+  evidence_url: https://github.com/openbao/openbao/pull/2362
+  category_confidence: keyword
+- id: c_2
+  file: vault/core.go
+  start_line: 3287
+  end_line: 3287
+  title: '```suggestion'
+  description: "```suggestion\n\tallNamespaces, err := c.ListNamespaces(ctx)\n```"
+  evidence_url: https://github.com/openbao/openbao/pull/2362
+  category_confidence: keyword
+- id: c_3
+  file: vault/core.go
+  start_line: 3395
+  end_line: 3395
+  title: '```suggestion'
+  description: "```suggestion\n\tnsList, err := c.ListNamespaces(ctx)\n```"
+  evidence_url: https://github.com/openbao/openbao/pull/2362
+  category_confidence: keyword
+- id: c_4
+  file: vault/core_metrics.go
+  start_line: 416
+  end_line: 416
+  title: '```suggestion'
+  description: "```suggestion\n\tallNamespaces, err := c.ListNamespaces(ctx)\n```"
+  evidence_url: https://github.com/openbao/openbao/pull/2362
+  category_confidence: keyword
+- id: c_5
+  agent: tests
+  file: vault/acl_test.go
+  title: This could just be a single test function with several calls to `t.Run(...)`.
+  description: This could just be a single test function with several calls to `t.Run(...)`.
+  evidence_url: https://github.com/openbao/openbao/pull/2362
+  category_confidence: keyword
+- id: c_6
+  file: vault/acl_test.go
+  start_line: 246
+  end_line: 246
+  title: '```suggestion'
+  description: "```suggestion\n\t\tt.Fatal(\"didn't expect root\")\n```\n\n... and probably just use testify"
+  evidence_url: https://github.com/openbao/openbao/pull/2362
+  category_confidence: keyword
+- id: c_7
+  file: vault/mount.go
+  start_line: 2363
+  end_line: 2363
+  title: Would be nice to use `path.Join(...)` here.
+  description: Would be nice to use `path.Join(...)` here.
+  evidence_url: https://github.com/openbao/openbao/pull/2362
+  category_confidence: keyword
+- id: c_8
+  file: vault/namespace_store.go
+  start_line: 124
+  end_line: 124
+  title: '```suggestion'
+  description: '```suggestion
+
+    // NamespaceView scopes the passed storage down to the passed namespace.
+
+    ```'
+  evidence_url: https://github.com/openbao/openbao/pull/2362
+  category_confidence: keyword
+- id: c_9
+  file: vault/namespace_store.go
+  start_line: 130
+  end_line: 130
+  title: '```suggestion'
+  description: '```suggestion
+
+    // NamespaceBarrierPrefix returns the namespace''s storage prefix.
+
+    ```'
+  evidence_url: https://github.com/openbao/openbao/pull/2362
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

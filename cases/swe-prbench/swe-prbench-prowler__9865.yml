@@ -1,0 +1,67 @@
+id: swe-prbench-prowler__9865
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/prowler-cloud/prowler.git
+pr_url: https://github.com/prowler-cloud/prowler/pull/9865
+base: 5407f3c68ea65a184bbb1ee484a21a17a20c6b23
+head: bbd6da60b62dc73d7632a7c75e80ebdeaf6ab5f0
+language: Python
+title: 'feat(aws): add check rds_instance_extended_support'
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: prowler/providers/aws/services/rds/rds_instance_extended_support/rds_instance_extended_support.metadata.json
+  start_line: 4
+  end_line: 4
+  title: '```suggestion'
+  description: "```suggestion\n    \"CheckTitle\": \"RDS instance is not enrolled in RDS Extended Support\",\n```"
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9865
+  category_confidence: keyword
+- id: c_2
+  file: prowler/providers/aws/services/rds/rds_instance_extended_support/rds_instance_extended_support.metadata.json
+  start_line: 15
+  end_line: 15
+  title: '```suggestion'
+  description: "```suggestion\n    \"Description\": \"**RDS DB instances** are evaluated for enrollment in Amazon\
+    \ RDS Extended Support. The check fails if `EngineLifecycleSupportis` set to `open-source-rds-extended-support`,\
+    \ indicating the instance will incur additional charges after standard support ends.\",\n```"
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9865
+  category_confidence: keyword
+- id: c_3
+  file: prowler/providers/aws/services/rds/rds_instance_extended_support/rds_instance_extended_support.metadata.json
+  start_line: 17
+  end_line: 17
+  title: '```suggestion'
+  description: "```suggestion\n    \"RelatedUrl\": \"\",\n```"
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9865
+  category_confidence: keyword
+- id: c_4
+  file: prowler/providers/aws/services/rds/rds_instance_extended_support/rds_instance_extended_support.metadata.json
+  start_line: 32
+  end_line: 32
+  title: '```suggestion'
+  description: "```suggestion\n            \"Url\": \"https://hub.prowler.com/check/rds_instance_extended_support\"\
+    \n```"
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9865
+  category_confidence: keyword
+- id: c_5
+  agent: conventions
+  file: prowler/CHANGELOG.md
+  title: Please, move it to the current UNRELEASED version and follow the same style as other new checks in the
+    Added section
+  description: Please, move it to the current UNRELEASED version and follow the same style as other new checks in
+    the Added section
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9865
+  category_confidence: keyword
+- id: c_6
+  file: codecov.yml
+  title: Please, remove this changes. Don't worry about codecov since it's not a blocker for merging PRs, I'll talk
+    with the team
+  description: Please, remove this changes. Don't worry about codecov since it's not a blocker for merging PRs,
+    I'll talk with the team about this to see if there is a problem with the current settings.
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9865
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

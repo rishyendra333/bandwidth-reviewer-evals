@@ -1,0 +1,66 @@
+id: qodo-dify-13
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/dify.git
+pr_url: https://github.com/agentic-review-benchmarks/dify/pull/13
+head: refs/pull/13/head
+title: dify
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: api/core/workflow/graph_engine/graph_traversal/skip_propagator.py
+  start_line: 63
+  end_line: 63
+  rule: Backend Code Must Use Logging Instead of Print Statements
+  title: Print statement in production code
+  description: The rule requires that all logging in production code must be performed using logger = logging.getLogger(__name__)
+    declared at module top, with no print() statements outside of test files
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/13
+- id: q2
+  file: api/core/workflow/graph_engine/graph_traversal/skip_propagator.py
+  start_line: 62
+  end_line: 64
+  title: Node execution started before being enqueued and marked as TAKEN
+  description: 'The `start_execution` method is called before `enqueue_node`, which violates the expected state
+    machine flow. The node is added to the `_executing_nodes` set before it''s marked as TAKEN or added to the ready
+    queue. This creates a race condition where concurrent operations might observe a node in the executing state
+    while it''s still in UNKNOWN state, leading to inconsistent state validation failures. The correct order should
+    be: first enqueue (which marks as TAKEN and adds to queue), then start execution tracking.'
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/13
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: api/core/workflow/graph_engine/graph_traversal/skip_propagator.py
+  start_line: 83
+  end_line: 86
+  title: Edge marked as skipped after recursive propagation breaks skip chain
+  description: In `_propagate_skip_to_node`, the edge is marked as skipped AFTER the recursive call to `propagate_skip_from_edge`.
+    During the recursive propagation, the edge state is still UNKNOWN rather than SKIPPED. The `propagate_skip_from_edge`
+    method analyzes incoming edge states and stops processing if any edge is UNKNOWN (line 56). This causes the
+    skip propagation to terminate prematurely, leaving downstream nodes in an incorrect state instead of properly
+    propagating the skip status through the entire dependency chain.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/13
+  category_confidence: keyword
+- id: q4
+  agent: conventions
+  file: api/tests/unit_tests/core/workflow/graph_engine/graph_traversal/test_skip_propagator.py
+  start_line: 192
+  end_line: 198
+  rule: Python Functions Must Include Type Annotations
+  title: Nested helper function missing type annotations
+  description: This function definition lacks a type annotation for its parameter and return value, violating the
+    requirement that all Python function definitions include type hints for parameters and return types.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/13
+- id: q5
+  agent: conventions
+  file: api/tests/unit_tests/core/workflow/graph_engine/graph_traversal/test_skip_propagator.py
+  start_line: 201
+  end_line: 207
+  rule: Python Functions Must Include Type Annotations
+  title: Nested helper function missing type annotations
+  description: This function definition lacks a type annotation for its parameter and return value, violating the
+    requirement that all Python function definitions include type hints for parameters and return types.
+  evidence_url: https://github.com/agentic-review-benchmarks/dify/pull/13
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

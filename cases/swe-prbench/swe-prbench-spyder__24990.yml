@@ -1,0 +1,263 @@
+id: swe-prbench-spyder__24990
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/spyder-ide/spyder.git
+pr_url: https://github.com/spyder-ide/spyder/pull/24990
+base: d2fdc7f3f3685fb246acc588f0cd93fd1e30d98e
+head: ab823255c39e95c4bfa7985be5b1207dd3b254b2
+language: Python
+title: 'PR: Add option to set a custom Conda executable'
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: spyder/config/main.py
+  start_line: 149
+  end_line: 149
+  title: "```suggestion\r"
+  description: "```suggestion\r\n              'custom_conda': False,\r\n```\r\n\r\nDon't use camel case for option\
+    \ names."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_2
+  agent: conventions
+  file: spyder/plugins/ipythonconsole/utils/kernelspec.py
+  start_line: 167
+  end_line: 167
+  title: "```suggestion\r"
+  description: "```suggestion\r\n                conda_exe = self.get_conf(\r\n                    'conda_path',\
+    \ section='main_interpreter'\r\n                )\r\n```\r\n\r\nFix code style."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_3
+  file: spyder/plugins/ipythonconsole/utils/kernelspec.py
+  start_line: 168
+  end_line: 168
+  title: "```suggestion\r"
+  description: "```suggestion\r\n                if not conda_exe:\r\n```\r\n\r\nThe option we set in our config\
+    \ system is an empty string, not `None`."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_4
+  file: spyder/plugins/ipythonconsole/utils/kernelspec.py
+  start_line: 176
+  end_line: 176
+  title: "```suggestion\r"
+  description: "```suggestion\r\n                        \"system to activate the kernel's environment. Please set\
+    \ \"\r\n                        \"the path of one of their executables in \"\r\n                        \"<i>Preferences\
+    \ > Python interpreter > Conda \"\r\n                        \"executable</i>\"\r\n```\r\n\r\nImprove message."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_5
+  agent: conventions
+  file: spyder/plugins/maininterpreter/confpage.py
+  start_line: 185
+  end_line: 185
+  title: "```suggestion\r"
+  description: "```suggestion\r\n            validate_reason=_(\r\n                \"The selected file is not a\
+    \ valid conda executable\"\r\n            ),\r\n```\r\n\r\nFix code style."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_6
+  file: spyder/plugins/maininterpreter/confpage.py
+  start_line: 193
+  end_line: 193
+  title: "```suggestion\r"
+  description: "```suggestion\r\n            self.get_option('custom_conda')\r\n```\r\n\r\nChange option name."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_7
+  agent: conventions
+  file: spyder/plugins/maininterpreter/confpage.py
+  start_line: 172
+  end_line: 172
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        conda_group = QGroupBox(_(\"Conda executable\"))\r\n        conda_layout\
+    \ = QVBoxLayout()\r\n```\r\n\r\nRename QGroupBox to be more meaningful and remove unnecessary label."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_8
+  file: spyder/plugins/maininterpreter/confpage.py
+  start_line: 178
+  end_line: 178
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        custom_conda_check = self.create_checkbox(\r\n            _(\"Set the path\
+    \ to a custom Conda, Mamba or Micromamba executable\"),\r\n            \"custom_conda\"\r\n        )\r\n   \
+    \     conda_layout.addWidget(custom_conda_check)\r\n```\r\n\r\n- No need for the checkbox to be a class attribute.\r\
+    \n- Improve its text.\r\n- Change option name to go with my suggestion above."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_9
+  file: spyder/plugins/maininterpreter/confpage.py
+  start_line: 180
+  end_line: 180
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        conda_path = self.create_browsefile(\r\n            \"\",\r\n```\r\n\r\n\
+    - No need to have this as a class attribute.\r\n- We don't need a label before the lineedit."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_10
+  file: spyder/plugins/maininterpreter/confpage.py
+  start_line: 189
+  end_line: 189
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        conda_path.setStyleSheet(\"margin-left: 3px\")\r\n        conda_path.textbox.setMinimumWidth(400)\r\
+    \n        conda_layout.addWidget(conda_path)\r\n\r\n```\r\n\r\n- Make `conda_path` a regular variable\r\n- Add\
+    \ a space for clarity."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_11
+  agent: conventions
+  file: spyder/plugins/maininterpreter/confpage.py
+  start_line: 196
+  end_line: 196
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        custom_conda_check.checkbox.toggled.connect(conda_path.setEnabled)\r\n\
+    ```\r\n\r\nFix code style and don't use attributes."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_12
+  file: spyder/plugins/maininterpreter/confpage.py
+  start_line: 198
+  end_line: 198
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        self.conda_edit = conda_path.textbox\r\n```\r\n\r\nFix attribute."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_13
+  file: spyder/utils/conda.py
+  start_line: 284
+  end_line: 284
+  title: "```suggestion\r"
+  description: "```suggestion\r\n\r\n    if not os.path.isfile(conda_executable):\r\n        return False\r\n\r\n\
+    ```\r\n\r\nFor clarity."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_14
+  file: spyder/utils/conda.py
+  start_line: 289
+  end_line: 289
+  title: "```suggestion\r"
+  description: "```suggestion\r\n\r\n    try:\r\n```\r\n\r\nFor clarity."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_15
+  file: spyder/plugins/ipythonconsole/utils/kernelspec.py
+  start_line: 164
+  end_line: 164
+  title: "```suggestion\r"
+  description: "```suggestion\r\n                conda_exe = (\r\n```"
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_16
+  file: spyder/plugins/ipythonconsole/utils/kernelspec.py
+  start_line: 166
+  end_line: 166
+  title: "```suggestion\r"
+  description: "```suggestion\r\n                    self.get_conf(\"conda_path\", section=\"main_interpreter\"\
+    )\r\n                    if self.get_conf(\r\n                        \"custom_conda\", section=\"main_interpreter\"\
+    \r\n                    )\r\n                    else None\r\n                )\r\n\r\n```\r\n\r\nCheck if `custom_conda`\
+    \ is set to use the path added under that option."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_17
+  file: spyder/plugins/ipythonconsole/utils/kernelspec.py
+  start_line: 175
+  end_line: 175
+  title: "```suggestion\r"
+  description: "```suggestion\r\n                        \"system to activate the kernel's environment.<br><br>\"\
+    \r\n                        \"Please set the path for one of their executables in \"\r\n```\r\n\r\nAdd message\
+    \ about Preferences to a new line to make it more visible and improve it a bit."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_18
+  file: spyder/plugins/ipythonconsole/utils/kernelspec.py
+  start_line: 181
+  end_line: 181
+  title: '@CAM-Gerlach, please take a look at this string to see if it can be improved.'
+  description: '@CAM-Gerlach, please take a look at this string to see if it can be improved.'
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_19
+  file: spyder/plugins/maininterpreter/confpage.py
+  start_line: 167
+  end_line: 167
+  title: And also to this one @CAM-Gerlach.
+  description: And also to this one @CAM-Gerlach.
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_20
+  file: spyder/plugins/maininterpreter/confpage.py
+  start_line: 202
+  end_line: 202
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        vlayout.addWidget(conda_group)\r\n        vlayout.addWidget(umr_group)\r\
+    \n```\r\n\r\nThis should go right after Python interpreter as it is has a similar purpose (setting the path\
+    \ to Conda vs. Python) rather than being split by a completely unrelated UMR section."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_21
+  file: spyder/plugins/maininterpreter/confpage.py
+  start_line: 164
+  end_line: 164
+  title: Also, you should presumably re-order this whole block of code to match the section order, since this is
+    being newly adde
+  description: Also, you should presumably re-order this whole block of code to match the section order, since this
+    is being newly added.
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_22
+  file: spyder/plugins/maininterpreter/confpage.py
+  start_line: 162
+  end_line: 162
+  title: "```suggestion\r"
+  description: "```suggestion\r\n        # Conda executable path\r\n```\r\n\r\nReplace this wording with something\
+    \ that actually makes sense in English and means what I'm guessing you intend"
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_23
+  file: spyder/plugins/ipythonconsole/utils/kernelspec.py
+  start_line: 171
+  end_line: 171
+  title: Can Spyder pre-emptively check this and warn about it when selecting an interpreter, so the user doesn't
+    have to save an
+  description: Can Spyder pre-emptively check this and warn about it when selecting an interpreter, so the user
+    doesn't have to save an interpreter path and try to launch a kernel only to see it fail and have to navigate
+    all the way back to the Python interpreter preference pane and set the Conda executable?
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_24
+  file: spyder/plugins/maininterpreter/confpage.py
+  start_line: 169
+  end_line: 169
+  title: Make the checkbox text itself more correct, clear, concise and appropriate for the context, and add a tip
+    with an explan
+  description: "Make the checkbox text itself more correct, clear, concise and appropriate for the context, and\
+    \ add a tip with an explanation for why a user might need to set this.\r\n\r\n```suggestion\r\n            _(\"\
+    Use a custom Conda/Mamba/Micromamba executable\"),\r\n            \"custom_conda\",\r\n            tip=_(\r\n\
+    \                \"Use the specified Conda, Mamba or Micromamba instead of \"\r\n                \"finding the\
+    \ executable from the interpreter path. \"\r\n                \"Required if using a custom Conda prefix with\
+    \ a Conda/Mamba \"\r\n                \"installed at a non-standard location.\"\r\n            ),\r\n      \
+    \  )\r\n```"
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_25
+  file: spyder/plugins/maininterpreter/confpage.py
+  start_line: 177
+  end_line: 177
+  title: "```suggestion\r"
+  description: "```suggestion\r\n                \"The selected file is not a valid Conda executable\"\r\n```"
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+- id: c_26
+  agent: conventions
+  file: spyder/config/main.py
+  start_line: 156
+  end_line: 156
+  title: "```suggestion\r"
+  description: "```suggestion\r\n              'conda_path': '',\r\n```\r\n\r\nSince we're touching this line anyway,\
+    \ may as well use our modern, easier-to-maintain code style."
+  evidence_url: https://github.com/spyder-ide/spyder/pull/24990
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

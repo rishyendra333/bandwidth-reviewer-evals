@@ -1,0 +1,55 @@
+id: swe-prbench-openbao__2232
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/openbao/openbao.git
+pr_url: https://github.com/openbao/openbao/pull/2232
+base: aca5f6c98e635f147c082e17e5f4b800ff526c1e
+head: 3e706c8b8a3975a7bf603d75c0156beaa9675b0b
+language: Go
+title: '`HandleTuneWriteCommon` refactor'
+tags:
+- refactor
+- Type1_Direct
+expected:
+- id: c_1
+  file: vault/logical_system.go
+  start_line: 1908
+  end_line: 1908
+  title: I think this warning is misplaced?
+  description: I think this warning is misplaced?
+  evidence_url: https://github.com/openbao/openbao/pull/2232
+  category_confidence: keyword
+- id: c_2
+  file: vault/logical_system.go
+  start_line: 1896
+  end_line: 1896
+  title: Should happen after potential rollbacks. So probably `defer` this at the start.
+  description: Should happen after potential rollbacks. So probably `defer` this at the start.
+  evidence_url: https://github.com/openbao/openbao/pull/2232
+  category_confidence: keyword
+- id: c_3
+  agent: conventions
+  file: vault/logical_system.go
+  start_line: 1578
+  end_line: 1578
+  title: Should probably have a doc comment to explain this crime.
+  description: Should probably have a doc comment to explain this crime.
+  evidence_url: https://github.com/openbao/openbao/pull/2232
+  category_confidence: keyword
+- id: c_4
+  file: vault/logical_system.go
+  start_line: 1683
+  end_line: 1683
+  title: '❤️ '
+  description: '❤️ '
+  evidence_url: https://github.com/openbao/openbao/pull/2232
+  category_confidence: keyword
+- id: c_5
+  file: vault/logical_system.go
+  start_line: 1713
+  end_line: 1713
+  title: '❤️ '
+  description: '❤️ '
+  evidence_url: https://github.com/openbao/openbao/pull/2232
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

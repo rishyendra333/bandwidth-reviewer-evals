@@ -1,0 +1,95 @@
+id: qodo-redis-2
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/redis.git
+pr_url: https://github.com/agentic-review-benchmarks/redis/pull/2
+head: refs/pull/2/head
+title: redis
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: src/cluster_asm.c
+  start_line: 1012
+  end_line: 1023
+  rule: Build Must Compile Without Warnings When -Werror is Enabled
+  title: Unused variable causes compilation warning
+  description: The rule requires that compilation completes successfully with no warnings when -Werror flag is enabled.
+    The code contains an unused variable 'total_ranges' that triggers a compilation warning.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/2
+- id: q2
+  agent: blast-radius
+  file: src/cluster.c
+  start_line: 1876
+  end_line: 1880
+  title: Incorrect comparison logic causes false negatives when comparing slot ranges
+  description: The slotRangeArrayIsEqual function checks if the number of ranges are equal before normalizing and
+    merging adjacent ranges. This causes the function to incorrectly return false (0) when comparing two slot range
+    arrays that represent the same slots but have different numbers of ranges before merging. For example, comparing
+    [1000-1001, 1002-1003] (2 ranges) with [1000-1003] (1 range) will return false even though they represent the
+    same slots after merging. This breaks the task lookup functionality in asmLookupTaskBySlotRangeArray, preventing
+    correct task identification when slot ranges are specified in different but equivalent formats.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/2
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: src/cluster.c
+  start_line: 2014
+  end_line: 2019
+  title: Memory leak due to missing error message reply to client
+  description: 'In parseSlotRangesOrReply, when slot range validation fails, the error message allocated by slotRangeArrayNormalizeAndValidate
+    is freed with sdsfree(err) but never sent to the client via addReplyErrorSds. This causes two problems: the
+    client receives no error message explaining why their command failed, making debugging difficult, and it breaks
+    the expected behavior where addReplyErrorSds transfers ownership of the sds string. The original PR intended
+    to always send validation errors to the client for proper error reporting.'
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/2
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: src/cluster_asm.c
+  start_line: 3306
+  end_line: 3307
+  title: Incorrect accumulation of trim job key count across multiple jobs
+  description: The asmActiveTrimStart function uses += instead of = when setting active_trim_current_job_keys, causing
+    the counter to accumulate values across multiple trim jobs instead of being reset for each new job. This leads
+    to incorrect key count reporting in logs and metrics. When multiple trim operations execute sequentially, the
+    counter will show inflated values (sum of all previous jobs plus current job) rather than the accurate count
+    for the current job. This breaks the observability feature added in the PR that logs the number of keys being
+    processed.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/2
+  category_confidence: keyword
+- id: q5
+  agent: blast-radius
+  title: slotRangeArrayIsEqual mutates input arrays causing data corruption
+  description: The slotRangeArrayIsEqual function calls slotRangeArraySortAndMerge on both input parameters, which
+    modifies them in-place by sorting and merging adjacent ranges. This causes critical data corruption when the
+    function is used to compare slot ranges, as it will inadvertently modify the caller's data structures. For example,
+    when asmLookupTaskBySlotRangeArray calls this function at line 579, it corrupts the stored task->slots data.
+    Similarly, at line 1917 in the migrate command handler, calling slotRangeArrayIsEqual(slots, task->slots) will
+    corrupt the existing task's slot range information. This breaks the integrity of stored task data and can lead
+    to incorrect task lookups, corrupted logging output, and unpredictable behavior throughout the ASM system.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/2
+  category_confidence: keyword
+- id: q6
+  title: Helper function asmCountKeysInSlots violates static function encapsulation rule
+  description: 'The asmCountKeysInSlots function is only used within cluster_asm.c (at lines 1041, 1045, 1055, and
+    3307) but is declared without the ''static'' keyword. According to AGENTS.md Rule #7, internal helper functions
+    that are only used within a single source file must be declared static to enforce proper encapsulation and prevent
+    symbol pollution. The function is not declared in any header file, confirming it is intended as an internal
+    implementation detail. This violates the repository''s explicit compliance rules and could cause symbol conflicts
+    if another compilation unit defines a function with the same name.'
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/2
+  category_confidence: keyword
+- id: q7
+  agent: conventions
+  file: src/cluster_asm.c
+  start_line: 1008
+  end_line: 1023
+  rule: 'Rule 7: Internal Helper Functions Must Be Declared Static'
+  title: Non-static internal helper function exported as global symbol
+  description: asmCountKeysInSlots is introduced as a file-local helper (not declared in any header and used only
+    within src/cluster_asm.c in this diff), but it is declared without the 'static' keyword, making it globally
+    visible and violating the encapsulation rule for internal helpers.
+  evidence_url: https://github.com/agentic-review-benchmarks/redis/pull/2
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

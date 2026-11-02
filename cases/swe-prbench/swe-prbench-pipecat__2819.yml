@@ -1,0 +1,84 @@
+id: swe-prbench-pipecat__2819
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/pipecat-ai/pipecat.git
+pr_url: https://github.com/pipecat-ai/pipecat/pull/2819
+base: 6ac0c344132af3ceb2aae1b1ea78dfb771c2a599
+head: 5b1a18242100051735f98490dd12aa08ce0e311c
+language: Python
+title: 'feat: Add support for bulbul:v3'
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: src/pipecat/services/sarvam/tts.py
+  start_line: 25
+  end_line: 25
+  title: '`StartInterruptionFrame` has been deprecated. `InterruptionFrame` is the correct frame. Can you revert
+    this change?'
+  description: '`StartInterruptionFrame` has been deprecated. `InterruptionFrame` is the correct frame. Can you
+    revert this change?'
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2819
+  category_confidence: keyword
+- id: c_2
+  file: src/pipecat/services/sarvam/tts.py
+  start_line: 123
+  end_line: 123
+  title: Do you want to include a description here so that the implementation matches between the Http and Websocket
+    service clas
+  description: Do you want to include a description here so that the implementation matches between the Http and
+    Websocket service classes?
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2819
+  category_confidence: keyword
+- id: c_3
+  agent: conventions
+  file: src/pipecat/services/sarvam/tts.py
+  start_line: 335
+  end_line: 335
+  title: These newlines are required for docstring formatting. Can you add them back in?
+  description: These newlines are required for docstring formatting. Can you add them back in?
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2819
+  category_confidence: keyword
+- id: c_4
+  file: src/pipecat/services/sarvam/tts.py
+  start_line: 532
+  end_line: 532
+  title: "Should be `InterruptionFrame`.\r"
+  description: "Should be `InterruptionFrame`.\r\n\r\n```suggestion\r\n        if isinstance(frame, (TTSStoppedFrame,\
+    \ InterruptionFrame)):\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2819
+  category_confidence: keyword
+- id: c_5
+  file: src/pipecat/services/sarvam/tts.py
+  start_line: 427
+  end_line: 427
+  title: "Maybe this would be more DRY:\r"
+  description: "Maybe this would be more DRY:\r\n```\r\n# Build base settings common to all models\r\nself._settings\
+    \ = {\r\n    \"target_language_code\": (\r\n        self.language_to_service_language(params.language)\r\n \
+    \       if params.language\r\n        else \"en-IN\"\r\n    ),\r\n    \"speaker\": voice_id,\r\n    \"speech_sample_rate\"\
+    : 0,\r\n    \"enable_preprocessing\": params.enable_preprocessing,\r\n    \"min_buffer_size\": params.min_buffer_size,\r\
+    \n    \"max_chunk_length\": params.max_chunk_length,\r\n    \"output_audio_codec\": params.output_audio_codec,\r\
+    \n    \"output_audio_bitrate\": params.output_audio_bitrate,\r\n}\r\n\r\n# Add model-specific parameters\r\n\
+    if model in (\"bulbul:v3-beta\", \"bulbul:v3\"):\r\n    self._settings.update({\r\n        \"temperature\":\
+    \ getattr(params, \"temperature\", 0.6),\r\n        \"model\": model,\r\n    })\r\nelse:\r\n    self._settings.update({\r\
+    \n        \"pitch\": params.pitch,\r\n        \"pace\": params.pace,\r\n        \"loudness\": params.loudness,\r\
+    \n    })\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2819
+  category_confidence: keyword
+- id: c_6
+  file: src/pipecat/services/sarvam/tts.py
+  start_line: 158
+  end_line: 158
+  title: "Same here. More DRY:\r"
+  description: "Same here. More DRY:\r\n```\r\n# Build base settings common to all models\r\nself._settings = {\r\
+    \n    \"language\": (\r\n        self.language_to_service_language(params.language)\r\n        if params.language\r\
+    \n        else \"en-IN\"\r\n    ),\r\n    \"enable_preprocessing\": params.enable_preprocessing,\r\n}\r\n\r\n\
+    # Add model-specific parameters\r\nif model in (\"bulbul:v3-beta\", \"bulbul:v3\"):\r\n    self._settings.update({\r\
+    \n        \"temperature\": getattr(params, \"temperature\", 0.6),\r\n        \"model\": model,\r\n    })\r\n\
+    else:\r\n    self._settings.update({\r\n        \"pitch\": params.pitch,\r\n        \"pace\": params.pace,\r\
+    \n        \"loudness\": params.loudness,\r\n    })\r\n```"
+  evidence_url: https://github.com/pipecat-ai/pipecat/pull/2819
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

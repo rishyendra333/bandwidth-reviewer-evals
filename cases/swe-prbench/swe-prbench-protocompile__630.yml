@@ -1,0 +1,22 @@
+id: swe-prbench-protocompile__630
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/bufbuild/protocompile.git
+pr_url: https://github.com/bufbuild/protocompile/pull/630
+base: 9afd4296dfe2609882eb9844c478d49bc265683c
+head: 640b8d223aa4a3f5c6ca443d779099ee7cf35810
+language: Go
+title: Fix InverseLocation for EOF lookups
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: experimental/source/file.go
+  start_line: 229
+  end_line: 229
+  title: Column is always positive, so this branch is redundant. Replace with `offset += column`.
+  description: Column is always positive, so this branch is redundant. Replace with `offset += column`.
+  evidence_url: https://github.com/bufbuild/protocompile/pull/630
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

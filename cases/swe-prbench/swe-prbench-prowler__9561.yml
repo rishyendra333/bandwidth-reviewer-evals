@@ -1,0 +1,31 @@
+id: swe-prbench-prowler__9561
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/prowler-cloud/prowler.git
+pr_url: https://github.com/prowler-cloud/prowler/pull/9561
+base: c83374d4ed3d224453618c8295239077b7f26fbe
+head: 3b28408515691d79cc9551278f131129e59c1ca4
+language: Python
+title: 'feat(ui): add Risk Radar component with category filtering'
+tags:
+- feature
+- Type2_Contextual
+expected:
+- id: c_1
+  file: ui/lib/categories.ts
+  start_line: 7
+  end_line: 7
+  title: '```suggestion'
+  description: "```suggestion\n * - \"iam\" -> \"Iam\" \n```\ncan we leave this as `IAM`?"
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9561
+  category_confidence: keyword
+- id: c_2
+  file: ui/components/filters/active-filter-badge.tsx
+  start_line: 50
+  end_line: 50
+  title: Was this intentional?
+  description: Was this intentional?
+  evidence_url: https://github.com/prowler-cloud/prowler/pull/9561
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

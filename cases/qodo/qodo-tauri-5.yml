@@ -1,0 +1,92 @@
+id: qodo-tauri-5
+source: qodo
+label_quality: tool
+repo: https://github.com/agentic-review-benchmarks/tauri.git
+pr_url: https://github.com/agentic-review-benchmarks/tauri/pull/5
+head: refs/pull/5/head
+title: tauri
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: crates/tauri-cli/src/interface/rust/desktop.rs
+  start_line: 350
+  end_line: 361
+  rule: Unsafe Code Must Include Safety Documentation
+  title: Unsafe block lacks safety documentation
+  description: The rule requires unsafe code blocks to include comprehensive comments explaining why the code is
+    safe, what invariants must be maintained, and under what conditions the code is valid. This unsafe block uses
+    mem::zeroed() and calls libc::ioctl() without documenting the safety invariants.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/5
+- id: q2
+  agent: blast-radius
+  file: crates/tauri-cli/src/helpers/cargo_manifest.rs
+  start_line: 59
+  end_line: 59
+  title: Missing tauri_dir parameter causes workspace resolution to use wrong directory
+  description: The `get_workspace_dir()` function is called without the required `tauri_dir` parameter in `cargo_manifest_and_lock()`.
+    This function now requires `tauri_dir` to correctly resolve the workspace directory after the refactoring. Without
+    it, the code will fail to compile since `get_workspace_dir()` signature was changed to require a `&Path` parameter
+    throughout the codebase. This breaks the Cargo.lock resolution logic which is critical for determining package
+    versions and dependencies.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/5
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: crates/tauri-cli/src/helpers/config.rs
+  start_line: 258
+  end_line: 261
+  title: Configuration merge bypasses validation when merging with empty configs
+  description: The `merge_config_with` function returns early with `Ok(())` when `merge_configs.is_empty()`, but
+    this skips critical validation and state updates that should occur even when no merge is performed. The original
+    code in `merge_with` returned the handle, maintaining the contract that callers could safely use the config.
+    This early return can cause downstream code to operate on stale or unvalidated configuration state, particularly
+    affecting build and dev commands that rely on properly initialized config metadata.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/5
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: crates/tauri-cli/src/helpers/config.rs
+  start_line: 73
+  end_line: 75
+  title: Missing directory parameter breaks WiX upgrade code validation
+  description: In `wix_settings`, the environment variable check `std::env::var_os("TAURI_BUNDLER_WIX_FIPS_COMPLIANT")`
+    was changed but the subsequent check incorrectly compares `OsString` with a string literal "true". The original
+    code used `std::env::var()` which returns a `String`, but `var_os()` returns `OsString` which cannot be directly
+    compared with `==` against a string slice. This breaks FIPS compliance detection for WiX installers, potentially
+    creating non-compliant Windows builds when FIPS mode is required.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/5
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: crates/tauri-cli/src/helpers/app_paths.rs
+  start_line: 28
+  end_line: 147
+  rule: 'Rule 7: Public APIs Must Include Documentation Comments'
+  title: New public struct and function lack rustdoc comments
+  description: '`Dirs` and `resolve_dirs` are newly introduced public API items but have no `///` documentation
+    comments as required.'
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/5
+- id: q6
+  agent: conventions
+  file: crates/tauri-cli/src/helpers/config.rs
+  start_line: 245
+  end_line: 330
+  rule: 'Rule 7: Public APIs Must Include Documentation Comments'
+  title: New public config functions lack rustdoc comments
+  description: The newly introduced public functions `get_config`, `reload_config`, and `merge_config_with` have
+    no `///` documentation comments, violating the requirement that public APIs be documented.
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/5
+- id: q7
+  agent: conventions
+  file: crates/tauri-cli/src/helpers/app_paths.rs
+  start_line: 127
+  end_line: 145
+  rule: 'Rule 16: Functions Should Return Result Types for Fallible Operations'
+  title: New/modified path resolution introduces panics/unwraps for fallible operations
+  description: '`resolve_dirs` uses `panic!` and `unwrap()` (`tauri.parent().unwrap()`) for fallible operations
+    (project discovery/path parent resolution) instead of returning a `Result`, violating the rule to make failure
+    explicit rather than panicking.'
+  evidence_url: https://github.com/agentic-review-benchmarks/tauri/pull/5
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

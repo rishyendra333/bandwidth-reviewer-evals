@@ -1,0 +1,296 @@
+id: swe-prbench-Detox__4793
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/wix/Detox.git
+pr_url: https://github.com/wix/Detox/pull/4793
+base: aa89dfa49c5b929a56dadfa5230865dc3000fb2f
+head: 8188a5899053aa00460790658e4cda25b5cc57d9
+language: JavaScript
+title: 'Semantic matching basics #4788'
+tags:
+- feature
+- Type3_Latent_Candidate
+expected:
+- id: c_1
+  file: detox/src/android/matchers/native.js
+  start_line: 54
+  end_line: 54
+  title: Comments feel redundant here, code will be better without
+  description: Comments feel redundant here, code will be better without
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_2
+  file: detox/src/ios/expectTwo.js
+  start_line: 456
+  end_line: 456
+  title: Comments feel redundant here, code will be better without
+  description: Comments feel redundant here, code will be better without
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_3
+  file: detox/src/android/matchers/native.js
+  start_line: 44
+  end_line: 44
+  title: This would more likely be better with one of the func-programming options (map / reduce / ...)
+  description: This would more likely be better with one of the func-programming options (map / reduce / ...)
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_4
+  file: detox/src/utils/semanticTypes.js
+  start_line: 96
+  end_line: 96
+  title: no need to export this
+  description: 'no need to export this
+
+    ```suggestion
+
+    ```'
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_5
+  file: detox/src/android/matchers/native.js
+  start_line: 36
+  end_line: 36
+  title: '```suggestion'
+  description: "```suggestion\n    if (isSemanticType(value)) {\n```\nSince the API's scope is very specific, I\
+    \ think it can be better- (and not over-) fitted for its specific usage, which would yielding a more idiomatic\
+    \ code.\n"
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_6
+  file: detox/detox.d.ts
+  start_line: 1135
+  end_line: 1135
+  title: I know it's going to be redundant but there's going to be great value in having the various semantic types
+    defined as an
+  description: "I know it's going to be redundant but there's going to be great value in having the various semantic\
+    \ types defined as an explicit typescript type.\nSomething like:\n\n```\n            type(typeOrSemanticType:\
+    \ SemanticMatchingTypes | string): NativeMatcher;\n```\n"
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_7
+  file: detox/src/utils/semanticTypes.js
+  title: feels weird to think of this as a "general-purpose" util. it's super-coupled with the Detox matchers, and
+    should therefo
+  description: feels weird to think of this as a "general-purpose" util. it's super-coupled with the Detox matchers,
+    and should therefore reside somewhere that would be more matcher-specific.
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_8
+  agent: blast-radius
+  file: detox/src/utils/semanticTypes.js
+  start_line: 97
+  end_line: 97
+  title: 'The API names are a bit long. We can probably make them more concise. For example:'
+  description: "The API names are a bit long. We can probably make them more concise. For example:\n```suggestion\n\
+    \  getClasses,\n```\n\nAnd then on the call site:\n```diff\n- const { getClassNamesForSemanticType, getAvailableSemanticTypes\
+    \ } = require('../../utils/semanticTypes');\n+ const semanticTypes = require('../../utils/semanticTypes');\n\
+    \nsemanticTypes.getClasses(type, platform)\n```"
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_9
+  file: detox/src/utils/semanticTypes.js
+  start_line: 82
+  end_line: 82
+  title: I'm having doubts about whether these errors are the right approach for this. Perhaps we need a change
+    in granularity, o
+  description: I'm having doubts about whether these errors are the right approach for this. Perhaps we need a change
+    in granularity, or even consider dropping them. Let's discuss.
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_10
+  file: detox/src/utils/semanticTypes.js
+  start_line: 60
+  end_line: 60
+  title: How about adding `progress` as an alias of `activity-indicator`?
+  description: How about adding `progress` as an alias of `activity-indicator`?
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_11
+  file: detox/src/utils/semanticTypes.js
+  start_line: 63
+  end_line: 63
+  title: ' I don''t think `ReactProgressBarViewManager` is a view'
+  description: ' I don''t think `ReactProgressBarViewManager` is a view'
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_12
+  file: detox/src/utils/semanticTypes.js
+  start_line: 57
+  end_line: 57
+  title: I don't think `ReactPickerManager` is a view
+  description: I don't think `ReactPickerManager` is a view
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_13
+  file: detox/src/utils/semanticTypes.js
+  start_line: 51
+  end_line: 51
+  title: I think ReactSlider inherits SeekBar
+  description: 'I think ReactSlider inherits SeekBar
+
+    Let''s revisit the androids in whole list item by item'
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_14
+  file: detox/src/utils/semanticTypes.js
+  start_line: 27
+  end_line: 27
+  title: '`ReactViewGroup` is likely a generic base class, and not a button.'
+  description: '`ReactViewGroup` is likely a generic base class, and not a button.
+
+    In any case, this brings up a bigger question: Is a React button on Android even implemented using a Button,
+    to begin with? IIRC it is a composition of some other views that are not a native button.
+
+
+    If the answer is yes (and maybe even if it''s not), we should probably consider introducing more sophisticate
+    techniques in order to identify things based on their "type" (accessibility, maybe).'
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_15
+  agent: tests
+  file: detox/src/utils/semanticTypes.test.js
+  start_line: 42
+  end_line: 42
+  title: I think we could implement a for-each over a params matrix (type, platform) and perform a Jest snapshot-match
+    assertion,
+  description: I think we could implement a for-each over a params matrix (type, platform) and perform a Jest snapshot-match
+    assertion, and that would do it.
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_16
+  file: detox/src/utils/semanticTypes.test.js
+  start_line: 140
+  end_line: 140
+  title: This is definitely code-smell
+  description: This is definitely code-smell
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_17
+  file: detox/test/e2e/27.semantic-types.test.js
+  start_line: 75
+  end_line: 75
+  title: 'Would not it be much more reasonable to run `expect(...).not.toExist()`? '
+  description: "Would not it be much more reasonable to run `expect(...).not.toExist()`? \n\nBecause if you use\
+    \ `element(...)` - we don't even do a roundtrip from Node.js to the device and back."
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_18
+  file: detox/src/android/matchers/native.js
+  start_line: 12
+  end_line: 12
+  title: '```suggestion'
+  description: "```suggestion\n  matchers.reduce((acc, matcher) => acc.or(matcher));\n```\n\nSince you will have\
+    \ at least 1 element in matchers, better use this shorthand for `reduce`"
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_19
+  file: detox/test/e2e/27.semantic-types.test.js
+  start_line: 72
+  end_line: 72
+  title: If those elements don't exist, is there any sense to tap on Actions, though?
+  description: If those elements don't exist, is there any sense to tap on Actions, though?
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_20
+  file: detox/detox.d.ts
+  start_line: 1159
+  end_line: 1159
+  title: Maybe `SemanticElementType`? In any case, using plural form for `type` is rather on incorrect side of spectrum,
+    plus `se
+  description: Maybe `SemanticElementType`? In any case, using plural form for `type` is rather on incorrect side
+    of spectrum, plus `semantic matching type` feels like PR description / implementation detail, not the essence
+    of this type per se.
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_21
+  agent: conventions
+  file: detox/src/android/matchers/native.js
+  start_line: 41
+  end_line: 41
+  title: 'I would advise also to leave some metadata like:'
+  description: 'I would advise also to leave some metadata like:
+
+
+    ```
+
+    this._rawType = typeOrSemanticType
+
+    ```
+
+
+    So that this property travels as JSON to Client (Web socket).
+
+    This should help our Allure automatic steps creation to infer human-readable types.
+
+
+    🙏 '
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_22
+  file: detox/src/matchers/semanticTypes.js
+  start_line: 48
+  end_line: 48
+  title: '@markdevocht looks like we may want to add `RCTScrollViewComponentView`, also... per @ygreking ''s report
+    (RN77)'
+  description: '@markdevocht looks like we may want to add `RCTScrollViewComponentView`, also... per @ygreking ''s
+    report (RN77)'
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_23
+  file: detox/ios/DetoxSync
+  title: '@markdevocht do you need to change this DetoxSync file?'
+  description: '@markdevocht do you need to change this DetoxSync file?'
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_24
+  file: detox/src/ios/expectTwo.js
+  start_line: 10
+  end_line: 10
+  title: '```suggestion'
+  description: '```suggestion
+
+    ```'
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_25
+  file: detox/src/android/matchers/native.test.js
+  start_line: 2
+  end_line: 2
+  title: '```suggestion'
+  description: '```suggestion
+
+
+    ```'
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_26
+  agent: tests
+  file: detox/src/ios/expectTwo.test.js
+  start_line: 822
+  end_line: 822
+  title: I just noticed that you don't assert `rawType`, is there a good reason?
+  description: I just noticed that you don't assert `rawType`, is there a good reason?
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_27
+  agent: blast-radius
+  file: detox/test/src/app.js
+  start_line: 74
+  end_line: 74
+  title: Be careful regarding screen resolutions - we don't have scroll in the main menu - hence, "too many list
+    items" may break
+  description: Be careful regarding screen resolutions - we don't have scroll in the main menu - hence, "too many
+    list items" may break some tests which needs buttons which are already are hidden below the phone frame. Just
+    saying.
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+- id: c_28
+  file: detox/test/e2e/detox.config.js
+  start_line: 110
+  end_line: 110
+  title: Was that intended, @markdevocht ?
+  description: Was that intended, @markdevocht ?
+  evidence_url: https://github.com/wix/Detox/pull/4793
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

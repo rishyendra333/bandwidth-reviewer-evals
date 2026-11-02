@@ -1,0 +1,60 @@
+id: swe-prbench-operator__3197
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/tektoncd/operator.git
+pr_url: https://github.com/tektoncd/operator/pull/3197
+base: 879e3a5ecc47a52049aa9295ef13510bfb260edd
+head: 855130fea4f63c09e335b77425cc823b31abce35
+language: Go
+title: 'feat(result): disable watcher and retention-policy-agent on Hub cluster'
+tags:
+- feature
+- Type1_Direct
+expected:
+- id: c_1
+  agent: conventions
+  file: pkg/reconciler/shared/tektonconfig/result/result.go
+  start_line: 196
+  end_line: 196
+  title: 'nit: Can we use a more descriptive function name that clearly explains what this function does?'
+  description: 'nit: Can we use a more descriptive function name that clearly explains what this function does?'
+  evidence_url: https://github.com/tektoncd/operator/pull/3197
+  category_confidence: keyword
+- id: c_2
+  file: pkg/reconciler/shared/tektonconfig/result/result.go
+  start_line: 208
+  end_line: 208
+  title: Add debug log
+  description: 'Add debug log
+
+
+    log.Debug("Disabling watcher and retention-policy-agent for Hub cluster")'
+  evidence_url: https://github.com/tektoncd/operator/pull/3197
+  category_confidence: keyword
+- id: c_3
+  agent: security
+  file: pkg/reconciler/shared/tektonconfig/result/result.go
+  start_line: 195
+  end_line: 195
+  title: Add comment how the function uses override, it is not obvious
+  description: 'Add comment how the function uses override, it is not obvious
+
+    // This function injects deployment overrides into Options.Deployments. These overrides are applied
+
+    // during reconciliation and will force the specified deployments to use 0 replicas, regardless of
+
+    // the default values from the release manifests.
+
+    //
+
+    // Note: Even if the Deployments map is empty or nil, we create new entries with zero-value Deployment
+
+    // structs that only have Spec.Replicas set. This is intentional - accessing a non-existent map key
+
+    // returns a zero-value struct, which we then modify and insert as an override.
+
+    '
+  evidence_url: https://github.com/tektoncd/operator/pull/3197
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

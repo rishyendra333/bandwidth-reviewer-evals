@@ -1,0 +1,74 @@
+id: qodo-cal.com-5
+source: qodo
+label_quality: tool
+split: test
+repo: https://github.com/agentic-review-benchmarks/cal.com.git
+pr_url: https://github.com/agentic-review-benchmarks/cal.com/pull/5
+head: refs/pull/5/head
+title: cal.com
+tags:
+- injected
+expected:
+- id: q1
+  agent: conventions
+  file: companion/services/calcom.ts
+  start_line: 1655
+  end_line: 1662
+  rule: Custom Error Classes Must Use Hierarchical Structure with Typed Codes
+  title: Generic Error without typed codes
+  description: The rule requires custom error classes that extend from base error types (HttpError, CalendarAppError,
+    ErrorWithCode), include typed error codes for categorization, provide statusCode for HTTP errors, and include
+    relevant context (URL, method, cause). The code throws a generic Error object that lacks error categorization,
+    omits HTTP status codes, and fails to include the original error as cause for debugging context.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/5
+- id: q2
+  agent: blast-radius
+  file: companion/app/(tabs)/(event-types)/event-type-detail.tsx
+  start_line: 451
+  end_line: 460
+  title: Missing bookingUrl initialization breaks Preview and Copy Link functionality
+  description: The bookingUrl state variable is initialized but never populated from the fetched eventType data
+    in applyEventTypeData(). The original PR added 'if (eventType.bookingUrl) setBookingUrl(eventType.bookingUrl);'
+    to populate this state, but this line was removed. This causes handlePreview() and handleCopyLink() to always
+    fail with 'Booking URL not available' error, even when the API returns a valid bookingUrl. Users cannot preview
+    or copy links for their event types, breaking core functionality that was supposed to work with the new bookingUrl
+    field from API V2.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/5
+  category_confidence: keyword
+- id: q3
+  agent: blast-radius
+  file: companion/components/event-type-detail/tabs/BasicsTab.tsx
+  start_line: 257
+  end_line: 276
+  title: URL prefix displays protocol in read-only text field causing visual corruption
+  description: The URL prefix display now incorrectly includes the protocol (https://) in the read-only portion
+    of the booking URL field. The code returns '${url.protocol}//${url.hostname}${prefix}' which results in displaying
+    'https://cal.com/username/' as the prefix instead of just 'cal.com/username/'. This creates a confusing UI where
+    the protocol appears in the grey read-only section, while users can still edit the slug portion, making the
+    full URL construction unclear and potentially breaking user understanding of how the URL is formed.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/5
+  category_confidence: keyword
+- id: q4
+  agent: blast-radius
+  file: companion/extension/entrypoints/content.ts
+  start_line: 1122
+  end_line: 1130
+  title: Extension ignores bookingUrl and constructs incorrect fallback URLs
+  description: The browser extension's copy link functionality ignores the bookingUrl field from the API and always
+    constructs URLs using the fallback pattern 'https://cal.com/${username}/${slug}'. The original PR migrated all
+    link building to use eventType.bookingUrl when available, but this change reverts that behavior in the extension.
+    For users with custom domains or team event types, this results in copying incorrect URLs that don't match the
+    actual booking page, breaking the core link-sharing functionality of the extension.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/5
+  category_confidence: keyword
+- id: q5
+  agent: conventions
+  file: companion/app/(tabs)/(bookings)/index.tsx
+  start_line: 74
+  end_line: 74
+  rule: Use Biome for Code Formatting with Standardized Configuration
+  title: Line exceeds 110-character limit (Biome formatting rule)
+  description: The added `className` template literal is a single long line that exceeds the 110 character line-width
+    requirement specified by the Biome formatting rules.
+  evidence_url: https://github.com/agentic-review-benchmarks/cal.com/pull/5
+notes: Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.

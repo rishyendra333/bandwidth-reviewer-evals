@@ -1,0 +1,39 @@
+id: swe-prbench-transformers.js__1436
+source: swe-prbench
+label_quality: confirmed
+split: test
+repo: https://github.com/huggingface/transformers.js.git
+pr_url: https://github.com/huggingface/transformers.js/pull/1436
+base: 1538e3a1544a93ef323e41c4e3baef6332f4e557
+head: b1cf7813c79aa17cfe78b4551f61869c0c004ac3
+language: JavaScript
+title: Type error fixes
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: src/models/mgp_str/processing_mgp_str.js
+  start_line: 122
+  end_line: 122
+  title: ah thanks! Probably why it wasn't being registered correctly.
+  description: ah thanks! Probably why it wasn't being registered correctly.
+  evidence_url: https://github.com/huggingface/transformers.js/pull/1436
+  category_confidence: keyword
+- id: c_2
+  file: tsconfig.json
+  start_line: 17
+  end_line: 17
+  title: what does this do (specifically needed for this PR)? 👀 https://www.typescriptlang.org/tsconfig/#esModuleInterop
+  description: what does this do (specifically needed for this PR)? 👀 https://www.typescriptlang.org/tsconfig/#esModuleInterop
+  evidence_url: https://github.com/huggingface/transformers.js/pull/1436
+  category_confidence: keyword
+- id: c_3
+  file: .gitignore
+  start_line: 8
+  end_line: 8
+  title: "```suggestion\r"
+  description: "```suggestion\r\n```"
+  evidence_url: https://github.com/huggingface/transformers.js/pull/1436
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'

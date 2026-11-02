@@ -1,0 +1,23 @@
+id: swe-prbench-openbao__2321
+source: swe-prbench
+label_quality: confirmed
+repo: https://github.com/openbao/openbao.git
+pr_url: https://github.com/openbao/openbao/pull/2321
+base: fcdc2da6f7e05af35f6dabbee045eb93baeb2dab
+head: 4ae44b8225ca53fd04a5075bc4e1efaa95f4a9aa
+language: Go
+title: Fix cross namespace identiy corrupts data
+tags:
+- bug_fix
+- Type1_Direct
+expected:
+- id: c_1
+  file: vault/external_tests/identity/cross_namespace_test.go
+  start_line: 81
+  end_line: 81
+  title: 'I think requiring no error once is sufficient 🙂 '
+  description: "I think requiring no error once is sufficient \U0001F642 \n```suggestion\n\t\t\trequire.NoError(t,\
+    \ err)\n```"
+  evidence_url: https://github.com/openbao/openbao/pull/2321
+  category_confidence: keyword
+notes: 'Human comments are incomplete: unmatched findings need judging, not automatic FP.'
