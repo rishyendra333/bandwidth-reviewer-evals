@@ -16,8 +16,8 @@ uv run evals doctor --live
 With a key set, `doctor --live` should show ✅ everywhere. Without a key, the Bedrock line is ❌ and `doctor` exits 1, which is expected: everything in the README's [Quickstart without a key](README.md#quickstart-without-a-key) still works.
 
 The reviewer under test needs its own setup:
-- **Blast-radius prototype:** run `make setup` in `../blast-radius-demo/.github/bandwidth-reviewer`. It must sit in the sibling folder `../blast-radius-demo`; set `BLAST_RADIUS_DIR` if it lives elsewhere.
-- **Production reviewer:** set `BWR_REVIEWER_CMD`, for example `export BWR_REVIEWER_CMD='uv run --directory ~/src/bandwidth-reviewer bwr'`.
+- **Blast-radius agent:** run `make setup` in `../bandwidth-ai-reviewer/agents/blast-radius`. `bandwidth-ai-reviewer` and `blast-radius-demo` (the fixture branches) must both sit next to this repo; set `BLAST_RADIUS_DIR` if the agent lives elsewhere.
+- **Production reviewer:** set `BWR_REVIEWER_CMD`, for example `export BWR_REVIEWER_CMD='uv run --directory ../bandwidth-ai-reviewer bwr'`.
 
 The datasets in `data/raw/` are only needed to re-import cases: `uv run evals download`.
 

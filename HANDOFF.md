@@ -1,10 +1,10 @@
 # Handoff checklist
 
-How to move the eval pipeline (and the repos it depends on) from the student team to Bandwidth. Work through it top to bottom. The production spec's handoff plan is in `bandwidth-code-reviewer/production-spec.md` section 13 and `production-plan.md` day 7.
+How to move the eval pipeline (and the repos it depends on) from the student team to Bandwidth. Work through it top to bottom. The production spec's handoff plan is in `bandwidth-ai-reviewer/docs/production-spec.md` section 13 and `docs/production-plan.md` day 7.
 
 ## 1. Before transferring
 
-- [ ] **Everything committed and pushed** in all three repos: `bandwidth-reviewer-evals`, `blast-radius-demo` and `bandwidth-code-reviewer`. Check `git status` in each.
+- [ ] **Everything committed and pushed** in all three repos: `bandwidth-reviewer-evals`, `bandwidth-ai-reviewer` and `blast-radius-demo`. Check `git status` in each.
 - [ ] **CI green on `main`:** `bandwidth-reviewer-evals` → Actions → **evals** (tests, validate, smoke).
 - [ ] **No credentials anywhere:**
   - `uv run evals validate` exits 0. It scans `cases/`, `labels/`, `results/` and `baselines/`.
@@ -19,13 +19,14 @@ How to move the eval pipeline (and the repos it depends on) from the student tea
 
 | File | Line(s) | What to change |
 | --- | --- | --- |
-| `bandwidth-reviewer-evals/.github/workflows/evals.yml` | 7, 72, 117 | `rishyendra333/blast-radius-demo` → `<bandwidth-org>/blast-radius-demo` |
-| `bandwidth-reviewer-evals/README.md` | folder-layout block | The `git clone` URL for `blast-radius-demo` |
-| `bandwidth-code-reviewer/eval-design.md` | 5–7 | Links to `rishyendra333/bandwidth-reviewer-evals` |
-| `bandwidth-code-reviewer/production-spec.md` | header (line 3), sections 7.4 and 11 | Links to the eval repo and its results |
-| `bandwidth-code-reviewer/production-plan.md` | header (line 3) | Link to the eval repo |
-| `bandwidth-code-reviewer/acceptance-rubric.md` | setup block | The `git clone` loop |
-| `bandwidth-code-reviewer/production-spec-review.md` | "History" note | A local restore-point path that names the old owner (informational only) |
+| `bandwidth-reviewer-evals/.github/workflows/evals.yml` | header and both checkout steps per job | `rishyendra333/bandwidth-ai-reviewer` and `rishyendra333/blast-radius-demo` → `<bandwidth-org>/…` |
+| `bandwidth-ai-reviewer/.github/workflows/ci.yml`, `blast-radius-demo/.github/workflows/ai-review.yml` | checkout steps | The other repo's owner |
+| `bandwidth-reviewer-evals/README.md` | folder-layout block | The `git clone` URLs |
+| `bandwidth-ai-reviewer/docs/eval-design.md` | 5–7 | Links to `rishyendra333/bandwidth-reviewer-evals` |
+| `bandwidth-ai-reviewer/docs/production-spec.md` | header (line 3), sections 7.4 and 11 | Links to the eval repo and its results |
+| `bandwidth-ai-reviewer/docs/production-plan.md` | header (line 3) | Link to the eval repo |
+| `bandwidth-ai-reviewer/docs/acceptance-rubric.md` | setup block | The `git clone` loop |
+| `bandwidth-ai-reviewer/docs/production-spec-review.md` | "History" note | A local restore-point path that names the old owner (informational only) |
 
 To find any that are left: `grep -rn rishyendra333 . --exclude-dir=.git --exclude-dir=cases --exclude-dir=data --exclude-dir=.venv`.
 
@@ -33,7 +34,7 @@ To find any that are left: `grep -rn rishyendra333 . --exclude-dir=.git --exclud
 
 | Secret | Used by | What it is |
 | --- | --- | --- |
-| `REVIEWER_REPO_TOKEN` | The smoke job and manual runs (they check out `blast-radius-demo`) | A fine-grained token with **read-only Contents** access to `blast-radius-demo` only. Without it, the smoke step is skipped (a note, not a failure) |
+| `REVIEWER_REPO_TOKEN` | The smoke job and manual runs (they check out `bandwidth-ai-reviewer` and `blast-radius-demo`) | A fine-grained token with **read-only Contents** access to those two repos only. Without it, the smoke step is skipped (a note, not a failure) |
 | `AWS_BEARER_TOKEN_BEDROCK` | Manual runs that call a model (Actions → evals → Run workflow) | A Bedrock API key from Bandwidth's AWS account, ideally short-lived, in the approved Region. Never commit it or paste it into a file |
 
 No other secrets are needed. The workflow never passes a GitHub token to reviewers.
@@ -43,10 +44,11 @@ No other secrets are needed. The workflow never passes a GitHub token to reviewe
 ```bash
 mkdir bandwidth-reviewer && cd bandwidth-reviewer         # any parent folder
 git clone https://github.com/<bandwidth-org>/bandwidth-reviewer-evals
-git clone https://github.com/<bandwidth-org>/blast-radius-demo   # must sit next to the eval repo
+git clone https://github.com/<bandwidth-org>/bandwidth-ai-reviewer   # these two must sit next to the eval repo
+git clone https://github.com/<bandwidth-org>/blast-radius-demo
 cd bandwidth-reviewer-evals
 uv sync --group dev --extra judge
-(cd ../blast-radius-demo/.github/bandwidth-reviewer && make setup)
+(cd ../bandwidth-ai-reviewer/agents/blast-radius && make setup)
 uv run evals download          # data/raw/: the public datasets (SWE-PRBench, Qodo)
 uv run evals validate && uv run evals stats
 uv run evals run --reviewer blast-radius-rules --set smoke --out runs/smoke.jsonl
@@ -54,7 +56,7 @@ uv run evals gate baselines/smoke-blast-radius-rules.jsonl runs/smoke.jsonl --so
 ```
 
 **The layout:**
-- The eval repo expects `blast-radius-demo/` in a sibling folder. If it lives elsewhere, set `BLAST_RADIUS_DIR` to its `.github/bandwidth-reviewer` folder.
+- The eval repo expects `bandwidth-ai-reviewer/` and `blast-radius-demo/` in sibling folders. If the agent lives elsewhere, set `BLAST_RADIUS_DIR` to its `agents/blast-radius` folder.
 - When the production reviewer exists, set `BWR_REVIEWER_CMD` (see `reviewers.yml`).
 
 **What isn't in git, and how to get it back:**

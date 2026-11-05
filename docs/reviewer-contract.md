@@ -21,7 +21,7 @@ bwr review --repo-path PATH --base SHA --head SHA --merge-base SHA \
 | `--title` | The PR title, given to agents as context |
 | `--out` | Where to write the JSON below |
 
-The eval runner calls it through [`reviewers.yml`](../reviewers.yml). Set `BWR_REVIEWER_CMD` to the command that starts it, for example `uv run --directory ~/src/bandwidth-reviewer bwr`.
+The eval runner calls it through [`reviewers.yml`](../reviewers.yml). Set `BWR_REVIEWER_CMD` to the command that starts it, for example `uv run --directory ../bandwidth-ai-reviewer bwr`.
 
 ## Rules
 

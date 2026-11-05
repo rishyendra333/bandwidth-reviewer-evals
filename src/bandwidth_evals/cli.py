@@ -37,7 +37,7 @@ from .store import (
     write_predictions,
 )
 
-DEFAULT_REVIEWER = Path(__file__).resolve().parents[3] / "blast-radius-demo" / ".github" / "bandwidth-reviewer"
+DEFAULT_REVIEWER = Path(__file__).resolve().parents[3] / "bandwidth-ai-reviewer" / "agents" / "blast-radius"
 
 
 def cmd_import(a) -> None:

@@ -11,16 +11,17 @@ Eval harness for the Bandwidth AI code reviewer agents (security, tests, convent
 
 ## Folder layout
 
-The eval repo expects the blast-radius prototype **next to it**, in a sibling folder:
+The eval repo expects two repos **next to it**, in sibling folders:
 
 ```text
 COMP 523/                      (any parent folder)
   bandwidth-reviewer-evals/    this repo
-  blast-radius-demo/           git clone https://github.com/rishyendra333/blast-radius-demo
+  bandwidth-ai-reviewer/       git clone https://github.com/rishyendra333/bandwidth-ai-reviewer   (the product; agents/)
+  blast-radius-demo/           git clone https://github.com/rishyendra333/blast-radius-demo       (fixture branches)
 ```
 
-- The 13 fixture cases point at `../blast-radius-demo`, and `reviewers.yml` runs the prototype from `../blast-radius-demo/.github/bandwidth-reviewer`.
-- If you keep the prototype somewhere else, set `BLAST_RADIUS_DIR` to its `.github/bandwidth-reviewer` folder, for example `export BLAST_RADIUS_DIR=~/src/blast-radius-demo/.github/bandwidth-reviewer`.
+- The 13 fixture cases point at `../blast-radius-demo`, and `reviewers.yml` runs the blast-radius agent from `../bandwidth-ai-reviewer/agents/blast-radius`.
+- If you keep the agent somewhere else, set `BLAST_RADIUS_DIR` to its `agents/blast-radius` folder, for example `export BLAST_RADIUS_DIR=~/src/bandwidth-ai-reviewer/agents/blast-radius`.
 - The production reviewer is found through `BWR_REVIEWER_CMD` (see [reviewers.yml](reviewers.yml)).
 
 ## Quickstart without a key
@@ -30,7 +31,7 @@ Everything in this section is free and needs no AWS or Bedrock credentials. It u
 ```bash
 # 1. Install (needs uv and git; gh for anything that calls GitHub)
 uv sync --group dev --extra judge
-(cd ../blast-radius-demo/.github/bandwidth-reviewer && make setup)
+(cd ../bandwidth-ai-reviewer/agents/blast-radius && make setup)
 
 # 2. Check this machine
 uv run evals doctor

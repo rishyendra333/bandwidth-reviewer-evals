@@ -1,6 +1,6 @@
 # Evals — Design
 
-Nov 2, 2026 · Goes with `review-agent-design.md` in the bandwidth-code-reviewer repo. Results so far: [../results/](../results/)
+Nov 2, 2026 · Goes with `docs/review-agent-design.md` in the bandwidth-ai-reviewer repo. Results so far: [../results/](../results/)
 
 How we measure whether each review agent is good, where the test cases come from, and the system that runs them.
 

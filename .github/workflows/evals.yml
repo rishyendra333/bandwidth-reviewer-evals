@@ -4,7 +4,8 @@
 #   workflow_dispatch:  any reviewer on any set with a live model; the report is uploaded as an artifact
 #
 # Secrets:
-#   REVIEWER_REPO_TOKEN       read access to rishyendra333/blast-radius-demo (smoke + blast-radius reviewers).
+#   REVIEWER_REPO_TOKEN       read access to rishyendra333/bandwidth-ai-reviewer (the agent) and
+#                             rishyendra333/blast-radius-demo (fixture branches), for smoke + blast-radius reviewers.
 #                             Without it the smoke step is skipped, not failed.
 #   AWS_BEARER_TOKEN_BEDROCK  Bedrock API key, for manual runs that call a model.
 #
@@ -65,7 +66,15 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         with:
           path: evals
-      - name: Check out the blast-radius prototype (with its fixture branches)
+      - name: Check out the blast-radius agent
+        if: env.HAS_REVIEWER == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          repository: rishyendra333/bandwidth-ai-reviewer
+          token: ${{ secrets.REVIEWER_REPO_TOKEN }}
+          path: bandwidth-ai-reviewer
+          persist-credentials: false
+      - name: Check out blast-radius-demo (the fixture branches)
         if: env.HAS_REVIEWER == 'true'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         with:
@@ -81,7 +90,7 @@ jobs:
         # so a reviewer that crashes or catches nothing turns this step red.
         run: |
           uv sync --group dev
-          (cd ../blast-radius-demo/.github/bandwidth-reviewer && uv sync --quiet && uv run python -m blast_radius grammars)
+          (cd ../bandwidth-ai-reviewer/agents/blast-radius && uv sync --quiet && uv run python -m blast_radius grammars)
           uv run evals run --reviewer blast-radius-rules --set smoke --out runs/smoke.jsonl
           uv run evals score runs/smoke.jsonl --source fixture --out runs/smoke.md
           uv run evals gate baselines/smoke-blast-radius-rules.jsonl runs/smoke.jsonl --source fixture --max-lost 0
@@ -114,6 +123,13 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         if: env.HAS_REVIEWER == 'true'
         with:
+          repository: rishyendra333/bandwidth-ai-reviewer
+          token: ${{ secrets.REVIEWER_REPO_TOKEN }}
+          path: bandwidth-ai-reviewer
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        if: env.HAS_REVIEWER == 'true'
+        with:
           repository: rishyendra333/blast-radius-demo
           token: ${{ secrets.REVIEWER_REPO_TOKEN }}
           path: blast-radius-demo
@@ -125,8 +141,8 @@ jobs:
         run: |
           case "$IN_REVIEWER" in *[!A-Za-z0-9._-]*|"") echo "bad reviewer name: $IN_REVIEWER"; exit 1;; esac
           uv sync --group dev --extra judge
-          if [ -d ../blast-radius-demo ]; then
-            (cd ../blast-radius-demo/.github/bandwidth-reviewer && uv sync --quiet && uv run python -m blast_radius grammars)
+          if [ -d ../bandwidth-ai-reviewer ]; then
+            (cd ../bandwidth-ai-reviewer/agents/blast-radius && uv sync --quiet && uv run python -m blast_radius grammars)
           fi
           uv run evals doctor || true
           args=(--reviewer "$IN_REVIEWER" --set "$IN_SET" --runs "$IN_RUNS" --out "runs/$IN_REVIEWER.jsonl")

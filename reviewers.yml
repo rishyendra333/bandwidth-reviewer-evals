@@ -5,7 +5,7 @@
 # output: `contract` (docs/reviewer-contract.md) or `blast-radius-log` (the prototype's --log file).
 
 # The production reviewer. Point BWR_REVIEWER_CMD at its eval mode once it exists, e.g.
-#   export BWR_REVIEWER_CMD='uv run --directory ~/src/bandwidth-reviewer bwr'
+#   export BWR_REVIEWER_CMD='uv run --directory ../bandwidth-ai-reviewer bwr'
 bwr:
   cmd: >-
     ${BWR_REVIEWER_CMD:-bwr} review --repo-path {repo} --base {base} --head {head} --merge-base {merge_base}
@@ -23,10 +23,10 @@ bwr-replay:
   output: contract
   needs_model: false
 
-# The blast-radius prototype in ../blast-radius-demo.
+# The blast-radius agent in ../bandwidth-ai-reviewer/agents/blast-radius (BLAST_RADIUS_DIR overrides).
 blast-radius:
   cmd: >-
-    uv run --quiet --directory "${BLAST_RADIUS_DIR:-../blast-radius-demo/.github/bandwidth-reviewer}"
+    uv run --quiet --directory "${BLAST_RADIUS_DIR:-../bandwidth-ai-reviewer/agents/blast-radius}"
     python -m blast_radius run --repo-path {repo} --base {base} --head {head} --merge-base {merge_base}
     --workers 0 --log {out}
   output: blast-radius-log
@@ -35,7 +35,7 @@ blast-radius:
 
 blast-radius-no-graph:
   cmd: >-
-    uv run --quiet --directory "${BLAST_RADIUS_DIR:-../blast-radius-demo/.github/bandwidth-reviewer}"
+    uv run --quiet --directory "${BLAST_RADIUS_DIR:-../bandwidth-ai-reviewer/agents/blast-radius}"
     python -m blast_radius run --repo-path {repo} --base {base} --head {head} --merge-base {merge_base}
     --workers 0 --no-graph --log {out}
   output: blast-radius-log
@@ -45,7 +45,7 @@ blast-radius-no-graph:
 # Rule checks only, no model: free and deterministic. Used by the CI smoke tier.
 blast-radius-rules:
   cmd: >-
-    uv run --quiet --directory "${BLAST_RADIUS_DIR:-../blast-radius-demo/.github/bandwidth-reviewer}"
+    uv run --quiet --directory "${BLAST_RADIUS_DIR:-../bandwidth-ai-reviewer/agents/blast-radius}"
     python -m blast_radius run --repo-path {repo} --base {base} --head {head} --merge-base {merge_base}
     --workers 0 --no-llm --log {out}
   output: blast-radius-log
