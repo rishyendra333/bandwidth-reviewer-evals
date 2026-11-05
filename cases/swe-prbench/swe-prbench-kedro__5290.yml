@@ -5,6 +5,7 @@ repo: https://github.com/kedro-org/kedro.git
 pr_url: https://github.com/kedro-org/kedro/pull/5290
 base: 1a9349f3ac7e1e9168a2ddf58abb132c897a5c45
 head: 1abc46898517b44cd33cc4b7c70a579717a7ba52
+merge_base: 1a9349f3ac7e1e9168a2ddf58abb132c897a5c45
 language: Python
 title: Implement list_versions for versioned datasets
 tags:

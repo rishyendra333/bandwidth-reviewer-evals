@@ -5,6 +5,7 @@ repo: https://github.com/openbao/openbao.git
 pr_url: https://github.com/openbao/openbao/pull/2229
 base: ca65da862fefa410e5a2c3c851b7926ea931886d
 head: c63534eec9c4951e0837ee3addee2d20279a80a2
+merge_base: ca65da862fefa410e5a2c3c851b7926ea931886d
 language: Go
 title: Fix some more unhandled errors
 tags:

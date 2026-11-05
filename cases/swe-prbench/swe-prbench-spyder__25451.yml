@@ -5,6 +5,7 @@ repo: https://github.com/spyder-ide/spyder.git
 pr_url: https://github.com/spyder-ide/spyder/pull/25451
 base: fea9ec961ebc6d462bba9351300de3e6291f46c0
 head: 31797ae5632d75def16cf07ac2d4b054419fea31
+merge_base: fea9ec961ebc6d462bba9351300de3e6291f46c0
 language: Python
 title: 'PR: Add & revise docstrings in the `spyder.api.config` module'
 tags:

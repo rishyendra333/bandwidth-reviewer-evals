@@ -3,7 +3,9 @@ source: qodo
 label_quality: tool
 repo: https://github.com/agentic-review-benchmarks/prefect.git
 pr_url: https://github.com/agentic-review-benchmarks/prefect/pull/8
-head: refs/pull/8/head
+base: 920990f9b0f7651fd8d892840d11b36f173675f9
+head: 6926a9f6d04b5d229db37b714b0a2e08e8e561b6
+merge_base: 920990f9b0f7651fd8d892840d11b36f173675f9
 title: prefect
 tags:
 - injected

@@ -1,0 +1,14 @@
+id: mined-ansible-ansible-87725-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/ansible/ansible.git
+pr_url: https://github.com/ansible/ansible/pull/87725
+base: 493ea56c4ed2fca85d43e016fccfbd705a300eab
+head: 9ddd59c82833eae7350cc8fd8660f5a4937df2e8
+merge_base: 493ea56c4ed2fca85d43e016fccfbd705a300eab
+title: '[stable-2.20] ansible-test - Update FreeBSD remotes'
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

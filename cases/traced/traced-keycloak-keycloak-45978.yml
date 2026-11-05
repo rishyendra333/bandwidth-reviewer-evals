@@ -1,0 +1,42 @@
+id: traced-keycloak-keycloak-45978
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/45978
+base: 82c1d0d35efa0cb95e3dc12e66ab7f982d9883c6
+head: 445219d67bf2cbc1493eebe20200857655f18103
+merge_base: 82c1d0d35efa0cb95e3dc12e66ab7f982d9883c6
+title: Initial code for SCIM core and testsuite
+tags:
+- traced
+expected:
+- id: f54074-1
+  agent: security
+  file: scim/services/src/main/java/org/keycloak/scim/services/ScimRealmResource.java
+  start_line: 16
+  end_line: 16
+  title: 'Fixed later by #54074: Fix LDAP group resolution for users with limited admin permissions'
+  description: "Fix LDAP group resolution for users with limited admin permissions\n\nCloses #54054\r\n\r\nThe fix\
+    \ also covers inherited LDAP groups, automatic synchronization of newly discovered groups, and hardcoded group\
+    \ mappers. These paths could cause duplicate-group errors, missing group-derived roles in tokens, or a stack\
+    \ overflow. Regression tests cover login, token issuance and refresh with cold and populated group caches, while\
+    \ verifying that administrative group access remains restricted.\r\n\r\n<!---\r\nPlease read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md\
+    \ and follow these guidelines when contributing to Keycloak\r\n-->"
+  evidence_url: https://github.com/keycloak/keycloak/pull/54074
+  category_confidence: keyword
+- id: f54074-2
+  agent: security
+  file: scim/services/src/main/java/org/keycloak/scim/services/ScimRealmResourceFactory.java
+  start_line: 34
+  end_line: 34
+  title: 'Fixed later by #54074: Fix LDAP group resolution for users with limited admin permissions'
+  description: "Fix LDAP group resolution for users with limited admin permissions\n\nCloses #54054\r\n\r\nThe fix\
+    \ also covers inherited LDAP groups, automatic synchronization of newly discovered groups, and hardcoded group\
+    \ mappers. These paths could cause duplicate-group errors, missing group-derived roles in tokens, or a stack\
+    \ overflow. Regression tests cover login, token issuance and refresh with cold and populated group caches, while\
+    \ verifying that administrative group access remains restricted.\r\n\r\n<!---\r\nPlease read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md\
+    \ and follow these guidelines when contributing to Keycloak\r\n-->"
+  evidence_url: https://github.com/keycloak/keycloak/pull/54074
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

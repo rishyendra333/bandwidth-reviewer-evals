@@ -1,0 +1,14 @@
+id: mined-twilio-twilio-python-967-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/twilio/twilio-python.git
+pr_url: https://github.com/twilio/twilio-python/pull/967
+base: 572aabeaf946dab752f4360aeed4f212c7792461
+head: bdd9003ff9ac4dbe69b7a2388c3f327eec7e38ad
+merge_base: 572aabeaf946dab752f4360aeed4f212c7792461
+title: Add pre-commit hook with requirements.txt lockfile-hygiene scan
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

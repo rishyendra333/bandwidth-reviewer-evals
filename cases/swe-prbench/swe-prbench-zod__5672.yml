@@ -5,6 +5,7 @@ repo: https://github.com/colinhacks/zod.git
 pr_url: https://github.com/colinhacks/zod/pull/5672
 base: 54902cb794f24f4ceb0cf8830e5a27b3490191f7
 head: 7a225471b954526eb594e4049b37fcbbafc450cb
+merge_base: 54902cb794f24f4ceb0cf8830e5a27b3490191f7
 language: TypeScript
 title: 'fix (v4) : adds strict validation to httpUrl() '
 tags:

@@ -1,0 +1,117 @@
+id: mined-prometheus-prometheus-20204-0cb3e7d0
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/20204
+base: d919f8a05a1b1504e7c5e92c3dd00701ff041aba
+head: 0cb3e7d0b89279aedc539ff0e78bb992aaf679b1
+merge_base: 3861d587c7070dff79ae7862d4735e35cfc82f6e
+title: 'tsdb: don''t fail queries reading chunks of series evicted from the head'
+expected:
+- id: c4403548646
+  file: tsdb/ooo_head_read.go
+  start_line: 597
+  end_line: 597
+  title: 'Since `NewHeadAndOOOQuerier` and `NewHeadAndOOOChunkQuerier` take the unexported `*oooIsolationState`
+    type and are only '
+  description: Since `NewHeadAndOOOQuerier` and `NewHeadAndOOOChunkQuerier` take the unexported `*oooIsolationState`
+    type and are only used for queries, we don't need the separate `newHeadAndOOOQuerier` and `newHeadAndOOOChunkQuerier`
+    helpers. We can set `cr.evicting = head.evictingSeries.Load()` directly in the exported constructors and reuse
+    `cr.cr.skipEvictedSeries` in `HeadAndOOOChunkReader.chunkOrIterable`.
+  evidence_url: https://github.com/prometheus/prometheus/pull/20204#discussion_r4403548646
+  category_confidence: keyword
+- id: c4403548864
+  agent: tests
+  file: tsdb/head_series_eviction_test.go
+  start_line: 423
+  end_line: 423
+  title: 'Since `keptSeries` is not in `testDB.evictedRefs`, `skipEvictedSeries` returns early on `!h.evicting.contains(sid)`
+    and '
+  description: "Since `keptSeries` is not in `testDB.evictedRefs`, `skipEvictedSeries` returns early on `!h.evicting.contains(sid)`\
+    \ and never reaches the check that the series is still in the head. Using `testDB.evictedRefs[0]` here would\
+    \ exercise that second check since no eviction has run in this test:\n```suggestion\n\tkeptSeries := testDB.evictedRefs[0]\n\
+    ```"
+  evidence_url: https://github.com/prometheus/prometheus/pull/20204#discussion_r4403548864
+  category_confidence: keyword
+- id: c4403549097
+  agent: tests
+  file: tsdb/head_series_eviction_test.go
+  start_line: 496
+  end_line: 496
+  title: It looks like `q` is opened here and closed in cleanup without asserting anything on it. Should we either
+    check `q` or d
+  description: It looks like `q` is opened here and closed in cleanup without asserting anything on it. Should we
+    either check `q` or drop these lines since line 493 already checks `head.evictingSeries.Load()` is `nil`?
+  evidence_url: https://github.com/prometheus/prometheus/pull/20204#discussion_r4403549097
+  category_confidence: keyword
+- id: c4403549291
+  file: tsdb/head_series_eviction_test.go
+  start_line: 662
+  end_line: 662
+  title: Since `testAfterWaitingForReadersToEvictSeries` is not cleared after the first eviction, the second `CompactSelectedSeri
+  description: Since `testAfterWaitingForReadersToEvictSeries` is not cleared after the first eviction, the second
+    `CompactSelectedSeries` call on line 668 runs it again on the background goroutine and overwrites `reading`.
+    Maybe clear the callback right after line 662, or have `truncateSeries` reset it to `nil` like `compactHeadViewBeforeEvictTestingCallback`?
+  evidence_url: https://github.com/prometheus/prometheus/pull/20204#discussion_r4403549291
+  category_confidence: keyword
+- id: c4403794199
+  agent: tests
+  file: tsdb/head.go
+  start_line: 169
+  end_line: 169
+  title: This sucks, it's quite a code smell. Fine for now, just I wished we have a plan to get rid of this. The
+    fact we need tho
+  description: This sucks, it's quite a code smell. Fine for now, just I wished we have a plan to get rid of this.
+    The fact we need those test functions in production code means our code architecture could be better. Shall
+    we add TODO at least?
+  evidence_url: https://github.com/prometheus/prometheus/pull/20204#discussion_r4403794199
+  category_confidence: keyword
+- id: c4403827140
+  agent: blast-radius
+  file: tsdb/head.go
+  start_line: 1927
+  end_line: 1927
+  title: 'That''s a mouthful and I don''t understand this comment 🙃 '
+  description: "That's a mouthful and I don't understand this comment \U0001F643 \n\nCan I ask for either breaking\
+    \ change or some variadic options instead a private new that adds one more option?"
+  evidence_url: https://github.com/prometheus/prometheus/pull/20204#discussion_r4403827140
+  category_confidence: keyword
+- id: c4403835589
+  agent: conventions
+  file: tsdb/head_read.go
+  start_line: 513
+  end_line: 513
+  title: Too long comment, can we be more concise here? Ideally code tells us what's happening.
+  description: Too long comment, can we be more concise here? Ideally code tells us what's happening.
+  evidence_url: https://github.com/prometheus/prometheus/pull/20204#discussion_r4403835589
+  category_confidence: keyword
+- id: c4403844223
+  agent: blast-radius
+  file: tsdb/head_read.go
+  start_line: 637
+  end_line: 637
+  title: Do you mind moving those checks to a caller side? It would be much cleaner IMO
+  description: Do you mind moving those checks to a caller side? It would be much cleaner IMO
+  evidence_url: https://github.com/prometheus/prometheus/pull/20204#discussion_r4403844223
+  category_confidence: keyword
+- id: c4403875185
+  agent: conventions
+  file: tsdb/ooo_head_read.go
+  start_line: 594
+  end_line: 594
+  title: '> newHeadAndOOOQuerier is NewHeadAndOOOQuerier'
+  description: '> newHeadAndOOOQuerier is NewHeadAndOOOQuerier
+
+
+    What?
+
+
+    Maybe it''s just me but Claude models generates unreadable english for me 🙈  Would running https://aiuxplayground.com/skills/unslop
+    help?
+
+
+    otherwise I don''t see why we need this comment'
+  evidence_url: https://github.com/prometheus/prometheus/pull/20204#discussion_r4403875185
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

@@ -5,6 +5,7 @@ repo: https://github.com/colinhacks/zod.git
 pr_url: https://github.com/colinhacks/zod/pull/5578
 base: d694602f4ae29e6b0b3842ac54ee4422c4a354e0
 head: bf88dbe2e9db1007ffbb8cdb79414770df583f08
+merge_base: d694602f4ae29e6b0b3842ac54ee4422c4a354e0
 language: TypeScript
 title: Improve metadata tracking across child-parent relationships
 tags:

@@ -6,6 +6,7 @@ repo: https://github.com/dask/dask.git
 pr_url: https://github.com/dask/dask/pull/12103
 base: 0fe7582fbfea9d62249e6158382652421e1b0b6e
 head: 3ccdaefda56495dfbbf3aa86e26752002afbc573
+merge_base: 0fe7582fbfea9d62249e6158382652421e1b0b6e
 language: Python
 title: Fix reify to handle sparse arrays and other objects without __len__
 tags:

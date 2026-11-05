@@ -1,0 +1,50 @@
+id: traced-fastapi-fastapi-13515
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/fastapi/fastapi.git
+pr_url: https://github.com/fastapi/fastapi/pull/13515
+base: c08a3e8f2250cc84032e4261a18ec717de74d0c7
+head: f5e396597169922d29c42f4eb4a7ba1636221caa
+merge_base: 4e40e1e85d2e62375f79ee726a8448539d503030
+title: 🐛 Fix `convert_underscores=False` for header Pydantic models
+tags:
+- traced
+expected:
+- id: f16555-1
+  agent: blast-radius
+  file: fastapi/dependencies/utils.py
+  start_line: 772
+  end_line: 773
+  title: 'Fixed later by #16555: 🐛 Fix `AliasChoices` for query parameters, headers, and cookies'
+  description: '🐛 Fix `AliasChoices` for query parameters, headers, and cookies
+
+
+    🐛 Fix `AliasChoices` for query parameters, headers, and cookies
+
+
+    ## AI Disclaimer
+
+
+    Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16555
+  category_confidence: keyword
+- id: f16555-2
+  agent: blast-radius
+  file: fastapi/openapi/utils.py
+  start_line: 138
+  end_line: 148
+  title: 'Fixed later by #16555: 🐛 Fix `AliasChoices` for query parameters, headers, and cookies'
+  description: '🐛 Fix `AliasChoices` for query parameters, headers, and cookies
+
+
+    🐛 Fix `AliasChoices` for query parameters, headers, and cookies
+
+
+    ## AI Disclaimer
+
+
+    Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16555
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

@@ -1,0 +1,32 @@
+id: mined-twilio-twilio-python-941-278479d2
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/twilio/twilio-python.git
+pr_url: https://github.com/twilio/twilio-python/pull/941
+base: ecf51acf33028da7dcac05b3444fe149c9133687
+head: 278479d28a2db49ed704911de28e695f6fc2ab6c
+merge_base: ecf51acf33028da7dcac05b3444fe149c9133687
+title: 'updates to release process '
+expected:
+- id: c3680815237
+  file: .github/workflows/deploy.yml
+  start_line: 100
+  end_line: 100
+  title: 'We should be using `uses: sendgrid/dx-automator/actions/release@main` release here but that is currently
+    blocked'
+  description: 'We should be using `uses: sendgrid/dx-automator/actions/release@main` release here but that is currently
+    blocked
+
+
+    Tradeoff-
+
+    `gh release create --generate-notes`: auto-generates notes from PR titles and commit messages since the last
+    tag. No changelog file involved.
+
+    `dx-automator/actions/release`: reads CHANGES.md (or CHANGELOG.md) in the repo, finds the section matching the
+    release version, and uses that as the release body. So the release notes on GitHub match exactly what''s written
+    in the changelog file.'
+  evidence_url: https://github.com/twilio/twilio-python/pull/941#discussion_r3680815237
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

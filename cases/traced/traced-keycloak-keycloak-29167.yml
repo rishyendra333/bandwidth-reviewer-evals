@@ -1,0 +1,34 @@
+id: traced-keycloak-keycloak-29167
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/29167
+base: 32d25f43d047e2029ce6dca1f450d07551734206
+head: 5d139d550528d5266cf8c300ef4d52c8278961f7
+merge_base: 32d25f43d047e2029ce6dca1f450d07551734206
+title: Improve details for user error events in OIDC protocol endpoints
+tags:
+- traced
+expected:
+- id: f54194-1
+  agent: security
+  file: services/src/main/java/org/keycloak/protocol/oidc/endpoints/AuthorizationEndpoint.java
+  start_line: 264
+  end_line: 264
+  title: 'Fixed later by #54194: fix: return OAuth error codes in authorization endpoint JSON responses'
+  description: 'fix: return OAuth error codes in authorization endpoint JSON responses
+
+
+    Fixes #54134
+
+
+    Authorization endpoint JSON errors currently put localized message text in `error`. Return an OAuth error code
+    in `error` and the localized message in `error_description` so clients can handle failures reliably.
+
+
+    Preserves existing HTTP statuses, HTML responses, validated redirects, and direct-grant error formatting. Includes
+    upgrade documentation and regression coverage for GET/POST requests and localized descriptions.'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54194
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

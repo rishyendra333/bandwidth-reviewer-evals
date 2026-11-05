@@ -5,6 +5,7 @@ repo: https://github.com/Rapptz/discord.py.git
 pr_url: https://github.com/Rapptz/discord.py/pull/10307
 base: 830858cde8c67fcb4e2a5884be389a4107369e5b
 head: cdebeefb2867072ce7b2d0f5d7a39e508324f9ac
+merge_base: bd329b15159976ca0a5c8da8fe12bd73ee0c23b3
 language: Python
 title: Add support for new FileUpload component and fixes for modals
 tags:

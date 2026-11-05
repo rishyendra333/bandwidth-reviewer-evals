@@ -6,6 +6,7 @@ repo: https://github.com/vitest-dev/vitest.git
 pr_url: https://github.com/vitest-dev/vitest/pull/9570
 base: 7ce3417b1be71689a784cc7a717bd0bce18e39a3
 head: 4c4fdd1e723ebe02588595d271c696ac74969c61
+merge_base: 7ce3417b1be71689a784cc7a717bd0bce18e39a3
 language: TypeScript
 title: 'fix(expect): support arbitrary value equality for `toThrow` and make Error detection robust'
 tags:

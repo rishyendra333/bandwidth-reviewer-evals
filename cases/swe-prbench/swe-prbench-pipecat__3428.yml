@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/3428
 base: d0f227189c073ac67e78ecc41f9c13ffb1f62b21
 head: efbc0c85103a436e759f4ef7f173d690eff157e7
+merge_base: d0f227189c073ac67e78ecc41f9c13ffb1f62b21
 language: Python
 title: Fix TTS, realtime LLM services could return unknown for model_name
 tags:

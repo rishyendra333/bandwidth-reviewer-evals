@@ -6,6 +6,7 @@ repo: https://github.com/Netflix/metaflow.git
 pr_url: https://github.com/Netflix/metaflow/pull/2653
 base: 4076854c9f57df3031a3bd8b6a2a66d9eabe06a6
 head: d946e027d1cccae80fc79e1f600b7503c5d78586
+merge_base: 4076854c9f57df3031a3bd8b6a2a66d9eabe06a6
 language: Python
 title: Fix json decode error
 tags:

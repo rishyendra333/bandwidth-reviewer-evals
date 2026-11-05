@@ -6,6 +6,7 @@ repo: https://github.com/livekit/agents.git
 pr_url: https://github.com/livekit/agents/pull/4126
 base: 1c98380d921b5b07828ade919abc05e6a998b8a2
 head: 685f573450f7c709e360efd0d081abf71e7f5574
+merge_base: 66e994e3ce465947f28d55cf9794e148c7998d15
 language: Python
 title: 'add WarmTransferTask '
 tags:

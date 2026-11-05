@@ -1,0 +1,23 @@
+id: mined-discourse-discourse-45347-dacfeb0b
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/discourse/discourse.git
+pr_url: https://github.com/discourse/discourse/pull/45347
+base: 08e971c73b5feed87dba56b5519d085be273831c
+head: dacfeb0bb58e0d07f73649c3a336f45e5810bdda
+merge_base: 7936f7af60094aee5d44becf7fb129a1e3f3f974
+title: 'FIX: Match localized tag names in search'
+expected:
+- id: c4425583752
+  file: lib/search.rb
+  start_line: 1219
+  end_line: 1219
+  title: Does this add all tag localizations or only tag localizations from the current locale? It's probably more
+    efficient to o
+  description: 'Does this add all tag localizations or only tag localizations from the current locale? It''s probably
+    more efficient to only add the current locale, so the search would include the original tag language + FR only
+    (for the current example).  '
+  evidence_url: https://github.com/discourse/discourse/pull/45347#discussion_r4425583752
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

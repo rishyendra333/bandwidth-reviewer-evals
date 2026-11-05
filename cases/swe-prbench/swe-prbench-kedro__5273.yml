@@ -5,6 +5,7 @@ repo: https://github.com/kedro-org/kedro.git
 pr_url: https://github.com/kedro-org/kedro/pull/5273
 base: eaf192be85aeff550c73d8dae3cdd4be5e19de12
 head: 83caa064b8fc2ef8c1f35fc952fadbb3a45392ca
+merge_base: eaf192be85aeff550c73d8dae3cdd4be5e19de12
 language: Python
 title: LLM context abstraction
 tags:

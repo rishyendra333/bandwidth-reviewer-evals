@@ -5,6 +5,7 @@ repo: https://github.com/sqlfluff/sqlfluff.git
 pr_url: https://github.com/sqlfluff/sqlfluff/pull/7294
 base: 316d153ef74d5615d7e2e65aa655b2d3fbf7fd92
 head: f483a2a1c6fc41b93be0141315eae0f74ad072f0
+merge_base: 316d153ef74d5615d7e2e65aa655b2d3fbf7fd92
 language: Python
 title: 'feat(parse): export position info in JSON/YAML output'
 tags:

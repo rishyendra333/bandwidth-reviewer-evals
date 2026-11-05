@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/3410
 base: 1df9575e2022a28677b65652bdcc46d0494399ae
 head: 3e982f7a4a9804774600e9f135e9a36cb2217f8b
+merge_base: 1df9575e2022a28677b65652bdcc46d0494399ae
 language: Python
 title: 'feat: update FastAPI WebSocket transport and add Vonage serializer'
 tags:

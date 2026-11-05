@@ -1,0 +1,22 @@
+id: mined-prometheus-prometheus-20204-06673467
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/20204
+base: d919f8a05a1b1504e7c5e92c3dd00701ff041aba
+head: 06673467cdd1a21ee3fc0256391dca7a008159ba
+merge_base: 3861d587c7070dff79ae7862d4735e35cfc82f6e
+title: 'tsdb: don''t fail queries reading chunks of series evicted from the head'
+expected:
+- id: c4401879454
+  file: tsdb/head.go
+  start_line: 1904
+  end_line: 1904
+  title: This could be quite a huge map. Maybe faster to use binary search on the slice instead? Could we benchmark
+    that?
+  description: This could be quite a huge map. Maybe faster to use binary search on the slice instead? Could we
+    benchmark that?
+  evidence_url: https://github.com/prometheus/prometheus/pull/20204#discussion_r4401879454
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

@@ -1,0 +1,24 @@
+id: mined-prometheus-prometheus-18048-dbe5997d
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/18048
+base: 79e49c751ac0c1f59c7d2fbaf052b93d0b3300dd
+head: dbe5997d58518062d07aa53ba853c453b5ba990a
+merge_base: 79e49c751ac0c1f59c7d2fbaf052b93d0b3300dd
+title: 'promql[nhcb]: nhcb as classic histogram feature flag'
+expected:
+- id: c4385054211
+  file: cmd/prometheus/main.go
+  start_line: 722
+  end_line: 722
+  title: Since `--query.convert-classic-histograms-from` has no default value, passing `--enable-feature=promql-native-histograms
+  description: "Since `--query.convert-classic-histograms-from` has no default value, passing `--enable-feature=promql-native-histograms-as-classic`\
+    \ alone leaves `cfg.convertClassicHistogramsFrom` empty and `EnableNativeHistogramsAsClassic` stays `false`\
+    \ at line 1060. Worth defaulting it to `nhcb` when the feature flag is enabled:\n```suggestion\n\t}\n\tif cfg.enableNativeHistogramsAsClassic\
+    \ && len(cfg.convertClassicHistogramsFrom) == 0 {\n\t\tcfg.convertClassicHistogramsFrom = []string{\"nhcb\"\
+    }\n\t}\n```"
+  evidence_url: https://github.com/prometheus/prometheus/pull/18048#discussion_r4385054211
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

@@ -6,6 +6,7 @@ repo: https://github.com/numba/numba.git
 pr_url: https://github.com/numba/numba/pull/10390
 base: 2888b02baa5475ccb95a354c1523e6578ef3bd2e
 head: 24e10d0dda4aa02e5571e3706caefb8cd8ff4c32
+merge_base: 2888b02baa5475ccb95a354c1523e6578ef3bd2e
 language: Python
 title: 'Fix #10357 `np.asfortranarray` mutability'
 tags:

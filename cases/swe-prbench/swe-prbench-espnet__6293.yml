@@ -5,6 +5,7 @@ repo: https://github.com/espnet/espnet.git
 pr_url: https://github.com/espnet/espnet/pull/6293
 base: 5d058f788952182920837aed785b77d2c72dc794
 head: 5cf99eb7ca68431e12df3a5da01e6bb5f5287c71
+merge_base: 5d058f788952182920837aed785b77d2c72dc794
 language: Python
 title: '[POWSM] Fix data processing mentioned in issue #6289'
 tags:

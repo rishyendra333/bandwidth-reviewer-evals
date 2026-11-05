@@ -1,0 +1,24 @@
+id: mined-prometheus-prometheus-20074-8970db43
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/20074
+base: 798401c7557d0ce4a9b8521e8087b89b42c9089a
+head: 8970db43995777e41f132d47c07a29d1c728cff8
+merge_base: 798401c7557d0ce4a9b8521e8087b89b42c9089a
+title: 'tsdb, agent: give the start-timestamp zero sample its start timestamp'
+expected:
+- id: c4468736281
+  agent: tests
+  file: tsdb/agent/db_append_v2_test.go
+  start_line: 1331
+  end_line: 1331
+  title: Could we fold this into `TestDB_EnableSTZeroInjection_AppendV2` above by running it for `enableSTStorage`
+    in `[]bool{fal
+  description: Could we fold this into `TestDB_EnableSTZeroInjection_AppendV2` above by running it for `enableSTStorage`
+    in `[]bool{false, true}` and adding a `floatHistogram` case there? That avoids duplicating the test setup and
+    also asserts the full `walSample` payload (including `zeroFloatHistogram`) via `RequireEqualWithOptions`.
+  evidence_url: https://github.com/prometheus/prometheus/pull/20074#discussion_r4468736281
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

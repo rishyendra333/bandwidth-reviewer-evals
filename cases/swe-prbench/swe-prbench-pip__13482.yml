@@ -5,6 +5,7 @@ repo: https://github.com/pypa/pip.git
 pr_url: https://github.com/pypa/pip/pull/13482
 base: 758a1724c42e7f4369106dac09a50dcb0270931d
 head: afa16f2395bd3cb41b823b741c7287e2f89c48b3
+merge_base: 758a1724c42e7f4369106dac09a50dcb0270931d
 language: Python
 title: Avoid `pip install --dry-run` downloading full wheels
 tags:

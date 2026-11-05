@@ -1,0 +1,50 @@
+id: traced-fastapi-fastapi-16536
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/fastapi/fastapi.git
+pr_url: https://github.com/fastapi/fastapi/pull/16536
+base: 03002a00b48335fdd8159edb7920157b508d8c15
+head: 22a9f5bb37d0857436c297399295a81554ea837a
+merge_base: 03002a00b48335fdd8159edb7920157b508d8c15
+title: 🐛 Distinguish JSON null from omitted body values
+tags:
+- traced
+expected:
+- id: f16559-1
+  agent: blast-radius
+  file: fastapi/dependencies/utils.py
+  start_line: 1038
+  end_line: 1038
+  title: 'Fixed later by #16559: 🐛 Fix `AliasChoices` for named JSON body parameters'
+  description: '🐛 Fix `AliasChoices` for named JSON body parameters
+
+
+    🐛 Fix `AliasChoices` for named JSON body parameters
+
+
+    ## AI Disclaimer
+
+
+    Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16559
+  category_confidence: keyword
+- id: f16557-1
+  agent: blast-radius
+  file: fastapi/dependencies/utils.py
+  start_line: 953
+  end_line: 955
+  title: 'Fixed later by #16557: 🐛 Fix `AliasChoices` extraction for form models'
+  description: '🐛 Fix `AliasChoices` extraction for form models
+
+
+    🐛 Fix `AliasChoices` extraction for form models
+
+
+    ## AI Disclaimer
+
+
+    Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16557
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

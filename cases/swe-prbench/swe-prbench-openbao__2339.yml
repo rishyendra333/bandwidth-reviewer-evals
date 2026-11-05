@@ -5,6 +5,7 @@ repo: https://github.com/openbao/openbao.git
 pr_url: https://github.com/openbao/openbao/pull/2339
 base: 2cfba1c871c70484a11967d313b3df2e462ca032
 head: e4b9df8ac098e326456408471c239c12e11da4b4
+merge_base: 2cfba1c871c70484a11967d313b3df2e462ca032
 language: Go
 title: 'SDK: Update Docker client packages'
 tags:

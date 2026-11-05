@@ -1,0 +1,32 @@
+id: traced-fastapi-fastapi-14168
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/fastapi/fastapi.git
+pr_url: https://github.com/fastapi/fastapi/pull/14168
+base: 352dbefc634b21cff94663be1ab0a1aa5dbd6ed5
+head: 49d191115de0cff748fb11cb7afeca1a650bec35
+merge_base: 352dbefc634b21cff94663be1ab0a1aa5dbd6ed5
+title: ✨ Add support for `from pydantic.v1 import BaseModel`, mixed Pydantic v1 and v2 models in the same app
+tags:
+- traced
+expected:
+- id: f16555-1
+  agent: blast-radius
+  file: fastapi/_compat/v2.py
+  start_line: 187
+  end_line: 187
+  title: 'Fixed later by #16555: 🐛 Fix `AliasChoices` for query parameters, headers, and cookies'
+  description: '🐛 Fix `AliasChoices` for query parameters, headers, and cookies
+
+
+    🐛 Fix `AliasChoices` for query parameters, headers, and cookies
+
+
+    ## AI Disclaimer
+
+
+    Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16555
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

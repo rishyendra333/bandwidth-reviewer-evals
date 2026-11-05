@@ -5,6 +5,7 @@ repo: https://github.com/wix/Detox.git
 pr_url: https://github.com/wix/Detox/pull/4816
 base: 51ba12d0853a7d0c24c34312ca244c047e377fc8
 head: bf6605fff464388daa16233c2769c2168b0bf323
+merge_base: 51ba12d0853a7d0c24c34312ca244c047e377fc8
 language: JavaScript
 title: 'Detox iOS18 compatibility - #4749'
 tags:

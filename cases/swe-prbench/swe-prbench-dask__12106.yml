@@ -6,6 +6,7 @@ repo: https://github.com/dask/dask.git
 pr_url: https://github.com/dask/dask/pull/12106
 base: 06e75c747e7de555547a0724d899af0e726bbaa8
 head: 1b6ccd6a3c0a447ecd2ebbcb68fa31a25b1d8490
+merge_base: 06e75c747e7de555547a0724d899af0e726bbaa8
 language: Python
 title: use integer multiple of shard shape when rechunking in to_zarr
 tags:

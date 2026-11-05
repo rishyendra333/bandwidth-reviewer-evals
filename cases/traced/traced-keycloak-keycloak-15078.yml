@@ -1,0 +1,33 @@
+id: traced-keycloak-keycloak-15078
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/15078
+base: 24acc4c7d1baf8a6dd9bc70757a35a7406f132b9
+head: 4629033d8db0ac3f201068b16b4303db7dd82b5b
+merge_base: 24acc4c7d1baf8a6dd9bc70757a35a7406f132b9
+title: Replace ::set-output with environment variables in GHA CI
+tags:
+- traced
+expected:
+- id: f54387-1
+  file: .github/workflows/operator-ci.yml
+  start_line: 126
+  end_line: 126
+  title: 'Fixed later by #54387: fix: adding ulimit to the operator build of the keycloak image'
+  description: 'fix: adding ulimit to the operator build of the keycloak image
+
+
+    closes: #54379
+
+
+    <!---
+
+    Please read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines when
+    contributing to Keycloak
+
+    -->'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54387
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

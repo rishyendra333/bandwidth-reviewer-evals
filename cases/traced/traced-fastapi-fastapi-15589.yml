@@ -1,0 +1,32 @@
+id: traced-fastapi-fastapi-15589
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/fastapi/fastapi.git
+pr_url: https://github.com/fastapi/fastapi/pull/15589
+base: 22b02e26f9e8c7e32bd8266e2b0ebe8bb3a0db2b
+head: 20f9be2eebafcfb47a48e7e6aad51527b257cad4
+merge_base: 22b02e26f9e8c7e32bd8266e2b0ebe8bb3a0db2b
+title: ♻️ Do not accept underscore headers when using `convert_underscores=True` (the default)
+tags:
+- traced
+expected:
+- id: f16555-1
+  agent: blast-radius
+  file: fastapi/dependencies/utils.py
+  start_line: 832
+  end_line: 832
+  title: 'Fixed later by #16555: 🐛 Fix `AliasChoices` for query parameters, headers, and cookies'
+  description: '🐛 Fix `AliasChoices` for query parameters, headers, and cookies
+
+
+    🐛 Fix `AliasChoices` for query parameters, headers, and cookies
+
+
+    ## AI Disclaimer
+
+
+    Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16555
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

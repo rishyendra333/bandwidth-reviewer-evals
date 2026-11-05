@@ -5,6 +5,7 @@ repo: https://github.com/spyder-ide/spyder.git
 pr_url: https://github.com/spyder-ide/spyder/pull/23761
 base: a64184aaddcd85d126415f2cffab21a5604faa3f
 head: 7c578391ce072a62120b0fb78c3acedb9ccdc46d
+merge_base: a64184aaddcd85d126415f2cffab21a5604faa3f
 language: Python
 title: 'PR: Make user environment variables take precedence for kernel (IPython Console)'
 tags:

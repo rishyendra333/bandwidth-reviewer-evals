@@ -1,11 +1,12 @@
 id: mined-getsentry-sentry-99538-3d653aac
 source: mined
 label_quality: weak
-split: test
+split: holdout
 repo: https://github.com/getsentry/sentry.git
 pr_url: https://github.com/getsentry/sentry/pull/99538
 base: c1659a89be8e194283abbb8407c9355f4d054f49
 head: 3d653aac888910a0c54bbbbdca86f0fd9d13cbb9
+merge_base: d3250537301285b5b3ddb80bd15a72db4ef4fcdd
 title: Update log startup for React Native
 expected:
 - id: c2351747931

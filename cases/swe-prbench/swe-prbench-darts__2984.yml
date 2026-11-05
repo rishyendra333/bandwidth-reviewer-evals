@@ -5,6 +5,7 @@ repo: https://github.com/unit8co/darts.git
 pr_url: https://github.com/unit8co/darts/pull/2984
 base: fe51221805d7b830e74edd24fd746cf0cedf116b
 head: c22cf740b6ad7621eaa985a73f50aed5106aaf3d
+merge_base: fe51221805d7b830e74edd24fd746cf0cedf116b
 language: Python
 title: Fix/smape
 tags:

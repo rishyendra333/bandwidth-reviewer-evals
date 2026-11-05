@@ -3,7 +3,9 @@ source: qodo
 label_quality: tool
 repo: https://github.com/agentic-review-benchmarks/tauri.git
 pr_url: https://github.com/agentic-review-benchmarks/tauri/pull/10
-head: refs/pull/10/head
+base: 41fe83d5324bff78ee13b027d50beea337d3aa71
+head: eca39593e85c5c2e8ddd4ba50afc262e7940e313
+merge_base: 41fe83d5324bff78ee13b027d50beea337d3aa71
 title: tauri
 tags:
 - injected
@@ -80,8 +82,8 @@ expected:
 - id: q7
   agent: conventions
   file: ''
-  start_line: 0
-  end_line: 0
+  start_line: 1
+  end_line: 1
   rule: Changes Requiring a Version Bump Must Include a Change File
   title: User-facing API change without a .changes entry
   description: This PR changes a user-facing API (renaming/replacing `with_window_features` with `window_features`

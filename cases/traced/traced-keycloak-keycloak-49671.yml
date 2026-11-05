@@ -1,0 +1,92 @@
+id: traced-keycloak-keycloak-49671
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/49671
+base: 8141830294d7b0340d72ccdb54fed2918a4b6c50
+head: 9197cd801362a156993be859e38a944b174fa1fe
+merge_base: 2af73c16a4e49333779bb34bce65461d9af036a4
+title: '[26.6] External ID should be part of email verification single object key'
+tags:
+- traced
+expected:
+- id: f54000-1
+  agent: blast-radius
+  file: services/src/main/java/org/keycloak/authentication/actiontoken/idpverifyemail/IdpVerifyAccountLinkActionTokenHandler.java
+  start_line: 154
+  end_line: 154
+  title: 'Fixed later by #54000: [26.6] fixes CVE-2026-92358 by removing stale SUO proof'
+  description: '[26.6] fixes CVE-2026-92358 by removing stale SUO proof
+
+
+    fixes: #53061
+
+
+    `KcOidcFirstBrokerLoginLinkProofTest` was migrated from new test framework to old testsuite
+
+
+    (cherry picked from commit 351a4e9f7b63add9551916b7e11564b0d5ce89bd)
+
+
+    <!---
+
+    Please read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines when
+    contributing to Keycloak
+
+    -->'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54000
+  category_confidence: keyword
+- id: f54000-2
+  agent: blast-radius
+  file: services/src/main/java/org/keycloak/authentication/actiontoken/idpverifyemail/IdpVerifyAccountLinkActionTokenHandler.java
+  start_line: 160
+  end_line: 160
+  title: 'Fixed later by #54000: [26.6] fixes CVE-2026-92358 by removing stale SUO proof'
+  description: '[26.6] fixes CVE-2026-92358 by removing stale SUO proof
+
+
+    fixes: #53061
+
+
+    `KcOidcFirstBrokerLoginLinkProofTest` was migrated from new test framework to old testsuite
+
+
+    (cherry picked from commit 351a4e9f7b63add9551916b7e11564b0d5ce89bd)
+
+
+    <!---
+
+    Please read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines when
+    contributing to Keycloak
+
+    -->'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54000
+  category_confidence: keyword
+- id: f54000-3
+  agent: blast-radius
+  file: services/src/main/java/org/keycloak/authentication/actiontoken/idpverifyemail/IdpVerifyAccountLinkActionTokenHandler.java
+  start_line: 170
+  end_line: 170
+  title: 'Fixed later by #54000: [26.6] fixes CVE-2026-92358 by removing stale SUO proof'
+  description: '[26.6] fixes CVE-2026-92358 by removing stale SUO proof
+
+
+    fixes: #53061
+
+
+    `KcOidcFirstBrokerLoginLinkProofTest` was migrated from new test framework to old testsuite
+
+
+    (cherry picked from commit 351a4e9f7b63add9551916b7e11564b0d5ce89bd)
+
+
+    <!---
+
+    Please read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines when
+    contributing to Keycloak
+
+    -->'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54000
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

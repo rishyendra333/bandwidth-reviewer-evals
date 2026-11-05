@@ -5,6 +5,7 @@ repo: https://github.com/xorbitsai/inference.git
 pr_url: https://github.com/xorbitsai/inference/pull/4482
 base: 122315f51a84c6e634b47ba8f979681707dcb2e5
 head: 16b6fd3f2806939e7451d33c7a90468a50d1bf7f
+merge_base: ba7337f7288ca7058e07c3582b16f779e42c2ff6
 language: Python
 title: 'BUG:  [xavier] fix xavier hash function to ensure prefix cache hit'
 tags:

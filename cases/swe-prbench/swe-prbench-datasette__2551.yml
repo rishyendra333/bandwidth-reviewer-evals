@@ -5,6 +5,7 @@ repo: https://github.com/simonw/datasette.git
 pr_url: https://github.com/simonw/datasette/pull/2551
 base: b3721eaf507c6d8919b6e72779c1263f297d8c88
 head: 9989c814dd9b933396676bd1887c411b854349ff
+merge_base: b3721eaf507c6d8919b6e72779c1263f297d8c88
 language: Python
 title: Update permissions documentation for new action system
 tags:

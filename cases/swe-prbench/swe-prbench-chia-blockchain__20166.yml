@@ -5,6 +5,7 @@ repo: https://github.com/Chia-Network/chia-blockchain.git
 pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20166
 base: 09aa4bbd276afd79ef1da5e7125b1a6f4816e470
 head: bae4615a578181e2ba98225807f6e235b25dcbf9
+merge_base: 742a81a79f25ec2912768814bdc566c9f0a00722
 language: Python
 title: CHIA-3787 Make sure the fee and cost specified in a NewTransaction match the ones from validating its spend
   bundle

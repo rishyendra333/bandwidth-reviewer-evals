@@ -1,0 +1,14 @@
+id: mined-keycloak-keycloak-54142-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/54142
+base: df9c635b358ae72dc6f876266c75acd26325a164
+head: 1ad194148d2d228d660b7b7bcb09abfbb5f7f193
+merge_base: df9c635b358ae72dc6f876266c75acd26325a164
+title: Show each permission's own scopes in the authorization Evaluate tab
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

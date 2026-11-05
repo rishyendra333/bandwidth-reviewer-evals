@@ -5,6 +5,7 @@ repo: https://github.com/bufbuild/protocompile.git
 pr_url: https://github.com/bufbuild/protocompile/pull/630
 base: 9afd4296dfe2609882eb9844c478d49bc265683c
 head: 640b8d223aa4a3f5c6ca443d779099ee7cf35810
+merge_base: 9afd4296dfe2609882eb9844c478d49bc265683c
 language: Go
 title: Fix InverseLocation for EOF lookups
 tags:

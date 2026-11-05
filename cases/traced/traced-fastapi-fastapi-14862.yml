@@ -1,0 +1,31 @@
+id: traced-fastapi-fastapi-14862
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/fastapi/fastapi.git
+pr_url: https://github.com/fastapi/fastapi/pull/14862
+base: 58cdfc7f4b1ad22a4e6450319affb42d185775d9
+head: aeb2d20ade4f577af8a431b5b2ee9b9868ddb104
+merge_base: 58cdfc7f4b1ad22a4e6450319affb42d185775d9
+title: ♻️ Refactor and simplify Pydantic v2 (and v1) compatibility internal utils
+tags:
+- traced
+expected:
+- id: f16527-1
+  file: fastapi/dependencies/utils.py
+  start_line: 748
+  end_line: 748
+  title: 'Fixed later by #16527: 🐛 Fix default handling for request parameters and models'
+  description: '🐛 Fix default handling for request parameters and models
+
+
+    🐛 Fix default handling for request parameters and models
+
+
+    ## AI Disclaimer
+
+
+    Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16527
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

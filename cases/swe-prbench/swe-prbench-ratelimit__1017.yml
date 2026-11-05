@@ -6,6 +6,7 @@ repo: https://github.com/envoyproxy/ratelimit.git
 pr_url: https://github.com/envoyproxy/ratelimit/pull/1017
 base: 21e26555e68bd14e0d052f8cc1d6ea3ef19dc474
 head: e06479eeb2bdc3d3c00e2cfed491b4012089bb4c
+merge_base: 21e26555e68bd14e0d052f8cc1d6ea3ef19dc474
 language: Go
 title: '[ISSUE] Fix: Wildcard Stats Key Behavior Changes'
 tags:

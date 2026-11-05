@@ -6,6 +6,7 @@ repo: https://github.com/livekit/agents.git
 pr_url: https://github.com/livekit/agents/pull/4131
 base: 76f40843a454d7db4a7bbc983837b20db6e4f2ae
 head: 783a1281ea58c8736a32758a6a1774964914c0ec
+merge_base: 76f40843a454d7db4a7bbc983837b20db6e4f2ae
 language: Python
 title: 'AGT-2316: refine timestamps in spans and recording alignment'
 tags:

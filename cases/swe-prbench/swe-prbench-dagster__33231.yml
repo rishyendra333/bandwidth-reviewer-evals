@@ -6,6 +6,7 @@ repo: https://github.com/dagster-io/dagster.git
 pr_url: https://github.com/dagster-io/dagster/pull/33231
 base: 5820956e56a45a4adae83fef2468a7b5482bca6b
 head: edf81e0395002bb350cc4fdffca34ac1acfa0228
+merge_base: 5820956e56a45a4adae83fef2468a7b5482bca6b
 language: Python
 title: '[pac] Add partitions_subset to AssetCheckEvaluationPlanned, partition to AssetCheckEvaluation/AssetCheckEvaluationRecord'
 tags:

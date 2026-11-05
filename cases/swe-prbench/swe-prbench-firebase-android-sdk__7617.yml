@@ -5,6 +5,7 @@ repo: https://github.com/firebase/firebase-android-sdk.git
 pr_url: https://github.com/firebase/firebase-android-sdk/pull/7617
 base: a41dfcf12cbbe0dd269fcfb7f78bb7e69090a494
 head: 8605a9e053d729056a11a6657d0081929b04ff5d
+merge_base: a41dfcf12cbbe0dd269fcfb7f78bb7e69090a494
 language: Java
 title: 'dataconnect: testing: de-duplicate "proto value path" logic'
 tags:

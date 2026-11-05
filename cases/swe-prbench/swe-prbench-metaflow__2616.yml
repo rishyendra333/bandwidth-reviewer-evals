@@ -6,6 +6,7 @@ repo: https://github.com/Netflix/metaflow.git
 pr_url: https://github.com/Netflix/metaflow/pull/2616
 base: 96b0783fa6b97c734438e2371cb9abd9c265856a
 head: b2a0bb06b2eadb8445fd8e7eab592cc3653e4467
+merge_base: 96b0783fa6b97c734438e2371cb9abd9c265856a
 language: Python
 title: '[S3] Log original error code for transient errors'
 tags:

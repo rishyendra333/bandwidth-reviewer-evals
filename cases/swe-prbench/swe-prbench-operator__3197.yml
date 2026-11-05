@@ -6,6 +6,7 @@ repo: https://github.com/tektoncd/operator.git
 pr_url: https://github.com/tektoncd/operator/pull/3197
 base: 879e3a5ecc47a52049aa9295ef13510bfb260edd
 head: 855130fea4f63c09e335b77425cc823b31abce35
+merge_base: 0d5efa69194cf225329f367a22e88a474fe614d6
 language: Go
 title: 'feat(result): disable watcher and retention-policy-agent on Hub cluster'
 tags:

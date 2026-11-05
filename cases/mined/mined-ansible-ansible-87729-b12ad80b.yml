@@ -1,0 +1,23 @@
+id: mined-ansible-ansible-87729-b12ad80b
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/ansible/ansible.git
+pr_url: https://github.com/ansible/ansible/pull/87729
+base: 01a2851cbb394475aa9375455fdec3dc279539f8
+head: b12ad80bea4d1df295a6a5532bda0d46fe718335
+merge_base: 01a2851cbb394475aa9375455fdec3dc279539f8
+title: 'user module: fix group removal logic on Busybox'
+expected:
+- id: c4360502244
+  agent: tests
+  file: test/integration/targets/user/tasks/main.yml
+  start_line: 49
+  end_line: 49
+  title: I noticed after correcting the playbook short-circuit that these failed on OSX. Why wouldn't we want these
+    tests to work
+  description: I noticed after correcting the playbook short-circuit that these failed on OSX. Why wouldn't we want
+    these tests to work on that platform?
+  evidence_url: https://github.com/ansible/ansible/pull/87729#discussion_r4360502244
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

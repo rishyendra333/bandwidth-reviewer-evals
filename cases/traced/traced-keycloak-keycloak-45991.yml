@@ -1,0 +1,34 @@
+id: traced-keycloak-keycloak-45991
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/45991
+base: 24193928c385713fa3889078bde31e27eed231c6
+head: 239889f579f11f05784a2d1ad9c819180013dc65
+merge_base: 69fabcf9028c94fae3d958038a5f6997c59926ba
+title: Move HTTP access logs to data/log directory
+tags:
+- traced
+expected:
+- id: f54127-1
+  agent: blast-radius
+  file: quarkus/config-api/src/main/java/org/keycloak/config/HttpAccessLogOptions.java
+  start_line: 66
+  end_line: 66
+  title: 'Fixed later by #54127: Fix truncated option description parsing'
+  description: 'Fix truncated option description parsing
+
+
+    Closes #54126
+
+
+    <!---
+
+    Please read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines when
+    contributing to Keycloak
+
+    -->'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54127
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

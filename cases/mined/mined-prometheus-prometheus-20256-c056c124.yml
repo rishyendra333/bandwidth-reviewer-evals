@@ -1,0 +1,70 @@
+id: mined-prometheus-prometheus-20256-c056c124
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/20256
+base: b0c3a30ab2a09b88e64d876017a0134aa2f38f40
+head: c056c1240fa9923dd166c6b50eac5c847f3658ff
+merge_base: ef78ff64267724c8ecd1a1283cad49b365a8b67f
+title: 'labels: add unit test coverage for StringNoSpace, hashing, and matcher helpers'
+expected:
+- id: c4443208759
+  agent: tests
+  file: model/labels/labels_test.go
+  start_line: 66
+  end_line: 66
+  title: Rather than duplicating the 6-element `expected` slice aligned with `testCaseLabels`, could we fold `StringNoSpace()`
+    in
+  description: Rather than duplicating the 6-element `expected` slice aligned with `testCaseLabels`, could we fold
+    `StringNoSpace()` into `TestLabels_String` as a struct table? Also worth asserting a label value containing
+    `", "` such as `FromStrings("a", "1, 2", "b", "3")` to verify spaces inside quoted values are preserved.
+  evidence_url: https://github.com/prometheus/prometheus/pull/20256#discussion_r4443208759
+  category_confidence: keyword
+- id: c4443208936
+  file: model/labels/labels_test.go
+  start_line: 992
+  end_line: 992
+  title: Both `"nonexistent"` and `"z"` sort after `"c"`, so the `names[j] < ls[i].Name` branch in `-tags=slicelabels`
+    stays unco
+  description: Both `"nonexistent"` and `"z"` sort after `"c"`, so the `names[j] < ls[i].Name` branch in `-tags=slicelabels`
+    stays uncovered and skipping missing names before or between matches goes untested. Could we also check `lbls1.HashForLabels(nil,
+    "0", "a", "bb", "c", "z")` against `h1`, and compare `h5` to `EmptyLabels().HashForLabels(nil)`?
+  evidence_url: https://github.com/prometheus/prometheus/pull/20256#discussion_r4443208936
+  category_confidence: keyword
+- id: c4443209143
+  file: model/labels/labels_test.go
+  start_line: 997
+  end_line: 997
+  title: Because `buf` starts empty and the returned hash is discarded, this would still pass if `HashForLabels`
+    allocated a fres
+  description: Because `buf` starts empty and the returned hash is discarded, this would still pass if `HashForLabels`
+    allocated a fresh 64-byte slice or skipped `b = b[:0]` on a dirty buffer from a prior series. Could we pre-fill
+    `buf` with stale bytes and check both hash equality with `h1` and `require.Same(t, &buf[0], &returnedBuf[0])`
+    here and in `TestLabels_HashWithoutLabels`?
+  evidence_url: https://github.com/prometheus/prometheus/pull/20256#discussion_r4443209143
+  category_confidence: keyword
+- id: c4443209314
+  file: model/labels/labels_test.go
+  start_line: 1024
+  end_line: 1024
+  title: 'Worth also checking explicit `MetricName` in `names` like `lbls1.HashWithoutLabels(nil, MetricName, "b")`,
+    non-existent '
+  description: Worth also checking explicit `MetricName` in `names` like `lbls1.HashWithoutLabels(nil, MetricName,
+    "b")`, non-existent excluded names like `"0", "b", "z"`, and that `h1` matches `lbls1.HashForLabels(nil, "a",
+    "c")`.
+  evidence_url: https://github.com/prometheus/prometheus/pull/20256#discussion_r4443209314
+  category_confidence: keyword
+- id: c4443209537
+  file: model/labels/matcher_test.go
+  start_line: 376
+  end_line: 376
+  title: This only exercises `MatchEqual` and `MatchRegexp`, missing `MatchNotEqual` and `MatchNotRegexp` where
+    TSDB's `inversePo
+  description: This only exercises `MatchEqual` and `MatchRegexp`, missing `MatchNotEqual` and `MatchNotRegexp`
+    where TSDB's `inversePostingsForMatcher` relies on `SetMatches()` returning the literal set alongside `GetRegexString()`
+    and invalid-regex panics. Could we make this table-driven across all four `MatchType` values and place it above
+    the `Benchmark*` functions like the rest of the file?
+  evidence_url: https://github.com/prometheus/prometheus/pull/20256#discussion_r4443209537
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

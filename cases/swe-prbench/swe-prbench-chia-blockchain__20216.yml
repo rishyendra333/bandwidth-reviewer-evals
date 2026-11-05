@@ -5,6 +5,7 @@ repo: https://github.com/Chia-Network/chia-blockchain.git
 pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20216
 base: 8c50242410d260be0d55604911759c6503a59fab
 head: 78d1f92550d640a7a9e6322d78bed7d0b2e44ae3
+merge_base: 6964661bf4edd2f31a20e99907f438ea34308b8c
 language: Python
 title: '[CHIA-3795] change v1 plot phase-out'
 tags:

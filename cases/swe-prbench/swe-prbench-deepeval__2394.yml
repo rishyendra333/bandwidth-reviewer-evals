@@ -6,6 +6,7 @@ repo: https://github.com/confident-ai/deepeval.git
 pr_url: https://github.com/confident-ai/deepeval/pull/2394
 base: 48834451f181ea931a4e701ddac20c47f4b8228f
 head: 711aa7bfd188b429723c3665d6dda3dfe3b8ffa1
+merge_base: 48834451f181ea931a4e701ddac20c47f4b8228f
 language: Python
 title: 'feat(config): Add disable timeout'
 tags:

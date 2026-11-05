@@ -6,6 +6,7 @@ repo: https://github.com/livekit/agents.git
 pr_url: https://github.com/livekit/agents/pull/4099
 base: 5cfaf56b3361268dd2edd770567cf153a62a46bb
 head: 800a9054fd91bd1169041e780a9537e68ab8eba8
+merge_base: 5cfaf56b3361268dd2edd770567cf153a62a46bb
 language: Python
 title: Fallback API for Inference
 tags:

@@ -6,6 +6,7 @@ repo: https://github.com/vitest-dev/vitest.git
 pr_url: https://github.com/vitest-dev/vitest/pull/9588
 base: 9cb80c0279c49edff733d5ad6b83f54782d5dc33
 head: 32c1500289bc8d673d2cff369b644a9f04faec37
+merge_base: 89cbdaea3f86e699c8e46ee52b08204cbc8bf345
 language: TypeScript
 title: 'feat: store failure screenshots using artifacts API'
 tags:

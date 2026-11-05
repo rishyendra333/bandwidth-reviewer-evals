@@ -5,6 +5,7 @@ repo: https://github.com/brianc/node-postgres.git
 pr_url: https://github.com/brianc/node-postgres/pull/3547
 base: 917478397b0cfbb95f0275e1974a72bb581b07a9
 head: 8d7ace86dd098c9a0b7a9e2244a0691c705d9c5f
+merge_base: 917478397b0cfbb95f0275e1974a72bb581b07a9
 language: JavaScript
 title: 'Improve Deno compatibility: config-first and safe env access'
 tags:

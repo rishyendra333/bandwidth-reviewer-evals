@@ -5,6 +5,7 @@ repo: https://github.com/firebase/firebase-android-sdk.git
 pr_url: https://github.com/firebase/firebase-android-sdk/pull/7669
 base: 55b852df698327cc7e2e7ebc66a883f0663ff509
 head: 826d42933162511faad65ef9c3ff8f14c42b3e14
+merge_base: 55b852df698327cc7e2e7ebc66a883f0663ff509
 language: Java
 title: '[Firestore] Add support for `regexFind` and `regexFindAll`'
 tags:

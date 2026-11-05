@@ -1,0 +1,68 @@
+# Reviewers the eval runner can call. Each one is a command that reviews one PR and writes one JSON file.
+#
+# Placeholders: {repo} {base} {head} {merge_base} {out} {agents} {title}. {agents} is a comma list from
+# `evals run --agents`, or empty. ${VAR:-default} reads the environment.
+# output: `contract` (docs/reviewer-contract.md) or `blast-radius-log` (the prototype's --log file).
+
+# The production reviewer. Point BWR_REVIEWER_CMD at its eval mode once it exists, e.g.
+#   export BWR_REVIEWER_CMD='uv run --directory ~/src/bandwidth-reviewer bwr'
+bwr:
+  cmd: >-
+    ${BWR_REVIEWER_CMD:-bwr} review --repo-path {repo} --base {base} --head {head} --merge-base {merge_base}
+    --agents={agents} --title={title} --out {out}
+  output: contract
+  needs_model: true
+
+# The production reviewer replaying recorded model calls: free and deterministic, for the CI smoke tier once
+# `bwr` exists. `bwr review --replay DIR` reads recorded Bedrock responses instead of calling Bedrock
+# (production spec 5.3, record and replay).
+bwr-replay:
+  cmd: >-
+    ${BWR_REVIEWER_CMD:-bwr} review --repo-path {repo} --base {base} --head {head} --merge-base {merge_base}
+    --agents={agents} --title={title} --replay ${BWR_REPLAY_DIR:-tests/transcripts} --out {out}
+  output: contract
+  needs_model: false
+
+# The blast-radius prototype in ../blast-radius-demo.
+blast-radius:
+  cmd: >-
+    uv run --quiet --directory "${BLAST_RADIUS_DIR:-../blast-radius-demo/.github/bandwidth-reviewer}"
+    python -m blast_radius run --repo-path {repo} --base {base} --head {head} --merge-base {merge_base}
+    --workers 0 --log {out}
+  output: blast-radius-log
+  agents: [blast-radius]
+  needs_model: true
+
+blast-radius-no-graph:
+  cmd: >-
+    uv run --quiet --directory "${BLAST_RADIUS_DIR:-../blast-radius-demo/.github/bandwidth-reviewer}"
+    python -m blast_radius run --repo-path {repo} --base {base} --head {head} --merge-base {merge_base}
+    --workers 0 --no-graph --log {out}
+  output: blast-radius-log
+  agents: [blast-radius]
+  needs_model: true
+
+# Rule checks only, no model: free and deterministic. Used by the CI smoke tier.
+blast-radius-rules:
+  cmd: >-
+    uv run --quiet --directory "${BLAST_RADIUS_DIR:-../blast-radius-demo/.github/bandwidth-reviewer}"
+    python -m blast_radius run --repo-path {repo} --base {base} --head {head} --merge-base {merge_base}
+    --workers 0 --no-llm --log {out}
+  output: blast-radius-log
+  agents: [blast-radius]
+  needs_model: false
+
+# Built-in baselines (src/bandwidth_evals/baselines.py). Model from EVAL_MODEL.
+diff-only:
+  cmd: >-
+    uv run --quiet python -m bandwidth_evals.baselines diff-only --repo-path {repo} --base {base} --head {head}
+    --merge-base {merge_base} --focus={agents} --title={title} --out {out}
+  output: contract
+  needs_model: true
+
+grep-agent:
+  cmd: >-
+    uv run --quiet python -m bandwidth_evals.baselines grep-agent --repo-path {repo} --base {base} --head {head}
+    --merge-base {merge_base} --focus={agents} --title={title} --out {out}
+  output: contract
+  needs_model: true

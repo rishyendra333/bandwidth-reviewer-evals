@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/2872
 base: 7967bc53c30274a117526249cd469979873fc1e2
 head: 1b9e96c0168facfef2f704af0d329553135eda49
+merge_base: 3c4807d7d4c56730d1da6b830a72abac7d7d480b
 language: Python
 title: 'PipelineTask: fix task cancellation issues'
 tags:

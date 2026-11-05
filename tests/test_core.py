@@ -106,7 +106,8 @@ def test_label_queue_round_trip():
     assert judge.write_queue([(c, finding)]) == 1
     text = judge.QUEUE_PATH.read_text().replace("verdict: ''", "verdict: valid", 1)
     judge.QUEUE_PATH.write_text(text)
-    assert judge.apply_queue(judge.QUEUE_PATH) == 1
+    assert judge.apply_queue(judge.QUEUE_PATH) == (1, 0)
+    assert judge.apply_queue(judge.QUEUE_PATH) == (0, 1)  # idempotent: a second apply records nothing
     assert judge.load_verdicts()[judge.finding_key("c1", finding)]["by"] == "human"
 
 

@@ -3,7 +3,9 @@ source: qodo
 label_quality: tool
 repo: https://github.com/agentic-review-benchmarks/redis.git
 pr_url: https://github.com/agentic-review-benchmarks/redis/pull/4
-head: refs/pull/4/head
+base: c52fabf32e76bc5bfd453e5298f3833c36cf1e66
+head: 865827b49d7b7125377d812a06d3d0a0ce4ff860
+merge_base: c52fabf32e76bc5bfd453e5298f3833c36cf1e66
 title: redis
 tags:
 - injected

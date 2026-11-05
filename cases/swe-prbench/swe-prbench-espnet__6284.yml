@@ -5,6 +5,7 @@ repo: https://github.com/espnet/espnet.git
 pr_url: https://github.com/espnet/espnet/pull/6284
 base: 2e878bfb35c5d5e56493f100a9be21400f33785c
 head: b0be59bf38b14a2b80c20e82fa2894e2a5e17f18
+merge_base: 2e878bfb35c5d5e56493f100a9be21400f33785c
 language: Python
 title: 'codec fix: DDP logic and dead code revival logic'
 tags:

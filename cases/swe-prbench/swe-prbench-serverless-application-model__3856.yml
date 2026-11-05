@@ -5,6 +5,7 @@ repo: https://github.com/aws/serverless-application-model.git
 pr_url: https://github.com/aws/serverless-application-model/pull/3856
 base: 72b56116d11d1aa728f1845437ea1c11e762643b
 head: 5ef1573d954b7571b2ba3cb9708132e50faade80
+merge_base: 72b56116d11d1aa728f1845437ea1c11e762643b
 language: Python
 title: 'fix(lmi): exclude None values from CapacityProvider ScalingConfig and InstanceRequirements'
 tags:

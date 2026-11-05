@@ -5,6 +5,7 @@ repo: https://github.com/espnet/espnet.git
 pr_url: https://github.com/espnet/espnet/pull/6283
 base: d93495baf1d5419df541801f2083bfd52844724c
 head: 32b16831fa130f8e16c3d512fe509d827db37bd6
+merge_base: d93495baf1d5419df541801f2083bfd52844724c
 language: Python
 title: 'POWSM-2: update code for data preparation'
 tags:

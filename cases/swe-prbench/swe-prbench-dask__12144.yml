@@ -6,6 +6,7 @@ repo: https://github.com/dask/dask.git
 pr_url: https://github.com/dask/dask/pull/12144
 base: cd5e429a70fd5ddebb1e642710636d3bfd40699d
 head: 7dc6abd15128f4afa1e0b2890bb69a768bb9f9bc
+merge_base: cd5e429a70fd5ddebb1e642710636d3bfd40699d
 language: Python
 title: Enforce ruff/refurb rules (FURB)
 tags:

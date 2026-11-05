@@ -5,6 +5,7 @@ repo: https://github.com/deepchem/deepchem.git
 pr_url: https://github.com/deepchem/deepchem/pull/4489
 base: 7883f10695cd2816a6b635ad7db7fa05f331f8a3
 head: 8305538092ffa4622b1626f3622b57750d8af175
+merge_base: 7883f10695cd2816a6b635ad7db7fa05f331f8a3
 language: Python
 title: fix sdf loader
 tags:

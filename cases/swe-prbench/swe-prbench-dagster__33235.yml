@@ -6,6 +6,7 @@ repo: https://github.com/dagster-io/dagster.git
 pr_url: https://github.com/dagster-io/dagster/pull/33235
 base: e5c31d6b6b6b646b20cce02520cc6cadc15c42e7
 head: 7513ec39a10a77858d11d7e79448f7be011d7c1e
+merge_base: e5c31d6b6b6b646b20cce02520cc6cadc15c42e7
 language: Python
 title: '[pac] Update status resolution logic'
 tags:

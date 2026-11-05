@@ -5,6 +5,7 @@ repo: https://github.com/cupy/cupy.git
 pr_url: https://github.com/cupy/cupy/pull/9621
 base: 0362252fe60b82efc7f6d38715a131a8bfa7b00a
 head: 3f774845bd4f607fc9af226cb8afe20ab8edf0e4
+merge_base: 0362252fe60b82efc7f6d38715a131a8bfa7b00a
 language: Python
 title: 'BUG: Fix RandomState thread safety (and memory initialization)'
 tags:

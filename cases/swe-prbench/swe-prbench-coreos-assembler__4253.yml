@@ -6,6 +6,7 @@ repo: https://github.com/coreos/coreos-assembler.git
 pr_url: https://github.com/coreos/coreos-assembler/pull/4253
 base: b3efd5bf2ed098007b3b8b5a2c94038e4ac0bf7e
 head: 5ba9aacb292e17f1b43d79019a8d41f01ddd46f0
+merge_base: b3efd5bf2ed098007b3b8b5a2c94038e4ac0bf7e
 language: Go
 title: 'cmd-diff: a few misc enhancements'
 tags:

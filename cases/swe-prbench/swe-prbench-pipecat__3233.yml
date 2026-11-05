@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/3233
 base: 4cd971e4bd311bc1fd2f4145dc9f8d1e47fbea61
 head: 614d5e0d19efa6382aa3d528b1ceeca2276f0e76
+merge_base: 4f848e9631c6961329290bdef9693f32518fb512
 language: Python
 title: Improve Elevenlabs realtime transcription service
 tags:

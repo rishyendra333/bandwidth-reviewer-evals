@@ -6,6 +6,7 @@ repo: https://github.com/prowler-cloud/prowler.git
 pr_url: https://github.com/prowler-cloud/prowler/pull/9829
 base: a1637ec46bfe2881c14f9f6d1535887c47bdbbd0
 head: 3e7c8c30d40bc0bdd44844cac5e054fee981d162
+merge_base: a1637ec46bfe2881c14f9f6d1535887c47bdbbd0
 language: Python
 title: 'fix(scans): scheduled scans duplicates'
 tags:

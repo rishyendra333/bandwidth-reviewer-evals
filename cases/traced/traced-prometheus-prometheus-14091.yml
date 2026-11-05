@@ -1,0 +1,28 @@
+id: traced-prometheus-prometheus-14091
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/14091
+base: 179163a4c6869d6136049a9ed12a03c58e0b7caa
+head: f10c3454e972e2b0e9ad5deec1e76996ca8aeb4d
+merge_base: 179163a4c6869d6136049a9ed12a03c58e0b7caa
+title: Enable perfsprint linter and fix up code issues
+tags:
+- traced
+expected:
+- id: f20206-1
+  agent: blast-radius
+  file: discovery/linode/linode.go
+  start_line: 347
+  end_line: 347
+  title: 'Fixed later by #20206: discovery/linode: fix transfer allowance conversion'
+  description: "discovery/linode: fix transfer allowance conversion\n\nLinode reports transfer allowances in GiB,\
+    \ but discovery converts them using a MiB multiplier. This makes `__meta_linode_specs_transfer_bytes` 1,024\
+    \ times too small.\r\n\r\nUse the GiB-to-bytes conversion and update all seven existing table-driven expectations.\
+    \ For example, `transfer: 4000` now produces `4294967296000` bytes instead of `4194304000`.\r\n\r\nThis matches\
+    \ [Akamai’s documented transfer units](https://techdocs.akamai.com/cloud-computing/docs/understanding-how-billing-works#gb-vs-gib-conversion-of-bytes).\r\
+    \n\r\nValidation:\r\n- Confirmed the corrected expectations fail before the conversion fix."
+  evidence_url: https://github.com/prometheus/prometheus/pull/20206
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

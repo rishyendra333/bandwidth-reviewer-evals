@@ -5,6 +5,7 @@ repo: https://github.com/kedro-org/kedro.git
 pr_url: https://github.com/kedro-org/kedro/pull/5181
 base: 3d14d221fcfd6084b0fe4b1661ce025929a59a40
 head: efd3379aac9cbb8573b61738966a944f6cdaeb07
+merge_base: 3d14d221fcfd6084b0fe4b1661ce025929a59a40
 language: Python
 title: Add docs on working with Great Expectations for data validation
 tags:

@@ -6,6 +6,7 @@ repo: https://github.com/prowler-cloud/prowler.git
 pr_url: https://github.com/prowler-cloud/prowler/pull/9834
 base: 1a2a2ea3cc7e29573dd505333552a06b7c4c9ad8
 head: cc7f7bc16f1ebd92c92663f070f6d968861e7ac2
+merge_base: 1bf49747adaefcb19db66274478f6933342112c1
 language: Python
 title: 'feat(gcp): add check to enforce On Host Maintenance set to MIGRATE'
 tags:

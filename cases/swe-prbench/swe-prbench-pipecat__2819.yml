@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/2819
 base: 6ac0c344132af3ceb2aae1b1ea78dfb771c2a599
 head: 5b1a18242100051735f98490dd12aa08ce0e311c
+merge_base: 6ac0c344132af3ceb2aae1b1ea78dfb771c2a599
 language: Python
 title: 'feat: Add support for bulbul:v3'
 tags:

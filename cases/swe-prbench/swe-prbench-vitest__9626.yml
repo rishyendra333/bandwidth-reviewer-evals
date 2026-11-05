@@ -6,6 +6,7 @@ repo: https://github.com/vitest-dev/vitest.git
 pr_url: https://github.com/vitest-dev/vitest/pull/9626
 base: 9ee999d73f4ba986f372d43906c7503c5a1d5b73
 head: 1bd1d632ad73885a0b54e1f04d668c4437a8a848
+merge_base: 9ee999d73f4ba986f372d43906c7503c5a1d5b73
 language: TypeScript
 title: 'fix: fix ui mode / html reporter and coverage integration'
 tags:

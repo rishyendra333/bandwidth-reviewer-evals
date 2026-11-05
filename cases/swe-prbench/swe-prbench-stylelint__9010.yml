@@ -5,6 +5,7 @@ repo: https://github.com/stylelint/stylelint.git
 pr_url: https://github.com/stylelint/stylelint/pull/9010
 base: 48f637247255b0cae796f73dbbcf74706d755116
 head: 2a9633feeb5adcf8930bae3ad3494818b4c3e7bf
+merge_base: 48f637247255b0cae796f73dbbcf74706d755116
 language: JavaScript
 title: Fix resolution of configs, plugins, processors, and custom syntaxes in Yarn PnP environments
 tags:

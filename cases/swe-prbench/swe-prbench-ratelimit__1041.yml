@@ -6,6 +6,7 @@ repo: https://github.com/envoyproxy/ratelimit.git
 pr_url: https://github.com/envoyproxy/ratelimit/pull/1041
 base: 167d0f8eb07a98839283806b4291099bbcdee477
 head: 49040e2bea8b21a7dda9e3c5c37ff560e2d2e4b2
+merge_base: 167d0f8eb07a98839283806b4291099bbcdee477
 language: Go
 title: upgrade radix from v3 to v4 for improved pipeline handling
 tags:

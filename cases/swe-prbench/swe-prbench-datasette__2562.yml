@@ -5,6 +5,7 @@ repo: https://github.com/simonw/datasette.git
 pr_url: https://github.com/simonw/datasette/pull/2562
 base: b7ef968c6ff707f4c452f1da17c969b733d73dc8
 head: e3f40f42d53ad69d8de6460ad0337fa812bedd0e
+merge_base: b7ef968c6ff707f4c452f1da17c969b733d73dc8
 language: Python
 title: Add keyset pagination to allowed_resources()
 tags:

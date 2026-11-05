@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/3692
 base: aa6c9797cad5e39a78094d03733fe4e4a3a13838
 head: 981253c70386f43faf09dfb59eeb3c710b009758
+merge_base: aa6c9797cad5e39a78094d03733fe4e4a3a13838
 language: Python
 title: Rename RequestMetadataFrame to ServiceSwitcherRequestMetadataFrame with service targeting
 tags:

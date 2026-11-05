@@ -6,6 +6,7 @@ repo: https://github.com/huggingface/accelerate.git
 pr_url: https://github.com/huggingface/accelerate/pull/3890
 base: db8835cc150c116f359122e6bc9dd66a9e480c37
 head: 1ce96307d128769aa7dd6de8faa3eca4472918cc
+merge_base: db8835cc150c116f359122e6bc9dd66a9e480c37
 language: Python
 title: enhance new codes to XPU, and make them be device agnostic
 tags:

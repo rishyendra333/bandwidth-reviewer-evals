@@ -1,0 +1,37 @@
+id: traced-prometheus-prometheus-19323
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/19323
+base: b9fdfc323567812f80bf880ca2ae97f89722ff6c
+head: 1da467fc202cfcfcabbf42b84ec7b50cedbd6c2f
+merge_base: 7bf7cf126832fadfd7c2770c56868965c6b24fcc
+title: 'scrape: enable start time synthesis for summary _count and _sum metrics'
+tags:
+- traced
+expected:
+- id: f20103-1
+  agent: infra
+  file: scrape/scrape_append_v2.go
+  start_line: 477
+  end_line: 477
+  title: 'Fixed later by #20103: fix(scrape): update metadata and family association across metric_relabel_configs'
+  description: 'fix(scrape): update metadata and family association across metric_relabel_configs
+
+
+    When `metric_relabel_configs` drops or renames metrics during scraping:
+
+    1. `scrapeCache` previously recorded `# TYPE`, `# HELP`, and `# UNIT` immediately upon parsing before `metric_relabel_configs`
+    ran, leaving dropped metrics and pre-relabel metric names in `/api/v1/targets/metadata` and `/api/v1/metadata`.
+
+    2. `isSeriesPartOfFamily` was evaluated against the post-relabel `__name__` and `lastMFName`, so renaming a
+    metric in `metric_relabel_configs` caused it to lose its family metadata in AppenderV2 and ST synthesis.
+
+
+    This change (scoped to `scrapeLoopAppenderV2`):
+
+    - Evaluates `isSeriesPartOf'
+  evidence_url: https://github.com/prometheus/prometheus/pull/20103
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

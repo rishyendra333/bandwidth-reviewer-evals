@@ -1,0 +1,14 @@
+id: mined-calcom-cal.com-30359-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/calcom/cal.com.git
+pr_url: https://github.com/calcom/cal.diy/pull/30359
+base: 793293c461afeaa96b3aeca9b92f122156d42f41
+head: e788aecb4f76e469c7827281d07112b551eebdbc
+merge_base: 793293c461afeaa96b3aeca9b92f122156d42f41
+title: 'fix(security): bind redis and prisma studio ports to loopback in docker compose'
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

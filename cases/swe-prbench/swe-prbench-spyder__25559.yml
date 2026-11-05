@@ -5,6 +5,7 @@ repo: https://github.com/spyder-ide/spyder.git
 pr_url: https://github.com/spyder-ide/spyder/pull/25559
 base: 21b46fc15be4c7962b5e11778f0dcdd9e2dab9a2
 head: 5ba72dcf20a5857e76db3bc92514ecafe84b2517
+merge_base: 21b46fc15be4c7962b5e11778f0dcdd9e2dab9a2
 language: Python
 title: 'PR: Don''t give focus to last run file if another one is active (Run)'
 tags:

@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/3392
 base: a992f95c02728c115f32baf982f27073dc733cc4
 head: f58d21862beab8af4f8b202af92f4bfa359149db
+merge_base: 16819a5caa9d84c3ddbd934da9638a9f148974ee
 language: Python
 title: Add reconnect logic to WebsocketService in the event of ConnectionClo…
 tags:

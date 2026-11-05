@@ -1,0 +1,65 @@
+id: traced-fastapi-fastapi-16529
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/fastapi/fastapi.git
+pr_url: https://github.com/fastapi/fastapi/pull/16529
+base: e5fc7ef524e3c23d84d55ffe0f64106de4b56326
+head: a37752afdf537b6ee7eb43fc312a44e99913f277
+merge_base: e5fc7ef524e3c23d84d55ffe0f64106de4b56326
+title: 🐛 Treat empty scalar values as missing in form models
+tags:
+- traced
+expected:
+- id: f16557-1
+  file: fastapi/dependencies/utils.py
+  start_line: 931
+  end_line: 935
+  title: 'Fixed later by #16557: 🐛 Fix `AliasChoices` extraction for form models'
+  description: '🐛 Fix `AliasChoices` extraction for form models
+
+
+    🐛 Fix `AliasChoices` extraction for form models
+
+
+    ## AI Disclaimer
+
+
+    Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16557
+  category_confidence: keyword
+- id: f16557-2
+  file: fastapi/dependencies/utils.py
+  start_line: 942
+  end_line: 943
+  title: 'Fixed later by #16557: 🐛 Fix `AliasChoices` extraction for form models'
+  description: '🐛 Fix `AliasChoices` extraction for form models
+
+
+    🐛 Fix `AliasChoices` extraction for form models
+
+
+    ## AI Disclaimer
+
+
+    Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16557
+  category_confidence: keyword
+- id: f16557-3
+  file: fastapi/dependencies/utils.py
+  start_line: 946
+  end_line: 949
+  title: 'Fixed later by #16557: 🐛 Fix `AliasChoices` extraction for form models'
+  description: '🐛 Fix `AliasChoices` extraction for form models
+
+
+    🐛 Fix `AliasChoices` extraction for form models
+
+
+    ## AI Disclaimer
+
+
+    Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16557
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

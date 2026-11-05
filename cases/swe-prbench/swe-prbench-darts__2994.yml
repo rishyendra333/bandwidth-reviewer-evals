@@ -5,6 +5,7 @@ repo: https://github.com/unit8co/darts.git
 pr_url: https://github.com/unit8co/darts/pull/2994
 base: f4438430ba406c7c1c6f1f39dbfd5e463e2c5c51
 head: 0c0d03bce956b97413c153602d13071fd7add271
+merge_base: f4438430ba406c7c1c6f1f39dbfd5e463e2c5c51
 language: Python
 title: Feat/autc score metric
 tags:

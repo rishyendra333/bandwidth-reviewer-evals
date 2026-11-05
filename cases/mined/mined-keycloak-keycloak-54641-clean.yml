@@ -1,0 +1,14 @@
+id: mined-keycloak-keycloak-54641-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/54641
+base: c5e857e11e53e66867672a4653d1550832b67375
+head: 9d018c0dc9539ee83f59dd339c4763cd00b9aa0d
+merge_base: 0cbbed9f94d4c6006ae6eff0d5c1479d78bba62b
+title: Fixing inconsistenicies in the new test framework test suites - Clust…
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

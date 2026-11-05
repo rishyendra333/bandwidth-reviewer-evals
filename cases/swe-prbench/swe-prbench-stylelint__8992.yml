@@ -5,6 +5,7 @@ repo: https://github.com/stylelint/stylelint.git
 pr_url: https://github.com/stylelint/stylelint/pull/8992
 base: 86d90ec437585ece71af6a4573635d7f196632ce
 head: 3b4b2dc1a79033a603e1ffa585ea20df86c96b22
+merge_base: 86d90ec437585ece71af6a4573635d7f196632ce
 language: JavaScript
 title: Fix `GlobbyOptions` TypeScript errors
 tags:

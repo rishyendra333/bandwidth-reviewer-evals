@@ -6,6 +6,7 @@ repo: https://github.com/coreos/coreos-assembler.git
 pr_url: https://github.com/coreos/coreos-assembler/pull/4394
 base: 81ddb30804c75b4b70a8af265a3f281a43e732b5
 head: b934d3ad34be0625bb34c31e67e296852d825189
+merge_base: 81ddb30804c75b4b70a8af265a3f281a43e732b5
 language: Go
 title: 'osubild: drop backport patch for setting xfs agcount'
 tags:

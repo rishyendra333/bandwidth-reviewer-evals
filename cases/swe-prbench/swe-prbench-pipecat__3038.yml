@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/3038
 base: 35ff44b799c21266572e919302bfcc73c8719712
 head: b104a59b109168c01c0240ae885f7b3a0fd7e2ce
+merge_base: 35ff44b799c21266572e919302bfcc73c8719712
 language: Python
 title: Deepgram Flux improvements
 tags:

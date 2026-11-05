@@ -5,6 +5,7 @@ repo: https://github.com/kornia/kornia.git
 pr_url: https://github.com/kornia/kornia/pull/3302
 base: ac68bcd443467469e92ec8f1d6b29ff245fac0dc
 head: 6ec11da5d72813c3dfe8d2da07b49d43ed88b229
+merge_base: ac68bcd443467469e92ec8f1d6b29ff245fac0dc
 language: Python
 title: 'Development workflow: migrate from Makefile to uv + justfile'
 tags:

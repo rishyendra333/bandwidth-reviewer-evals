@@ -6,6 +6,7 @@ repo: https://github.com/openlayers/openlayers.git
 pr_url: https://github.com/openlayers/openlayers/pull/17312
 base: 1e5fd597f4236c1ad820463e027a5e41a87461e1
 head: 47776f8ea00f1279cd9a6e4393f1cce4e8e84ade
+merge_base: 09a20d57bfdf6db7f4fcccec991467f4237c1058
 language: JavaScript
 title: referrer policy
 tags:

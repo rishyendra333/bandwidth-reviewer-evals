@@ -5,6 +5,7 @@ repo: https://github.com/kedro-org/kedro.git
 pr_url: https://github.com/kedro-org/kedro/pull/5107
 base: 0ea0e79fa51509213f0d231b33751df5f08d88b5
 head: 442a755cdbf1acfe6516f0c653805d9022a3ef1f
+merge_base: 0ea0e79fa51509213f0d231b33751df5f08d88b5
 language: Python
 title: Kedro MCP docs update
 tags:

@@ -1,0 +1,44 @@
+id: traced-fastapi-fastapi-15873
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/fastapi/fastapi.git
+pr_url: https://github.com/fastapi/fastapi/pull/15873
+base: bf8283b4444acfbe6bd6ac1de923760acf5e167a
+head: 19a8f3f5a1364b4ff3617d129c33fcd0e179471b
+merge_base: 702fea83bb3ef0b558104835d7936af49650fb2d
+title: 👷 Add GH workflow to bump pre-commit hook versions
+tags:
+- traced
+expected:
+- id: f16463-1
+  agent: tests
+  file: .github/workflows/bump-pre-commit-hooks.yml
+  start_line: 38
+  end_line: 38
+  title: 'Fixed later by #16463: 👷 Fix deprecated command in `bump-pre-commit-hooks` workflow'
+  description: "\U0001F477 Fix deprecated command in `bump-pre-commit-hooks` workflow\n\n## Description\r\n\r\n\
+    `auto-update` command was removed in prek `0.5.0` in favor of `update`.\r\nSee https://github.com/j178/prek/releases#release-v0.5.0\r\
+    \n\r\n\r\nSince we updated prek to 0.5.x, the `bump-pre-commit-hooks` workflow will fail as [it does in `fastapi-cloud-cli`\
+    \ repo](https://github.com/fastapilabs/fastapi-cloud-cli/actions/runs/36860262686/job/110362456272)\r\n\r\n\r\
+    \n\r\n## AI Disclaimer\r\n\r\n<!-- If using AI, write here the prompt and model used -->\r\n\r\n<details>\r\n\
+    <summary>AI transcript</summary>\r\n\r\n<!-- Paste here the entire AI transcript -->\r\n\r\n</details>\r\n\r\
+    \n## Checklist\r\n\r\n- [ ] This PR links t"
+  evidence_url: https://github.com/fastapi/fastapi/pull/16463
+  category_confidence: keyword
+- id: f16463-2
+  agent: tests
+  file: .github/workflows/bump-pre-commit-hooks.yml
+  start_line: 61
+  end_line: 61
+  title: 'Fixed later by #16463: 👷 Fix deprecated command in `bump-pre-commit-hooks` workflow'
+  description: "\U0001F477 Fix deprecated command in `bump-pre-commit-hooks` workflow\n\n## Description\r\n\r\n\
+    `auto-update` command was removed in prek `0.5.0` in favor of `update`.\r\nSee https://github.com/j178/prek/releases#release-v0.5.0\r\
+    \n\r\n\r\nSince we updated prek to 0.5.x, the `bump-pre-commit-hooks` workflow will fail as [it does in `fastapi-cloud-cli`\
+    \ repo](https://github.com/fastapilabs/fastapi-cloud-cli/actions/runs/36860262686/job/110362456272)\r\n\r\n\r\
+    \n\r\n## AI Disclaimer\r\n\r\n<!-- If using AI, write here the prompt and model used -->\r\n\r\n<details>\r\n\
+    <summary>AI transcript</summary>\r\n\r\n<!-- Paste here the entire AI transcript -->\r\n\r\n</details>\r\n\r\
+    \n## Checklist\r\n\r\n- [ ] This PR links t"
+  evidence_url: https://github.com/fastapi/fastapi/pull/16463
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

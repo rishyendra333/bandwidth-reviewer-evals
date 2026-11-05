@@ -6,6 +6,7 @@ repo: https://github.com/envoyproxy/ratelimit.git
 pr_url: https://github.com/envoyproxy/ratelimit/pull/1015
 base: fc446700d2734ca68fb8fcf2972c90ff976a9215
 head: 6dc495d40afa41aadbe8bd921e7863673def4b5f
+merge_base: fc446700d2734ca68fb8fcf2972c90ff976a9215
 language: Go
 title: 'fix: apply TLS and auth config to Redis Sentinel connections'
 tags:

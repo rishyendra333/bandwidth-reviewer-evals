@@ -5,6 +5,7 @@ repo: https://github.com/Chia-Network/chia-blockchain.git
 pr_url: https://github.com/Chia-Network/chia-blockchain/pull/19848
 base: 9242a5cf4da3bff2f109bba9ee23edb9968c31ec
 head: 3dd1103e067cc6e8db393582edd6ae3143a11758
+merge_base: 9242a5cf4da3bff2f109bba9ee23edb9968c31ec
 language: Python
 title: Import check_time_locks() and CoinRecord
 tags:

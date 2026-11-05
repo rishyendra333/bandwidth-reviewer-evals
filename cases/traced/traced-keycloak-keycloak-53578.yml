@@ -1,0 +1,40 @@
+id: traced-keycloak-keycloak-53578
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/53578
+base: 74f2cb49400f77e9d7ad6192b855476541b98019
+head: 2f85bf5282402a289be76e7f71c1cd9083000c6b
+merge_base: 74f2cb49400f77e9d7ad6192b855476541b98019
+title: '[26.6] Bind first broker login verification proof to the brokered identity id'
+tags:
+- traced
+expected:
+- id: f54000-1
+  agent: tests
+  file: services/src/main/java/org/keycloak/authentication/actiontoken/idpverifyemail/IdpVerifyAccountLinkActionTokenHandler.java
+  start_line: 169
+  end_line: 169
+  title: 'Fixed later by #54000: [26.6] fixes CVE-2026-92358 by removing stale SUO proof'
+  description: '[26.6] fixes CVE-2026-92358 by removing stale SUO proof
+
+
+    fixes: #53061
+
+
+    `KcOidcFirstBrokerLoginLinkProofTest` was migrated from new test framework to old testsuite
+
+
+    (cherry picked from commit 351a4e9f7b63add9551916b7e11564b0d5ce89bd)
+
+
+    <!---
+
+    Please read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines when
+    contributing to Keycloak
+
+    -->'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54000
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

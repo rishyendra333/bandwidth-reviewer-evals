@@ -5,6 +5,7 @@ repo: https://github.com/Effect-TS/effect.git
 pr_url: https://github.com/Effect-TS/effect/pull/5952
 base: abdab5cc4ede8272799f86caa6557a8a9674ab37
 head: ec4fb58200ed6cdfbe315b0042c2e986ee0160af
+merge_base: abdab5cc4ede8272799f86caa6557a8a9674ab37
 language: TypeScript
 title: 'fix(opentelemetry): make sdk-trace-node and sdk-trace-web required peer deps'
 tags:

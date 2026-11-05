@@ -1,0 +1,50 @@
+id: traced-keycloak-keycloak-24473
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/24473
+base: 16afecd6b4d73da3077accb247bb4a83414d0e79
+head: 1c1485dc50ad7fb0489892bb2e04cfd567c8dfdc
+merge_base: 16afecd6b4d73da3077accb247bb4a83414d0e79
+title: New option to create a system truststore
+tags:
+- traced
+expected:
+- id: f54394-1
+  agent: security
+  file: services/src/main/java/org/keycloak/truststore/FileTruststoreProviderFactory.java
+  start_line: 86
+  end_line: 86
+  title: 'Fixed later by #54394: fix: allowing cacerts and passwordless pkcs12 in non-strict'
+  description: "fix: allowing cacerts and passwordless pkcs12 in non-strict\n\ncloses: #54430\r\n\r\nOriginal was\
+    \ targeting this at #28526 because of #54171 - but a new issue is warranted as it clearly articulates the scenario.\r\
+    \n\r\n<!---\r\nPlease read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines\
+    \ when contributing to Keycloak\r\n-->"
+  evidence_url: https://github.com/keycloak/keycloak/pull/54394
+  category_confidence: keyword
+- id: f54394-2
+  agent: security
+  file: services/src/main/java/org/keycloak/truststore/TruststoreBuilder.java
+  start_line: 136
+  end_line: 136
+  title: 'Fixed later by #54394: fix: allowing cacerts and passwordless pkcs12 in non-strict'
+  description: "fix: allowing cacerts and passwordless pkcs12 in non-strict\n\ncloses: #54430\r\n\r\nOriginal was\
+    \ targeting this at #28526 because of #54171 - but a new issue is warranted as it clearly articulates the scenario.\r\
+    \n\r\n<!---\r\nPlease read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines\
+    \ when contributing to Keycloak\r\n-->"
+  evidence_url: https://github.com/keycloak/keycloak/pull/54394
+  category_confidence: keyword
+- id: f54394-3
+  agent: security
+  file: services/src/main/java/org/keycloak/truststore/TruststoreBuilder.java
+  start_line: 165
+  end_line: 165
+  title: 'Fixed later by #54394: fix: allowing cacerts and passwordless pkcs12 in non-strict'
+  description: "fix: allowing cacerts and passwordless pkcs12 in non-strict\n\ncloses: #54430\r\n\r\nOriginal was\
+    \ targeting this at #28526 because of #54171 - but a new issue is warranted as it clearly articulates the scenario.\r\
+    \n\r\n<!---\r\nPlease read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines\
+    \ when contributing to Keycloak\r\n-->"
+  evidence_url: https://github.com/keycloak/keycloak/pull/54394
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

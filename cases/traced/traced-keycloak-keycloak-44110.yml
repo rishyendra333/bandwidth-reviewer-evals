@@ -1,0 +1,34 @@
+id: traced-keycloak-keycloak-44110
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/44110
+base: 5c04124d86cae3b9944359ae290875cd6ae67a3b
+head: e68b08c6dff20ebb2fb543f7e9ed62460c77c463
+merge_base: 5c04124d86cae3b9944359ae290875cd6ae67a3b
+title: Use batches to expire entries from Database
+tags:
+- traced
+expected:
+- id: f54127-1
+  agent: blast-radius
+  file: model/jpa/src/main/java/org/keycloak/models/jpa/session/JpaUserSessionPersisterProviderFactory.java
+  start_line: 99
+  end_line: 99
+  title: 'Fixed later by #54127: Fix truncated option description parsing'
+  description: 'Fix truncated option description parsing
+
+
+    Closes #54126
+
+
+    <!---
+
+    Please read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines when
+    contributing to Keycloak
+
+    -->'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54127
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

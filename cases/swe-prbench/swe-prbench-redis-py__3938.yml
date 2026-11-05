@@ -5,6 +5,7 @@ repo: https://github.com/redis/redis-py.git
 pr_url: https://github.com/redis/redis-py/pull/3938
 base: 9ac9ee6ce13f4b292b1d2d3db81ef0f30afe29b4
 head: 33bf8ed91a32a9bf772d30800a432bbc38021f88
+merge_base: 9ac9ee6ce13f4b292b1d2d3db81ef0f30afe29b4
 language: Python
 title: Disabled SCH in MultiDBClient underlying clients
 tags:

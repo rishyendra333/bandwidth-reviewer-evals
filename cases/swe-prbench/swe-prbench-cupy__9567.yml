@@ -5,6 +5,7 @@ repo: https://github.com/cupy/cupy.git
 pr_url: https://github.com/cupy/cupy/pull/9567
 base: 436db3b23fda3601b641fa86096dcfc4b7645e94
 head: af3b0045f21a6ee7e04c0395d44ac2acc39b6bf6
+merge_base: 436db3b23fda3601b641fa86096dcfc4b7645e94
 language: Python
 title: Add CUDA Stream Protocol support
 tags:

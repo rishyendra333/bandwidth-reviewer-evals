@@ -1,0 +1,14 @@
+id: mined-prometheus-prometheus-20309-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/20309
+base: ac85e06f5a45bb80186bca49072f062863ba738b
+head: ca638d7f176244012e37fc454b18eb3d37f13432
+merge_base: 8b21173a0c409cd91e94246c13ce219985570275
+title: 'promql: align duration min_of and max_of NaN handling'
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

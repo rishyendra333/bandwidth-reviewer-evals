@@ -5,6 +5,7 @@ repo: https://github.com/colinhacks/zod.git
 pr_url: https://github.com/colinhacks/zod/pull/5589
 base: 363c966b4a3001489b8f444e43ff30f6780b3b1f
 head: 3dbc9138de308e87e1c55c8a56bd8565bbefdc7c
+merge_base: 363c966b4a3001489b8f444e43ff30f6780b3b1f
 language: TypeScript
 title: Add `.exactOptional()`
 tags:

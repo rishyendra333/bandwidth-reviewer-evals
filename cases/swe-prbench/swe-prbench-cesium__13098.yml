@@ -6,6 +6,7 @@ repo: https://github.com/CesiumGS/cesium.git
 pr_url: https://github.com/CesiumGS/cesium/pull/13098
 base: 4b1b05ff3866ac1444671bc8d21d9df8408fcf17
 head: 66ceaf54b9d860f3ed0aa90e4f4f047ddcb14ad7
+merge_base: 4b1b05ff3866ac1444671bc8d21d9df8408fcf17
 language: JavaScript
 title: 2d picking fixes
 tags:

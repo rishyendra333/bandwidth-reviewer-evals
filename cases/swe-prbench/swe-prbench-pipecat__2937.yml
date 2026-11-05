@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/2937
 base: 493d6bf91e42f50768c7ce990f5f89456caa9aeb
 head: 9d509bb40956c7ebcbf8a3d478a7a19038c047fc
+merge_base: 493d6bf91e42f50768c7ce990f5f89456caa9aeb
 language: Python
 title: Add Speechmatics TTS
 tags:

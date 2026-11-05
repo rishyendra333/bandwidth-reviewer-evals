@@ -6,6 +6,7 @@ repo: https://github.com/livekit/agents.git
 pr_url: https://github.com/livekit/agents/pull/3933
 base: 053b872a34c91902cd3279a56b86737e0fdd0193
 head: c3255af9408947edf8282e9a570e6189d5b67c88
+merge_base: 053b872a34c91902cd3279a56b86737e0fdd0193
 language: Python
 title: add flush for llm_node
 tags:

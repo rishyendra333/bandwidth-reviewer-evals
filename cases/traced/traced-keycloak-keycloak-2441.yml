@@ -1,0 +1,36 @@
+id: traced-keycloak-keycloak-2441
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/2441
+base: 2641a93943f891d6f9895e946f3e4b7ae13e8b16
+head: 0f52768064b00fa796af3795c1577bbaef2d2d31
+merge_base: 2641a93943f891d6f9895e946f3e4b7ae13e8b16
+title: 'KEYCLOAK-2619: Partial Import doesn''t support groups'
+tags:
+- traced
+expected:
+- id: f54029-1
+  agent: blast-radius
+  file: services/src/main/java/org/keycloak/partialimport/GroupsPartialImport.java
+  start_line: 62
+  end_line: 62
+  title: 'Fixed later by #54029: Fix partial group import without a path'
+  description: 'Fix partial group import without a path
+
+
+    GroupsPartialImport currently looks up the imported group by path even when the payload only includes a name.
+    The lookup returns null, so reading the imported group''s ID throws a NullPointerException.
+
+
+    This change uses an exact top-level name lookup when path is missing and leaves explicit-path imports unchanged.
+    It also adds 12 parameterized cases covering plain and slash-containing names, with and without paths, under
+    SKIP, OVERWRITE and FAIL.
+
+
+    Validation: code and tests compile; Spotless and git diff --check pass. PartialImportGroupTest passed: 16 tests,
+    0 failures, 0 errors, 0 skipped (usi'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54029
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

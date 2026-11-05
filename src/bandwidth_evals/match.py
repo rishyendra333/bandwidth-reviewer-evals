@@ -79,8 +79,11 @@ def match_case(case: Case, findings: list[PredictedFinding], inline_only: bool =
     cm = CaseMatch(case, pool)
     taken: set[str] = set()
     for i, f in enumerate(pool):
-        # Prefer an expected item not yet caught, so two findings on one issue don't both count.
+        # Prefer an expected item of the finding's own agent, then one not yet caught, so a security finding
+        # near a blast-radius issue counts for the security issue, and two findings on one issue count once.
         hits = [e for e in case.expected if matches(f, e)]
+        if f.agent and f.agent != "general":
+            hits = [e for e in hits if e.agent == f.agent] or hits  # other agents' issues only as a fallback
         hit = next((e for e in hits if e.id not in taken), hits[0] if hits else None)
         if hit:
             cm.matched[i] = hit.id

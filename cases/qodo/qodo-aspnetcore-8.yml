@@ -3,7 +3,9 @@ source: qodo
 label_quality: tool
 repo: https://github.com/agentic-review-benchmarks/aspnetcore.git
 pr_url: https://github.com/agentic-review-benchmarks/aspnetcore/pull/8
-head: refs/pull/8/head
+base: 89422f4166e54b982b5c241a14e23e64a3a456c2
+head: 45b170b7b4b6ba7372feab33a91cf0936060aadd
+merge_base: 89422f4166e54b982b5c241a14e23e64a3a456c2
 title: aspnetcore
 tags:
 - injected

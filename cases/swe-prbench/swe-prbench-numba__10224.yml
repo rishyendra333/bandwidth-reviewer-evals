@@ -6,6 +6,7 @@ repo: https://github.com/numba/numba.git
 pr_url: https://github.com/numba/numba/pull/10224
 base: 54c94572d33abaa17f96c7555c86635cb398a1ea
 head: eefdef3717f24193e43761ff516643b3e6ea542a
+merge_base: 338b0a2a98a3ede6fba7888a03726804d2059a61
 language: Python
 title: 'Fix: scalar handling for `np.any` overload'
 tags:

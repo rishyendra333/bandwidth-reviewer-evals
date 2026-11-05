@@ -1,0 +1,23 @@
+id: mined-calcom-cal.com-29648-3b0bb1ac
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/calcom/cal.com.git
+pr_url: https://github.com/calcom/cal.diy/pull/29648
+base: 53e32a5bbad43b262a5e1fef37f57fc67738afdb
+head: 3b0bb1acbce2ea53cf03a4d2ab66849209e5fb1a
+merge_base: 53e32a5bbad43b262a5e1fef37f57fc67738afdb
+title: 'fix(ui): render markdown headings properly in event descriptions'
+expected:
+- id: c3510643365
+  agent: conventions
+  file: packages/lib/markdownToSafeHTML.ts
+  start_line: 27
+  end_line: 27
+  title: 'keep it like this: '
+  description: "keep it like this: \n\n```\n.replace(/<h1[^>]*>/g, \"<h1 style='font-size: 25px; font-weight: bold;\
+    \ margin-bottom: 8px'>\")\n .replace(/<h2[^>]*>/g, \"<h2 style='font-size: 20px; font-weight: bold; margin-bottom:\
+    \ 8px'>\");\n```"
+  evidence_url: https://github.com/calcom/cal.diy/pull/29648#discussion_r3510643365
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

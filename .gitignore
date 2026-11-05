@@ -4,3 +4,9 @@ runs/
 .venv/
 __pycache__/
 .pytest_cache/
+.env
+.env.*
+*.pem
+labels/queue.yml
+run-log.json
+failure.json

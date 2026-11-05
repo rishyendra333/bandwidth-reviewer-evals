@@ -1,0 +1,22 @@
+id: mined-prometheus-prometheus-20229-d4ff4e8b
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/20229
+base: d690972472ad75a5024c6048bbaa068c43945a9b
+head: d4ff4e8bbe3a35b17148a904277e44ec12d63214
+merge_base: 28193fabea201dd81cf1dca0ba0eeeed1bb70a3d
+title: 'build: create manifests with buildx imagetools'
+expected:
+- id: c4421624251
+  file: Makefile.common
+  start_line: 257
+  end_line: 257
+  title: Hmm, I would prefer to not do this. `set -e` causes shells to silently exit, which can be more difficult
+    to debug.
+  description: Hmm, I would prefer to not do this. `set -e` causes shells to silently exit, which can be more difficult
+    to debug.
+  evidence_url: https://github.com/prometheus/prometheus/pull/20229#discussion_r4421624251
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

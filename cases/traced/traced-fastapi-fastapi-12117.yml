@@ -1,0 +1,66 @@
+id: traced-fastapi-fastapi-12117
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/fastapi/fastapi.git
+pr_url: https://github.com/fastapi/fastapi/pull/12117
+base: 7213d421f5bf0a4b9b8815e69a141550b4fc3f09
+head: dccb2b64b801c6c577cc928696b2ba3dab67706f
+merge_base: 7213d421f5bf0a4b9b8815e69a141550b4fc3f09
+title: ♻️ Refactor deciding if `embed` body fields, do not overwrite fields, compute once per router, refactor internals
+  in preparation for Pydantic models in `Form`, `Query` and others
+tags:
+- traced
+expected:
+- id: f16555-1
+  file: fastapi/dependencies/utils.py
+  start_line: 715
+  end_line: 715
+  title: 'Fixed later by #16555: 🐛 Fix `AliasChoices` for query parameters, headers, and cookies'
+  description: '🐛 Fix `AliasChoices` for query parameters, headers, and cookies
+
+
+    🐛 Fix `AliasChoices` for query parameters, headers, and cookies
+
+
+    ## AI Disclaimer
+
+
+    Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16555
+  category_confidence: keyword
+- id: f16527-1
+  file: fastapi/dependencies/utils.py
+  start_line: 676
+  end_line: 676
+  title: 'Fixed later by #16527: 🐛 Fix default handling for request parameters and models'
+  description: '🐛 Fix default handling for request parameters and models
+
+
+    🐛 Fix default handling for request parameters and models
+
+
+    ## AI Disclaimer
+
+
+    Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16527
+  category_confidence: keyword
+- id: f16527-2
+  file: fastapi/dependencies/utils.py
+  start_line: 704
+  end_line: 704
+  title: 'Fixed later by #16527: 🐛 Fix default handling for request parameters and models'
+  description: '🐛 Fix default handling for request parameters and models
+
+
+    🐛 Fix default handling for request parameters and models
+
+
+    ## AI Disclaimer
+
+
+    Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16527
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

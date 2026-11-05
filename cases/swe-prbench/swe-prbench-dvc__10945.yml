@@ -6,6 +6,7 @@ repo: https://github.com/treeverse/dvc.git
 pr_url: https://github.com/treeverse/dvc/pull/10945
 base: 3c774436968548cd0da89fd16cdc71f436547aba
 head: 114477513436a80124020c7e6d27f7fa379de82d
+merge_base: 3c774436968548cd0da89fd16cdc71f436547aba
 language: Python
 title: Add option to collapse foreach/matrix stages into a single stage
 tags:

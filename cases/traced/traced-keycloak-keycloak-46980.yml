@@ -1,0 +1,34 @@
+id: traced-keycloak-keycloak-46980
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/46980
+base: bc6f655c01242510f754a5b661ffac7249e17726
+head: c2a4db962341542ca4c6f770adf7aa7be775b34c
+merge_base: bc6f655c01242510f754a5b661ffac7249e17726
+title: Add preview cluster-wide kubectl install for the operator
+tags:
+- traced
+expected:
+- id: f54387-1
+  agent: blast-radius
+  file: .github/workflows/operator-ci.yml
+  start_line: 291
+  end_line: 291
+  title: 'Fixed later by #54387: fix: adding ulimit to the operator build of the keycloak image'
+  description: 'fix: adding ulimit to the operator build of the keycloak image
+
+
+    closes: #54379
+
+
+    <!---
+
+    Please read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines when
+    contributing to Keycloak
+
+    -->'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54387
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

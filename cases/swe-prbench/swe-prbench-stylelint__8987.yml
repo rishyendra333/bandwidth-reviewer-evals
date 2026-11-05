@@ -5,6 +5,7 @@ repo: https://github.com/stylelint/stylelint.git
 pr_url: https://github.com/stylelint/stylelint/pull/8987
 base: 86d90ec437585ece71af6a4573635d7f196632ce
 head: 6dc25a02fbe0abcf62d221ab98452ef4c3253078
+merge_base: 86d90ec437585ece71af6a4573635d7f196632ce
 language: JavaScript
 title: Fix `lightness-notation` false negatives for relative colors
 tags:

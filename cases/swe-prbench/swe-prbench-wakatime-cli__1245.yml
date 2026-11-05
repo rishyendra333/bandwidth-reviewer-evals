@@ -6,6 +6,7 @@ repo: https://github.com/wakatime/wakatime-cli.git
 pr_url: https://github.com/wakatime/wakatime-cli/pull/1245
 base: 1c5b444d1b24a6da473153460860347780186738
 head: 846f92863be591b07fec1f959155a7e8079c6759
+merge_base: 1c5b444d1b24a6da473153460860347780186738
 language: Go
 title: Add new languages
 tags:

@@ -5,6 +5,7 @@ repo: https://github.com/stylelint/stylelint.git
 pr_url: https://github.com/stylelint/stylelint/pull/9018
 base: ab85da11717f96f32380c029904f0bb321926383
 head: 3ef7134587fa531faafec99b1d2ee8a9eef57c42
+merge_base: ab85da11717f96f32380c029904f0bb321926383
 language: JavaScript
 title: Fix unsupported CJS module resolution
 tags:

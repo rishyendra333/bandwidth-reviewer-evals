@@ -1,0 +1,169 @@
+id: traced-prometheus-prometheus-14431
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/14431
+base: 0eea8645fad91aa12c842175a8314302c31f4c8d
+head: d5df27447cd89b5487e3ed3d86875e14a0f4ac58
+merge_base: 0eea8645fad91aa12c842175a8314302c31f4c8d
+title: 'feat (ui): Add Native Histogram rendering to new UI'
+tags:
+- traced
+expected:
+- id: f20203-1
+  agent: blast-radius
+  file: web/ui/mantine-ui/src/pages/query/HistogramHelpers.ts
+  start_line: 5
+  end_line: 5
+  title: 'Fixed later by #20203: fix(ui):zero-only histogram rendering'
+  description: 'fix(ui):zero-only histogram rendering
+
+
+    Fix query UI rendering for histograms containing only a zero bucket. Previously, `[-0, 0]` caused a rendering
+    exception on both scales, while `[-0.001, 0.001]` produced `NaN%` chart dimensions on the exponential scale.
+
+
+    Handle these cases explicitly with finite bar dimensions and a centered zero axis. Add rendering regression
+    tests for both scales, empty zero buckets, and mixed negative/zero/positive buckets.
+
+
+    #### Which issue(s) does the PR fix:
+
+
+    No linked issue.
+
+
+    #### Validation
+
+
+    - 657 web workspace tests passed.
+
+    - 240 browser checks passed across Chromium, Firefox, and WebKit using local AP'
+  evidence_url: https://github.com/prometheus/prometheus/pull/20203
+  category_confidence: keyword
+- id: f20203-2
+  agent: blast-radius
+  file: web/ui/mantine-ui/src/pages/query/HistogramHelpers.ts
+  start_line: 8
+  end_line: 11
+  title: 'Fixed later by #20203: fix(ui):zero-only histogram rendering'
+  description: 'fix(ui):zero-only histogram rendering
+
+
+    Fix query UI rendering for histograms containing only a zero bucket. Previously, `[-0, 0]` caused a rendering
+    exception on both scales, while `[-0.001, 0.001]` produced `NaN%` chart dimensions on the exponential scale.
+
+
+    Handle these cases explicitly with finite bar dimensions and a centered zero axis. Add rendering regression
+    tests for both scales, empty zero buckets, and mixed negative/zero/positive buckets.
+
+
+    #### Which issue(s) does the PR fix:
+
+
+    No linked issue.
+
+
+    #### Validation
+
+
+    - 657 web workspace tests passed.
+
+    - 240 browser checks passed across Chromium, Firefox, and WebKit using local AP'
+  evidence_url: https://github.com/prometheus/prometheus/pull/20203
+  category_confidence: keyword
+- id: f20203-3
+  agent: blast-radius
+  file: web/ui/mantine-ui/src/pages/query/HistogramHelpers.ts
+  start_line: 14
+  end_line: 15
+  title: 'Fixed later by #20203: fix(ui):zero-only histogram rendering'
+  description: 'fix(ui):zero-only histogram rendering
+
+
+    Fix query UI rendering for histograms containing only a zero bucket. Previously, `[-0, 0]` caused a rendering
+    exception on both scales, while `[-0.001, 0.001]` produced `NaN%` chart dimensions on the exponential scale.
+
+
+    Handle these cases explicitly with finite bar dimensions and a centered zero axis. Add rendering regression
+    tests for both scales, empty zero buckets, and mixed negative/zero/positive buckets.
+
+
+    #### Which issue(s) does the PR fix:
+
+
+    No linked issue.
+
+
+    #### Validation
+
+
+    - 657 web workspace tests passed.
+
+    - 240 browser checks passed across Chromium, Firefox, and WebKit using local AP'
+  evidence_url: https://github.com/prometheus/prometheus/pull/20203
+  category_confidence: keyword
+- id: f20203-4
+  agent: blast-radius
+  file: web/ui/mantine-ui/src/pages/query/HistogramHelpers.ts
+  start_line: 21
+  end_line: 21
+  title: 'Fixed later by #20203: fix(ui):zero-only histogram rendering'
+  description: 'fix(ui):zero-only histogram rendering
+
+
+    Fix query UI rendering for histograms containing only a zero bucket. Previously, `[-0, 0]` caused a rendering
+    exception on both scales, while `[-0.001, 0.001]` produced `NaN%` chart dimensions on the exponential scale.
+
+
+    Handle these cases explicitly with finite bar dimensions and a centered zero axis. Add rendering regression
+    tests for both scales, empty zero buckets, and mixed negative/zero/positive buckets.
+
+
+    #### Which issue(s) does the PR fix:
+
+
+    No linked issue.
+
+
+    #### Validation
+
+
+    - 657 web workspace tests passed.
+
+    - 240 browser checks passed across Chromium, Firefox, and WebKit using local AP'
+  evidence_url: https://github.com/prometheus/prometheus/pull/20203
+  category_confidence: keyword
+- id: f20203-5
+  agent: blast-radius
+  file: web/ui/mantine-ui/src/pages/query/HistogramHelpers.ts
+  start_line: 86
+  end_line: 86
+  title: 'Fixed later by #20203: fix(ui):zero-only histogram rendering'
+  description: 'fix(ui):zero-only histogram rendering
+
+
+    Fix query UI rendering for histograms containing only a zero bucket. Previously, `[-0, 0]` caused a rendering
+    exception on both scales, while `[-0.001, 0.001]` produced `NaN%` chart dimensions on the exponential scale.
+
+
+    Handle these cases explicitly with finite bar dimensions and a centered zero axis. Add rendering regression
+    tests for both scales, empty zero buckets, and mixed negative/zero/positive buckets.
+
+
+    #### Which issue(s) does the PR fix:
+
+
+    No linked issue.
+
+
+    #### Validation
+
+
+    - 657 web workspace tests passed.
+
+    - 240 browser checks passed across Chromium, Firefox, and WebKit using local AP'
+  evidence_url: https://github.com/prometheus/prometheus/pull/20203
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

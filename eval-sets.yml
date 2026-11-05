@@ -1,0 +1,28 @@
+# Named case sets for `evals run --set NAME` (eval-plan.md section 6). Every set can be narrowed with
+# `--agent NAME`: cases with expected issues for that agent, plus clean cases.
+
+# Every commit: planted fixtures, rules-only reviewer, no model. Under a minute.
+smoke:
+  sources: [fixture]
+
+# Every prompt, model, tool or knowledge change: the test split, capped per source so one big source
+# doesn't dominate. Live model, 3 runs.
+regression:
+  splits: [test]
+  per_source_cap: 60
+  seed: 7
+
+# Nightly or weekly: everything except holdout.
+full:
+  splits: [dev, test]
+
+# Release decisions only: the holdout split of our own cases (about 20% of mined, traced and tool-labeled
+# repos, chosen by repo hash). Never tune on it. Public benchmarks are never in holdout.
+release:
+  splits: [holdout]
+
+# A cheap end-to-end check before spending money on a big run.
+dry-run:
+  splits: [test]
+  per_source_cap: 5
+  seed: 1

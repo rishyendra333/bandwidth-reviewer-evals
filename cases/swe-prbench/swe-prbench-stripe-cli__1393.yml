@@ -5,6 +5,7 @@ repo: https://github.com/stripe/stripe-cli.git
 pr_url: https://github.com/stripe/stripe-cli/pull/1393
 base: 7b3fe48cf022db72ef04e2e0c204336edd09182e
 head: 787ee3df1f195525c1513228872c7a422e5f078b
+merge_base: 7b3fe48cf022db72ef04e2e0c204336edd09182e
 language: Go
 title: Support unified OpenAPI files for codegen
 tags:

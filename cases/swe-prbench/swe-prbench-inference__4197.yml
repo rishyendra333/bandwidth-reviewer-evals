@@ -5,6 +5,7 @@ repo: https://github.com/xorbitsai/inference.git
 pr_url: https://github.com/xorbitsai/inference/pull/4197
 base: 117ba29e07a77a7534496f18b9ced1d567c0673f
 head: 613487d7c73501c5882ea6972207ba4f86782dc4
+merge_base: f6b9524a1ca9bd6830931f1218a13ee534d1eabd
 language: Python
 title: 'FEAT: auto batch embedding'
 tags:

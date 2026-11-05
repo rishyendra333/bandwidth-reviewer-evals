@@ -5,6 +5,7 @@ repo: https://github.com/spyder-ide/spyder.git
 pr_url: https://github.com/spyder-ide/spyder/pull/25595
 base: a99a81c964c04bbc8a6d61fcc99ddd01548093c9
 head: fa4836560d0a305e6be44ffd20bbeb2e7e72325d
+merge_base: a99a81c964c04bbc8a6d61fcc99ddd01548093c9
 language: Python
 title: 'PR: Stop offering installer updates for regular installations (Update manager)'
 tags:

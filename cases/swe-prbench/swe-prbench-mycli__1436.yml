@@ -5,6 +5,7 @@ repo: https://github.com/dbcli/mycli.git
 pr_url: https://github.com/dbcli/mycli/pull/1436
 base: 82c7d92a16ad15906c46df14cc6e6ee0249609e6
 head: 02ecd6aaa90bb4002014e5498f7962916c29e896
+merge_base: 82c7d92a16ad15906c46df14cc6e6ee0249609e6
 language: Python
 title: Feat/341/rework password logic
 tags:

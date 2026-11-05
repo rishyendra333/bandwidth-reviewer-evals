@@ -5,6 +5,7 @@ repo: https://github.com/openbao/openbao.git
 pr_url: https://github.com/openbao/openbao/pull/2307
 base: cefeb84b27b69e90bd0870e2b0f9783415dd7404
 head: 85a7d69830e0471ef1a45d54677b4ee90931ad78
+merge_base: cfcd940643e89462cf05bbc39b96f03ca73c9088
 language: Go
 title: Remove some additional enterprise license references
 tags:

@@ -5,6 +5,7 @@ repo: https://github.com/espnet/espnet.git
 pr_url: https://github.com/espnet/espnet/pull/6356
 base: 665c25adcd86bd1a1f9d3835fbda7ef79e2bc897
 head: 06f2e839ca5f67b7bc3fba974fba1398980aeb9a
+merge_base: 665c25adcd86bd1a1f9d3835fbda7ef79e2bc897
 language: Python
 title: Fix Whisper tokenizer to use extra_special_tokens for Transformers v5 compatibility
 tags:

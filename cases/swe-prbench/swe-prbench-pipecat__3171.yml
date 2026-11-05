@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/3171
 base: cd231cf829a684ed01e74306d18586dcdef16b40
 head: 8cf4267d87ec849ee5df3a4ee8a2f1579e639be5
+merge_base: cd231cf829a684ed01e74306d18586dcdef16b40
 language: Python
 title: Gradium integration.
 tags:

@@ -6,6 +6,7 @@ repo: https://github.com/prowler-cloud/prowler.git
 pr_url: https://github.com/prowler-cloud/prowler/pull/9773
 base: 9ee77c2b9727ff94cdffea0e7a78104b5e23ed03
 head: ca2bcd86936403a06834f2ca516e5866cf63ec01
+merge_base: 6c01151d7816de021a7df95c5d327581692e082f
 language: Python
 title: 'feat(ui): improve threatscore visualization per pillar'
 tags:

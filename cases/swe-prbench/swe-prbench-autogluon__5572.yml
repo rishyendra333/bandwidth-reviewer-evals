@@ -5,6 +5,7 @@ repo: https://github.com/autogluon/autogluon.git
 pr_url: https://github.com/autogluon/autogluon/pull/5572
 base: 8ab07861f260b29ad78d42c1b606531b47adf63e
 head: 2f860b137bf3517d0b566f0c0f991c2e17c5a7a0
+merge_base: 8ab07861f260b29ad78d42c1b606531b47adf63e
 language: Python
 title: '[multimodal] Cache HF datasets during CI'
 tags:

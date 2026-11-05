@@ -1,0 +1,14 @@
+id: mined-twilio-twilio-python-965-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/twilio/twilio-python.git
+pr_url: https://github.com/twilio/twilio-python/pull/965
+base: f1dc2d4b8d914361b0ae3f16a23f085ffea902eb
+head: 5c68ff5a8533a3b4b4c75cc90012dc5be01e1e61
+merge_base: f1dc2d4b8d914361b0ae3f16a23f085ffea902eb
+title: '[Librarian] Release librarian/release-20260909-102445'
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

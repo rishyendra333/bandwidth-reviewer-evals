@@ -5,6 +5,7 @@ repo: https://github.com/spyder-ide/spyder.git
 pr_url: https://github.com/spyder-ide/spyder/pull/25281
 base: ffd068a0983d4569209b17ef27212828dcc57058
 head: 73729ab5a9ed35a42c8a155e96666d71ee966623
+merge_base: ffd068a0983d4569209b17ef27212828dcc57058
 language: Python
 title: 'PR: Fix running code when entering the debugger (IPython console/Debugger)'
 tags:

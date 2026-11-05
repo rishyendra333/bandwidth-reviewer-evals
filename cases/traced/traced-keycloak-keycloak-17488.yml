@@ -1,0 +1,26 @@
+id: traced-keycloak-keycloak-17488
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/17488
+base: 4bfa3c7a1a09164b3570ad1626db409d664a89b6
+head: 1ec7a5a198046fb0f140be4cdbbfd9a5e17b8261
+merge_base: 837c64de3d1b0b9aba9239aed1a63ff8b1702265
+title: Move UI repository to main repo
+tags:
+- traced
+expected:
+- id: f54503-1
+  agent: blast-radius
+  file: js/apps/account-ui/src/applications/Applications.tsx
+  start_line: 173
+  end_line: 173
+  title: 'Fixed later by #54503: Fix #45068, #54502: expand vars in client descriptions'
+  description: "Fix #45068, #54502: expand vars in client descriptions\n\nThis PR adds the missing localization\
+    \ string expansion in client descriptions, both in Admin UI (#54502) and in Account UI (#45068), which did not\
+    \ work in the current generation of UI, though suggested to be working by the documentation.\r\n\r\nTested working\
+    \ on 26.8.1.\r\n\r\nCloses #48554\r\nCloses #45068\r\nCloses #54502"
+  evidence_url: https://github.com/keycloak/keycloak/pull/54503
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

@@ -5,6 +5,7 @@ repo: https://github.com/pypa/pip.git
 pr_url: https://github.com/pypa/pip/pull/13625
 base: 54de6f95754d25b4024f95b276740c88c424d23a
 head: 663a4b0de715af61c5190e50e6ac5aebf3725afa
+merge_base: 54de6f95754d25b4024f95b276740c88c424d23a
 language: Python
 title: Implement `--uploaded-prior-to`
 tags:

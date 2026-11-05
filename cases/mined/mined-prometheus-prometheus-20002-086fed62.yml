@@ -1,0 +1,26 @@
+id: mined-prometheus-prometheus-20002-086fed62
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/20002
+base: 2377dc1460206961d819ee3e2f6032b98a9e148c
+head: 086fed627c3764c7e6100ec764741f823a7b90a0
+merge_base: 2377dc1460206961d819ee3e2f6032b98a9e148c
+title: 'tsdb/chunks: close head chunk file after repair read error'
+expected:
+- id: c4257879467
+  agent: tests
+  file: tsdb/chunks/head_chunks_linux_test.go
+  start_line: 28
+  end_line: 28
+  title: This seems a bit excessive for such a simple bug, isn't there an existing test where this could be added
+    as a testcase?
+  description: 'This seems a bit excessive for such a simple bug, isn''t there an existing test where this could
+    be added as a testcase?
+
+
+    Also I''d just use a wrapper to measure if close was called or not, let''s not have a dependency on GC settings.'
+  evidence_url: https://github.com/prometheus/prometheus/pull/20002#discussion_r4257879467
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

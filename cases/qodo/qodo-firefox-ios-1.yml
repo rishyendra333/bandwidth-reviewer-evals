@@ -3,7 +3,9 @@ source: qodo
 label_quality: tool
 repo: https://github.com/agentic-review-benchmarks/firefox-ios.git
 pr_url: https://github.com/agentic-review-benchmarks/firefox-ios/pull/1
-head: refs/pull/1/head
+base: 74e028f7cca54a77677e18805cfbe9717c835a5f
+head: a606e5baff0fcec15bd7ed1ed58dbc478977c19c
+merge_base: 74e028f7cca54a77677e18805cfbe9717c835a5f
 title: firefox-ios
 tags:
 - injected

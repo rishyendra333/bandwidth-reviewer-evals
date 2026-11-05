@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/3041
 base: 203a62770743e3cd915eebcbdb77d9a94a9d1ee4
 head: 5222ff99deda0752dbf7db0f807ae49157275ef4
+merge_base: 203a62770743e3cd915eebcbdb77d9a94a9d1ee4
 language: Python
 title: Apply `includes_inter_frame_spaces = True` in all LLM and TTS service…
 tags:

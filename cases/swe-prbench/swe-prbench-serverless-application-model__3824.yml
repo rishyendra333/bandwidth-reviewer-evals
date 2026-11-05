@@ -5,6 +5,7 @@ repo: https://github.com/aws/serverless-application-model.git
 pr_url: https://github.com/aws/serverless-application-model/pull/3824
 base: 2d6818822ef99f4de6cc066920e7ad7fc9ca7f41
 head: dd77e73a53fb58ef3de68a77661c36990027ea5b
+merge_base: 2d6818822ef99f4de6cc066920e7ad7fc9ca7f41
 language: Python
 title: 'Fix(Intrinsic Resolver): should ignore CFN placeholder in parameter'
 tags:

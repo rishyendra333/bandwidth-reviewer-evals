@@ -1,0 +1,89 @@
+id: traced-prometheus-prometheus-18606
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/18606
+base: 9af09ef749a92cf8bbeb24e580932a05459a25c9
+head: e758a3f629361e7e5d6c841f1945c33b393c067c
+merge_base: 9af09ef749a92cf8bbeb24e580932a05459a25c9
+title: 'model/textparse: implement OM2 scrape format'
+tags:
+- traced
+expected:
+- id: f19748-1
+  agent: infra
+  file: model/textparse/openmetrics2parse.go
+  start_line: 62
+  end_line: 62
+  title: 'Fixed later by #19748: model/textparse: fix OpenMetrics 2.0 lexer, labels, metadata, and parser options'
+  description: "model/textparse: fix OpenMetrics 2.0 lexer, labels, metadata, and parser options\n\nAddresses items\
+    \ 1, 2, 3, 4, 5, 9, 10, 11, and 13 from #19745 (follow-up items from #18606):\r\n\r\n- **1**: Unescape exemplar\
+    \ label names with `unreplace` in `parseSingleExemplar`.\r\n- **2**: Consume null bytes inside exemplar label\
+    \ values (`sEValue`) in `openMetrics2Lexer.next()`.\r\n- **3**: Retain and respect `opts.IgnoreNativeHistograms`\
+    \ in `openMetrics2Parser` when parsing composite histograms.\r\n- **4**: Make `openMetrics2Parser` unexported.\r\
+    \n- **5**: Reject empty quoted label names (`{\"\"=\"val\"}`) in `parseLVals`.\r\n- **9**: Validate that `info`\
+    \ and `stateset` metric families have an empty `UNIT`"
+  evidence_url: https://github.com/prometheus/prometheus/pull/19748
+  category_confidence: keyword
+- id: f19748-2
+  agent: infra
+  file: model/textparse/openmetrics2parse.go
+  start_line: 100
+  end_line: 100
+  title: 'Fixed later by #19748: model/textparse: fix OpenMetrics 2.0 lexer, labels, metadata, and parser options'
+  description: "model/textparse: fix OpenMetrics 2.0 lexer, labels, metadata, and parser options\n\nAddresses items\
+    \ 1, 2, 3, 4, 5, 9, 10, 11, and 13 from #19745 (follow-up items from #18606):\r\n\r\n- **1**: Unescape exemplar\
+    \ label names with `unreplace` in `parseSingleExemplar`.\r\n- **2**: Consume null bytes inside exemplar label\
+    \ values (`sEValue`) in `openMetrics2Lexer.next()`.\r\n- **3**: Retain and respect `opts.IgnoreNativeHistograms`\
+    \ in `openMetrics2Parser` when parsing composite histograms.\r\n- **4**: Make `openMetrics2Parser` unexported.\r\
+    \n- **5**: Reject empty quoted label names (`{\"\"=\"val\"}`) in `parseLVals`.\r\n- **9**: Validate that `info`\
+    \ and `stateset` metric families have an empty `UNIT`"
+  evidence_url: https://github.com/prometheus/prometheus/pull/19748
+  category_confidence: keyword
+- id: f19748-3
+  agent: infra
+  file: model/textparse/openmetrics2parse.go
+  start_line: 162
+  end_line: 162
+  title: 'Fixed later by #19748: model/textparse: fix OpenMetrics 2.0 lexer, labels, metadata, and parser options'
+  description: "model/textparse: fix OpenMetrics 2.0 lexer, labels, metadata, and parser options\n\nAddresses items\
+    \ 1, 2, 3, 4, 5, 9, 10, 11, and 13 from #19745 (follow-up items from #18606):\r\n\r\n- **1**: Unescape exemplar\
+    \ label names with `unreplace` in `parseSingleExemplar`.\r\n- **2**: Consume null bytes inside exemplar label\
+    \ values (`sEValue`) in `openMetrics2Lexer.next()`.\r\n- **3**: Retain and respect `opts.IgnoreNativeHistograms`\
+    \ in `openMetrics2Parser` when parsing composite histograms.\r\n- **4**: Make `openMetrics2Parser` unexported.\r\
+    \n- **5**: Reject empty quoted label names (`{\"\"=\"val\"}`) in `parseLVals`.\r\n- **9**: Validate that `info`\
+    \ and `stateset` metric families have an empty `UNIT`"
+  evidence_url: https://github.com/prometheus/prometheus/pull/19748
+  category_confidence: keyword
+- id: f19748-4
+  agent: infra
+  file: model/textparse/openmetrics2parse.go
+  start_line: 171
+  end_line: 171
+  title: 'Fixed later by #19748: model/textparse: fix OpenMetrics 2.0 lexer, labels, metadata, and parser options'
+  description: "model/textparse: fix OpenMetrics 2.0 lexer, labels, metadata, and parser options\n\nAddresses items\
+    \ 1, 2, 3, 4, 5, 9, 10, 11, and 13 from #19745 (follow-up items from #18606):\r\n\r\n- **1**: Unescape exemplar\
+    \ label names with `unreplace` in `parseSingleExemplar`.\r\n- **2**: Consume null bytes inside exemplar label\
+    \ values (`sEValue`) in `openMetrics2Lexer.next()`.\r\n- **3**: Retain and respect `opts.IgnoreNativeHistograms`\
+    \ in `openMetrics2Parser` when parsing composite histograms.\r\n- **4**: Make `openMetrics2Parser` unexported.\r\
+    \n- **5**: Reject empty quoted label names (`{\"\"=\"val\"}`) in `parseLVals`.\r\n- **9**: Validate that `info`\
+    \ and `stateset` metric families have an empty `UNIT`"
+  evidence_url: https://github.com/prometheus/prometheus/pull/19748
+  category_confidence: keyword
+- id: f19748-5
+  agent: infra
+  file: model/textparse/openmetrics2parse.go
+  start_line: 181
+  end_line: 181
+  title: 'Fixed later by #19748: model/textparse: fix OpenMetrics 2.0 lexer, labels, metadata, and parser options'
+  description: "model/textparse: fix OpenMetrics 2.0 lexer, labels, metadata, and parser options\n\nAddresses items\
+    \ 1, 2, 3, 4, 5, 9, 10, 11, and 13 from #19745 (follow-up items from #18606):\r\n\r\n- **1**: Unescape exemplar\
+    \ label names with `unreplace` in `parseSingleExemplar`.\r\n- **2**: Consume null bytes inside exemplar label\
+    \ values (`sEValue`) in `openMetrics2Lexer.next()`.\r\n- **3**: Retain and respect `opts.IgnoreNativeHistograms`\
+    \ in `openMetrics2Parser` when parsing composite histograms.\r\n- **4**: Make `openMetrics2Parser` unexported.\r\
+    \n- **5**: Reject empty quoted label names (`{\"\"=\"val\"}`) in `parseLVals`.\r\n- **9**: Validate that `info`\
+    \ and `stateset` metric families have an empty `UNIT`"
+  evidence_url: https://github.com/prometheus/prometheus/pull/19748
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

@@ -6,6 +6,7 @@ repo: https://github.com/prowler-cloud/prowler.git
 pr_url: https://github.com/prowler-cloud/prowler/pull/9862
 base: 7dfafb93370f47b7cf58f6dd77c92135b9823c73
 head: 35673598f533854ba0f14a787a64e6a9575d2cfd
+merge_base: 7dfafb93370f47b7cf58f6dd77c92135b9823c73
 language: Python
 title: 'fix(attack-paths): load findings in batches into Neo4j'
 tags:

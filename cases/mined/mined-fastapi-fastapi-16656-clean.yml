@@ -1,0 +1,14 @@
+id: mined-fastapi-fastapi-16656-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/fastapi/fastapi.git
+pr_url: https://github.com/fastapi/fastapi/pull/16656
+base: 45cb2252c737906f37544f5ba6bee0295fb81468
+head: 2886ea7e5b1c9a729402127575f2967aacaaa5db
+merge_base: 45cb2252c737906f37544f5ba6bee0295fb81468
+title: 👥 Update FastAPI People - Sponsors
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

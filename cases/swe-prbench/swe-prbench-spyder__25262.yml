@@ -5,6 +5,7 @@ repo: https://github.com/spyder-ide/spyder.git
 pr_url: https://github.com/spyder-ide/spyder/pull/25262
 base: b1eb96f846d1564e689ffb1c02ccaa93b1005471
 head: a5ad9564c42817a3a61357116930f5528d9d91bf
+merge_base: 8b0740844e99a0e2c2af90474fc2773dd9b942fa
 language: Python
 title: 'PR: Import translations function from `spyder.api.translations` everywhere'
 tags:

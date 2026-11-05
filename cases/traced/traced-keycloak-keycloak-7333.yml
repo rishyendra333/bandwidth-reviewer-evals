@@ -1,0 +1,48 @@
+id: traced-keycloak-keycloak-7333
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/7333
+base: ddc2c2595127b4d68c89c9368967c343e3e52731
+head: 5687bf50dbddc6c339e3a77d519e1af54b0c8e2b
+merge_base: ddc2c2595127b4d68c89c9368967c343e3e52731
+title: KEYCLOAK-15156 backchannel logout offline session handling
+tags:
+- traced
+expected:
+- id: f53925-1
+  agent: blast-radius
+  file: services/src/main/java/org/keycloak/services/clientregistration/oidc/DescriptionConverter.java
+  start_line: 253
+  end_line: 253
+  title: 'Fixed later by #53925: fix: addressing the copy paste error in DescriptionConverter (#53754) [26.6]'
+  description: 'fix: addressing the copy paste error in DescriptionConverter (#53754) [26.6]
+
+
+    closes: #53749
+
+
+    Signed-off-by: Steve Hawkins <shawkins@redhat.com>
+
+    (cherry picked from commit c00a92ee21b59e9ab7a9ec7dccb42f37658539ac)'
+  evidence_url: https://github.com/keycloak/keycloak/pull/53925
+  category_confidence: keyword
+- id: f53924-1
+  agent: blast-radius
+  file: services/src/main/java/org/keycloak/services/clientregistration/oidc/DescriptionConverter.java
+  start_line: 253
+  end_line: 253
+  title: 'Fixed later by #53924: fix: addressing the copy paste error in DescriptionConverter (#53754) [26.8]'
+  description: 'fix: addressing the copy paste error in DescriptionConverter (#53754) [26.8]
+
+
+    closes: #53749
+
+
+    Signed-off-by: Steve Hawkins <shawkins@redhat.com>
+
+    (cherry picked from commit c00a92ee21b59e9ab7a9ec7dccb42f37658539ac)'
+  evidence_url: https://github.com/keycloak/keycloak/pull/53924
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

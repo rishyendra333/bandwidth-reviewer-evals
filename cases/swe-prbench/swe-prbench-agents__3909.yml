@@ -6,6 +6,7 @@ repo: https://github.com/livekit/agents.git
 pr_url: https://github.com/livekit/agents/pull/3909
 base: 1a6bd41477c29f38f9619cf4c33006d88f9a66f5
 head: 002c864503977c4375cfe199d23dba40bd5a8aa6
+merge_base: 1a6bd41477c29f38f9619cf4c33006d88f9a66f5
 language: Python
 title: 'feat(elevenlabs): add STTv2 with streaming support for Scribe v2'
 tags:

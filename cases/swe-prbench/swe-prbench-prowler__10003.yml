@@ -6,6 +6,7 @@ repo: https://github.com/prowler-cloud/prowler.git
 pr_url: https://github.com/prowler-cloud/prowler/pull/10003
 base: 4d569d5b795d17367d32b5e4cb6b1b9c9f5a55be
 head: 4d85ebcf8bfd2a1a3e87693dd557d784c21aaa0c
+merge_base: 4d569d5b795d17367d32b5e4cb6b1b9c9f5a55be
 language: Python
 title: 'feat(api): add OpenStack provider support'
 tags:

@@ -1,11 +1,12 @@
 id: mined-getsentry-sentry-107170-d6f62065
 source: mined
 label_quality: weak
-split: test
+split: holdout
 repo: https://github.com/getsentry/sentry.git
 pr_url: https://github.com/getsentry/sentry/pull/107170
 base: 5069e8d250a4d8c80709853c0017744d640c5015
 head: d6f6206552d0415d944f102fda59ce602b401500
+merge_base: 9351ae16a7ee799c80aaa91787edadcb0570b2fc
 title: 'feat: add metrics onboarding for Apple platforms'
 expected:
 - id: c2740529773

@@ -5,6 +5,7 @@ repo: https://github.com/stylelint/stylelint.git
 pr_url: https://github.com/stylelint/stylelint/pull/9074
 base: fcd18a5c6d24d7bca38c8457fde03ec51acb73ae
 head: 859595e8768f9d0631c13a2b629061ade3f77eed
+merge_base: fcd18a5c6d24d7bca38c8457fde03ec51acb73ae
 language: JavaScript
 title: Refactor to consolidate `walk*` filter regexes
 tags:

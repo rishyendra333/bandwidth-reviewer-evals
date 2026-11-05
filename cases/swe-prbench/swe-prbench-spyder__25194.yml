@@ -5,6 +5,7 @@ repo: https://github.com/spyder-ide/spyder.git
 pr_url: https://github.com/spyder-ide/spyder/pull/25194
 base: d882d85fae1383eee973b9568aa9aa742e081b92
 head: 69c5185ffbba32eafe0b2f9c9794cfc6c76038bd
+merge_base: d882d85fae1383eee973b9568aa9aa742e081b92
 language: Python
 title: 'PR: Fix input method editor positioning by making cursor rect valid for `inputMethodQuery` (Editor)'
 tags:

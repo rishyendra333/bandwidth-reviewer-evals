@@ -1,0 +1,25 @@
+id: traced-keycloak-keycloak-1509
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/1509
+base: ac0ae06463350d52f6913658b4f25c30e7aca3d7
+head: a2203df6a33c20bf906584067ea158ad0f4e8522
+merge_base: ac0ae06463350d52f6913658b4f25c30e7aca3d7
+title: Admin console fixes
+tags:
+- traced
+expected:
+- id: f54006-1
+  agent: security
+  file: services/src/main/java/org/keycloak/services/resources/admin/ClientAttributeCertificateResource.java
+  start_line: 286
+  end_line: 286
+  title: 'Fixed later by #54006: Fix of getting client keystore without private pem.'
+  description: "Fix of getting client keystore without private pem.\n\nCloses #49240\r\n\r\nCo-authored: Claude\
+    \ <noreply@anthropic.com>\r\n<!---\r\nPlease read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md\
+    \ and follow these guidelines when contributing to Keycloak\r\n-->"
+  evidence_url: https://github.com/keycloak/keycloak/pull/54006
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/3431
 base: 86fbfaddd18c1767244050c7b31f19a00082e01a
 head: bb00d223c96cb45d31ca2c1264a24bb95fa5407e
+merge_base: d0f227189c073ac67e78ecc41f9c13ffb1f62b21
 language: Python
 title: Update GeminiLiveLLMService to push thought frames, update 26a for new transcript events
 tags:

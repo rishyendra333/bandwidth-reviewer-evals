@@ -1,0 +1,142 @@
+# Eval tiers (docs/eval-plan.md section 6).
+#   push to main / PR:  unit tests, case validation (including the credential scan of cases/, labels/, results/ and
+#                       baselines/), and the smoke set with the rules-only reviewer (free)
+#   workflow_dispatch:  any reviewer on any set with a live model; the report is uploaded as an artifact
+#
+# Secrets:
+#   REVIEWER_REPO_TOKEN       read access to rishyendra333/blast-radius-demo (smoke + blast-radius reviewers).
+#                             Without it the smoke step is skipped, not failed.
+#   AWS_BEARER_TOKEN_BEDROCK  Bedrock API key, for manual runs that call a model.
+#
+# Actions are pinned to commit SHAs; the tag each SHA came from is in the comment next to it.
+name: evals
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      reviewer:
+        description: "reviewer from reviewers.yml"
+        default: blast-radius
+      set:
+        description: "set from eval-sets.yml (smoke, dry-run, regression, full, release)"
+        default: dry-run
+      runs:
+        description: "runs per case"
+        default: "3"
+      agents:
+        description: "comma list of agents (blank = all)"
+        default: ""
+      model:
+        description: "Bedrock model ID for baselines and the judge (EVAL_MODEL)"
+        default: openai.gpt-oss-120b-1:0
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: evals
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          path: evals
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6.8.0
+      - run: uv sync --group dev --extra judge
+      - run: uv run --group dev pytest -q
+      - name: Validate cases and scan for credentials (cases/, labels/, results/, baselines/)
+        run: uv run evals validate
+
+  smoke:
+    needs: test
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      HAS_REVIEWER: ${{ secrets.REVIEWER_REPO_TOKEN != '' }}
+    defaults:
+      run:
+        working-directory: evals
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          path: evals
+      - name: Check out the blast-radius prototype (with its fixture branches)
+        if: env.HAS_REVIEWER == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          repository: rishyendra333/blast-radius-demo
+          token: ${{ secrets.REVIEWER_REPO_TOKEN }}
+          path: blast-radius-demo
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6.8.0
+        if: env.HAS_REVIEWER == 'true'
+      - name: Smoke set, rules only, gated against the saved baseline
+        if: env.HAS_REVIEWER == 'true'
+        # The gate fails on lost catches (--max-lost 0), on errored or missing runs, and on lower coverage,
+        # so a reviewer that crashes or catches nothing turns this step red.
+        run: |
+          uv sync --group dev
+          (cd ../blast-radius-demo/.github/bandwidth-reviewer && uv sync --quiet && uv run python -m blast_radius grammars)
+          uv run evals run --reviewer blast-radius-rules --set smoke --out runs/smoke.jsonl
+          uv run evals score runs/smoke.jsonl --source fixture --out runs/smoke.md
+          uv run evals gate baselines/smoke-blast-radius-rules.jsonl runs/smoke.jsonl --source fixture --max-lost 0
+      - name: Skip note
+        if: env.HAS_REVIEWER != 'true'
+        run: echo "REVIEWER_REPO_TOKEN isn't set, so the smoke run was skipped."
+
+  manual:
+    if: github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      AWS_BEARER_TOKEN_BEDROCK: ${{ secrets.AWS_BEARER_TOKEN_BEDROCK }}
+      AWS_REGION: us-west-2
+      HAS_REVIEWER: ${{ secrets.REVIEWER_REPO_TOKEN != '' }}
+      # Workflow inputs reach the shell only as environment variables, never interpolated into the script.
+      IN_REVIEWER: ${{ inputs.reviewer }}
+      IN_SET: ${{ inputs.set }}
+      IN_RUNS: ${{ inputs.runs }}
+      IN_AGENTS: ${{ inputs.agents }}
+      EVAL_MODEL: ${{ inputs.model }}
+    defaults:
+      run:
+        working-directory: evals
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          path: evals
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        if: env.HAS_REVIEWER == 'true'
+        with:
+          repository: rishyendra333/blast-radius-demo
+          token: ${{ secrets.REVIEWER_REPO_TOKEN }}
+          path: blast-radius-demo
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6.8.0
+      - name: Run
+        # No GH_TOKEN here: reviewers must never post (docs/reviewer-contract.md), and the runner strips
+        # GitHub tokens from reviewer environments anyway.
+        run: |
+          case "$IN_REVIEWER" in *[!A-Za-z0-9._-]*|"") echo "bad reviewer name: $IN_REVIEWER"; exit 1;; esac
+          uv sync --group dev --extra judge
+          if [ -d ../blast-radius-demo ]; then
+            (cd ../blast-radius-demo/.github/bandwidth-reviewer && uv sync --quiet && uv run python -m blast_radius grammars)
+          fi
+          uv run evals doctor || true
+          args=(--reviewer "$IN_REVIEWER" --set "$IN_SET" --runs "$IN_RUNS" --out "runs/$IN_REVIEWER.jsonl")
+          if [ -n "$IN_AGENTS" ]; then args+=(--agents "$IN_AGENTS"); fi
+          uv run evals run "${args[@]}"
+          uv run evals score "runs/$IN_REVIEWER.jsonl" --out "runs/$IN_REVIEWER.md"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        if: always()
+        with:
+          name: eval-${{ inputs.reviewer }}-${{ inputs.set }}-${{ github.run_id }}
+          path: |
+            evals/runs/*.jsonl
+            evals/runs/*.md

@@ -1,0 +1,23 @@
+id: mined-keycloak-keycloak-54159-87c60c0a
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/54159
+base: ef10c1db1c401fc952e0dbd31bae46353cd516df
+head: 87c60c0aa161925a33e4e90d81370303c532b3cf
+merge_base: 7c62788efa63ebe99531f29de41ba9c7bf753c5c
+title: Apply browser security headers on SP-initiated SAML endpoints
+expected:
+- id: c4336801761
+  agent: infra
+  file: services/src/main/java/org/keycloak/protocol/saml/SamlService.java
+  start_line: 437
+  end_line: 437
+  title: '@edewit Hi Erik, could we keep artifact resolution on saml-artifact-pool? This now blocks a shared HTTP
+    worker while wai'
+  description: '@edewit Hi Erik, could we keep artifact resolution on saml-artifact-pool? This now blocks a shared
+    HTTP worker while waiting for the SP, so a slow SP could delay unrelated requests.'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54159#discussion_r4336801761
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

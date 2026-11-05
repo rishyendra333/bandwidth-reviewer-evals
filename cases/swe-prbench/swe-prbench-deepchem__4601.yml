@@ -5,6 +5,7 @@ repo: https://github.com/deepchem/deepchem.git
 pr_url: https://github.com/deepchem/deepchem/pull/4601
 base: d31b9bafc8df91e2198478a48578675a09a8cae7
 head: 096ae3b2a3382eea1c5658ee431af6081c075d63
+merge_base: d31b9bafc8df91e2198478a48578675a09a8cae7
 language: Python
 title: DFT updated
 tags:

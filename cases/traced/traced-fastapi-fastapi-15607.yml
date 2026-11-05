@@ -1,0 +1,28 @@
+id: traced-fastapi-fastapi-15607
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/fastapi/fastapi.git
+pr_url: https://github.com/fastapi/fastapi/pull/15607
+base: ad09734fa3e69b9cbd0fd2d57ba59fa8e73c2f86
+head: 354b09b1f3ddc37af26b127c41fbc9842dafaed8
+merge_base: ad09734fa3e69b9cbd0fd2d57ba59fa8e73c2f86
+title: 🔒️ Improve GitHub actions security
+tags:
+- traced
+expected:
+- id: f16178-1
+  agent: tests
+  file: .github/workflows/zizmor.yml
+  start_line: 6
+  end_line: 6
+  title: 'Fixed later by #16178: 👷 Fix branch name in `zizmor.yml` workflow (`main` -> `master`)'
+  description: "\U0001F477 Fix branch name in `zizmor.yml` workflow (`main` -> `master`)\n\n## Description\r\n\r\
+    \nThe default branch in this repo is `master`, not `main`. It was my mistake.\r\n\r\n## AI Disclaimer\r\n\r\n\
+    AI highlighted this while I was working on another task\r\n\r\n## Checklist\r\n\r\n- [ ] This PR links to a\
+    \ GitHub Discussion for the proposed code change.\r\n- [ ] I added tests for the change.\r\n- [ ] The new or\
+    \ updated tests fail on the main branch and pass on this PR.\r\n- [ ] Coverage stays at 100%.\r\n- [ ] The documentation\
+    \ explains the change if needed."
+  evidence_url: https://github.com/fastapi/fastapi/pull/16178
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

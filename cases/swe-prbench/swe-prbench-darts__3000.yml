@@ -5,6 +5,7 @@ repo: https://github.com/unit8co/darts.git
 pr_url: https://github.com/unit8co/darts/pull/3000
 base: d92bf9332f13e2940077871f755b65532b004985
 head: 23f928116577cbb8930acf97c5c7976a8d6fc292
+merge_base: d92bf9332f13e2940077871f755b65532b004985
 language: Python
 title: Feat/add to group dataframe() function
 tags:

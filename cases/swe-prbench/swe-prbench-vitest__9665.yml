@@ -6,6 +6,7 @@ repo: https://github.com/vitest-dev/vitest.git
 pr_url: https://github.com/vitest-dev/vitest/pull/9665
 base: 4ec6cb3054ac0fa0218837f96847632470346358
 head: b226b1d015c0e40a7accbbcfae4ad36c5c7b8bc5
+merge_base: 4ec6cb3054ac0fa0218837f96847632470346358
 language: TypeScript
 title: 'fix: deprecate `toBe*` spy assertions in favor of `toHaveBeen*` (and `toThrowError`)'
 tags:

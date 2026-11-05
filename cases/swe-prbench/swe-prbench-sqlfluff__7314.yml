@@ -5,6 +5,7 @@ repo: https://github.com/sqlfluff/sqlfluff.git
 pr_url: https://github.com/sqlfluff/sqlfluff/pull/7314
 base: 1b7ece68831f988ded593432eee435a804cbbb5b
 head: b7735714fed64e54ab2d2dec6bcc0416b71697ab
+merge_base: 1b7ece68831f988ded593432eee435a804cbbb5b
 language: Python
 title: 'Postgres: Identify type names for `CREATE TYPE` and `ALTER TYPE`'
 tags:

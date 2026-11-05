@@ -5,6 +5,7 @@ repo: https://github.com/stylelint/stylelint.git
 pr_url: https://github.com/stylelint/stylelint/pull/9023
 base: a5048123d8132cb05f1a8fad870113e36e2ca4cc
 head: 51a6e4916a161ccf4c873ed063c3c44b858407a2
+merge_base: a5048123d8132cb05f1a8fad870113e36e2ca4cc
 language: JavaScript
 title: Fix performance of config override matching
 tags:

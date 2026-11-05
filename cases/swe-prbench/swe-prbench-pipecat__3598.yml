@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/3598
 base: 7be2b8cc345ab5685c5b44ffe9ce9eb8dd044658
 head: e6b06414b3f745ce46b41b3462cdc14ab293bc80
+merge_base: 7456a0a55f209978825e1b14bf59341e2b859e3b
 language: Python
 title: ASR and TTS v3 update
 tags:

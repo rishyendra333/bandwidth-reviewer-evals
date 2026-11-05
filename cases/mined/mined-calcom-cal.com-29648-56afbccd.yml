@@ -1,0 +1,20 @@
+id: mined-calcom-cal.com-29648-56afbccd
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/calcom/cal.com.git
+pr_url: https://github.com/calcom/cal.diy/pull/29648
+base: 53e32a5bbad43b262a5e1fef37f57fc67738afdb
+head: 56afbccd7d0f34104631363903901934060ba2c9
+merge_base: 62317bd4e1c80ca7c520cfd8485d93969d9725f9
+title: 'fix(ui): render markdown headings properly in event descriptions'
+expected:
+- id: c3486741749
+  file: packages/lib/markdownToSafeHTML.ts
+  start_line: 32
+  end_line: 32
+  title: 'lets just keep h1 and h2 as we only have two headings '
+  description: 'lets just keep h1 and h2 as we only have two headings '
+  evidence_url: https://github.com/calcom/cal.diy/pull/29648#discussion_r3486741749
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

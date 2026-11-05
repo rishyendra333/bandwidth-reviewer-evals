@@ -6,6 +6,7 @@ repo: https://github.com/vitest-dev/vitest.git
 pr_url: https://github.com/vitest-dev/vitest/pull/9523
 base: 328eb79d1de1b560a5c080ef6038437363c4331a
 head: ef3223d14f8202ec57d2f515a0ed2757a009ceec
+merge_base: 7e10fb356fa9b86b095be63e9a13c55a39aefece
 language: TypeScript
 title: 'fix: encode projectName in browser client URL'
 tags:

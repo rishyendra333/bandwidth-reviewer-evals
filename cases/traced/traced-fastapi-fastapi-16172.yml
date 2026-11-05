@@ -1,0 +1,36 @@
+id: traced-fastapi-fastapi-16172
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/fastapi/fastapi.git
+pr_url: https://github.com/fastapi/fastapi/pull/16172
+base: ffa9af958ab154afe286e044fd2182a699b7dc17
+head: 491c6942668479cacbe1e6d8bd5d2f773eddd8f3
+merge_base: ffa9af958ab154afe286e044fd2182a699b7dc17
+title: 🔐 Use PR Submit for automated updates
+tags:
+- traced
+expected:
+- id: f16174-1
+  agent: security
+  file: .github/workflows/sponsors.yml
+  start_line: 62
+  end_line: 62
+  title: 'Fixed later by #16174: 🐛 Fix Sponsors Git authentication'
+  description: '🐛 Fix Sponsors Git authentication
+
+
+    Expose the PR Submit token as `GITHUB_TOKEN`, which is recognized by both `gh auth setup-git` and the Sponsors
+    script.
+
+
+    This fixes the workflow failure after the token exchange succeeded.
+
+
+    ## AI Disclaimer
+
+
+    Created with gpt-5.6-sol and reviewed by hand.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16174
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

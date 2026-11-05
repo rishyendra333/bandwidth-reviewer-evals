@@ -6,6 +6,7 @@ repo: https://github.com/vibrantlabsai/ragas.git
 pr_url: https://github.com/vibrantlabsai/ragas/pull/2526
 base: 6098660bab92bdc8242a8925bd5499490a5a0c4d
 head: 58e22a385a3e38d502d35762004562c876405642
+merge_base: 6098660bab92bdc8242a8925bd5499490a5a0c4d
 language: Python
 title: 'feat: add generate_with_chunks for pre-chunked documents'
 tags:

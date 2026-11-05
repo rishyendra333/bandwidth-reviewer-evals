@@ -1,0 +1,65 @@
+id: traced-fastapi-fastapi-4871
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/fastapi/fastapi.git
+pr_url: https://github.com/fastapi/fastapi/pull/4871
+base: ef176c663195489b44030bfe1fb94a317762c8d5
+head: 371c00635a1105f217ece3c509c48f99fca88986
+merge_base: ef176c663195489b44030bfe1fb94a317762c8d5
+title: ✨Add support for PEP-593 `Annotated` for specifying dependencies and parameters
+tags:
+- traced
+expected:
+- id: f16560-1
+  file: fastapi/dependencies/utils.py
+  start_line: 302
+  end_line: 302
+  title: 'Fixed later by #16560: 🐛 Fix `AliasChoices` for path parameters'
+  description: '🐛 Fix `AliasChoices` for path parameters
+
+
+    🐛 Fix `AliasChoices` for path parameters
+
+
+    ## AI Disclaimer
+
+
+    Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16560
+  category_confidence: keyword
+- id: f16560-2
+  file: fastapi/dependencies/utils.py
+  start_line: 307
+  end_line: 307
+  title: 'Fixed later by #16560: 🐛 Fix `AliasChoices` for path parameters'
+  description: '🐛 Fix `AliasChoices` for path parameters
+
+
+    🐛 Fix `AliasChoices` for path parameters
+
+
+    ## AI Disclaimer
+
+
+    Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16560
+  category_confidence: keyword
+- id: f16560-3
+  file: fastapi/dependencies/utils.py
+  start_line: 364
+  end_line: 364
+  title: 'Fixed later by #16560: 🐛 Fix `AliasChoices` for path parameters'
+  description: '🐛 Fix `AliasChoices` for path parameters
+
+
+    🐛 Fix `AliasChoices` for path parameters
+
+
+    ## AI Disclaimer
+
+
+    Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16560
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

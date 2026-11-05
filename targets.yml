@@ -1,0 +1,34 @@
+# Targets `evals gate` enforces on a candidate (production spec, success metrics).
+
+alpha: 0.05             # significance level for the paired tests
+
+# Precision = (matched + judged valid) / judged findings, per agent. Enforced once an agent has
+# at least min_findings judged findings.
+min_findings: 30
+precision:
+  security: 0.90
+  default: 0.80
+precision_lower_bound: 0.70   # Wilson 95% lower bound must also clear this (spec section 2)
+
+# Share of expected issues caught, per agent. 0 = not enforced. Enforced once an agent has at least
+# min_expected expected issues in the set.
+min_expected: 20
+recall_floor:
+  default: 0.0
+
+# Average inline comments per PR across the set.
+max_inline_per_pr: 4
+
+# Inline comments per clean case-run (spec: <= 0.1 across the default agents). Enforced once there are at
+# least min_clean_runs clean case-runs in the set.
+max_clean_noise: 0.1
+min_clean_runs: 10
+
+# Catches the baseline had that the candidate may lose, regardless of significance. Leave empty for big
+# sets (the paired test handles them); CI's smoke gate passes --max-lost 0, because smoke is small and
+# deterministic.
+max_lost_catches:
+
+# Share of the candidate's runs that may error or time out. Errored runs aren't reviews: above this the
+# comparison means nothing, so the gate fails.
+max_error_rate: 0.05

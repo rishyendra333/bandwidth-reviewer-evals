@@ -5,6 +5,7 @@ repo: https://github.com/openbao/openbao.git
 pr_url: https://github.com/openbao/openbao/pull/1906
 base: c93f85b25c3de37881d127c459595b0289e16bba
 head: 84a958c7671da20aab734cfd5c2d99f40f994033
+merge_base: c93f85b25c3de37881d127c459595b0289e16bba
 language: Go
 title: 'feat: return namespace, path and revoke error for lease lookup'
 tags:

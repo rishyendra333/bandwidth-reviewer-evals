@@ -5,6 +5,7 @@ repo: https://github.com/wix/Detox.git
 pr_url: https://github.com/wix/Detox/pull/4894
 base: 0613b81bc582ab2079f35ec82978f14e01f7e2ed
 head: b06daa76b4e9294c48acf06d49bb0b31c236dea3
+merge_base: 0613b81bc582ab2079f35ec82978f14e01f7e2ed
 language: JavaScript
 title: iOS 26 compatibility
 tags:

@@ -1,0 +1,34 @@
+id: traced-keycloak-keycloak-49669
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/49669
+base: b55a8bd33cf66dd576c519e67972f0fecf2d65ef
+head: 88f9f4fe0c525b1421aa4a3b4e008535a2b88288
+merge_base: 3bf2eabe45a6309b818713a43688a41f91e5bcbd
+title: Disable caches or reduce cache expiry
+tags:
+- traced
+expected:
+- id: f54127-1
+  agent: blast-radius
+  file: model/infinispan/src/main/java/org/keycloak/spi/infinispan/impl/embedded/CacheConfigurator.java
+  start_line: 427
+  end_line: 427
+  title: 'Fixed later by #54127: Fix truncated option description parsing'
+  description: 'Fix truncated option description parsing
+
+
+    Closes #54126
+
+
+    <!---
+
+    Please read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines when
+    contributing to Keycloak
+
+    -->'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54127
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

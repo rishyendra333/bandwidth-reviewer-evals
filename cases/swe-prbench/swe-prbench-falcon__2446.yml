@@ -5,6 +5,7 @@ repo: https://github.com/falconry/falcon.git
 pr_url: https://github.com/falconry/falcon/pull/2446
 base: 1ff571c51d77ce2703d5f99913b4729d558eb9ee
 head: d9b14dc6def260cc4d0da3f2c97850c1159eef5b
+merge_base: 1ff571c51d77ce2703d5f99913b4729d558eb9ee
 language: Python
 title: 'feat(routing): override default responders via on_request()'
 tags:

@@ -1,0 +1,35 @@
+id: traced-keycloak-keycloak-6696
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/6696
+base: dd9ad305cad6084ba5af357eaaa8857a22695103
+head: b71ef25fd7aae8a498f03ea28b6276983799463d
+merge_base: 062841a059226d32657c59dca67003e12182bf45
+title: KEYCLOAK-11996 Authorization Endpoint does not return an error when a request includes a parameter more than
+  once
+tags:
+- traced
+expected:
+- id: f54194-1
+  agent: security
+  file: services/src/main/java/org/keycloak/protocol/oidc/endpoints/request/AuthorizationEndpointRequestParserProcessor.java
+  start_line: 100
+  end_line: 100
+  title: 'Fixed later by #54194: fix: return OAuth error codes in authorization endpoint JSON responses'
+  description: 'fix: return OAuth error codes in authorization endpoint JSON responses
+
+
+    Fixes #54134
+
+
+    Authorization endpoint JSON errors currently put localized message text in `error`. Return an OAuth error code
+    in `error` and the localized message in `error_description` so clients can handle failures reliably.
+
+
+    Preserves existing HTTP statuses, HTML responses, validated redirects, and direct-grant error formatting. Includes
+    upgrade documentation and regression coverage for GET/POST requests and localized descriptions.'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54194
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

@@ -6,6 +6,7 @@ repo: https://github.com/livekit/agents.git
 pr_url: https://github.com/livekit/agents/pull/4145
 base: 068147d904cd76f0c094f5f7d98156370f3a66b9
 head: 799f872963f49583084ab2efee00f170325ed0e4
+merge_base: 068147d904cd76f0c094f5f7d98156370f3a66b9
 language: Python
 title: Add support for audio frame processor
 tags:

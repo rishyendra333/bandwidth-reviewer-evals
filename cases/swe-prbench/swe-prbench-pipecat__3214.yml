@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/3214
 base: c8a86059fbaaeedc82c99fd1537ce447e4cc7d11
 head: cdd6f5aa6a7c19047e56f8640d9766385d08776e
+merge_base: afa757383420a8b6ee41073b8c19446155688d0d
 language: Python
 title: Update run_inference to use the provided LLM configuration params
 tags:

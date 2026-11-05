@@ -5,6 +5,7 @@ repo: https://github.com/Lightning-AI/litgpt.git
 pr_url: https://github.com/Lightning-AI/litgpt/pull/2195
 base: ac816e7729deeb459cfe1d0d00c1fedf2314c46b
 head: 33b126df4b376e99e15785f9dac0fdea00ccebe3
+merge_base: ac816e7729deeb459cfe1d0d00c1fedf2314c46b
 language: Python
 title: 'fix: gemma-3 checkpoint conversion from litgpt to hf'
 tags:

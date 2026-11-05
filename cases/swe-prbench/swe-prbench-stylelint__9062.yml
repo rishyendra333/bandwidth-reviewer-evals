@@ -5,6 +5,7 @@ repo: https://github.com/stylelint/stylelint.git
 pr_url: https://github.com/stylelint/stylelint/pull/9062
 base: f3ba4abcabdb3db79241b94b559a47c0aaa8f19d
 head: 102e51810eb8a1700d950f4d53fbd2237be2d54c
+merge_base: f3ba4abcabdb3db79241b94b559a47c0aaa8f19d
 language: JavaScript
 title: Fix `declaration-property-value-no-unknown` performance
 tags:

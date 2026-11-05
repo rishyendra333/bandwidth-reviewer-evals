@@ -5,6 +5,7 @@ repo: https://github.com/kedro-org/kedro.git
 pr_url: https://github.com/kedro-org/kedro/pull/5142
 base: bc4aac5d5e4afadb9dd78a7a9540a0c494c17dcf
 head: 705ce431f96d03d269a54aa8a3ffa6831fe4d33d
+merge_base: bc4aac5d5e4afadb9dd78a7a9540a0c494c17dcf
 language: Python
 title: Add docs on working with Pandera for data validation
 tags:

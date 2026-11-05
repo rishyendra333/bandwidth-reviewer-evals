@@ -5,6 +5,7 @@ repo: https://github.com/triton-inference-server/server.git
 pr_url: https://github.com/triton-inference-server/server/pull/8458
 base: ebf8bffc50165b3e262fccb1ce631be93bfef74b
 head: 5be6ce4622efa4955a2c79454b77bdfcf2e9b406
+merge_base: ebf8bffc50165b3e262fccb1ce631be93bfef74b
 language: Python
 title: 'ci: Add support for `max_inflight_requests` parameter to prevent unbounded memory growth in ensemble models'
 tags:

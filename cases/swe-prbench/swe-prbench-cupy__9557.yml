@@ -5,6 +5,7 @@ repo: https://github.com/cupy/cupy.git
 pr_url: https://github.com/cupy/cupy/pull/9557
 base: 9176f735c9b29e5b5baca6ce6ea398d9fddc4f3d
 head: b8b63ae4c21c1cc5ccbd48ab8acc07757c81a5ec
+merge_base: 9176f735c9b29e5b5baca6ce6ea398d9fddc4f3d
 language: Python
 title: Fix intersect1d crash with empty arrays
 tags:

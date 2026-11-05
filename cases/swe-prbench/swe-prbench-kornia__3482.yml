@@ -5,6 +5,7 @@ repo: https://github.com/kornia/kornia.git
 pr_url: https://github.com/kornia/kornia/pull/3482
 base: 8fa47b25d75fb77aef6be884a05623105445fd35
 head: ab9abd414ddb048effae650fbaf2f08376a145ad
+merge_base: e912db63c32ab3cf4d61512243d30767d2aef2f7
 language: Python
 title: 'perf: vectorize xyz conversions (5.6x speedup) with safety checks'
 tags:

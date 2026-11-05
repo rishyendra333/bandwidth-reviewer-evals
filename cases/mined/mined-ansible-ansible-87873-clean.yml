@@ -1,0 +1,14 @@
+id: mined-ansible-ansible-87873-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/ansible/ansible.git
+pr_url: https://github.com/ansible/ansible/pull/87873
+base: 12cb8c5773b7ef5554f26f285d75a1831d7dcd92
+head: ccabbf08166ea241e3c8ee5118ac9ed3bda88772
+merge_base: 12cb8c5773b7ef5554f26f285d75a1831d7dcd92
+title: ansible-test - Update sanity test requirements
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

@@ -1,0 +1,68 @@
+id: traced-fastapi-fastapi-12199
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/fastapi/fastapi.git
+pr_url: https://github.com/fastapi/fastapi/pull/12199
+base: 0903da78c9940b094e13732264b5e462a426e5cc
+head: dbe50fd196389097659cab70292c12b2902316e3
+merge_base: 0903da78c9940b094e13732264b5e462a426e5cc
+title: ✨ Add support for Pydantic models for parameters using `Query`, `Cookie`, `Header`
+tags:
+- traced
+expected:
+- id: f16555-1
+  agent: blast-radius
+  file: fastapi/dependencies/utils.py
+  start_line: 752
+  end_line: 753
+  title: 'Fixed later by #16555: 🐛 Fix `AliasChoices` for query parameters, headers, and cookies'
+  description: '🐛 Fix `AliasChoices` for query parameters, headers, and cookies
+
+
+    🐛 Fix `AliasChoices` for query parameters, headers, and cookies
+
+
+    ## AI Disclaimer
+
+
+    Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16555
+  category_confidence: keyword
+- id: f16555-2
+  agent: blast-radius
+  file: fastapi/dependencies/utils.py
+  start_line: 757
+  end_line: 757
+  title: 'Fixed later by #16555: 🐛 Fix `AliasChoices` for query parameters, headers, and cookies'
+  description: '🐛 Fix `AliasChoices` for query parameters, headers, and cookies
+
+
+    🐛 Fix `AliasChoices` for query parameters, headers, and cookies
+
+
+    ## AI Disclaimer
+
+
+    Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16555
+  category_confidence: keyword
+- id: f16555-3
+  agent: blast-radius
+  file: fastapi/dependencies/utils.py
+  start_line: 763
+  end_line: 763
+  title: 'Fixed later by #16555: 🐛 Fix `AliasChoices` for query parameters, headers, and cookies'
+  description: '🐛 Fix `AliasChoices` for query parameters, headers, and cookies
+
+
+    🐛 Fix `AliasChoices` for query parameters, headers, and cookies
+
+
+    ## AI Disclaimer
+
+
+    Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16555
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

@@ -5,6 +5,7 @@ repo: https://github.com/Chia-Network/chia-blockchain.git
 pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20213
 base: 6964661bf4edd2f31a20e99907f438ea34308b8c
 head: b05f3a1c0085aa8a4ee1bd26bea72d9de9c2017d
+merge_base: 9f620502f4db3a119b69e98177434174918da51c
 language: Python
 title: Manual fixes for upcoming Ruff pyupgrade push
 tags:

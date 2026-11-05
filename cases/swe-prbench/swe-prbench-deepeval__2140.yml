@@ -6,6 +6,7 @@ repo: https://github.com/confident-ai/deepeval.git
 pr_url: https://github.com/confident-ai/deepeval/pull/2140
 base: 10d431df2e62ce22b148e2e22d87f7721e5109d5
 head: db6594f4be07c957744f13efd3d990c1d40971b5
+merge_base: 10d431df2e62ce22b148e2e22d87f7721e5109d5
 language: Python
 title: 'Saving trace in Pydanic AI instrumentator for accessing in the future '
 tags:

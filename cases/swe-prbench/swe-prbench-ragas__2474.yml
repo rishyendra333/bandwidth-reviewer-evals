@@ -6,6 +6,7 @@ repo: https://github.com/vibrantlabsai/ragas.git
 pr_url: https://github.com/vibrantlabsai/ragas/pull/2474
 base: 63d5f5438925d9b70f2bd98bfb5cdf35cfc342d6
 head: 52678efd757008b028efd751b84bbdc9d3bc6763
+merge_base: 63d5f5438925d9b70f2bd98bfb5cdf35cfc342d6
 language: Python
 title: 'New input parameter for the TestsetGenerator Class : LLM_CONTEXT '
 tags:

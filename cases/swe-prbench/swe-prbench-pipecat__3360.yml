@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/3360
 base: 10983944860f8f07c5f551ac255c9bcadabebe61
 head: 2aadac7a4dfe4f39c2d71ec6d6b31aa0c2078813
+merge_base: 8f83ba5878b25feec04bbc5b2d8e78eb768bf423
 language: Python
 title: Add video input (e.g. image input) support for OpenAI Realtime
 tags:

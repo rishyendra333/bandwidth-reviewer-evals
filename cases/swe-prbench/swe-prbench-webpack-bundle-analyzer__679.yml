@@ -6,6 +6,7 @@ repo: https://github.com/webpack/webpack-bundle-analyzer.git
 pr_url: https://github.com/webpack/webpack-bundle-analyzer/pull/679
 base: 21caf9ce1f145ad8bb87c94129a7d4c35f0ca8a7
 head: d96bbfcdc56b2995e2eca94d640153fb085e5072
+merge_base: 21caf9ce1f145ad8bb87c94129a7d4c35f0ca8a7
 language: JavaScript
 title: 'Fix: prevent TypeError when assets or modules are undefined in analyzer'
 tags:

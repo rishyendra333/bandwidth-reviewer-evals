@@ -5,6 +5,7 @@ repo: https://github.com/stylelint/stylelint.git
 pr_url: https://github.com/stylelint/stylelint/pull/9080
 base: 6f1b66717bfbb573e2d9c275ed0b8f8e4a6e9a6f
 head: 7724d1157c7e27a5736f75056f13ddf1af16715d
+merge_base: 6f1b66717bfbb573e2d9c275ed0b8f8e4a6e9a6f
 language: JavaScript
 title: Fix and refactor benchmark script
 tags:

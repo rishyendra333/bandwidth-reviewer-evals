@@ -6,6 +6,7 @@ repo: https://github.com/projectnessie/nessie.git
 pr_url: https://github.com/projectnessie/nessie/pull/11886
 base: 852c9c83e56424a409ecaeebfe8efb54125ae322
 head: 67484cc99371e215380523da2a124900184d4bd1
+merge_base: 852c9c83e56424a409ecaeebfe8efb54125ae322
 language: Java
 title: 'Errorprone: charset + locale'
 tags:

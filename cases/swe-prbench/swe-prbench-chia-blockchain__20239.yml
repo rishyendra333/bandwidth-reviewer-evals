@@ -5,6 +5,7 @@ repo: https://github.com/Chia-Network/chia-blockchain.git
 pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20239
 base: 5664516dda7e766c8a73431cb16c980e716f600a
 head: 2dbfe57081f5bb9f75dfffc09ac285d812c654b1
+merge_base: 5664516dda7e766c8a73431cb16c980e716f600a
 language: Python
 title: fix tx block refrences in blocktools
 tags:

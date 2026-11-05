@@ -6,6 +6,7 @@ repo: https://github.com/prowler-cloud/prowler.git
 pr_url: https://github.com/prowler-cloud/prowler/pull/9718
 base: b7f83da012b4c0213df3965182b1a93cd27e8622
 head: 8ee45977992e60c4b5041b2564ea5f0f49443a35
+merge_base: 9ad2e1ef985fe981a30a0c75a54e21e4e84b1778
 language: Python
 title: 'feat(gcp): add check to ensure Compute Engine disk images are not publicly shared'
 tags:

@@ -6,6 +6,7 @@ repo: https://github.com/dask/dask.git
 pr_url: https://github.com/dask/dask/pull/12221
 base: 0a075534b29af7364b82fdf04a33838ab7189d77
 head: 59dab320f45e409dec89df9e13f02cb049db6eb4
+merge_base: 0a075534b29af7364b82fdf04a33838ab7189d77
 language: Python
 title: Better CPU affinity detection
 tags:

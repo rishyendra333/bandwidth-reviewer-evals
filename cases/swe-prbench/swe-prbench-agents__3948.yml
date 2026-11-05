@@ -6,6 +6,7 @@ repo: https://github.com/livekit/agents.git
 pr_url: https://github.com/livekit/agents/pull/3948
 base: 058e5924f2edd3e0985bf6dbe6fe3d354b60b8f9
 head: 7cd838bd5349d7e1bdc6e639485870ab2075ad5b
+merge_base: b6d81bf66bab55358af2b809264df50f53fd620d
 language: Python
 title: heygen liveavatar plugin
 tags:

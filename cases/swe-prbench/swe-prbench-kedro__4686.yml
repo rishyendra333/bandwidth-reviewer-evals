@@ -5,6 +5,7 @@ repo: https://github.com/kedro-org/kedro.git
 pr_url: https://github.com/kedro-org/kedro/pull/4686
 base: 743d589ccf8ddd417f7fa50a29d2205f666e3ad2
 head: a92245afebe387bb07e7704b2f949800e953f4a7
+merge_base: 743d589ccf8ddd417f7fa50a29d2205f666e3ad2
 language: Python
 title: Proposal to update the TSC terms
 tags:

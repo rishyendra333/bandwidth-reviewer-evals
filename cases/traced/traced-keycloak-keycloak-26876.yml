@@ -1,0 +1,56 @@
+id: traced-keycloak-keycloak-26876
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/26876
+base: 77581d25278b6819a5cbc802943764557a366c2f
+head: 14f625217bfa58cb7897df2864c5e5c8f972eacb
+merge_base: 786023fd063f939c35483f8044facce63457fe96
+title: 'fix: adds pfx as a recognized extension'
+tags:
+- traced
+expected:
+- id: f54017-1
+  file: services/src/main/java/org/keycloak/truststore/FileTruststoreProviderFactory.java
+  start_line: 101
+  end_line: 101
+  title: 'Fixed later by #54017: fix: use configured crypto provider to read generated truststores'
+  description: "fix: use configured crypto provider to read generated truststores\n\n## Summary\r\n\r\nPublish and\
+    \ honor `javax.net.ssl.trustStoreProvider` when loading system truststores. Preserve explicit SPI and HTTPS\
+    \ truststore loading.\r\n\r\n## Related Ticket\r\n\r\nCloses #53729\r\n\r\n## Reproducer\r\n\r\nOn Kubernetes,\
+    \ `NSS_FIPS=1` simulates host-FIPS detection in the Red Hat JVM. The first pod fails reading the generated PKCS12\
+    \ truststore with `Cannot find any provider supporting PBEWithSHA1AndRC2_40`; the PR image starts successfully\
+    \ and serves OpenID discovery (HTTP 200). No Java agents or extra providers are needed.\r\n\r\n```sh\r\nkubectl\
+    \ run keycloak-before --restart=Never --image=quay.i"
+  evidence_url: https://github.com/keycloak/keycloak/pull/54017
+  category_confidence: keyword
+- id: f54017-2
+  file: services/src/main/java/org/keycloak/truststore/TruststoreBuilder.java
+  start_line: 157
+  end_line: 157
+  title: 'Fixed later by #54017: fix: use configured crypto provider to read generated truststores'
+  description: "fix: use configured crypto provider to read generated truststores\n\n## Summary\r\n\r\nPublish and\
+    \ honor `javax.net.ssl.trustStoreProvider` when loading system truststores. Preserve explicit SPI and HTTPS\
+    \ truststore loading.\r\n\r\n## Related Ticket\r\n\r\nCloses #53729\r\n\r\n## Reproducer\r\n\r\nOn Kubernetes,\
+    \ `NSS_FIPS=1` simulates host-FIPS detection in the Red Hat JVM. The first pod fails reading the generated PKCS12\
+    \ truststore with `Cannot find any provider supporting PBEWithSHA1AndRC2_40`; the PR image starts successfully\
+    \ and serves OpenID discovery (HTTP 200). No Java agents or extra providers are needed.\r\n\r\n```sh\r\nkubectl\
+    \ run keycloak-before --restart=Never --image=quay.i"
+  evidence_url: https://github.com/keycloak/keycloak/pull/54017
+  category_confidence: keyword
+- id: f54017-3
+  file: services/src/main/java/org/keycloak/truststore/TruststoreBuilder.java
+  start_line: 176
+  end_line: 176
+  title: 'Fixed later by #54017: fix: use configured crypto provider to read generated truststores'
+  description: "fix: use configured crypto provider to read generated truststores\n\n## Summary\r\n\r\nPublish and\
+    \ honor `javax.net.ssl.trustStoreProvider` when loading system truststores. Preserve explicit SPI and HTTPS\
+    \ truststore loading.\r\n\r\n## Related Ticket\r\n\r\nCloses #53729\r\n\r\n## Reproducer\r\n\r\nOn Kubernetes,\
+    \ `NSS_FIPS=1` simulates host-FIPS detection in the Red Hat JVM. The first pod fails reading the generated PKCS12\
+    \ truststore with `Cannot find any provider supporting PBEWithSHA1AndRC2_40`; the PR image starts successfully\
+    \ and serves OpenID discovery (HTTP 200). No Java agents or extra providers are needed.\r\n\r\n```sh\r\nkubectl\
+    \ run keycloak-before --restart=Never --image=quay.i"
+  evidence_url: https://github.com/keycloak/keycloak/pull/54017
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

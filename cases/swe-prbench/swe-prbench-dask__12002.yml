@@ -6,6 +6,7 @@ repo: https://github.com/dask/dask.git
 pr_url: https://github.com/dask/dask/pull/12002
 base: a9d0e52172656a2466f8da4af0a32773cc7a0968
 head: b172c5f778c08df69c3680ee80e51eaac7cdda38
+merge_base: a9d0e52172656a2466f8da4af0a32773cc7a0968
 language: Python
 title: flake8, bugbear, pyupgrade → ruff
 tags:

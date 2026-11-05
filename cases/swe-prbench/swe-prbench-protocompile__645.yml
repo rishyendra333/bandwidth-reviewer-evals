@@ -5,6 +5,7 @@ repo: https://github.com/bufbuild/protocompile.git
 pr_url: https://github.com/bufbuild/protocompile/pull/645
 base: db46c1b9d34ebf3bfc590b83b23539840b807383
 head: 97864322570a150744276fca8b8ab0494b1b5a4c
+merge_base: db46c1b9d34ebf3bfc590b83b23539840b807383
 language: Go
 title: Add zero test for `ir` package
 tags:

@@ -1,0 +1,26 @@
+id: traced-fastapi-fastapi-14884
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/fastapi/fastapi.git
+pr_url: https://github.com/fastapi/fastapi/pull/14884
+base: 8bdb0d22423fdfbc4e12eee1baa339ffa960471d
+head: e6f56e9fc4e683e2c66266067b329c75b169db70
+merge_base: 8bdb0d22423fdfbc4e12eee1baa339ffa960471d
+title: ♻️ Simplify reading files in memory, do it sequentially instead of (fake) parallel
+tags:
+- traced
+expected:
+- id: f9383-1
+  agent: tests
+  file: fastapi/dependencies/utils.py
+  start_line: 906
+  end_line: 906
+  title: 'Fixed later by #9383: 🐛 Fix handling of empty value for `byte` file list parameter'
+  description: "\U0001F41B Fix handling of empty value for `byte` file list parameter\n\nFixes https://github.com/tiangolo/fastapi/discussions/9364\r\
+    \n\r\nIt appears that the value list extracted from the `FormData` is not necessarily composed of only `UploadFile`\
+    \ instances.\r\n\r\nOP said that it was happening when using the Swagger UI, I haven't tested without. ~~Let\
+    \ me know if you'd like a test for this issue.~~ seems to be required for coverage, I'll take a deeper look"
+  evidence_url: https://github.com/fastapi/fastapi/pull/9383
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

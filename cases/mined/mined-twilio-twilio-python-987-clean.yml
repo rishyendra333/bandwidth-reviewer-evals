@@ -1,0 +1,14 @@
+id: mined-twilio-twilio-python-987-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/twilio/twilio-python.git
+pr_url: https://github.com/twilio/twilio-python/pull/987
+base: 74b96296b0805986252b798bda4bca90341487ee
+head: f1f12c314eec82a90a4acb61ebbf63bde61ef211
+merge_base: 2fd57cf8f344c472c6e3b14205ad266d1bd6babc
+title: 'chore: support HMAC-SHA256 webhook signatures in RequestValidator'
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

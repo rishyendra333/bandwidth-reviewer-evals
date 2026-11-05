@@ -5,6 +5,7 @@ repo: https://github.com/kedro-org/kedro.git
 pr_url: https://github.com/kedro-org/kedro/pull/5257
 base: 5ed3758cc746ffea2115dd80c9131033907aaca8
 head: d73430190f4129b1d36c0c2e94cc339a683342ee
+merge_base: 5ed3758cc746ffea2115dd80c9131033907aaca8
 language: Python
 title: '(docs): Fix `Vale` warnings for deployment docs'
 tags:

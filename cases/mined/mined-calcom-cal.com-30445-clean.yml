@@ -1,0 +1,14 @@
+id: mined-calcom-cal.com-30445-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/calcom/cal.com.git
+pr_url: https://github.com/calcom/cal.diy/pull/30445
+base: f972feefa1376cf47631177231c671da9a9dd09f
+head: 7974ea14b1e4d49d37c5d1bd172b0f24097a7976
+merge_base: f972feefa1376cf47631177231c671da9a9dd09f
+title: 'chore(atoms): stop publishing @calcom/atoms from cal.diy'
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

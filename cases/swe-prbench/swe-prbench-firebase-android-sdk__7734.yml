@@ -5,6 +5,7 @@ repo: https://github.com/firebase/firebase-android-sdk.git
 pr_url: https://github.com/firebase/firebase-android-sdk/pull/7734
 base: 22b40539e9e3615322fc04251fab72cde89d7a43
 head: 80fd91ce79b6b62cd79521bb72490999b4429ac8
+merge_base: 22b40539e9e3615322fc04251fab72cde89d7a43
 language: Java
 title: Enable and test auto function calling
 tags:

@@ -6,6 +6,7 @@ repo: https://github.com/apache/lucene.git
 pr_url: https://github.com/apache/lucene/pull/15223
 base: d04c5e3530a2b0a0d02bc8db45adaa677ee58577
 head: 3dd2def21d4758bc2310cae431ae27051b569a92
+merge_base: d04c5e3530a2b0a0d02bc8db45adaa677ee58577
 language: Java
 title: Move legacy scalar formats to backwards_codecs
 tags:

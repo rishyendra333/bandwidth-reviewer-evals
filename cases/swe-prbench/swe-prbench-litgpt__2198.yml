@@ -5,6 +5,7 @@ repo: https://github.com/Lightning-AI/litgpt.git
 pr_url: https://github.com/Lightning-AI/litgpt/pull/2198
 base: dce40d9cc281dc05e891592f5b6d710c361038b2
 head: 815d430822636b308177d6ae86e8baf35929e157
+merge_base: dce40d9cc281dc05e891592f5b6d710c361038b2
 language: Python
 title: 'feat(logger) : Add LitLogger Support for Lightning.ai Experiment Tracking'
 tags:

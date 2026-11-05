@@ -5,6 +5,7 @@ repo: https://github.com/espnet/espnet.git
 pr_url: https://github.com/espnet/espnet/pull/6325
 base: df9514742b18d7f599be6fdc0db83cba627abf44
 head: 94929e6e49b056609e231da1d32c8825cc922b35
+merge_base: df9514742b18d7f599be6fdc0db83cba627abf44
 language: Python
 title: Add TAL_ZH_ADULT_TEACH ASR recipe (ESPnet Bootcamp)
 tags:

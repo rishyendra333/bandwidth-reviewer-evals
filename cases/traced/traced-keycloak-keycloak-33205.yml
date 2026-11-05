@@ -1,0 +1,34 @@
+id: traced-keycloak-keycloak-33205
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/33205
+base: 049121f41e16ede587ef84d247078e24e16943d5
+head: 3a88ab6045e47acc8deaad783b1aa535f919e808
+merge_base: 049121f41e16ede587ef84d247078e24e16943d5
+title: Enable clients to enforce an ACR via client attribute
+tags:
+- traced
+expected:
+- id: f54194-1
+  agent: security
+  file: services/src/main/java/org/keycloak/protocol/oidc/endpoints/AuthorizationEndpoint.java
+  start_line: 327
+  end_line: 327
+  title: 'Fixed later by #54194: fix: return OAuth error codes in authorization endpoint JSON responses'
+  description: 'fix: return OAuth error codes in authorization endpoint JSON responses
+
+
+    Fixes #54134
+
+
+    Authorization endpoint JSON errors currently put localized message text in `error`. Return an OAuth error code
+    in `error` and the localized message in `error_description` so clients can handle failures reliably.
+
+
+    Preserves existing HTTP statuses, HTML responses, validated redirects, and direct-grant error formatting. Includes
+    upgrade documentation and regression coverage for GET/POST requests and localized descriptions.'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54194
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

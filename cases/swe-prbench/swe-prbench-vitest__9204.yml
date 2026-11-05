@@ -6,6 +6,7 @@ repo: https://github.com/vitest-dev/vitest.git
 pr_url: https://github.com/vitest-dev/vitest/pull/9204
 base: 4b480aaedb53287062ee4805e6a69540f2e87423
 head: 8ad6ba7c7cf7bfc3d4a4a938a59e182c091da951
+merge_base: 4b480aaedb53287062ee4805e6a69540f2e87423
 language: TypeScript
 title: 'feat(coverage): support `ignore start/stop` ignore hints'
 tags:

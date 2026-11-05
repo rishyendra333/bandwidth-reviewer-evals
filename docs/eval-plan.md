@@ -33,7 +33,7 @@ An eval case is a real PR (base and head commit) plus the **expected findings** 
 
 Open-source repos with active code review already contain labeled data. A reviewer left a comment, and if the author's **next commit changed the commented lines**, the comment pointed at a real issue that got fixed.
 
-1. Pick repos with heavy human review, good tests and permissive licenses (Python, TypeScript, Go and Java service repos, matching Bandwidth's languages), plus Bandwidth's own repos if allowed.
+1. Pick repos with heavy human review, good tests and permissive licenses (Python, TypeScript, Go and Java service repos, matching Bandwidth's languages). Prefer recently merged PRs (`evals mine --since`).
 2. Pull every PR's review comments through the GitHub API, skipping bots.
 3. Keep comments where a later commit in the same PR touched the commented lines. That's a **confirmed issue**.
 4. A small model sorts each comment into a category: security, missing test, convention, broken caller, performance or cost, or other. A person checks a sample of the sorting.
@@ -128,12 +128,12 @@ must_not_flag:
     why: "Renamed local variable, no effect"
 ```
 
-**Repo snapshots:** each case's repo is stored as a bare git mirror in S3, so evals run offline, can't be affected by force-pushes upstream, and give the same input every time.
+**Repo snapshots:** each case's commits are fetched once into a local, shallow git copy in `data/mirrors/<owner>__<name>` (not committed, rebuilt on demand by `evals run`). Runs then work offline, aren't affected by force-pushes upstream, and give the same input every time. Synthetic cases store a recipe, and their commits are rebuilt locally from it.
 
 ## 4. The eval system
 
 ```text
- Sources A–E ──► Case builders (scripts) ──► Human check ──► Evals repo (YAML cases) + S3 repo mirrors
+ Sources A–E ──► Case builders (scripts) ──► Human check ──► Evals repo (YAML cases) + local repo mirrors (data/mirrors)
                                                                   │
                                        Eval runner (same code as production, "post" swapped for "save")
                                        runs N cases × 3 repeats in parallel on Fargate
@@ -210,7 +210,7 @@ People label what the judge can't settle, plus the 10% audit sample that checks 
 
 - **Split by repo, not by case.** Otherwise prompts get tuned to one repo's quirks and score well on its other PRs.
 - **Conventions use a time split:** learn from PRs before a date, test on PRs after it.
-- **Watch for memorization:** models may have seen famous public bug fixes during training. Prefer PRs newer than the model's training data, Bandwidth's private repos, and synthetic cases. Report results on these separately.
+- **Watch for memorization:** models may have seen famous public bug fixes during training. Prefer PRs merged after the model's training data (`evals mine --since 2026-07-01`) and synthetic cases. Report results on these separately.
 
 ## 5. Evaluating the knowledge layer
 
@@ -237,13 +237,15 @@ The gap between levels 1 and 3 shows how much the code knowledge layer actually 
 
 | Tier | Cases | Model calls | When | Time |
 | --- | --- | --- | --- | --- |
-| **Smoke** | ~30 fixtures (planted PRs in our demo repos, all agents) | Replayed | Every commit | < 2 min |
+| **Smoke** | Planted fixture PRs. Today: the 13 blast-radius fixtures with the rules-only reviewer; each agent adds its own fixtures and recorded replies | None (rules-only) or replayed | Every push to main and every PR | < 2 min |
 | **Regression** | ~300 dev + test cases for the changed agent | Live | Every PR that changes a prompt, model, tool or knowledge builder | ~30 min |
 | **Full** | All cases, including synthetic, 3 repeats | Live | Nightly or weekly | Hours |
 | **Release** | Holdout set, 3 repeats | Live | Before a new version goes live | ~1 hour |
 | **Live audit** | 25 random posted comments per agent per month | None | Monthly | People's time |
 
 **The CI gate:** a change ships only if, on the test split, the changed agent doesn't catch fewer issues or post more false positives than the current version (by the paired comparison), and it stays above its precision target.
+
+**On small sets,** a significance test can't fire: losing 5 catches out of 5 still gives p = 0.0625. So the smoke gate also runs with `--max-lost 0`, failing on any lost catch. The gate also fails when the candidate errored on more than `max_error_rate` of its runs, covered fewer cases than the baseline, or shared no cases with it.
 
 ## 7. Things to watch
 
@@ -268,7 +270,7 @@ The gap between levels 1 and 3 shows how much the code knowledge layer actually 
    - Add the mutation generator for blast radius and the coverage-based cases for tests (source C).
    - Build the labeling script.
    - Run the first full comparison: diff-only prompt vs each specialist agent.
-4. **After that:** grow toward 150 confirmed and 150 clean cases per agent. Add Bandwidth's repos when allowed. Turn on production feedback (source E) once the pilot starts.
+4. **After that:** grow toward 150 confirmed and 150 clean cases per agent, mining enough repos that the holdout reaches about 50 issues per agent. Turn on production feedback (source E) once the pilot starts.
 
 ## 9. Public benchmarks and datasets we can use
 
@@ -308,4 +310,4 @@ The overall shape matches what these benchmarks converged on in 2026: real PRs, 
 3. **Grounded vs augmented scoring**, so findings the labels missed count without making versions incomparable.
 4. **Outcome checks with executable tests** (c-CRAB): did the comment lead to a correct fix?
 
-**What stays ours:** per-agent sets, the knowledge-layer checks, and a private holdout from Bandwidth repos. Public sets measure general review and get overfit; only private, Bandwidth-like cases tell us whether the reviewer works for Bandwidth.
+**What stays ours:** per-agent sets, the knowledge-layer checks, and a holdout built from our own mined, traced and tool-labeled cases (about 20% of those repos, never tuned on). Public sets measure general review and get overfit; the holdout is what release decisions rest on.

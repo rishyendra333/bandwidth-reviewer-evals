@@ -1,0 +1,144 @@
+id: traced-prometheus-prometheus-13148
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/13148
+base: cf528bef034dcf078d3bff0d50224a13068c391e
+head: 3048a88ae76c5d42d88726a4ba5ffe95964541e6
+merge_base: cf528bef034dcf078d3bff0d50224a13068c391e
+title: Bump OTel Collector dependency to v0.88.0
+tags:
+- traced
+expected:
+- id: f20079-1
+  agent: blast-radius
+  file: storage/remote/otlptranslator/prometheusremotewrite/histograms.go
+  start_line: 149
+  end_line: 149
+  title: 'Fixed later by #20079: fix(otlp): put downscaled exponential histogram counts in the right buckets'
+  description: 'fix(otlp): put downscaled exponential histogram counts in the right buckets
+
+
+    When the OTLP endpoint receives an exponential histogram with a scale above 8, it downscales it to schema 8
+    by merging neighbouring buckets. If a merged bucket added up to zero, the next merged bucket built from two
+    or more input buckets was split across the wrong output buckets. Examples (offset 0, one level of downscaling):
+
+
+    | input buckets | before | expected |
+
+    |---|---|---|
+
+    | `[0,0,5,3]` | idx1=5, idx2=3 | idx1=0, idx2=8 |
+
+    | `[1,0,0,0,5,3]` | idx1=1, idx2=5, idx3=3 | idx1=1, idx2=0, idx3=8 |
+
+
+    The `count == 0` branch in `convertBucketsLayout` did not advance `bucketIdx`, so the next input b'
+  evidence_url: https://github.com/prometheus/prometheus/pull/20079
+  category_confidence: keyword
+- id: f20079-2
+  agent: blast-radius
+  file: storage/remote/otlptranslator/prometheusremotewrite/histograms.go
+  start_line: 158
+  end_line: 158
+  title: 'Fixed later by #20079: fix(otlp): put downscaled exponential histogram counts in the right buckets'
+  description: 'fix(otlp): put downscaled exponential histogram counts in the right buckets
+
+
+    When the OTLP endpoint receives an exponential histogram with a scale above 8, it downscales it to schema 8
+    by merging neighbouring buckets. If a merged bucket added up to zero, the next merged bucket built from two
+    or more input buckets was split across the wrong output buckets. Examples (offset 0, one level of downscaling):
+
+
+    | input buckets | before | expected |
+
+    |---|---|---|
+
+    | `[0,0,5,3]` | idx1=5, idx2=3 | idx1=0, idx2=8 |
+
+    | `[1,0,0,0,5,3]` | idx1=1, idx2=5, idx3=3 | idx1=1, idx2=0, idx3=8 |
+
+
+    The `count == 0` branch in `convertBucketsLayout` did not advance `bucketIdx`, so the next input b'
+  evidence_url: https://github.com/prometheus/prometheus/pull/20079
+  category_confidence: keyword
+- id: f20079-3
+  agent: blast-radius
+  file: storage/remote/otlptranslator/prometheusremotewrite/histograms.go
+  start_line: 176
+  end_line: 176
+  title: 'Fixed later by #20079: fix(otlp): put downscaled exponential histogram counts in the right buckets'
+  description: 'fix(otlp): put downscaled exponential histogram counts in the right buckets
+
+
+    When the OTLP endpoint receives an exponential histogram with a scale above 8, it downscales it to schema 8
+    by merging neighbouring buckets. If a merged bucket added up to zero, the next merged bucket built from two
+    or more input buckets was split across the wrong output buckets. Examples (offset 0, one level of downscaling):
+
+
+    | input buckets | before | expected |
+
+    |---|---|---|
+
+    | `[0,0,5,3]` | idx1=5, idx2=3 | idx1=0, idx2=8 |
+
+    | `[1,0,0,0,5,3]` | idx1=1, idx2=5, idx3=3 | idx1=1, idx2=0, idx3=8 |
+
+
+    The `count == 0` branch in `convertBucketsLayout` did not advance `bucketIdx`, so the next input b'
+  evidence_url: https://github.com/prometheus/prometheus/pull/20079
+  category_confidence: keyword
+- id: f20079-4
+  agent: blast-radius
+  file: storage/remote/otlptranslator/prometheusremotewrite/histograms.go
+  start_line: 180
+  end_line: 180
+  title: 'Fixed later by #20079: fix(otlp): put downscaled exponential histogram counts in the right buckets'
+  description: 'fix(otlp): put downscaled exponential histogram counts in the right buckets
+
+
+    When the OTLP endpoint receives an exponential histogram with a scale above 8, it downscales it to schema 8
+    by merging neighbouring buckets. If a merged bucket added up to zero, the next merged bucket built from two
+    or more input buckets was split across the wrong output buckets. Examples (offset 0, one level of downscaling):
+
+
+    | input buckets | before | expected |
+
+    |---|---|---|
+
+    | `[0,0,5,3]` | idx1=5, idx2=3 | idx1=0, idx2=8 |
+
+    | `[1,0,0,0,5,3]` | idx1=1, idx2=5, idx3=3 | idx1=1, idx2=0, idx3=8 |
+
+
+    The `count == 0` branch in `convertBucketsLayout` did not advance `bucketIdx`, so the next input b'
+  evidence_url: https://github.com/prometheus/prometheus/pull/20079
+  category_confidence: keyword
+- id: f20079-5
+  agent: blast-radius
+  file: storage/remote/otlptranslator/prometheusremotewrite/histograms.go
+  start_line: 185
+  end_line: 186
+  title: 'Fixed later by #20079: fix(otlp): put downscaled exponential histogram counts in the right buckets'
+  description: 'fix(otlp): put downscaled exponential histogram counts in the right buckets
+
+
+    When the OTLP endpoint receives an exponential histogram with a scale above 8, it downscales it to schema 8
+    by merging neighbouring buckets. If a merged bucket added up to zero, the next merged bucket built from two
+    or more input buckets was split across the wrong output buckets. Examples (offset 0, one level of downscaling):
+
+
+    | input buckets | before | expected |
+
+    |---|---|---|
+
+    | `[0,0,5,3]` | idx1=5, idx2=3 | idx1=0, idx2=8 |
+
+    | `[1,0,0,0,5,3]` | idx1=1, idx2=5, idx3=3 | idx1=1, idx2=0, idx3=8 |
+
+
+    The `count == 0` branch in `convertBucketsLayout` did not advance `bucketIdx`, so the next input b'
+  evidence_url: https://github.com/prometheus/prometheus/pull/20079
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

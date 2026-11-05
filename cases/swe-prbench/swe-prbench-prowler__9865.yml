@@ -6,6 +6,7 @@ repo: https://github.com/prowler-cloud/prowler.git
 pr_url: https://github.com/prowler-cloud/prowler/pull/9865
 base: 5407f3c68ea65a184bbb1ee484a21a17a20c6b23
 head: bbd6da60b62dc73d7632a7c75e80ebdeaf6ab5f0
+merge_base: 5407f3c68ea65a184bbb1ee484a21a17a20c6b23
 language: Python
 title: 'feat(aws): add check rds_instance_extended_support'
 tags:

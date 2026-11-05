@@ -1,0 +1,14 @@
+id: mined-fastapi-fastapi-16660-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/fastapi/fastapi.git
+pr_url: https://github.com/fastapi/fastapi/pull/16660
+base: 45cb2252c737906f37544f5ba6bee0295fb81468
+head: 2652b57bb8455536589ff6f95bc12dd624f57e17
+merge_base: 45cb2252c737906f37544f5ba6bee0295fb81468
+title: 👥 Update FastAPI GitHub topic repositories
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

@@ -5,6 +5,7 @@ repo: https://github.com/stylelint/stylelint.git
 pr_url: https://github.com/stylelint/stylelint/pull/9022
 base: 587b578b898bc88498189bb27b5a210fc7fd77d3
 head: 48a6791882e3716c005658b0fd758da40d6ebe07
+merge_base: 587b578b898bc88498189bb27b5a210fc7fd77d3
 language: JavaScript
 title: Fix performance of rule resolution
 tags:

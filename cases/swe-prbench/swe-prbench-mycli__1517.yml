@@ -5,6 +5,7 @@ repo: https://github.com/dbcli/mycli.git
 pr_url: https://github.com/dbcli/mycli/pull/1517
 base: 3cfcb28cae8e5d1e4cc4704de227262d6eb3df3f
 head: 5f76d7c24b35134660b90e08284da5e46a843b2e
+merge_base: 3cfcb28cae8e5d1e4cc4704de227262d6eb3df3f
 language: Python
 title: Move `ssl_mode` to `[connection]` section
 tags:

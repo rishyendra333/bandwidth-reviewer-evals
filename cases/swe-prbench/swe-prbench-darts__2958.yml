@@ -5,6 +5,7 @@ repo: https://github.com/unit8co/darts.git
 pr_url: https://github.com/unit8co/darts/pull/2958
 base: 61831a2a6d45c1de566d231c46cb1c93ae0d9c69
 head: 15aec70a575e5f869ddc5a0c76968acb0ea93853
+merge_base: 61831a2a6d45c1de566d231c46cb1c93ae0d9c69
 language: Python
 title: fix PLForecastingModel.configure_torch_metrics() with updated args
 tags:

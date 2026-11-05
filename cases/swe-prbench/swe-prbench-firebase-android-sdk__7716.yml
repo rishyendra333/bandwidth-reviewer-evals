@@ -5,6 +5,7 @@ repo: https://github.com/firebase/firebase-android-sdk.git
 pr_url: https://github.com/firebase/firebase-android-sdk/pull/7716
 base: 132ee027c7604e26532a0ac3d600c1dd777f484f
 head: 765f57fe1054c71030ec275c1a45158f8c21536b
+merge_base: 132ee027c7604e26532a0ac3d600c1dd777f484f
 language: Java
 title: 'dataconnect: caching public api added'
 tags:

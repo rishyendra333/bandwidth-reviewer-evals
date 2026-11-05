@@ -1,0 +1,14 @@
+id: mined-fastapi-fastapi-16683-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/fastapi/fastapi.git
+pr_url: https://github.com/fastapi/fastapi/pull/16683
+base: 80d475b44a278253d15744a683af9614853af19e
+head: 9f0f1aa0743c1c33d28c97875a9a8c7bd7243f1f
+merge_base: 80d475b44a278253d15744a683af9614853af19e
+title: '🔧 Update sponsors: add Encore'
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

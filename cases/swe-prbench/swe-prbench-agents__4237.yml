@@ -6,6 +6,7 @@ repo: https://github.com/livekit/agents.git
 pr_url: https://github.com/livekit/agents/pull/4237
 base: f9d519563aedb559e742d75e3cc6d5dd1ab83f2a
 head: ac7291301552988431b44395859398d7904310b1
+merge_base: f9d519563aedb559e742d75e3cc6d5dd1ab83f2a
 language: Python
 title: fix generate_reply timeout for gemini
 tags:

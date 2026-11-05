@@ -1,0 +1,14 @@
+id: mined-prometheus-prometheus-20301-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/20301
+base: 4a933f89fa96c56ad69e7c02dc5f40e06d93440e
+head: bea9020ffe9d5dc2e033205ddae5cd819359c2fe
+merge_base: 4a933f89fa96c56ad69e7c02dc5f40e06d93440e
+title: 'tsdb/agent: stop the truncate loop before Close takes the DB lock'
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/3328
 base: 2e700c8576b1be3856529f8b43a22cab05a4327e
 head: 3e00a16f0f7a16263e796f41d6f3319ca6dee7aa
+merge_base: 2e700c8576b1be3856529f8b43a22cab05a4327e
 language: Python
 title: Update to SpeechmaticsSTTService for `0.0.99`
 tags:

@@ -5,6 +5,7 @@ repo: https://github.com/xorbitsai/inference.git
 pr_url: https://github.com/xorbitsai/inference/pull/4393
 base: 92d4c7b035da47456fee1b90bff3310eeed9de89
 head: 05fe9e5d809de383ded8e2311f23be0804a46f57
+merge_base: 92d4c7b035da47456fee1b90bff3310eeed9de89
 language: Python
 title: 'BLD: Update Dockerfile to 12.9 to use VLLM v0.11.2 version'
 tags:

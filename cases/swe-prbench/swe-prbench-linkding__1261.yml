@@ -5,6 +5,7 @@ repo: https://github.com/sissbruecker/linkding.git
 pr_url: https://github.com/sissbruecker/linkding/pull/1261
 base: 7dfb8126c4b72f69931aa013b52b763fd20aa366
 head: 5c71dd2da424820e61b93b6b42d1f518f119b988
+merge_base: 06048ee26f34f458013223e702142cb4ec9a945e
 language: Python
 title: Remove absolute URIs from settings page
 tags:

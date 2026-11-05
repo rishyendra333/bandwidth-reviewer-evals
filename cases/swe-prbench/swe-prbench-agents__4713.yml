@@ -6,6 +6,7 @@ repo: https://github.com/livekit/agents.git
 pr_url: https://github.com/livekit/agents/pull/4713
 base: 7d394f55c23fe8c497bc53cbadded6700325c25a
 head: 0cc5ed06823de2133155ede872f9113a4d6616d9
+merge_base: 7d394f55c23fe8c497bc53cbadded6700325c25a
 language: Python
 title: use ChatMessage.messages() where applicable
 tags:

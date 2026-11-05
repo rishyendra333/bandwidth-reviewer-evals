@@ -6,6 +6,7 @@ repo: https://github.com/envoyproxy/ratelimit.git
 pr_url: https://github.com/envoyproxy/ratelimit/pull/996
 base: 99d855108d0b97f3eec29f88dd788b34adbd4139
 head: f60829f7c09266a6ef6d48122400b52c3c6dcb87
+merge_base: 99d855108d0b97f3eec29f88dd788b34adbd4139
 language: Go
 title: 'feat: Add field to add unspecified value to metric'
 tags:

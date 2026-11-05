@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/2932
 base: 84ed2468e5628ca0d212f30ca136806d68b10168
 head: 9dafb715c4c4e21c2d4d845c7c9bd3cef07cd1e4
+merge_base: 8b063116ab448756819c511f10b4b357a03f4942
 language: Python
 title: Update `GeminiLLMService` to work with `LLMContext` and `LLMContextAg…
 tags:

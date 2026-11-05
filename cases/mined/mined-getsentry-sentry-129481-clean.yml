@@ -1,11 +1,12 @@
 id: mined-getsentry-sentry-129481-clean
 source: mined
 label_quality: weak
-split: test
+split: holdout
 repo: https://github.com/getsentry/sentry.git
 pr_url: https://github.com/getsentry/sentry/pull/129481
 base: 75bee22808671587cdf8b6039ed751bcfc44c3d6
 head: 6af876361b1f1464a05235435c0967c2ac34701a
+merge_base: 75bee22808671587cdf8b6039ed751bcfc44c3d6
 title: 'feat(service-accounts): Require service_account:write for service account writes'
 tags:
 - clean-candidate

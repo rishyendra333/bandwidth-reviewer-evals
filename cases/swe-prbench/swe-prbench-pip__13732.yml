@@ -5,6 +5,7 @@ repo: https://github.com/pypa/pip.git
 pr_url: https://github.com/pypa/pip/pull/13732
 base: 5534937274d10c04811750d10275840bae7a9d9a
 head: 0b9c2d304e1a64858df076ac59ce2f60ffb99a15
+merge_base: 5534937274d10c04811750d10275840bae7a9d9a
 language: Python
 title: Remove support for non-bare egg fragments
 tags:

@@ -1,0 +1,30 @@
+id: traced-keycloak-keycloak-15068
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/15068
+base: 2d55e1dab700a486dc98cac211a6755265cabfd3
+head: d11ad69a73cd79a212190733ee51c5c680486968
+merge_base: 2d55e1dab700a486dc98cac211a6755265cabfd3
+title: More flexibility in keystore related tests, Make keycloak to notify which keystore types it supports, Support
+  for BCFKS
+tags:
+- traced
+expected:
+- id: f54017-1
+  agent: blast-radius
+  file: common/src/main/java/org/keycloak/common/util/KeystoreUtil.java
+  start_line: 57
+  end_line: 57
+  title: 'Fixed later by #54017: fix: use configured crypto provider to read generated truststores'
+  description: "fix: use configured crypto provider to read generated truststores\n\n## Summary\r\n\r\nPublish and\
+    \ honor `javax.net.ssl.trustStoreProvider` when loading system truststores. Preserve explicit SPI and HTTPS\
+    \ truststore loading.\r\n\r\n## Related Ticket\r\n\r\nCloses #53729\r\n\r\n## Reproducer\r\n\r\nOn Kubernetes,\
+    \ `NSS_FIPS=1` simulates host-FIPS detection in the Red Hat JVM. The first pod fails reading the generated PKCS12\
+    \ truststore with `Cannot find any provider supporting PBEWithSHA1AndRC2_40`; the PR image starts successfully\
+    \ and serves OpenID discovery (HTTP 200). No Java agents or extra providers are needed.\r\n\r\n```sh\r\nkubectl\
+    \ run keycloak-before --restart=Never --image=quay.i"
+  evidence_url: https://github.com/keycloak/keycloak/pull/54017
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

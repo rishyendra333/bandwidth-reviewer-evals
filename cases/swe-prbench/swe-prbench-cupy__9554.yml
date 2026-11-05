@@ -5,6 +5,7 @@ repo: https://github.com/cupy/cupy.git
 pr_url: https://github.com/cupy/cupy/pull/9554
 base: 662509837a8e92682f351d4af41de4c7ba12448e
 head: f0fe5e64c811f2b30c56c731ede3bbf689f6b043
+merge_base: 662509837a8e92682f351d4af41de4c7ba12448e
 language: Python
 title: Improve pathfinder support
 tags:

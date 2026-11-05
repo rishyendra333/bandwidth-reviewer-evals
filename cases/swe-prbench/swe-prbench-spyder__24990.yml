@@ -5,6 +5,7 @@ repo: https://github.com/spyder-ide/spyder.git
 pr_url: https://github.com/spyder-ide/spyder/pull/24990
 base: d2fdc7f3f3685fb246acc588f0cd93fd1e30d98e
 head: ab823255c39e95c4bfa7985be5b1207dd3b254b2
+merge_base: d2fdc7f3f3685fb246acc588f0cd93fd1e30d98e
 language: Python
 title: 'PR: Add option to set a custom Conda executable'
 tags:

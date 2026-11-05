@@ -5,6 +5,7 @@ repo: https://github.com/sktime/sktime.git
 pr_url: https://github.com/sktime/sktime/pull/9107
 base: c2daca3490edbfe16a5b86676de57acd9ab8ce61
 head: 4f2af64ef937b4cd790406b9ed4e79fe8168af1e
+merge_base: c2daca3490edbfe16a5b86676de57acd9ab8ce61
 language: Python
 title: '[ENH] `tsfeatures` feature extraction transformer'
 tags:

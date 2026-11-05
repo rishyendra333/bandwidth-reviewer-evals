@@ -5,6 +5,7 @@ repo: https://github.com/pypa/pip.git
 pr_url: https://github.com/pypa/pip/pull/9058
 base: c782c6ba3eb7a807f02dba3508c1ae77f6f41883
 head: 43c7566756238e08f8d1d668af109fb2ce3fdfcf
+merge_base: c782c6ba3eb7a807f02dba3508c1ae77f6f41883
 language: Python
 title: Make `pip cache purge` and `pip cache remove` delete additional unneeded files.
 tags:

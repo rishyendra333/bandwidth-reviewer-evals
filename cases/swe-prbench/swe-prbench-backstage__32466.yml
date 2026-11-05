@@ -6,6 +6,7 @@ repo: https://github.com/backstage/backstage.git
 pr_url: https://github.com/backstage/backstage/pull/32466
 base: 24eb7d793358f95b027164ec739e6cd1ff8b0a69
 head: f2612c20e5b8b994621d11e771a386d9bee17a4e
+merge_base: 24eb7d793358f95b027164ec739e6cd1ff8b0a69
 language: TypeScript
 title: 'fix(devtools): improve permission feedback in ScheduledTasksContent'
 tags:

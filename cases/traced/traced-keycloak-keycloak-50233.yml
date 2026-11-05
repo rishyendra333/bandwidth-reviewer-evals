@@ -1,0 +1,28 @@
+id: traced-keycloak-keycloak-50233
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/50233
+base: 76de9843bb34bed76ef994086e02da48aa7389d9
+head: 89159bb837d29f27e16afd4679daa34bba955795
+merge_base: 76de9843bb34bed76ef994086e02da48aa7389d9
+title: Fix StackOverflowError with FGAP + Organizations on user lookup
+tags:
+- traced
+expected:
+- id: f54074-1
+  agent: security
+  file: server-spi-private/src/main/java/org/keycloak/authorization/fgap/evaluation/partial/PartialEvaluator.java
+  start_line: 63
+  end_line: 63
+  title: 'Fixed later by #54074: Fix LDAP group resolution for users with limited admin permissions'
+  description: "Fix LDAP group resolution for users with limited admin permissions\n\nCloses #54054\r\n\r\nThe fix\
+    \ also covers inherited LDAP groups, automatic synchronization of newly discovered groups, and hardcoded group\
+    \ mappers. These paths could cause duplicate-group errors, missing group-derived roles in tokens, or a stack\
+    \ overflow. Regression tests cover login, token issuance and refresh with cold and populated group caches, while\
+    \ verifying that administrative group access remains restricted.\r\n\r\n<!---\r\nPlease read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md\
+    \ and follow these guidelines when contributing to Keycloak\r\n-->"
+  evidence_url: https://github.com/keycloak/keycloak/pull/54074
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

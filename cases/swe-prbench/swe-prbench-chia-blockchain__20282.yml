@@ -5,6 +5,7 @@ repo: https://github.com/Chia-Network/chia-blockchain.git
 pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20282
 base: 8eba5d84904229b5990f6cae6f33c7a4c56434e3
 head: 299dd2dc791b2a0102501880c01965fc398e1643
+merge_base: 8eba5d84904229b5990f6cae6f33c7a4c56434e3
 language: Python
 title: CHIA-3810 In TransactionQueue, prioritize peer queue transactions by fee per cost
 tags:

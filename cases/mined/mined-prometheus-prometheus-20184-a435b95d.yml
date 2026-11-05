@@ -1,0 +1,27 @@
+id: mined-prometheus-prometheus-20184-a435b95d
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/20184
+base: 79e49c751ac0c1f59c7d2fbaf052b93d0b3300dd
+head: a435b95df4c4d5b92634fdd887e5dcbfbe28c476
+merge_base: a83f7158e7f06afaba73281aa36608f5546c6ada
+title: 'tsdb: honor head isolation in streamed remote reads'
+expected:
+- id: c4439351933
+  agent: conventions
+  file: tsdb/head_read.go
+  start_line: 675
+  end_line: 675
+  title: 'In don''t follow this comment, I think it means this:'
+  description: "In don't follow this comment, I think it means this:\n\n```suggestion\n\t// Skip the per-sample\
+    \ isolation scan in iteratorForChunkCopy when every sample in s is already visible:\n\t// - s.txs is empty,\
+    \ meaning all append IDs were already pruned below lowWatermark or loaded via WAL replay.\n\t// - No appends\
+    \ were in flight at snapshot time and lastAppendID <= maxAppendID, meaning nothing was appended after the snapshot.\n\
+    \t// NOTE: When incompleteAppends is non-empty, lastAppendID alone is not enough because appendIDs are assigned\
+    \ when\n\t// opening an appender while s.txs records commit order, so an incomplete higher ID can sit before\
+    \ a committed lower ID.\n```"
+  evidence_url: https://github.com/prometheus/prometheus/pull/20184#discussion_r4439351933
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

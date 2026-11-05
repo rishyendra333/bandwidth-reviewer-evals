@@ -5,6 +5,7 @@ repo: https://github.com/espnet/espnet.git
 pr_url: https://github.com/espnet/espnet/pull/6352
 base: f70c4f63368a599fbee26c343ebb791bac5c2e35
 head: d3ea7642f4a7a3a430204584ab4f15632c108267
+merge_base: f70c4f63368a599fbee26c343ebb791bac5c2e35
 language: Python
 title: '[SpeechLM] Update SpeechLM bin files'
 tags:

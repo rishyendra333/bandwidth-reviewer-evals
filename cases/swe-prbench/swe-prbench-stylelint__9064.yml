@@ -5,6 +5,7 @@ repo: https://github.com/stylelint/stylelint.git
 pr_url: https://github.com/stylelint/stylelint/pull/9064
 base: fcd18a5c6d24d7bca38c8457fde03ec51acb73ae
 head: 8434197332e0ba2031ae31b53011bc651eb139cd
+merge_base: fcd18a5c6d24d7bca38c8457fde03ec51acb73ae
 language: JavaScript
 title: Fix  `declaration-property-value-no-unknown` false negatives/positives for math functions
 tags:

@@ -5,6 +5,7 @@ repo: https://github.com/Effect-TS/effect.git
 pr_url: https://github.com/Effect-TS/effect/pull/6065
 base: 12b1f1eadf649e30dec581b7351ba3abb12f8004
 head: 3db08757776d224ec9b9ee4c29de1a15482dbf0f
+merge_base: 12b1f1eadf649e30dec581b7351ba3abb12f8004
 language: TypeScript
 title: 'feat(rpc): add defect schema option to Rpc.make'
 tags:

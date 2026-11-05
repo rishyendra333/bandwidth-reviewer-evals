@@ -1,0 +1,20 @@
+id: mined-keycloak-keycloak-54017-1ba8cc0f
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/54017
+base: 7e07aeecd7281e6cd90a0dcc46957d74332dd553
+head: 1ba8cc0ff88f130a0cb940f9d2ebc5a53ee1acf9
+merge_base: eae20e964b2e23cfd8f4ed18b599343ebb056e8f
+title: 'fix: use configured crypto provider to read generated truststores'
+expected:
+- id: c4361359184
+  file: docs/documentation/release_notes/topics/27_0_0.adoc
+  start_line: 9
+  end_line: 9
+  title: This is an internal detail, doesn't require a release note.
+  description: This is an internal detail, doesn't require a release note.
+  evidence_url: https://github.com/keycloak/keycloak/pull/54017#discussion_r4361359184
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

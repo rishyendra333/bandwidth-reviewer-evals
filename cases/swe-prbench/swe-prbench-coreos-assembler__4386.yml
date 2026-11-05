@@ -6,6 +6,7 @@ repo: https://github.com/coreos/coreos-assembler.git
 pr_url: https://github.com/coreos/coreos-assembler/pull/4386
 base: af6e25e3c4aa3b22c9132f3c1447f71a7954e6ed
 head: 22bb4c2a1c02d3d59ad8a840b31bb376a3271d3f
+merge_base: af6e25e3c4aa3b22c9132f3c1447f71a7954e6ed
 language: Go
 title: drop automatic-version-prefix req; add python3-dotenv to deps
 tags:

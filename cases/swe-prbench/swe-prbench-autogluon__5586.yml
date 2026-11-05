@@ -5,6 +5,7 @@ repo: https://github.com/autogluon/autogluon.git
 pr_url: https://github.com/autogluon/autogluon/pull/5586
 base: 58be6b5819418a787dbc206583cc23feb79a059e
 head: 9d674ecf95d12d5e244385b51b47d2665a678dd3
+merge_base: 58be6b5819418a787dbc206583cc23feb79a059e
 language: Python
 title: '[CI] Fix mmengine failure'
 tags:

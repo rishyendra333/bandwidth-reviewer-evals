@@ -5,6 +5,7 @@ repo: https://github.com/triton-inference-server/server.git
 pr_url: https://github.com/triton-inference-server/server/pull/8569
 base: 8a23c8c4018957c3b06c019833ba3322bc8dc22d
 head: ce0036855d3544c876964e33ef23a3a9581bd898
+merge_base: 8a23c8c4018957c3b06c019833ba3322bc8dc22d
 language: Python
 title: 'feat: Support multi-LoRA in TensorRT-LLM backend in OpenAI-compatible API frontend'
 tags:

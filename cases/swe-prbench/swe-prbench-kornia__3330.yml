@@ -5,6 +5,7 @@ repo: https://github.com/kornia/kornia.git
 pr_url: https://github.com/kornia/kornia/pull/3330
 base: 462ffd6d096f6ede6436753b1b322ee98b168521
 head: 7fa83b68c6d754c7c29cd9b60875c0e5128a0547
+merge_base: 462ffd6d096f6ede6436753b1b322ee98b168521
 language: Python
 title: 'fix: correct same_on_frame and same_on_batch logic in VideoSequential'
 tags:

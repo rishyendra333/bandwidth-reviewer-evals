@@ -6,6 +6,7 @@ repo: https://github.com/vega/vega.git
 pr_url: https://github.com/vega/vega/pull/4203
 base: 25184926507b113db72a3c36dba2f070c8b1706d
 head: fc75652100b33a7877032e96e150b8bbafc7e986
+merge_base: 25184926507b113db72a3c36dba2f070c8b1706d
 language: JavaScript
 title: 'chore(vega-util): migrate files with subtle behavior changes to Typescript'
 tags:

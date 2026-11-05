@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/3224
 base: 5f6448a8a4d01cf30b2be62417eb4e3adf9ceb15
 head: 54926f390daf72bce1d0ce2729d8a5a4e3029531
+merge_base: 22288648e620175fe8f82190fc3acac0920c79f2
 language: Python
 title: Clean up logic related to applying Gemini thought signatures to conte…
 tags:

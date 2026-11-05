@@ -6,6 +6,7 @@ repo: https://github.com/envoyproxy/ratelimit.git
 pr_url: https://github.com/envoyproxy/ratelimit/pull/1018
 base: e4ac90e83cbd88d564fd5ea0fa4081388f1401cb
 head: 7c20f16c994bb3c1918394929c02e66c284cd557
+merge_base: e4ac90e83cbd88d564fd5ea0fa4081388f1401cb
 language: Go
 title: 'feat: Add Pool On-Empty Behavior Configuration for Redis Connections'
 tags:

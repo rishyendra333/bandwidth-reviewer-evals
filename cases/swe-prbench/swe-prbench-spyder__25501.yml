@@ -5,6 +5,7 @@ repo: https://github.com/spyder-ide/spyder.git
 pr_url: https://github.com/spyder-ide/spyder/pull/25501
 base: f9426874df272eba1b057382d1f41e5a6d4a95b2
 head: 33d8296cbe6ae5f12cc44f1c8b6ec42e8528a62f
+merge_base: f9426874df272eba1b057382d1f41e5a6d4a95b2
 language: Python
 title: 'PR: Fix a couple of code annotations issues (Editor)'
 tags:

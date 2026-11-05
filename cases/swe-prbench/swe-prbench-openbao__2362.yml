@@ -5,6 +5,7 @@ repo: https://github.com/openbao/openbao.git
 pr_url: https://github.com/openbao/openbao/pull/2362
 base: df2c7eb11b7271659e7e9fa4f3667ec3c60fabe4
 head: b517e5d1b2c1b843ad572b553edaec84c7771881
+merge_base: c30536f749b7e3fa7d5bccaea79f56db78a99bea
 language: Go
 title: Per-ns sealing root ACL adjustments with core stubs
 tags:

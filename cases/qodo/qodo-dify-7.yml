@@ -3,7 +3,9 @@ source: qodo
 label_quality: tool
 repo: https://github.com/agentic-review-benchmarks/dify.git
 pr_url: https://github.com/agentic-review-benchmarks/dify/pull/7
-head: refs/pull/7/head
+base: 00585fa5821ce9578087740a6de15dac5c4ab001
+head: 3c622b17acf4457bb694a586d9c82ab738706d09
+merge_base: 00585fa5821ce9578087740a6de15dac5c4ab001
 title: dify
 tags:
 - injected

@@ -6,6 +6,7 @@ repo: https://github.com/livekit/agents.git
 pr_url: https://github.com/livekit/agents/pull/4835
 base: 1beb33f96c617885631b74bedd44fe66c40d7725
 head: 6e77073d8d3055cf1bf6353821008e2e4792e6ed
+merge_base: 1beb33f96c617885631b74bedd44fe66c40d7725
 language: Python
 title: 'fix: STT fallback does not skip main_stream when recovering streams fail'
 tags:

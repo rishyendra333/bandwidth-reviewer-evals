@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/2266
 base: 463752360b536c12af53b41d3f25e93ca2f524b5
 head: f6164e3bdeafeef26058e8a430232b16b496fec8
+merge_base: 463752360b536c12af53b41d3f25e93ca2f524b5
 language: Python
 title: HeyGen implementation for Pipecat - HeyGenTransport
 tags:

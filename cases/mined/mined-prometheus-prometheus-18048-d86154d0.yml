@@ -1,0 +1,159 @@
+id: mined-prometheus-prometheus-18048-d86154d0
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/18048
+base: 79e49c751ac0c1f59c7d2fbaf052b93d0b3300dd
+head: d86154d0bf30e5bb402f064e5c8d455235348760
+merge_base: 3da2514eff5ce503de2e8f355cae8ca58a2a35ed
+title: 'promql[nhcb]: nhcb as classic histogram feature flag'
+expected:
+- id: c4145645707
+  file: storage/nhcb_querier.go
+  start_line: 317
+  end_line: 317
+  title: 'Stale markers get dropped here. The head stores them as `&histogram.Histogram{Sum: StaleNaN}` and the
+    chunk iterator ret'
+  description: 'Stale markers get dropped here. The head stores them as `&histogram.Histogram{Sum: StaleNaN}` and
+    the chunk iterator returns that with schema 0, so this `continue` skips it and converted `_bucket`/`_count`/`_sum`
+    keep returning the last value for the full lookback (the classic equivalent disappears right away). Maybe check
+    `value.IsStaleNaN(h.Sum)` (and `fh.Sum`) first and emit StaleNaN for every series already produced from this
+    NHCB?'
+  evidence_url: https://github.com/prometheus/prometheus/pull/18048#discussion_r4145645707
+  category_confidence: keyword
+- id: c4145646108
+  file: storage/native_histograms_as_classic_querier.go
+  start_line: 190
+  end_line: 190
+  title: 'Following up on the earlier regex thread: stripping the suffix from the matcher value only really works
+    for `=`. `=~"a_b'
+  description: 'Following up on the earlier regex thread: stripping the suffix from the matcher value only really
+    works for `=`. `=~"a_bucket|b_bucket"` becomes `a_bucket|b` (a is never converted), `!~"foo_bucket|bar_bucket"`
+    becomes `!~"foo_bucket|bar"` and emits `foo_bucket` which the query excludes, and `!="foo_bucket"` converts
+    every other NHCB matching the rest of the selector (and only as `_bucket`). I''d only rewrite `MatchEqual` and
+    pass the rest through, or at least filter emitted series with the original `nameMatcher.Matches()`.'
+  evidence_url: https://github.com/prometheus/prometheus/pull/18048#discussion_r4145646108
+  category_confidence: keyword
+- id: c4145646516
+  file: storage/nhcb_querier.go
+  start_line: 121
+  end_line: 121
+  title: With more than one `le` matcher (e.g. `{le!="+Inf", le!="1.0"}`) only the last one is kept and the others
+    are silently i
+  description: With more than one `le` matcher (e.g. `{le!="+Inf", le!="1.0"}`) only the last one is kept and the
+    others are silently ignored. Same for multiple `__name__` matchers in `extractHistogramSuffix`. Collect them
+    into a slice and require all to match?
+  evidence_url: https://github.com/prometheus/prometheus/pull/18048#discussion_r4145646516
+  category_confidence: keyword
+- id: c4145646883
+  file: storage/native_histograms_as_classic.go
+  start_line: 128
+  end_line: 128
+  title: This second Select also fires for every non-histogram `*_count`/`*_sum` query, e.g. summaries (`rpc_duration_seconds_cou
+  description: This second Select also fires for every non-histogram `*_count`/`*_sum` query, e.g. summaries (`rpc_duration_seconds_count`
+    selects `rpc_duration_seconds{quantile=...}`), and then decodes all their samples just to discard them. A quick
+    bench (200 series x 240 samples) was 4.7x slower for a summary and 12.5x slower with 165x more bytes when the
+    base name is an exponential native histogram. Could we bail out of a series on the first non-NHCB sample, and
+    reuse the histogram via `it.AtHistogram(h)`?
+  evidence_url: https://github.com/prometheus/prometheus/pull/18048#discussion_r4145646883
+  category_confidence: keyword
+- id: c4145647092
+  agent: tests
+  file: storage/nhcb_querier.go
+  start_line: 282
+  end_line: 282
+  title: Everything is converted eagerly into boxed `fSample` slices on the first `Next()`, so memory grows by roughly
+    (#buckets+
+  description: Everything is converted eagerly into boxed `fSample` slices on the first `Next()`, so memory grows
+    by roughly (#buckets+2)x before `query.max-samples` can kick in, and ctx cancellation isn't checked in this
+    loop (a cancelled ctx still converted all series in a test). Converting lazily per NHCB series would fix both;
+    at minimum check `ctx.Err()` in the outer loop.
+  evidence_url: https://github.com/prometheus/prometheus/pull/18048#discussion_r4145647092
+  category_confidence: keyword
+- id: c4145647329
+  file: storage/nhcb_querier.go
+  start_line: 169
+  end_line: 169
+  title: Warnings from `classicSet` get lost since this always returns nil (and when there are no classic series
+    the set isn't ad
+  description: Warnings from `classicSet` get lost since this always returns nil (and when there are no classic
+    series the set isn't added at all). Maybe keep `classicSet.Warnings()` after draining and return it here?
+  evidence_url: https://github.com/prometheus/prometheus/pull/18048#discussion_r4145647329
+  category_confidence: keyword
+- id: c4145647612
+  agent: conventions
+  file: storage/native_histograms_as_classic.go
+  start_line: 54
+  end_line: 54
+  title: 'Nit: "when classic series don''t exist" is no longer true, we now return both classic and converted series.'
+  description: 'Nit: "when classic series don''t exist" is no longer true, we now return both classic and converted
+    series.'
+  evidence_url: https://github.com/prometheus/prometheus/pull/18048#discussion_r4145647612
+  category_confidence: keyword
+- id: c4145648244
+  agent: blast-radius
+  file: cmd/prometheus/main.go
+  start_line: 955
+  end_line: 955
+  title: 'Wrapping here affects every fanout consumer, not just PromQL: remote read SAMPLES responses get converted
+    series while S'
+  description: 'Wrapping here affects every fanout consumer, not just PromQL: remote read SAMPLES responses get
+    converted series while STREAMED_XOR_CHUNKS don''t (ChunkQuerier isn''t wrapped), rule evaluation is affected,
+    (kind of PromQL) and remote_read secondaries are never converted
+
+
+    I think we might want to limit the spread and hook it into PromQL engine only (and recording rules)'
+  evidence_url: https://github.com/prometheus/prometheus/pull/18048#discussion_r4145648244
+  category_confidence: keyword
+- id: c4145648593
+  agent: blast-radius
+  file: model/histogram/convert.go
+  start_line: 50
+  end_line: 50
+  title: '`ClassicSeriesCache` is exported but only invalidates when the name changes, so reusing it for `foo{job="a"}`
+    then `foo{'
+  description: '`ClassicSeriesCache` is exported but only invalidates when the name changes, so reusing it for `foo{job="a"}`
+    then `foo{job="b"}` emits `job="a"` labels for b. The querier is fine since it makes one per series, but maybe
+    key it on the full lset (`labels.Equal`) or unexport it? Also the `ConvertNHCBToClassic` signature change breaks
+    downstream users; an options struct or a new func would avoid that.'
+  evidence_url: https://github.com/prometheus/prometheus/pull/18048#discussion_r4145648593
+  category_confidence: keyword
+- id: c4145648848
+  agent: tests
+  file: storage/nhcb_querier_test.go
+  start_line: 165
+  end_line: 165
+  title: Classic and NHCB have different labels here (`le="1"` vs converted `le="1.0"`), so this doesn't catch the
+    duplicate labe
+  description: Classic and NHCB have different labels here (`le="1"` vs converted `le="1.0"`), so this doesn't catch
+    the duplicate labelset case when both exist for the same series. Worth making them identical and asserting no
+    duplicates.
+  evidence_url: https://github.com/prometheus/prometheus/pull/18048#discussion_r4145648848
+  category_confidence: keyword
+- id: c4145649278
+  agent: tests
+  file: storage/nhcb_querier_test.go
+  start_line: 269
+  end_line: 269
+  title: 'These cases only assert count and name suffix, and the mock routes on `HasSuffix(matcher.Value)` ignoring
+    matcher type, '
+  description: These cases only assert count and name suffix, and the mock routes on `HasSuffix(matcher.Value)`
+    ignoring matcher type, which is how the regex/negative matcher issues slip through. Could we assert full labels
+    and samples, and add an e2e test via `promqltest.RunTestWithStorage` with `NewNHCBAsClassicStorage(teststorage.New(t))`?
+    Covering quantile equivalence vs classic, `stale`, duplicates, regex and summaries would exercise only exported
+    APIs too.
+  evidence_url: https://github.com/prometheus/prometheus/pull/18048#discussion_r4145649278
+  category_confidence: keyword
+- id: c4145649565
+  agent: tests
+  file: model/histogram/convert_test.go
+  start_line: 317
+  end_line: 317
+  title: 'Nit: this says it re-runs every case above but uses a single histogram, and no test passes a non-empty
+    `onlySuffix`. May'
+  description: 'Nit: this says it re-runs every case above but uses a single histogram, and no test passes a non-empty
+    `onlySuffix`. Maybe loop over the table above with nil and reused cache for each suffix?'
+  evidence_url: https://github.com/prometheus/prometheus/pull/18048#discussion_r4145649565
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

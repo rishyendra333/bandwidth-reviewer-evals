@@ -6,6 +6,7 @@ repo: https://github.com/vibrantlabsai/ragas.git
 pr_url: https://github.com/vibrantlabsai/ragas/pull/2401
 base: 09464cf2db35d0f65d3b71fb31997edc0e6e0169
 head: 50f42f07fd1a0497c97a4722d8162f0533b49bee
+merge_base: b2b28d770866db8125933e3d98177e52cea4b7d3
 language: Python
 title: Migrate factual correctness
 tags:

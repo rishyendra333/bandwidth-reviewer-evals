@@ -6,6 +6,7 @@ repo: https://github.com/vitest-dev/vitest.git
 pr_url: https://github.com/vitest-dev/vitest/pull/9525
 base: b19165b3c12cbe7592b48697061caab4caf1531b
 head: 2bbac08c6b5f694c806cd97da98aff61ff4a8411
+merge_base: 328eb79d1de1b560a5c080ef6038437363c4331a
 language: TypeScript
 title: 'feat(browser): added `detailsPanelPosition` option and button'
 tags:

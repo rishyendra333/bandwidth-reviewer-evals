@@ -5,6 +5,7 @@ repo: https://github.com/bufbuild/protocompile.git
 pr_url: https://github.com/bufbuild/protocompile/pull/590
 base: 8d1d10d7e2c23de7d0af00fe3211492dce6220ee
 head: 8ab3a8e847e190c200c42dd27794ca69046c3782
+merge_base: a22554aefec3d11bfdfd2bbfde40d266d4e92804
 language: Go
 title: Fix race condition causing nil pointer dereference in query execution
 tags:

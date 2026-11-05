@@ -6,6 +6,7 @@ repo: https://github.com/vitest-dev/vitest.git
 pr_url: https://github.com/vitest-dev/vitest/pull/9401
 base: 8ce1fc550a6ef7fc2845f48490a53e6f8bdf29f5
 head: 9372508bf53969a935a2b474f1e0ba66c4d4a145
+merge_base: 8ce1fc550a6ef7fc2845f48490a53e6f8bdf29f5
 language: TypeScript
 title: 'feat(experimental): add `importDurations: { limit, print }` options'
 tags:

@@ -1,0 +1,25 @@
+id: traced-keycloak-keycloak-50636
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/50636
+base: 3e6a7c18a203df5e94fc7925b1bcc5bc6df50b87
+head: acdceefb1ffa518436a56fa2b1961a4c2b4ae730
+merge_base: 4a8e12a104157c4b8be800205807b3078a933f77
+title: 'fix: adding more context to deprecated yet default features'
+tags:
+- traced
+expected:
+- id: f54494-1
+  agent: blast-radius
+  file: quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/PropertyMappers.java
+  start_line: 321
+  end_line: 321
+  title: 'Fixed later by #54494: fix: ensuring persisted state does not leak into builds'
+  description: "fix: ensuring persisted state does not leak into builds\n\nThe profile and property mappers were\
+    \ being evaluated against the persisted state.\r\n\r\ncloses: #54455\r\n\r\n<!---\r\nPlease read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md\
+    \ and follow these guidelines when contributing to Keycloak\r\n-->"
+  evidence_url: https://github.com/keycloak/keycloak/pull/54494
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

@@ -6,6 +6,7 @@ repo: https://github.com/json-schema-org/JSON-Schema-Test-Suite.git
 pr_url: https://github.com/json-schema-org/JSON-Schema-Test-Suite/pull/791
 base: 980e10529f4aba741403a8466cace29a97e67a22
 head: acaece38e8d5f2373052c77110159db5c11b63a9
+merge_base: 980e10529f4aba741403a8466cace29a97e67a22
 language: Python
 title: stop using the term "draft" to mean "version", and fix the remaining mentions of draft-next (now v1)
 tags:

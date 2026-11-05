@@ -5,6 +5,7 @@ repo: https://github.com/redis/redis-py.git
 pr_url: https://github.com/redis/redis-py/pull/3949
 base: 3d6b571e3df69c1ab0060e7a53fea7ac0c50a725
 head: cd0bed118adab5538b3fb35ba56f7f987da93b02
+merge_base: 3d6b571e3df69c1ab0060e7a53fea7ac0c50a725
 language: Python
 title: Renamed initial health check policies and unhealthy database argument
 tags:

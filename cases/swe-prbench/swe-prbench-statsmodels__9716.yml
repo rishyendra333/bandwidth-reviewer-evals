@@ -5,6 +5,7 @@ repo: https://github.com/statsmodels/statsmodels.git
 pr_url: https://github.com/statsmodels/statsmodels/pull/9716
 base: b22e9bae2cab3b42d4c3fdaed8624a364561aaac
 head: 00777ca87ded0ef22fb6f5243171a0607637b88f
+merge_base: 7525ca4efd4738ccd1d13d7ad1525f1add720444
 language: Python
 title: 'TST: run nonparametric tests in parallel on CI '
 tags:

@@ -6,6 +6,7 @@ repo: https://github.com/prowler-cloud/prowler.git
 pr_url: https://github.com/prowler-cloud/prowler/pull/9702
 base: e12e0dc1aac7e77f702e2306fe31018510acd48f
 head: a7d551439037c6ba7206fa1ba35a7f0d27f5f633
+merge_base: e12e0dc1aac7e77f702e2306fe31018510acd48f
 language: Python
 title: 'feat(gcp): add check to detect VMs with multiple network interfaces'
 tags:

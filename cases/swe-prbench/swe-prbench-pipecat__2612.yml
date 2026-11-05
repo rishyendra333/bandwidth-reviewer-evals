@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/2612
 base: 89fed57af23a3495db77e49cda723d2639bac440
 head: 11bc4ea8542be2af88f0a4215461d3f420a56e48
+merge_base: 89fed57af23a3495db77e49cda723d2639bac440
 language: Python
 title: Integrating the new Deepgram model (Flux) with Pipecat
 tags:

@@ -6,6 +6,7 @@ repo: https://github.com/prowler-cloud/prowler.git
 pr_url: https://github.com/prowler-cloud/prowler/pull/9774
 base: 17f5633a8df403a2e6de066406fcdef087f8a57b
 head: 7cb653e81868ecdc0d3abf1aff3c311a356c766f
+merge_base: 17f5633a8df403a2e6de066406fcdef087f8a57b
 language: Python
 title: 'feat(gcp): add compute_snapshot_not_outdated check'
 tags:

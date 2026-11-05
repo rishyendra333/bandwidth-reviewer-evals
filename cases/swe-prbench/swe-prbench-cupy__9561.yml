@@ -5,6 +5,7 @@ repo: https://github.com/cupy/cupy.git
 pr_url: https://github.com/cupy/cupy/pull/9561
 base: 9176f735c9b29e5b5baca6ce6ea398d9fddc4f3d
 head: 6f6c68a47ec2c21619b499c6907166461e72763d
+merge_base: 9176f735c9b29e5b5baca6ce6ea398d9fddc4f3d
 language: Python
 title: Add `%gpu_timeit` IPython magic
 tags:

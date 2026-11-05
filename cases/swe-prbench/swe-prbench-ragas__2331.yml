@@ -6,6 +6,7 @@ repo: https://github.com/vibrantlabsai/ragas.git
 pr_url: https://github.com/vibrantlabsai/ragas/pull/2331
 base: 49f47f18e0bf0e4abc7bee6f798c2c77aacb680d
 head: 3e3a64e8bc83a51fa02b3b15a2f2fb3b9c2b152b
+merge_base: 49f47f18e0bf0e4abc7bee6f798c2c77aacb680d
 language: Python
 title: 'Fixed: NameError during evalutation of llamaindex query engine'
 tags:

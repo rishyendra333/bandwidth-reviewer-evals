@@ -4,7 +4,9 @@ label_quality: tool
 split: test
 repo: https://github.com/agentic-review-benchmarks/cal.com.git
 pr_url: https://github.com/agentic-review-benchmarks/cal.com/pull/12
-head: refs/pull/12/head
+base: 4d12009290aca5fd584feba3d1c37467f5216717
+head: 1926c8e06668c4a13deffb3460eaf54cf013ae0f
+merge_base: 4d12009290aca5fd584feba3d1c37467f5216717
 title: cal.com
 tags:
 - injected

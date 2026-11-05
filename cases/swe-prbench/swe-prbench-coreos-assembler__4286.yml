@@ -6,6 +6,7 @@ repo: https://github.com/coreos/coreos-assembler.git
 pr_url: https://github.com/coreos/coreos-assembler/pull/4286
 base: c0c9824176626eddf4200694e1f8c94594c64ae1
 head: 54361243078732b85de98d85c0208234aaa8d83c
+merge_base: c0c9824176626eddf4200694e1f8c94594c64ae1
 language: Go
 title: set up containers-storage in supermin cache
 tags:

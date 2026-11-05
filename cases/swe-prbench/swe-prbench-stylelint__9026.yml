@@ -5,6 +5,7 @@ repo: https://github.com/stylelint/stylelint.git
 pr_url: https://github.com/stylelint/stylelint/pull/9026
 base: 587b578b898bc88498189bb27b5a210fc7fd77d3
 head: ab63f0570e95467fa5897dba2a8ec475eb0b1f33
+merge_base: 587b578b898bc88498189bb27b5a210fc7fd77d3
 language: JavaScript
 title: Fix `no-invalid-position-at-import-rule` false negatives for layers with blocks
 tags:

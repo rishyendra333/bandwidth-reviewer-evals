@@ -6,6 +6,7 @@ repo: https://github.com/qutebrowser/qutebrowser.git
 pr_url: https://github.com/qutebrowser/qutebrowser/pull/8845
 base: e072257b83ae9764ec64bfd53a1d363ef1b58d23
 head: 195591b9810d9b4056e4099a22638a3f9d74af2e
+merge_base: e072257b83ae9764ec64bfd53a1d363ef1b58d23
 language: Python
 title: Add "quickmarks_reload" command
 tags:

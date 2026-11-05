@@ -6,6 +6,7 @@ repo: https://github.com/kairos-io/kairos.git
 pr_url: https://github.com/kairos-io/kairos/pull/3823
 base: ef5cd8b953d8c0945a7dd53b035087528efc10b2
 head: db3edbfcbb315b4232454e9f8e4a6f9c067915af
+merge_base: ef5cd8b953d8c0945a7dd53b035087528efc10b2
 language: Go
 title: 'feat: Update Kairos Init version and adjust tests'
 tags:

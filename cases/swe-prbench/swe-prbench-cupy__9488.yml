@@ -5,6 +5,7 @@ repo: https://github.com/cupy/cupy.git
 pr_url: https://github.com/cupy/cupy/pull/9488
 base: fb461fb57ed110d4cb54135aed944a16e8791e16
 head: e5e5b3fcf15d3bba8f93d6557eff9199f44aec85
+merge_base: fb461fb57ed110d4cb54135aed944a16e8791e16
 language: Python
 title: 'BUG,TST: Fix `cupy_tests/core_tests` runs for `pytest-run-parallel`'
 tags:

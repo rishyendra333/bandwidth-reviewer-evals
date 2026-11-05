@@ -5,6 +5,7 @@ repo: https://github.com/Chia-Network/chia-blockchain.git
 pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20351
 base: 428e26cf5bcb8e7fbb6744a2eae070e7ee2755c9
 head: d261984476ff9bd7c4b6792538c3a85437d06557
+merge_base: 428e26cf5bcb8e7fbb6744a2eae070e7ee2755c9
 language: Python
 title: CHIA-3856 Use an adapted version of deficit round robin algorithm in TransactionQueue's pop
 tags:

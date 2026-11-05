@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/3084
 base: 9efb21d61ee13690d86d3aa5e042ca8a1232c47c
 head: 1330ef3ad60fe10108b8b345869a50fd7b1e8ee2
+merge_base: 9efb21d61ee13690d86d3aa5e042ca8a1232c47c
 language: Python
 title: Improving error handler.
 tags:

@@ -1,0 +1,20 @@
+id: mined-ansible-ansible-87499-63bb692e
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/ansible/ansible.git
+pr_url: https://github.com/ansible/ansible/pull/87499
+base: c8aad2b2728beb50d4c5ff97f6977fb913ba2478
+head: 63bb692e6df3f77785b0ab2848cc5362a07bf338
+merge_base: c8aad2b2728beb50d4c5ff97f6977fb913ba2478
+title: 'user: preserve the existing password on BusyBox systems'
+expected:
+- id: c4296547994
+  file: lib/ansible/modules/user.py
+  start_line: 3173
+  end_line: 3173
+  title: changes below overlap with this conditional, can it just not be omitted?
+  description: changes below overlap with this conditional, can it just not be omitted?
+  evidence_url: https://github.com/ansible/ansible/pull/87499#discussion_r4296547994
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

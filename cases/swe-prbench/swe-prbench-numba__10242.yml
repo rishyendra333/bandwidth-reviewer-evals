@@ -6,6 +6,7 @@ repo: https://github.com/numba/numba.git
 pr_url: https://github.com/numba/numba/pull/10242
 base: bbc17fc88d39f63aeb35cec2aea002be7f0808a0
 head: bb540dd89a318cc401e39d61857aada274aa6f86
+merge_base: bbc17fc88d39f63aeb35cec2aea002be7f0808a0
 language: Python
 title: 'GHA/ test python-3.14 '
 tags:

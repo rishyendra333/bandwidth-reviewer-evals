@@ -5,6 +5,7 @@ repo: https://github.com/kornia/kornia.git
 pr_url: https://github.com/kornia/kornia/pull/3470
 base: f4ee06cef75eea6bb7a9f95a8041f634586b25b5
 head: df3e35072c9fd33bdee61d9be2fbb7d3bdf30ccc
+merge_base: f4ee06cef75eea6bb7a9f95a8041f634586b25b5
 language: Python
 title: 'feat(contrib):  add 3D volume support to distance_transform'
 tags:

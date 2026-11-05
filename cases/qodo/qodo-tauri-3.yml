@@ -3,7 +3,9 @@ source: qodo
 label_quality: tool
 repo: https://github.com/agentic-review-benchmarks/tauri.git
 pr_url: https://github.com/agentic-review-benchmarks/tauri/pull/3
-head: refs/pull/3/head
+base: 4593412cc81111d8dd664e1b7d9a9eb5d3ab7c42
+head: 5e98b884c2635a6b6f6e1be358c739d2adad675d
+merge_base: 4593412cc81111d8dd664e1b7d9a9eb5d3ab7c42
 title: tauri
 tags:
 - injected

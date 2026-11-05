@@ -5,6 +5,7 @@ repo: https://github.com/stylelint/stylelint.git
 pr_url: https://github.com/stylelint/stylelint/pull/8972
 base: a3e96bd1bd679fc0c70a87955a9e7f633c40b0ca
 head: 8eadf7fddafc01393acfc93cd4dc53fc4bb7436b
+merge_base: a3e96bd1bd679fc0c70a87955a9e7f633c40b0ca
 language: JavaScript
 title: Fix `selector-type-no-unknown` false positives for `rb`, `rtc` and `menuitem`
 tags:

@@ -5,6 +5,7 @@ repo: https://github.com/falconry/falcon.git
 pr_url: https://github.com/falconry/falcon/pull/2541
 base: 40ecd717cfc931cb6015a9cbdc321f31265b5abf
 head: c7aac1982cd88dcb84badf5ddc2df2f395178d50
+merge_base: 40ecd717cfc931cb6015a9cbdc321f31265b5abf
 language: Python
 title: 'feat(routing): add support for QUERY HTTP method'
 tags:

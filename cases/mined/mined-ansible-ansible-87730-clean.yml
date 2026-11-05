@@ -1,0 +1,14 @@
+id: mined-ansible-ansible-87730-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/ansible/ansible.git
+pr_url: https://github.com/ansible/ansible/pull/87730
+base: 7ddd30e4f23774853c7d5f73297e58cce6cb12e3
+head: 7f8265adc31519851593e4e80608c14d7fff50e2
+merge_base: 7ddd30e4f23774853c7d5f73297e58cce6cb12e3
+title: Trim Windows from CI matrix
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

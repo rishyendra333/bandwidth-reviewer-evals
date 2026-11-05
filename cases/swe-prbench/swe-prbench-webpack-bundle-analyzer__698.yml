@@ -6,6 +6,7 @@ repo: https://github.com/webpack/webpack-bundle-analyzer.git
 pr_url: https://github.com/webpack/webpack-bundle-analyzer/pull/698
 base: b8cebc56b54d8be01a4544e7fedf13566f84ad07
 head: b06044785112bbdc9d6dbd754cfda2d7312bf3a4
+merge_base: b8cebc56b54d8be01a4544e7fedf13566f84ad07
 language: JavaScript
 title: 'refactor: migrate to jest assertion'
 tags:

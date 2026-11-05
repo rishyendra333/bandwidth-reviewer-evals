@@ -6,6 +6,7 @@ repo: https://github.com/numba/numba.git
 pr_url: https://github.com/numba/numba/pull/10237
 base: a5c5480cddf3fb8b1cc0ff2f4fef73d4441e125a
 head: b89dbebb974e50fb6b4d0a87741bb2fc3e51d7d5
+merge_base: a5c5480cddf3fb8b1cc0ff2f4fef73d4441e125a
 language: Python
 title: Backport of driver fix from NVIDIA/numba-cuda#185
 tags:

@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/2974
 base: 159dbd078dc5815612a26583b3da1b8e1d6ec425
 head: f6d7b6ae5f8023b601ae0516bcf705a07b99cc87
+merge_base: 159dbd078dc5815612a26583b3da1b8e1d6ec425
 language: Python
 title: Improve language checking in STT and TTS services
 tags:

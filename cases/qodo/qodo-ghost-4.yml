@@ -4,7 +4,9 @@ label_quality: tool
 split: test
 repo: https://github.com/agentic-review-benchmarks/Ghost.git
 pr_url: https://github.com/agentic-review-benchmarks/Ghost/pull/4
-head: refs/pull/4/head
+base: 8281bbf2b93e5150658ab534de1eaaa00443d80e
+head: 5a73fdce3bf061b434c46c6852648befc6f990d0
+merge_base: 8281bbf2b93e5150658ab534de1eaaa00443d80e
 title: Ghost
 tags:
 - injected

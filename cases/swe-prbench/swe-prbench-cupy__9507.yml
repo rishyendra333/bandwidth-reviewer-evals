@@ -5,6 +5,7 @@ repo: https://github.com/cupy/cupy.git
 pr_url: https://github.com/cupy/cupy/pull/9507
 base: 6dc153dc0c03fd343d572fcc70a725c58edb10ab
 head: 6459a4957a65e87fa1e218e1604f8ec68abc536c
+merge_base: 6dc153dc0c03fd343d572fcc70a725c58edb10ab
 language: Python
 title: 'BUG: Make sure indexing routines are OK with huge arrays '
 tags:

@@ -5,6 +5,7 @@ repo: https://github.com/firebase/firebase-android-sdk.git
 pr_url: https://github.com/firebase/firebase-android-sdk/pull/7599
 base: a41dfcf12cbbe0dd269fcfb7f78bb7e69090a494
 head: 2d9dbb0063f3f75f003da47a2e3be903b042b718
+merge_base: a41dfcf12cbbe0dd269fcfb7f78bb7e69090a494
 language: Java
 title: '[AI] Add support for Thinking Levels'
 tags:

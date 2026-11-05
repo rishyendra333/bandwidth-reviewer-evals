@@ -5,6 +5,7 @@ repo: https://github.com/Chia-Network/chia-blockchain.git
 pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20237
 base: ab53414e2aa5988d6feb91ce868b8e62f895b21d
 head: 470f977cf5d3d22ea390b0ad75e90b5091e1a3c4
+merge_base: ab53414e2aa5988d6feb91ce868b8e62f895b21d
 language: Python
 title: make sure to pass in the correct previous transaction block height
 tags:

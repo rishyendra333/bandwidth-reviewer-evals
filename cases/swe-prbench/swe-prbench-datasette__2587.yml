@@ -5,6 +5,7 @@ repo: https://github.com/simonw/datasette.git
 pr_url: https://github.com/simonw/datasette/pull/2587
 base: 1df4028d783f27a88bd304d47990ae4d0e7147bb
 head: b189959b8bf0f7070195c1ecdb8f12d3f13b1f6b
+merge_base: 1df4028d783f27a88bd304d47990ae4d0e7147bb
 language: Python
 title: Add schema viewing endpoints with permissions
 tags:

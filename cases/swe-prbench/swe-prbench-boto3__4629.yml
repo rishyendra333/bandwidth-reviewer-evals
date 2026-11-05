@@ -6,6 +6,7 @@ repo: https://github.com/boto/boto3.git
 pr_url: https://github.com/boto/boto3/pull/4629
 base: 71104782ccd5e3198f04e00d55c21a43a0aba3cb
 head: 177e90022e3d3975e7e07a42b17ec3dfd9c1797a
+merge_base: 71104782ccd5e3198f04e00d55c21a43a0aba3cb
 language: Python
 title: Add new preferred transfer client mode to enable CRT in all environments
 tags:

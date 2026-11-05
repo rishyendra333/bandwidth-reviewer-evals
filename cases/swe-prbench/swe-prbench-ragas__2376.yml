@@ -6,6 +6,7 @@ repo: https://github.com/vibrantlabsai/ragas.git
 pr_url: https://github.com/vibrantlabsai/ragas/pull/2376
 base: 58f20a6aeb44274a58c5353b07c14a153aea396a
 head: a4397323f1c2056fdcbb7b92c927241e3c121ec6
+merge_base: 58f20a6aeb44274a58c5353b07c14a153aea396a
 language: Python
 title: Migrate SummaryScore
 tags:

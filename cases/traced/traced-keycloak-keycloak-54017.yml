@@ -1,0 +1,26 @@
+id: traced-keycloak-keycloak-54017
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/54017
+base: 7e07aeecd7281e6cd90a0dcc46957d74332dd553
+head: ea807e30dbada5840b372aa5ae4d68ae6d0985c5
+merge_base: 7e07aeecd7281e6cd90a0dcc46957d74332dd553
+title: 'fix: use configured crypto provider to read generated truststores'
+tags:
+- traced
+expected:
+- id: f54394-1
+  agent: security
+  file: services/src/main/java/org/keycloak/truststore/TruststoreBuilder.java
+  start_line: 255
+  end_line: 255
+  title: 'Fixed later by #54394: fix: allowing cacerts and passwordless pkcs12 in non-strict'
+  description: "fix: allowing cacerts and passwordless pkcs12 in non-strict\n\ncloses: #54430\r\n\r\nOriginal was\
+    \ targeting this at #28526 because of #54171 - but a new issue is warranted as it clearly articulates the scenario.\r\
+    \n\r\n<!---\r\nPlease read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines\
+    \ when contributing to Keycloak\r\n-->"
+  evidence_url: https://github.com/keycloak/keycloak/pull/54394
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/3025
 base: eb36a1bc91cee6c6f251de6f07c26a11a2696aae
 head: 0b53f9cee6a36221d3b25236bea4ed399d144754
+merge_base: eb36a1bc91cee6c6f251de6f07c26a11a2696aae
 language: Python
 title: Fix Langfuse tracing for GoogleLLMService with universal LLMContext
 tags:

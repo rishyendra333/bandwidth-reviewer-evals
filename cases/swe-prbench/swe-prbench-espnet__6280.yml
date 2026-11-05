@@ -5,6 +5,7 @@ repo: https://github.com/espnet/espnet.git
 pr_url: https://github.com/espnet/espnet/pull/6280
 base: 4ef8c81cdf716906b2298cd62691bec1540c3d48
 head: 8757ea7e950940f6e1d8bfa5134052335c1ef46e
+merge_base: 4ef8c81cdf716906b2298cd62691bec1540c3d48
 language: Python
 title: '[SpeechLM] Minor fix on data loading'
 tags:

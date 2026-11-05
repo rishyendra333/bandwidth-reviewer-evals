@@ -6,6 +6,7 @@ repo: https://github.com/optuna/optuna.git
 pr_url: https://github.com/optuna/optuna/pull/6428
 base: 52f6ef6ffe5a2a4c6386f8d83cd39335d7f3a2ae
 head: 3f2829a88ac04ec969fc7147e7adfdf5f168b9b6
+merge_base: 52f6ef6ffe5a2a4c6386f8d83cd39335d7f3a2ae
 language: Python
 title: Fix combination between `PartialFixedSampler` and `TPESampler` with group decomposed search space
 tags:

@@ -1,0 +1,14 @@
+id: mined-discourse-discourse-45540-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/discourse/discourse.git
+pr_url: https://github.com/discourse/discourse/pull/45540
+base: f70a51b89d6af4e3f4a0e003c86c7dde903225eb
+head: a598e704efdfb45df540126bc9f157ae5eddb996
+merge_base: f70a51b89d6af4e3f4a0e003c86c7dde903225eb
+title: 'FIX: Validate passwords and preserve invite login errors'
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

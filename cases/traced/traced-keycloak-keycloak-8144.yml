@@ -1,0 +1,43 @@
+id: traced-keycloak-keycloak-8144
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/8144
+base: e5ae1134539b29fc238c81399014ae2f35f69e0b
+head: a9452dfdf1ed7cdce1f4a7d238b0d2eba04bb556
+merge_base: e5ae1134539b29fc238c81399014ae2f35f69e0b
+title: KEYCLOAK-18353 Implement Pushed Authorization Request inside the Keycloak
+tags:
+- traced
+expected:
+- id: f54604-1
+  agent: blast-radius
+  file: services/src/main/java/org/keycloak/protocol/oidc/OIDCWellKnownProvider.java
+  start_line: 186
+  end_line: 187
+  title: 'Fixed later by #54604: fix(oidc): omit PAR discovery metadata when disabled'
+  description: 'fix(oidc): omit PAR discovery metadata when disabled
+
+
+    <!---
+
+    Please read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines when
+    contributing to Keycloak
+
+    -->
+
+    Disabling `par` currently leaves its endpoint advertised in discovery even though requests return HTTP 404.
+    Guard PAR metadata generation with the feature flag so disabled PAR omits both endpoint locations and `require_pushed_authorization_requests`,
+    while enabled behavior stays unchanged.
+
+
+    Includes enabled/disabled KTF regression tests and release/upgrade notes.
+
+
+    Validation:
+
+    - Two discovery integration tests passed against a freshly built distribution.'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54604
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

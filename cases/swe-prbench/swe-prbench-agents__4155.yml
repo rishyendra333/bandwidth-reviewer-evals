@@ -6,6 +6,7 @@ repo: https://github.com/livekit/agents.git
 pr_url: https://github.com/livekit/agents/pull/4155
 base: 8ff360a6661dd837f7ab446d7968083821741148
 head: f83fcc6575f93a297fec575c1953874e6400798e
+merge_base: 8ff360a6661dd837f7ab446d7968083821741148
 language: Python
 title: 'AGT-2302: add aligned_transcript to STT'
 tags:

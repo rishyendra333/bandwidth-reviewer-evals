@@ -5,6 +5,7 @@ repo: https://github.com/wix/Detox.git
 pr_url: https://github.com/wix/Detox/pull/4812
 base: 519459ec2571e77d1d0f6995ec3d3ba3bd889b00
 head: 2f24cc70e8d7c2bc23edf480059cd8a5256ed53f
+merge_base: 519459ec2571e77d1d0f6995ec3d3ba3bd889b00
 language: JavaScript
 title: Support React Native 0.80
 tags:

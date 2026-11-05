@@ -6,6 +6,7 @@ repo: https://github.com/kubeflow/kale.git
 pr_url: https://github.com/kubeflow/kale/pull/593
 base: 0b32cb41b72f62f74d89557021a0d7877adefd9a
 head: b3daac1b719eeab5ada02d9208fbb753a77d9c34
+merge_base: 0b32cb41b72f62f74d89557021a0d7877adefd9a
 language: Python
 title: 'feat(labextension): Display default base image in cell metadata UI'
 tags:

@@ -1,11 +1,12 @@
 id: mined-getsentry-sentry-24042-ead6026a
 source: mined
 label_quality: weak
-split: test
+split: holdout
 repo: https://github.com/getsentry/sentry.git
 pr_url: https://github.com/getsentry/sentry/pull/24042
 base: 834ab6ff2132a49a8decbdf06ce2d21326b070f6
 head: ead6026a1f41220ab8940c4225f748ac99dc2d7d
+merge_base: 651e0626756092c5db72950ca234476daf8dd176
 title: 'fix(grouping): Improve inApp grouping for Cocoa'
 expected:
 - id: c581958048

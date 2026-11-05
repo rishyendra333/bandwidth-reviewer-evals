@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/3113
 base: b52b1089325d63feafffaee0ebe0c424a3d8f3a6
 head: 5907b51c7d4be2ffdf26dbc67953eca96b626e66
+merge_base: b52b1089325d63feafffaee0ebe0c424a3d8f3a6
 language: Python
 title: Initial implementation of `AWSBedrockAgentCoreProcessor`
 tags:

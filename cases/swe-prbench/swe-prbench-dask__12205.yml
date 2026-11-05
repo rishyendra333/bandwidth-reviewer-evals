@@ -6,6 +6,7 @@ repo: https://github.com/dask/dask.git
 pr_url: https://github.com/dask/dask/pull/12205
 base: 6dff73f6953bbf5553308b675048c92bdb810f2e
 head: e6bb5072ffbf3a252d75fd1e4ce85984a925914f
+merge_base: 6dff73f6953bbf5553308b675048c92bdb810f2e
 language: Python
 title: change `zarr_read_kwargs` to `mode` argument
 tags:

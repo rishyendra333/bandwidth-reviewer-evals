@@ -6,6 +6,7 @@ repo: https://github.com/tektoncd/operator.git
 pr_url: https://github.com/tektoncd/operator/pull/3078
 base: e07789925d777d552cd2cdff53c2edf4bde46f06
 head: 76848f6fbc7d59f7ed6282a14b6a57d9372b9080
+merge_base: e07789925d777d552cd2cdff53c2edf4bde46f06
 language: Go
 title: 'Fix: Pruner Config resetting to default when set to null'
 tags:

@@ -5,6 +5,7 @@ repo: https://github.com/kedro-org/kedro.git
 pr_url: https://github.com/kedro-org/kedro/pull/5296
 base: 81ed2977b7289ee39108b857526f784f702b526b
 head: 5bfff28eafa62b9046eaf5fced308b0b8fd251e4
+merge_base: 81ed2977b7289ee39108b857526f784f702b526b
 language: Python
 title: add support for running multiple pipelines via --pipelines
 tags:

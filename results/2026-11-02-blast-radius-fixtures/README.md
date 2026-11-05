@@ -37,15 +37,27 @@ Three versions of the reviewer, run on the same PRs with the same model:
 
 **In short:** diff only → knows something changed, guesses who breaks, and invents files. Tools → finds most real callers (8/10). Tools plus the graph → finds all of them (10/10) with no noise. This is the case for giving every agent real code knowledge, with the caveat in point 4.
 
+## What was run
+
+| | |
+| --- | --- |
+| Reviewer | blast-radius prototype (`blast-radius-demo/.github/bandwidth-reviewer`). Agent-no-graph and blast-radius arms: the code at `57cdfbb`. Diff-only arm: re-run at `49c41ae`, which fixed only the diff-only parsing |
+| Eval harness | `bandwidth-reviewer-evals` at `21570da` for the runs; re-scored at `1f2f102` (interval display fix only, same numbers) |
+| Model | `openai.gpt-oss-120b-1:0` on Bedrock |
+| Set | the 13 fixtures (`--source fixture`), 3 runs per case |
+
 ## Next steps
 
-1. Run blast radius on the public cases tagged blast-radius (the adapter for this isn't built yet).
-2. Use the LLM judge for findings that don't match the answer key, and have two people check 10% of its verdicts.
+These results come from the planted fixtures only. The pipeline now runs any reviewer on real PRs (`evals run`), so the open steps are:
+
+1. Run blast radius with a model on the `regression` set (public PRs), with the two baselines: [RUNBOOK.md](../../RUNBOOK.md) step 5.
+2. Judge the unmatched findings (`evals judge`), and have two people audit 10% of the verdicts (`evals judge-audit`): RUNBOOK step 6.
+3. Run the `release` set (the holdout) once, on frozen code, for the release decision.
 
 ## Files
 
-The raw predictions are in this folder: `diff-only.jsonl`, `agent-no-graph.jsonl` and `blast-radius.jsonl`, one line per case and run. To re-score:
+The raw predictions are in this folder: `diff-only.jsonl`, `agent-no-graph.jsonl` and `blast-radius.jsonl`, one line per case and run. To re-score without writing into this folder:
 
 ```bash
-uv run evals score results/2026-11-02-blast-radius-fixtures/blast-radius.jsonl --source fixture
+uv run evals score results/2026-11-02-blast-radius-fixtures/blast-radius.jsonl --source fixture --out runs/fixtures-blast-radius.md
 ```

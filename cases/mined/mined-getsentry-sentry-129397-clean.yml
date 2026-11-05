@@ -1,11 +1,12 @@
 id: mined-getsentry-sentry-129397-clean
 source: mined
 label_quality: weak
-split: test
+split: holdout
 repo: https://github.com/getsentry/sentry.git
 pr_url: https://github.com/getsentry/sentry/pull/129397
 base: bf60b1a111c1a050085525d4e1db6aca3b10aceb
 head: e72a4d9e78227a426276e0098847486af2e1a7ae
+merge_base: bf60b1a111c1a050085525d4e1db6aca3b10aceb
 title: 'deps(ui): Upgrade oxlint to 1.90 and oxfmt to 0.75'
 tags:
 - clean-candidate

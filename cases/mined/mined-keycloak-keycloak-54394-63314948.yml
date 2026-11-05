@@ -1,0 +1,23 @@
+id: mined-keycloak-keycloak-54394-63314948
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/54394
+base: 6e288e557beaa01759d03fcb6f7c943accbf3d0e
+head: 63314948ba750ec8df9388f45250a1f79123127d
+merge_base: 42a3b962f3a7fe570c5916c2d43005217a2fd8a8
+title: 'fix: allowing cacerts and passwordless pkcs12 in non-strict'
+expected:
+- id: c4426173106
+  file: services/src/main/java/org/keycloak/truststore/TruststoreBuilder.java
+  start_line: 281
+  end_line: 281
+  title: One last nitpick I noticed. Why do we call it `loadJreTruststore`? It can be a user provided default trustore
+    if they se
+  description: One last nitpick I noticed. Why do we call it `loadJreTruststore`? It can be a user provided default
+    trustore if they set `javax.net.ssl.trustStore`. So maybe `loadDefaultTruststore` would be a more appropriate
+    name?
+  evidence_url: https://github.com/keycloak/keycloak/pull/54394#discussion_r4426173106
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

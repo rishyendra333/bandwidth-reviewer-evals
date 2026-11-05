@@ -5,6 +5,7 @@ repo: https://github.com/Lightning-AI/litgpt.git
 pr_url: https://github.com/Lightning-AI/litgpt/pull/2188
 base: ac816e7729deeb459cfe1d0d00c1fedf2314c46b
 head: bad42270724cad9c447ff2ed821c2bbca2500cc5
+merge_base: ac816e7729deeb459cfe1d0d00c1fedf2314c46b
 language: Python
 title: 'feat: add generate_strategy option to litgpt serve'
 tags:

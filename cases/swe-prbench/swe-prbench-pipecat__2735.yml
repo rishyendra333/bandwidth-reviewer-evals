@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/2735
 base: 3797f41c8c744f2b6c9bc7f4ebd38368c8561033
 head: 6faa50ae5b867c3b0b9d46102b0218503fa8f634
+merge_base: 3797f41c8c744f2b6c9bc7f4ebd38368c8561033
 language: Python
 title: Remove remaining usage of `OpenAILLMContext` throughout the codebase …
 tags:

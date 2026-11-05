@@ -5,6 +5,7 @@ repo: https://github.com/cupy/cupy.git
 pr_url: https://github.com/cupy/cupy/pull/9523
 base: aaf8a49d069f83217fcb7d1792852d8629b21dcf
 head: 9e8ae59db8e1a8e95160d3a6ef6e492056eacfae
+merge_base: aaf8a49d069f83217fcb7d1792852d8629b21dcf
 language: Python
 title: Make FFT config more thread-safe and adatapt FFT tests
 tags:

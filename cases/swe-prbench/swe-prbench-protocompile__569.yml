@@ -5,6 +5,7 @@ repo: https://github.com/bufbuild/protocompile.git
 pr_url: https://github.com/bufbuild/protocompile/pull/569
 base: cb175e969e9c71be3defea9fe9541cbfe5e2654b
 head: 7a1e6718ebcbfd55da94b97aa087ea387b6b20f8
+merge_base: cb175e969e9c71be3defea9fe9541cbfe5e2654b
 language: Go
 title: Fix state reuse for internal/toposort
 tags:

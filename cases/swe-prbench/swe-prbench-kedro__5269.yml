@@ -5,6 +5,7 @@ repo: https://github.com/kedro-org/kedro.git
 pr_url: https://github.com/kedro-org/kedro/pull/5269
 base: 3ab5d23ef4ea1510e1cc6024cf8d7e1e2e13eeef
 head: 3675482cd41d490c9d57a74303982f293d592ed7
+merge_base: 3ab5d23ef4ea1510e1cc6024cf8d7e1e2e13eeef
 language: Python
 title: '(docs): Fix `Vale` warnings in tutorial docs'
 tags:

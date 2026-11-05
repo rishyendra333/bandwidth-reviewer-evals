@@ -1,0 +1,74 @@
+id: traced-keycloak-keycloak-4687
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/4687
+base: 1412fed265751a692cc433cc031eef39dee51b48
+head: 5d9b0895acff64cf907f7da7c298bf8744708e37
+merge_base: de7254215171608cd68dacfec60c5e29d101f562
+title: KEYCLOAK-5567 Set correct status code on login error pages
+tags:
+- traced
+expected:
+- id: f54194-1
+  agent: security
+  file: services/src/main/java/org/keycloak/protocol/oidc/endpoints/AuthorizationEndpoint.java
+  start_line: 176
+  end_line: 176
+  title: 'Fixed later by #54194: fix: return OAuth error codes in authorization endpoint JSON responses'
+  description: 'fix: return OAuth error codes in authorization endpoint JSON responses
+
+
+    Fixes #54134
+
+
+    Authorization endpoint JSON errors currently put localized message text in `error`. Return an OAuth error code
+    in `error` and the localized message in `error_description` so clients can handle failures reliably.
+
+
+    Preserves existing HTTP statuses, HTML responses, validated redirects, and direct-grant error formatting. Includes
+    upgrade documentation and regression coverage for GET/POST requests and localized descriptions.'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54194
+  category_confidence: keyword
+- id: f54194-2
+  agent: security
+  file: services/src/main/java/org/keycloak/protocol/oidc/endpoints/AuthorizationEndpoint.java
+  start_line: 189
+  end_line: 189
+  title: 'Fixed later by #54194: fix: return OAuth error codes in authorization endpoint JSON responses'
+  description: 'fix: return OAuth error codes in authorization endpoint JSON responses
+
+
+    Fixes #54134
+
+
+    Authorization endpoint JSON errors currently put localized message text in `error`. Return an OAuth error code
+    in `error` and the localized message in `error_description` so clients can handle failures reliably.
+
+
+    Preserves existing HTTP statuses, HTML responses, validated redirects, and direct-grant error formatting. Includes
+    upgrade documentation and regression coverage for GET/POST requests and localized descriptions.'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54194
+  category_confidence: keyword
+- id: f54194-3
+  agent: security
+  file: services/src/main/java/org/keycloak/protocol/oidc/endpoints/AuthorizationEndpoint.java
+  start_line: 194
+  end_line: 194
+  title: 'Fixed later by #54194: fix: return OAuth error codes in authorization endpoint JSON responses'
+  description: 'fix: return OAuth error codes in authorization endpoint JSON responses
+
+
+    Fixes #54134
+
+
+    Authorization endpoint JSON errors currently put localized message text in `error`. Return an OAuth error code
+    in `error` and the localized message in `error_description` so clients can handle failures reliably.
+
+
+    Preserves existing HTTP statuses, HTML responses, validated redirects, and direct-grant error formatting. Includes
+    upgrade documentation and regression coverage for GET/POST requests and localized descriptions.'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54194
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

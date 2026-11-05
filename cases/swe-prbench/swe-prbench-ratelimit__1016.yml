@@ -6,6 +6,7 @@ repo: https://github.com/envoyproxy/ratelimit.git
 pr_url: https://github.com/envoyproxy/ratelimit/pull/1016
 base: 6b4f38963267bc34bd68088060371fe0d0d8f67c
 head: 6e831348f0ccef4e10f3a2f38bd7e45958336dfa
+merge_base: 6b4f38963267bc34bd68088060371fe0d0d8f67c
 language: Go
 title: '[Proposal] Share Threshold for Wildcard Rate Limiting'
 tags:

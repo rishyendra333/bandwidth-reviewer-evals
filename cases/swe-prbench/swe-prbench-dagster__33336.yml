@@ -6,6 +6,7 @@ repo: https://github.com/dagster-io/dagster.git
 pr_url: https://github.com/dagster-io/dagster/pull/33336
 base: 6e8a71d50a44d89b343ab4453456a86fa9079f73
 head: 7bf377acbd4fd000e7c2c2234b672433ac82da9f
+merge_base: 6e8a71d50a44d89b343ab4453456a86fa9079f73
 language: Python
 title: '[pac] move to PartitionKeyFilter'
 tags:

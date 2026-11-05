@@ -5,6 +5,7 @@ repo: https://github.com/scipy/scipy.git
 pr_url: https://github.com/scipy/scipy/pull/24123
 base: 29067d8fcaf316d7d89a87e5df6e885665a8168c
 head: d88761ac79b9de629675dca74481e4eb3010d782
+merge_base: 29067d8fcaf316d7d89a87e5df6e885665a8168c
 language: Python
 title: 'ENH: linalg.solve: implement banded solver in cpp'
 tags:

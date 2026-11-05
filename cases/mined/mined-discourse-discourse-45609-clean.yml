@@ -1,0 +1,14 @@
+id: mined-discourse-discourse-45609-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/discourse/discourse.git
+pr_url: https://github.com/discourse/discourse/pull/45609
+base: 2824ccaa02d65b3277cbabc7a76093a487012578
+head: f2cc99eacedebf39ac3c3824d408a4662b55a7f2
+merge_base: 2824ccaa02d65b3277cbabc7a76093a487012578
+title: 'SECURITY: Invite email leaks topic title and excerpt after inviter loses access [backport 2026.10]'
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

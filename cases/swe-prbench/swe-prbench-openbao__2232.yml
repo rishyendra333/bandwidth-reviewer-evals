@@ -5,6 +5,7 @@ repo: https://github.com/openbao/openbao.git
 pr_url: https://github.com/openbao/openbao/pull/2232
 base: aca5f6c98e635f147c082e17e5f4b800ff526c1e
 head: 3e706c8b8a3975a7bf603d75c0156beaa9675b0b
+merge_base: 499db41895a759f57db0a8c74d7cb0d4b1eb41ac
 language: Go
 title: '`HandleTuneWriteCommon` refactor'
 tags:

@@ -6,6 +6,7 @@ repo: https://github.com/coreos/coreos-assembler.git
 pr_url: https://github.com/coreos/coreos-assembler/pull/4359
 base: d4327a4c70d09f23e51f7bf8e3d45268b8a18dff
 head: 089b1bb44d4f0efce336ba3da6d354328654ca81
+merge_base: d4327a4c70d09f23e51f7bf8e3d45268b8a18dff
 language: Go
 title: 'tests: add `multipath.single-disk` to verify that multipath can be reduced to one path'
 tags:

@@ -5,6 +5,7 @@ repo: https://github.com/spyder-ide/spyder.git
 pr_url: https://github.com/spyder-ide/spyder/pull/25481
 base: e956b1fc036e1659dca36bf6cd4568f399fca8fe
 head: 3f1ee716b484bbe9bba9cabe647da7a2c86e8d59
+merge_base: c4f22f79abfcbf8be69c5a90a97df7ce4559ef92
 language: Python
 title: 'PR: Set the `AppUserModelID` to be the same as that used by our menuinst shortcut'
 tags:

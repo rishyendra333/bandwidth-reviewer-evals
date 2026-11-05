@@ -5,6 +5,7 @@ repo: https://github.com/openbao/openbao.git
 pr_url: https://github.com/openbao/openbao/pull/2262
 base: 6ba48099991fef0cf460d9b5d374946d1828c2aa
 head: 021396a7b69bd638e2bba1b91e1cf1edc0761768
+merge_base: 992347c80dffa220f7a061ca790dd287c1986100
 language: Go
 title: Add option to allow credentials on cross-origin requests
 tags:

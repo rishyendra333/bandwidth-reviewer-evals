@@ -6,6 +6,7 @@ repo: https://github.com/dagster-io/dagster.git
 pr_url: https://github.com/dagster-io/dagster/pull/33243
 base: eb49cf565d5c347d9133b7352246d05871742fea
 head: a5cd5b372457ff9e92d844af417975513a60d858
+merge_base: eb49cf565d5c347d9133b7352246d05871742fea
 language: Python
 title: '[pac] add AssetCheckState'
 tags:

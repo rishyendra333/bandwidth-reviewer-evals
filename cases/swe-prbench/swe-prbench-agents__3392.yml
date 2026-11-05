@@ -6,6 +6,7 @@ repo: https://github.com/livekit/agents.git
 pr_url: https://github.com/livekit/agents/pull/3392
 base: 7757b0ef271706d9ff69c7780b06738b8e5558f0
 head: e7ae8568e1d9296114eb38bb55a5cd98a37deac9
+merge_base: 7757b0ef271706d9ff69c7780b06738b8e5558f0
 language: Python
 title: Shubhra/nvidia plugins
 tags:

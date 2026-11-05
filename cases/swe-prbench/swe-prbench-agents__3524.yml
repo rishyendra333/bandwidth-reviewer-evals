@@ -6,6 +6,7 @@ repo: https://github.com/livekit/agents.git
 pr_url: https://github.com/livekit/agents/pull/3524
 base: 4a09684f97e770529a059f38e50b910d572564b9
 head: 8d894aaf09481366c41f5a24e72480fe8802216d
+merge_base: e4e5f8bfaad4c952b0a0f259f053f4d77afdbdd1
 language: Python
 title: 'feat(speechmatics): add max_speakers parameter for speaker diarization'
 tags:

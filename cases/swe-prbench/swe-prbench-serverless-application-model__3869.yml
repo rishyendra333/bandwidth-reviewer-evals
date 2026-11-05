@@ -5,6 +5,7 @@ repo: https://github.com/aws/serverless-application-model.git
 pr_url: https://github.com/aws/serverless-application-model/pull/3869
 base: 70e61e067fa0d7d15b64e479cd48f0ad3c3ed6c9
 head: 17d10d209dd83adf87bb8f3ee733f639751979e7
+merge_base: 70e61e067fa0d7d15b64e479cd48f0ad3c3ed6c9
 language: Python
 title: Support intrinsic functions capacity provider vpc config nstance requirements list properties
 tags:

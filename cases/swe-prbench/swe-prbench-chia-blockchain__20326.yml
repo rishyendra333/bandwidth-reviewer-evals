@@ -5,6 +5,7 @@ repo: https://github.com/Chia-Network/chia-blockchain.git
 pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20326
 base: a05a0c57d254ed74a482436a0d8c5f067fc6a033
 head: 5565471c62dc2ccfcf5c70b584a15d4e31bcd6c4
+merge_base: a05a0c57d254ed74a482436a0d8c5f067fc6a033
 language: Python
 title: context manager for BlockTools
 tags:

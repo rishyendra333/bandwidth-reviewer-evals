@@ -1,0 +1,56 @@
+id: traced-keycloak-keycloak-53062
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/53062
+base: eceeec94c8f87b3bfc414f324cbcc3cde89e2394
+head: 38815fd2ae0ced5c4a7610cd36467618a755aa5f
+merge_base: e816e068b772eb838846aa1250ea6871e2c4fa22
+title: 'fix: re-using the AdminRoot authentication'
+tags:
+- traced
+expected:
+- id: f54074-1
+  agent: security
+  file: services/src/main/java/org/keycloak/services/resources/admin/AdminRoot.java
+  start_line: 71
+  end_line: 71
+  title: 'Fixed later by #54074: Fix LDAP group resolution for users with limited admin permissions'
+  description: "Fix LDAP group resolution for users with limited admin permissions\n\nCloses #54054\r\n\r\nThe fix\
+    \ also covers inherited LDAP groups, automatic synchronization of newly discovered groups, and hardcoded group\
+    \ mappers. These paths could cause duplicate-group errors, missing group-derived roles in tokens, or a stack\
+    \ overflow. Regression tests cover login, token issuance and refresh with cold and populated group caches, while\
+    \ verifying that administrative group access remains restricted.\r\n\r\n<!---\r\nPlease read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md\
+    \ and follow these guidelines when contributing to Keycloak\r\n-->"
+  evidence_url: https://github.com/keycloak/keycloak/pull/54074
+  category_confidence: keyword
+- id: f54074-2
+  agent: security
+  file: services/src/main/java/org/keycloak/services/resources/admin/AdminRoot.java
+  start_line: 185
+  end_line: 185
+  title: 'Fixed later by #54074: Fix LDAP group resolution for users with limited admin permissions'
+  description: "Fix LDAP group resolution for users with limited admin permissions\n\nCloses #54054\r\n\r\nThe fix\
+    \ also covers inherited LDAP groups, automatic synchronization of newly discovered groups, and hardcoded group\
+    \ mappers. These paths could cause duplicate-group errors, missing group-derived roles in tokens, or a stack\
+    \ overflow. Regression tests cover login, token issuance and refresh with cold and populated group caches, while\
+    \ verifying that administrative group access remains restricted.\r\n\r\n<!---\r\nPlease read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md\
+    \ and follow these guidelines when contributing to Keycloak\r\n-->"
+  evidence_url: https://github.com/keycloak/keycloak/pull/54074
+  category_confidence: keyword
+- id: f54074-3
+  agent: security
+  file: services/src/main/java/org/keycloak/services/resources/admin/AdminRoot.java
+  start_line: 221
+  end_line: 223
+  title: 'Fixed later by #54074: Fix LDAP group resolution for users with limited admin permissions'
+  description: "Fix LDAP group resolution for users with limited admin permissions\n\nCloses #54054\r\n\r\nThe fix\
+    \ also covers inherited LDAP groups, automatic synchronization of newly discovered groups, and hardcoded group\
+    \ mappers. These paths could cause duplicate-group errors, missing group-derived roles in tokens, or a stack\
+    \ overflow. Regression tests cover login, token issuance and refresh with cold and populated group caches, while\
+    \ verifying that administrative group access remains restricted.\r\n\r\n<!---\r\nPlease read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md\
+    \ and follow these guidelines when contributing to Keycloak\r\n-->"
+  evidence_url: https://github.com/keycloak/keycloak/pull/54074
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

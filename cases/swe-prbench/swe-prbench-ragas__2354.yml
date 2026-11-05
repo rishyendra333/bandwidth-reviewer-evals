@@ -6,6 +6,7 @@ repo: https://github.com/vibrantlabsai/ragas.git
 pr_url: https://github.com/vibrantlabsai/ragas/pull/2354
 base: 8b190e16b49b2e3f4d31af70426536fb59beec6f
 head: bfdbaa30d8276ed0310a5793ca431e5bc136d0ea
+merge_base: 8b190e16b49b2e3f4d31af70426536fb59beec6f
 language: Python
 title: 'feat: add bypass_n option to LangchainLLMWrapper for n-completion control'
 tags:

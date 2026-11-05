@@ -6,6 +6,7 @@ repo: https://github.com/projectnessie/nessie.git
 pr_url: https://github.com/projectnessie/nessie/pull/11873
 base: e80c5e5ef065726274bef738a43e708f4dadc8c6
 head: 292f3c89f7eac8ccc7aaf576cf0db962ab8f8678
+merge_base: e80c5e5ef065726274bef738a43e708f4dadc8c6
 language: Java
 title: 'Errorprone: format string'
 tags:

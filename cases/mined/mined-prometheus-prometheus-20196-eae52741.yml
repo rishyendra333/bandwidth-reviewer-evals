@@ -1,0 +1,21 @@
+id: mined-prometheus-prometheus-20196-eae52741
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/20196
+base: 79e49c751ac0c1f59c7d2fbaf052b93d0b3300dd
+head: eae527415118f53dfb99a7ac63773088053c1c6b
+merge_base: dd8f8e7afe14b8113667db54d5da44b02601a2b5
+title: 'tsdb/agent: preserve metadata for stale samples in AppenderV2'
+expected:
+- id: c4382729247
+  agent: conventions
+  file: tsdb/agent/db_append_v2.go
+  start_line: 115
+  end_line: 115
+  title: 'Nit: Could the comment about metadata be moved above the metadata block? It seems out of place here. '
+  description: 'Nit: Could the comment about metadata be moved above the metadata block? It seems out of place here. '
+  evidence_url: https://github.com/prometheus/prometheus/pull/20196#discussion_r4382729247
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

@@ -5,6 +5,7 @@ repo: https://github.com/openbao/openbao.git
 pr_url: https://github.com/openbao/openbao/pull/2419
 base: 98b40fb8c8c70ab1fa7212aa35d5c0650399509a
 head: 488ddd8cc6122c9d566f4e0aeef47386a5fa0c74
+merge_base: 98b40fb8c8c70ab1fa7212aa35d5c0650399509a
 language: Go
 title: Find SSH keys with ssh subcommand
 tags:

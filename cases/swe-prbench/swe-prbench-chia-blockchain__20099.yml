@@ -5,6 +5,7 @@ repo: https://github.com/Chia-Network/chia-blockchain.git
 pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20099
 base: f6d4b7615ebcbfb753b00a5a8c4381ff03101356
 head: d003416ff26fc47d4948c667df197f721778823a
+merge_base: bb3d1bd307007167e17a69a0c1235030b77aadb2
 language: Python
 title: '[LABS-244] Remove python 3.9 support'
 tags:

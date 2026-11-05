@@ -5,6 +5,7 @@ repo: https://github.com/wix/Detox.git
 pr_url: https://github.com/wix/Detox/pull/4793
 base: aa89dfa49c5b929a56dadfa5230865dc3000fb2f
 head: 8188a5899053aa00460790658e4cda25b5cc57d9
+merge_base: aa89dfa49c5b929a56dadfa5230865dc3000fb2f
 language: JavaScript
 title: 'Semantic matching basics #4788'
 tags:

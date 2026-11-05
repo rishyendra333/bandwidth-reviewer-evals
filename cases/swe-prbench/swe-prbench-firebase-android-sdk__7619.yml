@@ -5,6 +5,7 @@ repo: https://github.com/firebase/firebase-android-sdk.git
 pr_url: https://github.com/firebase/firebase-android-sdk/pull/7619
 base: a9f0d20ac37bed2a243428590d0f00e3cf61ade1
 head: 14f5fa65a48fd3122a0f8ecc23564681e7259003
+merge_base: a9f0d20ac37bed2a243428590d0f00e3cf61ade1
 language: Java
 title: 'dataconnect: testing: re-write Struct and ListValue arbs'
 tags:

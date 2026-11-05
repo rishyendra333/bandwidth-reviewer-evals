@@ -1,0 +1,14 @@
+id: mined-prometheus-prometheus-19918-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/19918
+base: 770ca8fb8f8e0765318910f2c43107261f9b875d
+head: 2d7f9fee51bcbe36ee0082051dbf1d55d90e325c
+merge_base: 770ca8fb8f8e0765318910f2c43107261f9b875d
+title: 'tsdb/chunkenc: restore write position when reopening chunks'
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

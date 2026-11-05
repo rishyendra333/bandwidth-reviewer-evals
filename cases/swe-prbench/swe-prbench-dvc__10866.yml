@@ -6,6 +6,7 @@ repo: https://github.com/treeverse/dvc.git
 pr_url: https://github.com/treeverse/dvc/pull/10866
 base: b39a888948ad770cbd77e74c50aa74b901375231
 head: e4897b62ec01e219d098aa54038674a6b9f1c0cd
+merge_base: b39a888948ad770cbd77e74c50aa74b901375231
 language: Python
 title: 'exp: add support for --no-hydra flag'
 tags:

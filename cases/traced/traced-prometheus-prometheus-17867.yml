@@ -1,0 +1,129 @@
+id: traced-prometheus-prometheus-17867
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/17867
+base: c021f316ba7d10852a85fd3d4616ccbc78f44523
+head: 28be7e75e9f65e1a604cd3c2e2096f17c4156cc6
+merge_base: c021f316ba7d10852a85fd3d4616ccbc78f44523
+title: 'refactor(appenderV2)[PART5a]: add AppendableV2 support to scrape loop + tests'
+tags:
+- traced
+expected:
+- id: f20103-1
+  agent: infra
+  file: scrape/scrape_append_v2.go
+  start_line: 171
+  end_line: 171
+  title: 'Fixed later by #20103: fix(scrape): update metadata and family association across metric_relabel_configs'
+  description: 'fix(scrape): update metadata and family association across metric_relabel_configs
+
+
+    When `metric_relabel_configs` drops or renames metrics during scraping:
+
+    1. `scrapeCache` previously recorded `# TYPE`, `# HELP`, and `# UNIT` immediately upon parsing before `metric_relabel_configs`
+    ran, leaving dropped metrics and pre-relabel metric names in `/api/v1/targets/metadata` and `/api/v1/metadata`.
+
+    2. `isSeriesPartOfFamily` was evaluated against the post-relabel `__name__` and `lastMFName`, so renaming a
+    metric in `metric_relabel_configs` caused it to lose its family metadata in AppenderV2 and ST synthesis.
+
+
+    This change (scoped to `scrapeLoopAppenderV2`):
+
+    - Evaluates `isSeriesPartOf'
+  evidence_url: https://github.com/prometheus/prometheus/pull/20103
+  category_confidence: keyword
+- id: f20103-2
+  agent: infra
+  file: scrape/scrape_append_v2.go
+  start_line: 174
+  end_line: 174
+  title: 'Fixed later by #20103: fix(scrape): update metadata and family association across metric_relabel_configs'
+  description: 'fix(scrape): update metadata and family association across metric_relabel_configs
+
+
+    When `metric_relabel_configs` drops or renames metrics during scraping:
+
+    1. `scrapeCache` previously recorded `# TYPE`, `# HELP`, and `# UNIT` immediately upon parsing before `metric_relabel_configs`
+    ran, leaving dropped metrics and pre-relabel metric names in `/api/v1/targets/metadata` and `/api/v1/metadata`.
+
+    2. `isSeriesPartOfFamily` was evaluated against the post-relabel `__name__` and `lastMFName`, so renaming a
+    metric in `metric_relabel_configs` caused it to lose its family metadata in AppenderV2 and ST synthesis.
+
+
+    This change (scoped to `scrapeLoopAppenderV2`):
+
+    - Evaluates `isSeriesPartOf'
+  evidence_url: https://github.com/prometheus/prometheus/pull/20103
+  category_confidence: keyword
+- id: f20103-3
+  agent: infra
+  file: scrape/scrape_append_v2.go
+  start_line: 177
+  end_line: 177
+  title: 'Fixed later by #20103: fix(scrape): update metadata and family association across metric_relabel_configs'
+  description: 'fix(scrape): update metadata and family association across metric_relabel_configs
+
+
+    When `metric_relabel_configs` drops or renames metrics during scraping:
+
+    1. `scrapeCache` previously recorded `# TYPE`, `# HELP`, and `# UNIT` immediately upon parsing before `metric_relabel_configs`
+    ran, leaving dropped metrics and pre-relabel metric names in `/api/v1/targets/metadata` and `/api/v1/metadata`.
+
+    2. `isSeriesPartOfFamily` was evaluated against the post-relabel `__name__` and `lastMFName`, so renaming a
+    metric in `metric_relabel_configs` caused it to lose its family metadata in AppenderV2 and ST synthesis.
+
+
+    This change (scoped to `scrapeLoopAppenderV2`):
+
+    - Evaluates `isSeriesPartOf'
+  evidence_url: https://github.com/prometheus/prometheus/pull/20103
+  category_confidence: keyword
+- id: f20103-4
+  agent: infra
+  file: scrape/scrape_append_v2.go
+  start_line: 200
+  end_line: 200
+  title: 'Fixed later by #20103: fix(scrape): update metadata and family association across metric_relabel_configs'
+  description: 'fix(scrape): update metadata and family association across metric_relabel_configs
+
+
+    When `metric_relabel_configs` drops or renames metrics during scraping:
+
+    1. `scrapeCache` previously recorded `# TYPE`, `# HELP`, and `# UNIT` immediately upon parsing before `metric_relabel_configs`
+    ran, leaving dropped metrics and pre-relabel metric names in `/api/v1/targets/metadata` and `/api/v1/metadata`.
+
+    2. `isSeriesPartOfFamily` was evaluated against the post-relabel `__name__` and `lastMFName`, so renaming a
+    metric in `metric_relabel_configs` caused it to lose its family metadata in AppenderV2 and ST synthesis.
+
+
+    This change (scoped to `scrapeLoopAppenderV2`):
+
+    - Evaluates `isSeriesPartOf'
+  evidence_url: https://github.com/prometheus/prometheus/pull/20103
+  category_confidence: keyword
+- id: f20103-5
+  agent: infra
+  file: scrape/scrape_append_v2.go
+  start_line: 203
+  end_line: 203
+  title: 'Fixed later by #20103: fix(scrape): update metadata and family association across metric_relabel_configs'
+  description: 'fix(scrape): update metadata and family association across metric_relabel_configs
+
+
+    When `metric_relabel_configs` drops or renames metrics during scraping:
+
+    1. `scrapeCache` previously recorded `# TYPE`, `# HELP`, and `# UNIT` immediately upon parsing before `metric_relabel_configs`
+    ran, leaving dropped metrics and pre-relabel metric names in `/api/v1/targets/metadata` and `/api/v1/metadata`.
+
+    2. `isSeriesPartOfFamily` was evaluated against the post-relabel `__name__` and `lastMFName`, so renaming a
+    metric in `metric_relabel_configs` caused it to lose its family metadata in AppenderV2 and ST synthesis.
+
+
+    This change (scoped to `scrapeLoopAppenderV2`):
+
+    - Evaluates `isSeriesPartOf'
+  evidence_url: https://github.com/prometheus/prometheus/pull/20103
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

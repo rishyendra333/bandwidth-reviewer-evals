@@ -5,6 +5,7 @@ repo: https://github.com/cupy/cupy.git
 pr_url: https://github.com/cupy/cupy/pull/9496
 base: 4d9486da2976ac89f10c69efdc3f09765349b4bf
 head: 8064317c6454a99bf7a424a91de85d410c7b5672
+merge_base: 4d9486da2976ac89f10c69efdc3f09765349b4bf
 language: Python
 title: Update to CCCL v3.1.2
 tags:

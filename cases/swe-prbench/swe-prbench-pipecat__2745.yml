@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/2745
 base: 029d76033dd0aa454dd7139d930c5cadb5611f61
 head: ad507ce23da59f93acaf821838582d53423bb4b8
+merge_base: 029d76033dd0aa454dd7139d930c5cadb5611f61
 language: Python
 title: transport message frames deprecations
 tags:

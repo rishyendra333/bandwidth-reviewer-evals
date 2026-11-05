@@ -6,6 +6,7 @@ repo: https://github.com/vitest-dev/vitest.git
 pr_url: https://github.com/vitest-dev/vitest/pull/9528
 base: 3425e28fa01559da96ef7e91593b6f16eb05d200
 head: 7cb345d217df86a14814e8465b3a44921f413df6
+merge_base: 3425e28fa01559da96ef7e91593b6f16eb05d200
 language: TypeScript
 title: 'feat: add `--detect-async-leaks`'
 tags:

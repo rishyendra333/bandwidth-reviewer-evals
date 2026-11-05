@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/3495
 base: 308829f92ba1f4f920189cec634fe77a7c6f67c6
 head: 30053132fb0359ee6220b176f213a79f97c1317f
+merge_base: 8f05d95f50638a400b10a0fdb1df3ad10002f76c
 language: Python
 title: Add TTFB metrics for STT services
 tags:

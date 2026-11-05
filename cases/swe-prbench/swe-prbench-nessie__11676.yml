@@ -6,6 +6,7 @@ repo: https://github.com/projectnessie/nessie.git
 pr_url: https://github.com/projectnessie/nessie/pull/11676
 base: b40ea80a82b3bba120990bf4c7e59782f3b220af
 head: 5867921d2f5dc256f6910e82006661af9b36fb00
+merge_base: 2aae2293de89045be4c55372c8112569bf6b98a4
 language: Java
 title: Add OCI friendly S3 chunked encoding toggle
 tags:

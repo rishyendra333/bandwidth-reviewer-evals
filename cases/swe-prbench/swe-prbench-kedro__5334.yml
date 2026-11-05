@@ -5,6 +5,7 @@ repo: https://github.com/kedro-org/kedro.git
 pr_url: https://github.com/kedro-org/kedro/pull/5334
 base: 554058042c5035a2c6b74dd384c86081b0ca1969
 head: 1feaa711e3f64f87b2dedf1ace93d4a843a6e959
+merge_base: 554058042c5035a2c6b74dd384c86081b0ca1969
 language: Python
 title: Docs for Node Previews
 tags:

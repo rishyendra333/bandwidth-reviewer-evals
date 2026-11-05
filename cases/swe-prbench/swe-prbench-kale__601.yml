@@ -6,6 +6,7 @@ repo: https://github.com/kubeflow/kale.git
 pr_url: https://github.com/kubeflow/kale/pull/601
 base: 06614efff29ab1adb040259d3c891caffadb6010
 head: 5f022257a581e7d4b135146ba3b7843d2333c9bc
+merge_base: 06614efff29ab1adb040259d3c891caffadb6010
 language: Python
 title: Add download button for compiled pipeline file
 tags:

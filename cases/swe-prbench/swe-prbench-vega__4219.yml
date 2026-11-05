@@ -6,6 +6,7 @@ repo: https://github.com/vega/vega.git
 pr_url: https://github.com/vega/vega/pull/4219
 base: 51dea6fcfb3053f2e2c2bdcfb40b16bd296b8e57
 head: 50dc5f56f18a435529a8154d41e2db2408650c21
+merge_base: 51dea6fcfb3053f2e2c2bdcfb40b16bd296b8e57
 language: JavaScript
 title: 'refactor(vega-util): Make `transform` functions typesafe'
 tags:

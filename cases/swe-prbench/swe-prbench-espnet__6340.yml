@@ -5,6 +5,7 @@ repo: https://github.com/espnet/espnet.git
 pr_url: https://github.com/espnet/espnet/pull/6340
 base: 8dd980a698e9541c5bfc4c7b76728e6cb832f190
 head: 8b5de6137a9f8522b155467ceb7b18277235ef75
+merge_base: 8dd980a698e9541c5bfc4c7b76728e6cb832f190
 language: Python
 title: '[POWSM] Improve data prep for powsm'
 tags:

@@ -6,6 +6,7 @@ repo: https://github.com/livekit/agents.git
 pr_url: https://github.com/livekit/agents/pull/4310
 base: b3e5ce5e4703f94970c64564a120ee88c9fca2d7
 head: 42f3696dd63e2bf283a2c01dccee2a8e98dfdaee
+merge_base: b3e5ce5e4703f94970c64564a120ee88c9fca2d7
 language: Python
 title: fix handoff to Realtime model with existing session context
 tags:

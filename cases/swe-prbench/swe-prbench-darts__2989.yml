@@ -5,6 +5,7 @@ repo: https://github.com/unit8co/darts.git
 pr_url: https://github.com/unit8co/darts/pull/2989
 base: 807d22c7c62247dae2628010f94d694796f04ec9
 head: 5bb4013c5ac684b9e9241b44c4cde8d2237e7695
+merge_base: 807d22c7c62247dae2628010f94d694796f04ec9
 language: Python
 title: 'Fix: StaticCovariatesTransformer cols_cat order differing from column order'
 tags:

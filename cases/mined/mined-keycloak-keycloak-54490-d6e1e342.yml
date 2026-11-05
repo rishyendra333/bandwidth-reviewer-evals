@@ -1,0 +1,22 @@
+id: mined-keycloak-keycloak-54490-d6e1e342
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/54490
+base: 6e288e557beaa01759d03fcb6f7c943accbf3d0e
+head: d6e1e342fd12140b8b1a3773fbae6de10ab90a01
+merge_base: 32e4b96c4e69c97ae2a2fc68eb40f45b244a94a4
+title: Fixing NPE for lazy loading when a role was removed
+expected:
+- id: c4470063773
+  agent: blast-radius
+  file: model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/entities/CachedRealm.java
+  start_line: 233
+  end_line: 233
+  title: '```suggestion'
+  description: "```suggestion\n        // No fallback is configured as there is no safe fallback available. Caller\
+    \ will probably be surprised by the result and it will trigger a NPE on the caller side.\n```"
+  evidence_url: https://github.com/keycloak/keycloak/pull/54490#discussion_r4470063773
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

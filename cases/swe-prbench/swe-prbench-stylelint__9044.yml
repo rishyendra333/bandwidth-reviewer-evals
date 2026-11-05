@@ -5,6 +5,7 @@ repo: https://github.com/stylelint/stylelint.git
 pr_url: https://github.com/stylelint/stylelint/pull/9044
 base: ae6b4d68bb5217faf1ed0949f59766ded9f623ec
 head: b313381910aa372f792441b41872625461fef2ea
+merge_base: 82dd4f17fdd2be55beb7e0dc379ad6f37f613d58
 language: JavaScript
 title: Fix `*-notation` performance
 tags:

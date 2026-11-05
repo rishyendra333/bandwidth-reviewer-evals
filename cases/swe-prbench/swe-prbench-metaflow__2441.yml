@@ -6,6 +6,7 @@ repo: https://github.com/Netflix/metaflow.git
 pr_url: https://github.com/Netflix/metaflow/pull/2441
 base: a7e34cbc95bb6055e9f10d97c1d646bca37ac5fa
 head: dab31a7ccf2cb64b46970713ec4c70fbce49c462
+merge_base: a7e34cbc95bb6055e9f10d97c1d646bca37ac5fa
 language: Python
 title: fix s3 list_recursive to exclude sibling directories with shared prefixes
 tags:

@@ -1,0 +1,14 @@
+id: mined-calcom-cal.com-30416-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/calcom/cal.com.git
+pr_url: https://github.com/calcom/cal.diy/pull/30416
+base: f972feefa1376cf47631177231c671da9a9dd09f
+head: 7d6e4cf453753ad7a694a365c68ef26c948b96d5
+merge_base: f972feefa1376cf47631177231c671da9a9dd09f
+title: 'chore: upgrade Node.js from 20 to 22'
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

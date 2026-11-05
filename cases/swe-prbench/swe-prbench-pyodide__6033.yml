@@ -6,6 +6,7 @@ repo: https://github.com/pyodide/pyodide.git
 pr_url: https://github.com/pyodide/pyodide/pull/6033
 base: 6b75989dde4af6d6773cb190f1258bfd25457d55
 head: 4d11f44e2d4ec8fb249ca1553af0b0b89a343165
+merge_base: 6b75989dde4af6d6773cb190f1258bfd25457d55
 language: Python
 title: Re-vendor stdlibs
 tags:

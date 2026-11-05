@@ -6,6 +6,7 @@ repo: https://github.com/dask/dask.git
 pr_url: https://github.com/dask/dask/pull/12119
 base: 9915a79b0fc0ac4365a35116a13d252cc39c569b
 head: 03c5e8c61e96ad8219ae4da85c6c46d7ce858f61
+merge_base: 9915a79b0fc0ac4365a35116a13d252cc39c569b
 language: Python
 title: Fix ufunc in dask.array.cumreduction
 tags:

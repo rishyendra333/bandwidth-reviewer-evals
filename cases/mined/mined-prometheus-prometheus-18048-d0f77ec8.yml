@@ -1,0 +1,22 @@
+id: mined-prometheus-prometheus-18048-d0f77ec8
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/18048
+base: 79e49c751ac0c1f59c7d2fbaf052b93d0b3300dd
+head: d0f77ec8009efe14337521607706e09b5179963e
+merge_base: 3da2514eff5ce503de2e8f355cae8ca58a2a35ed
+title: 'promql[nhcb]: nhcb as classic histogram feature flag'
+expected:
+- id: c4191904011
+  file: promql/engine.go
+  start_line: 619
+  end_line: 619
+  title: I propose we also introduce a separate flag e.g. `promql.convert.classic-from` so we stay flexible AND
+    also have a clear
+  description: I propose we also introduce a separate flag e.g. `promql.convert.classic-from` so we stay flexible
+    AND also have a clear way of configuring it once stable (without feature flag one day).
+  evidence_url: https://github.com/prometheus/prometheus/pull/18048#discussion_r4191904011
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

@@ -1,0 +1,29 @@
+id: traced-fastapi-fastapi-15030
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/fastapi/fastapi.git
+pr_url: https://github.com/fastapi/fastapi/pull/15030
+base: 48d58ae3b6ef4ded5a4794618c00345667256d98
+head: 2269bb446a1233118812c9a4a62beb0aaf2054b0
+merge_base: 48d58ae3b6ef4ded5a4794618c00345667256d98
+title: ✨ Add support for Server Sent Events
+tags:
+- traced
+expected:
+- id: f15613-1
+  agent: security
+  file: fastapi/sse.py
+  start_line: 191
+  end_line: 191
+  title: 'Fixed later by #15613: 📝 Fix `format_sse_event` docstring rendering of `\n\n` terminator'
+  description: "\U0001F4DD Fix `format_sse_event` docstring rendering of `\\n\\n` terminator\n\n## Summary\r\n\r\
+    \nThe docstring for `fastapi.sse.format_sse_event` describes the SSE event terminator as `\\n\\n` inside backticks.\
+    \ Because the docstring is a regular Python string (not raw), `\\n` is interpreted as a newline at parse time,\
+    \ so the rendered docstring — e.g. via `help(format_sse_event)` or any generated reference docs — shows two\
+    \ blank lines between empty backticks instead of the intended `\\n\\n` escape sequence.\r\n\r\nEscaping the\
+    \ backslashes (`\\\\n\\\\n` in source) makes the rendered text match what was intended.\r\n\r\n### Before\r\n\
+    The result always ends with `\r\n` (the event terminator).\r\n\r\n###"
+  evidence_url: https://github.com/fastapi/fastapi/pull/15613
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

@@ -5,6 +5,7 @@ repo: https://github.com/cupy/cupy.git
 pr_url: https://github.com/cupy/cupy/pull/9549
 base: dc89de4828981881af4f66ae9ada6501b8ada147
 head: a3e16fd5ac40abe76f3daef88ac0ef2390f122e0
+merge_base: 0569cd65381a36b0cd726fb0d3599baff3dc5eb9
 language: Python
 title: Support NumPy 2.4
 tags:

@@ -5,6 +5,7 @@ repo: https://github.com/cupy/cupy.git
 pr_url: https://github.com/cupy/cupy/pull/9660
 base: 513b954dcac7cdb70a725e8eed1af58642a79972
 head: e7a794b5f93bfd61b2c80c42f5ea21f206625220
+merge_base: 513b954dcac7cdb70a725e8eed1af58642a79972
 language: Python
 title: 'MAINT: Fix cuda-version check and disable bfloat16 on NumPy <2.1.2'
 tags:

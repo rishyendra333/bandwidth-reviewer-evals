@@ -1,11 +1,12 @@
 id: mined-getsentry-sentry-128924-83cbaf1a
 source: mined
 label_quality: weak
-split: test
+split: holdout
 repo: https://github.com/getsentry/sentry.git
 pr_url: https://github.com/getsentry/sentry/pull/128924
 base: 46fda157a8eb7a9e290fcf89921b4bd8ead31427
 head: 83cbaf1a04062cbeb0f32818067fdddf72e17eda
+merge_base: 901985dafbd15eefeea01c54368d6fc734ae7986
 title: 'feat(dashboards): Add trace metrics variants of the web vitals dashboards'
 expected:
 - id: c4429188949

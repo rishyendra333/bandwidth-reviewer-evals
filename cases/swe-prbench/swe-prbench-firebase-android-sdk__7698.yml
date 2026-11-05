@@ -5,6 +5,7 @@ repo: https://github.com/firebase/firebase-android-sdk.git
 pr_url: https://github.com/firebase/firebase-android-sdk/pull/7698
 base: d6f0126ba1823f5a247fcc318de3a6701e249d4b
 head: 7d76ee6347d67008a937aa1013724f39bc3ec11c
+merge_base: d6f0126ba1823f5a247fcc318de3a6701e249d4b
 language: Java
 title: '[Plugins] Add suport for product name formatting in changelog'
 tags:

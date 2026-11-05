@@ -6,6 +6,7 @@ repo: https://github.com/vega/vega.git
 pr_url: https://github.com/vega/vega/pull/4189
 base: 562d311bbb7ddd3a9cfa451e9c0269263dfadae2
 head: ff4c0d079cba96eef4da579fb666c0c48aef7861
+merge_base: d8add5819346e5af597d82ef8253742acc0283ba
 language: JavaScript
 title: 'chore: use typescript source / replace rollup in `vega-util`'
 tags:

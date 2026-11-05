@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/3020
 base: c2ce143e6c162da627c270c43fbcf5146b6f00d5
 head: 913194844e430a3056bd1272e87f450d42706499
+merge_base: c2ce143e6c162da627c270c43fbcf5146b6f00d5
 language: Python
 title: Make the mechanism of adding spaces when concatenating TTS (or speech…
 tags:

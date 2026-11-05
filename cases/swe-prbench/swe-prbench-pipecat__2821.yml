@@ -6,6 +6,7 @@ repo: https://github.com/pipecat-ai/pipecat.git
 pr_url: https://github.com/pipecat-ai/pipecat/pull/2821
 base: 334167e3d7a340598673b9fd6e7a3d893f91c127
 head: d680ec2e69f7f626a954d2b5ad350381c7cd15ad
+merge_base: 334167e3d7a340598673b9fd6e7a3d893f91c127
 language: Python
 title: Sarvam STT/STTT WS implementation
 tags:

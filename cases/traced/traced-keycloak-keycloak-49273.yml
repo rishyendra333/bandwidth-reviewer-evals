@@ -1,0 +1,39 @@
+id: traced-keycloak-keycloak-49273
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/49273
+base: 7d31f087a0eb46121fff5f2f281c49ef6c6b3c7e
+head: 25b3225d55e99b7a2b68136f6b6f223cc9d156e2
+merge_base: ead949194be480bdc480f5a88e7e748b14ce664c
+title: 'fix: refining the health check and exposing excluding the health check'
+tags:
+- traced
+expected:
+- id: f53923-1
+  agent: blast-radius
+  file: quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/services/health/KeycloakReadyHealthCheck.java
+  start_line: 62
+  end_line: 62
+  title: 'Fixed later by #53923: fix: remove the healthcheck managedexecutor bounds'
+  description: 'fix: remove the healthcheck managedexecutor bounds
+
+
+    closes: #52875
+
+
+    To make this testable in a quarkus integration test where lazyInit may not be called in the infinispan logic,
+    a null check was added. An alternative would be to remove this usage of lazyInit and use postInit instead -
+    with all the needed providers added to depends on.
+
+
+    <!---
+
+    Please read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines when
+    contributing to Keycloak
+
+    -->'
+  evidence_url: https://github.com/keycloak/keycloak/pull/53923
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

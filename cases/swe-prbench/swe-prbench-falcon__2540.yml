@@ -5,6 +5,7 @@ repo: https://github.com/falconry/falcon.git
 pr_url: https://github.com/falconry/falcon/pull/2540
 base: a54317c7f8ec51a7fec8ce83df6b9f4852113253
 head: 74c00b25d64f3a0a4c2304a2cfbfdd8cc0c4bd10
+merge_base: a54317c7f8ec51a7fec8ce83df6b9f4852113253
 language: Python
 title: 'feat(request): add delimiter support to get_param_as_list'
 tags:

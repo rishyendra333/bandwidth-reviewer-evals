@@ -1,0 +1,58 @@
+id: traced-fastapi-fastapi-13228
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/fastapi/fastapi.git
+pr_url: https://github.com/fastapi/fastapi/pull/13228
+base: ea0cdd120c39b34aca6ea592832d7fa43944d34d
+head: 1568eb69120249c033abb5631f3881d2a1dc1c4a
+merge_base: ea0cdd120c39b34aca6ea592832d7fa43944d34d
+title: 👷 Refactor FastAPI People Sponsors to use 2 tokens
+tags:
+- traced
+expected:
+- id: f16174-1
+  agent: security
+  file: scripts/sponsors.py
+  start_line: 87
+  end_line: 87
+  title: 'Fixed later by #16174: 🐛 Fix Sponsors Git authentication'
+  description: '🐛 Fix Sponsors Git authentication
+
+
+    Expose the PR Submit token as `GITHUB_TOKEN`, which is recognized by both `gh auth setup-git` and the Sponsors
+    script.
+
+
+    This fixes the workflow failure after the token exchange succeeded.
+
+
+    ## AI Disclaimer
+
+
+    Created with gpt-5.6-sol and reviewed by hand.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16174
+  category_confidence: keyword
+- id: f16174-2
+  agent: security
+  file: scripts/sponsors.py
+  start_line: 163
+  end_line: 163
+  title: 'Fixed later by #16174: 🐛 Fix Sponsors Git authentication'
+  description: '🐛 Fix Sponsors Git authentication
+
+
+    Expose the PR Submit token as `GITHUB_TOKEN`, which is recognized by both `gh auth setup-git` and the Sponsors
+    script.
+
+
+    This fixes the workflow failure after the token exchange succeeded.
+
+
+    ## AI Disclaimer
+
+
+    Created with gpt-5.6-sol and reviewed by hand.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16174
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

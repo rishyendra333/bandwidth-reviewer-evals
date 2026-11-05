@@ -6,6 +6,7 @@ repo: https://github.com/prowler-cloud/prowler.git
 pr_url: https://github.com/prowler-cloud/prowler/pull/9928
 base: 547c53e07c893e0b66c5e262ba597e3a9a0f9228
 head: b8636576aec31973600c093bdd0d4bd175c983af
+merge_base: b1f99716171856bf787a7695a588ffad6bf8d596
 language: Python
 title: 'feat(aws): Adding check that AWS Auto Scaling group has deletion protection'
 tags:

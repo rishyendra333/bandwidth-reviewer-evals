@@ -6,6 +6,7 @@ repo: https://github.com/vitest-dev/vitest.git
 pr_url: https://github.com/vitest-dev/vitest/pull/9152
 base: 090064f97bf1f82ce5ebf1a39e6f4d44ec59980a
 head: d77793c3787c747f7a1abf90f4ee04902feedeb6
+merge_base: 090064f97bf1f82ce5ebf1a39e6f4d44ec59980a
 language: TypeScript
 title: 'fix: apply source maps for external module stack trace'
 tags:

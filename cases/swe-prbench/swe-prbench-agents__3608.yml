@@ -6,6 +6,7 @@ repo: https://github.com/livekit/agents.git
 pr_url: https://github.com/livekit/agents/pull/3608
 base: 4a09684f97e770529a059f38e50b910d572564b9
 head: d67d9e2ff4db66f740d8734ed49cf48f86362c09
+merge_base: 4a09684f97e770529a059f38e50b910d572564b9
 language: Python
 title: 'fix(deepgram): send CloseStream message before closing TTS WebSocket'
 tags:

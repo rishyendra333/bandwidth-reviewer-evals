@@ -5,6 +5,7 @@ repo: https://github.com/stylelint/stylelint.git
 pr_url: https://github.com/stylelint/stylelint/pull/8985
 base: 86d90ec437585ece71af6a4573635d7f196632ce
 head: 6c82c7e12e780ad93798c99a880694baff6e59a9
+merge_base: 86d90ec437585ece71af6a4573635d7f196632ce
 language: JavaScript
 title: Fix `hue-degree-notation` false negatives and positives for relative colors
 tags:

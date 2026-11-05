@@ -5,6 +5,7 @@ repo: https://github.com/triton-inference-server/server.git
 pr_url: https://github.com/triton-inference-server/server/pull/8570
 base: dd2fc4fed64a29ef15d1c7d3e9e8ab8f18c7692e
 head: a2b5cd9685e11495f0ad8bdec8700864672d1950
+merge_base: dd2fc4fed64a29ef15d1c7d3e9e8ab8f18c7692e
 language: Python
 title: 'fix: Set memory decompression limit'
 tags:

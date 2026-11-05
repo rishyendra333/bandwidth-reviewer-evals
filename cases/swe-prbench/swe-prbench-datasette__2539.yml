@@ -5,6 +5,7 @@ repo: https://github.com/simonw/datasette.git
 pr_url: https://github.com/simonw/datasette/pull/2539
 base: bda69ff1c96b3dbec705434cb950a1e470838a01
 head: e46ca9eb7df60e1509dd3e2040627c373e60d1b8
+merge_base: bda69ff1c96b3dbec705434cb950a1e470838a01
 language: Python
 title: Transform actor restrictions into SQL permission rules
 tags:

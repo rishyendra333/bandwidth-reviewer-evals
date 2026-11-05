@@ -6,6 +6,7 @@ repo: https://github.com/numba/numba.git
 pr_url: https://github.com/numba/numba/pull/10366
 base: 9424eeeecbce5de2e2763ea338a43ccc658606fb
 head: b9dc7f10a458f0269353767f665620d0cd18f4d9
+merge_base: 9424eeeecbce5de2e2763ea338a43ccc658606fb
 language: Python
 title: Support for np.moveaxis
 tags:

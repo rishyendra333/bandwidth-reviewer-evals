@@ -6,6 +6,7 @@ repo: https://github.com/vitest-dev/vitest.git
 pr_url: https://github.com/vitest-dev/vitest/pull/9231
 base: 92ab06d6c2e6cb13885887eddb7acb716c186439
 head: 658a1a1811ccc35ad20ae8a45170d6828db81010
+merge_base: 92ab06d6c2e6cb13885887eddb7acb716c186439
 language: TypeScript
 title: 'fix: support snapshot with `expect.soft`'
 tags:

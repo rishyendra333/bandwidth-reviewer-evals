@@ -5,6 +5,7 @@ repo: https://github.com/falconry/falcon.git
 pr_url: https://github.com/falconry/falcon/pull/2581
 base: 96b1fba735f1d4a3ec567c93fa1138fe0aabd5b2
 head: 250209bd077057e15e47414c7db56989863e7d01
+merge_base: 96b1fba735f1d4a3ec567c93fa1138fe0aabd5b2
 language: Python
 title: 'test(testing): add POST request tests for the ''things_advanced'' example'
 tags:

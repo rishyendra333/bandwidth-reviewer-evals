@@ -6,6 +6,7 @@ repo: https://github.com/prowler-cloud/prowler.git
 pr_url: https://github.com/prowler-cloud/prowler/pull/9561
 base: c83374d4ed3d224453618c8295239077b7f26fbe
 head: 3b28408515691d79cc9551278f131129e59c1ca4
+merge_base: b549c8dbadbd53e87cbb6d799cb93e351174b603
 language: Python
 title: 'feat(ui): add Risk Radar component with category filtering'
 tags:

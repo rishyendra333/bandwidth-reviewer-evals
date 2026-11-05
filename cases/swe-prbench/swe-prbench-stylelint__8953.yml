@@ -5,6 +5,7 @@ repo: https://github.com/stylelint/stylelint.git
 pr_url: https://github.com/stylelint/stylelint/pull/8953
 base: bc66fe5bddd9efe0f2076a08760d2ff33ad927e3
 head: 6a23b3b504ccbc38c8f19dd98346d7abe0ecffd7
+merge_base: bc66fe5bddd9efe0f2076a08760d2ff33ad927e3
 language: JavaScript
 title: Fix `no-duplicate-selectors` false negatives for matching escaped selectors
 tags:

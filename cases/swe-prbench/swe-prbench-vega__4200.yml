@@ -6,6 +6,7 @@ repo: https://github.com/vega/vega.git
 pr_url: https://github.com/vega/vega/pull/4200
 base: a3e1af73dd0324ce90c431626ef256eacfe6a114
 head: 8f5b7c6fe71941422c8e0e245be164fb8d71da90
+merge_base: a3e1af73dd0324ce90c431626ef256eacfe6a114
 language: JavaScript
 title: 'chore: migrate low-risk vega-util to TypeScript (Wave 1 of 3)'
 tags:

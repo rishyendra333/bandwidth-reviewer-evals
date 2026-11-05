@@ -5,6 +5,7 @@ repo: https://github.com/espnet/espnet.git
 pr_url: https://github.com/espnet/espnet/pull/6295
 base: 2d139b9198f954b55444c6b359d814164bc70817
 head: 5d11eb43d902ff2ff90c11adc26a995be3b3a210
+merge_base: 2d139b9198f954b55444c6b359d814164bc70817
 language: Python
 title: Add kosp2e asr recipe (Bootcamp Project)
 tags:

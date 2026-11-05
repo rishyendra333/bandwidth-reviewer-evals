@@ -5,6 +5,7 @@ repo: https://github.com/cupy/cupy.git
 pr_url: https://github.com/cupy/cupy/pull/9518
 base: 6dc153dc0c03fd343d572fcc70a725c58edb10ab
 head: 20c62764e7fed4382579099016f2137422486325
+merge_base: 6dc153dc0c03fd343d572fcc70a725c58edb10ab
 language: Python
 title: Fix CI (mini)
 tags:

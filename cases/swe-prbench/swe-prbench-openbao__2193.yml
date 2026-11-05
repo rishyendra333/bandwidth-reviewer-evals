@@ -5,6 +5,7 @@ repo: https://github.com/openbao/openbao.git
 pr_url: https://github.com/openbao/openbao/pull/2193
 base: 8b023aa6522487f4c73b9e562164b6c7869c35b1
 head: fa114797b66442c298d2a8db9788f2f9bee4b8b9
+merge_base: 8b023aa6522487f4c73b9e562164b6c7869c35b1
 language: Go
 title: Resolve some more errcheck findings
 tags:

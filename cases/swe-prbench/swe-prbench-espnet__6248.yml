@@ -5,6 +5,7 @@ repo: https://github.com/espnet/espnet.git
 pr_url: https://github.com/espnet/espnet/pull/6248
 base: 6241a3e3ad9fef6a686ac82c6a7799d40d96cd27
 head: a9a34762d5625670cc38a07f00158068928add5b
+merge_base: 6241a3e3ad9fef6a686ac82c6a7799d40d96cd27
 language: Python
 title: Get forced alignments from CTC model
 tags:

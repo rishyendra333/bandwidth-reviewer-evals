@@ -5,6 +5,7 @@ repo: https://github.com/Lightning-AI/litgpt.git
 pr_url: https://github.com/Lightning-AI/litgpt/pull/2134
 base: 062fff2f96f27416cc866eefb32352955234a332
 head: 16eb87bb11a6744b8cfd3ce09227753d09382759
+merge_base: 062fff2f96f27416cc866eefb32352955234a332
 language: Python
 title: '[FEAT] Add Grouped Topk Routing to  LLaMAMoE (Based on DeepseekV3MoE)'
 tags:

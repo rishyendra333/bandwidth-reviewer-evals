@@ -6,6 +6,7 @@ repo: https://github.com/huggingface/transformers.js.git
 pr_url: https://github.com/huggingface/transformers.js/pull/1436
 base: 1538e3a1544a93ef323e41c4e3baef6332f4e557
 head: b1cf7813c79aa17cfe78b4551f61869c0c004ac3
+merge_base: 1538e3a1544a93ef323e41c4e3baef6332f4e557
 language: JavaScript
 title: Type error fixes
 tags:

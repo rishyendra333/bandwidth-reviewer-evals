@@ -1,0 +1,20 @@
+id: mined-ansible-ansible-87729-a1108da9
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/ansible/ansible.git
+pr_url: https://github.com/ansible/ansible/pull/87729
+base: 01a2851cbb394475aa9375455fdec3dc279539f8
+head: a1108da9c44b2725d4bdae4cc2638e0882e19f45
+merge_base: 01a2851cbb394475aa9375455fdec3dc279539f8
+title: 'user module: fix group removal logic on Busybox'
+expected:
+- id: c4350247044
+  file: lib/ansible/modules/user.py
+  start_line: 3316
+  end_line: 3316
+  title: This is overly complex.
+  description: "This is overly complex.\n```suggestion\n        if self.groups == '':\n```"
+  evidence_url: https://github.com/ansible/ansible/pull/87729#discussion_r4350247044
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

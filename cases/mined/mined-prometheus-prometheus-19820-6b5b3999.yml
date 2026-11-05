@@ -1,0 +1,95 @@
+id: mined-prometheus-prometheus-19820-6b5b3999
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/19820
+base: a0e6979d8d906f7cf3da331f7e962177e07a40e4
+head: 6b5b39995235959b06d79d66585eddb9f65b9fba
+merge_base: a0e6979d8d906f7cf3da331f7e962177e07a40e4
+title: 'promql/parser: reject info() with an empty data label selector'
+expected:
+- id: c4096744427
+  file: promql/parser/parse.go
+  start_line: 855
+  end_line: 855
+  title: Ah. I wasn't familiar with this whole special-case handling of allowing empty selectors in the parser layer,
+    just for th
+  description: 'Ah. I wasn''t familiar with this whole special-case handling of allowing empty selectors in the
+    parser layer, just for the `info()` function. Does adding this parse error while keeping the `vs.BypassEmptyMatcherCheck
+    = true` line below make sense though? Isn''t that line meant to allow exactly the empty selector that you are
+    throwing an error for here, and thus it would become dead code? I see the original code around this was added
+    by @aknuds1, so it would be good to get his background info on where he thinks this should go.
+
+
+    My main input would be that we probably shouldn''t allow empty selectors anywhere if we can get the same behavior
+    by just omitting the selector parameter in `info()` entirely.'
+  evidence_url: https://github.com/prometheus/prometheus/pull/19820#discussion_r4096744427
+  category_confidence: keyword
+- id: c4102478506
+  agent: conventions
+  file: docs/querying/functions.md
+  start_line: 549
+  end_line: 549
+  title: '[Nit] I think the following language is clearer:'
+  description: '[Nit] I think the following language is clearer:
+
+    ```suggestion
+
+    It must start and end with curly braces (`{ ... }`), may only contain label matchers,
+
+    and must contain at least one. To add all data labels, omit the argument instead of writing `{}`.
+
+    ```'
+  evidence_url: https://github.com/prometheus/prometheus/pull/19820#discussion_r4102478506
+  category_confidence: keyword
+- id: c4102488824
+  agent: conventions
+  file: promql/parser/parse.go
+  start_line: 852
+  end_line: 852
+  title: 'I think the following comment is clearer about the intention:'
+  description: "I think the following comment is clearer about the intention:\n```suggestion\n\t\t\t\t// Omitting\
+    \ the data label selector adds all data labels, so require at\n\t\t\t\t// least one matcher rather than accepting\
+    \ the equivalent {}.\n```"
+  evidence_url: https://github.com/prometheus/prometheus/pull/19820#discussion_r4102488824
+  category_confidence: keyword
+- id: c4102491029
+  agent: conventions
+  file: promql/parser/parse.go
+  start_line: 856
+  end_line: 856
+  title: 'Not part of your PR, but this comment explains the motivation better:'
+  description: "Not part of your PR, but this comment explains the motivation better:\n```suggestion\n\t\t\t\t//\
+    \ Unlike in a regular vector selector, the matchers may all match the\n\t\t\t\t// empty string, e.g. {data=~\"\
+    .*\"}.\n```\n"
+  evidence_url: https://github.com/prometheus/prometheus/pull/19820#discussion_r4102491029
+  category_confidence: keyword
+- id: c4102496796
+  agent: tests
+  file: promql/parser/parse_test.go
+  start_line: 4509
+  end_line: 4509
+  title: 'Would you mind including this test case, as it verifies that `BypassEmptyMatcherCheck=true`:'
+  description: "Would you mind including this test case, as it verifies that `BypassEmptyMatcherCheck=true`:\n```suggestion\n\
+    \t},\n\t{\n\t\tinput: `info(http_request_counter_total{namespace=\"zzz\"}, {data!=\"foo\"})`,\n\t\texpected:\
+    \ &Call{\n\t\t\tFunc: MustGetFunction(\"info\"),\n\t\t\tArgs: Expressions{\n\t\t\t\t&VectorSelector{\n\t\t\t\
+    \t\tName: \"http_request_counter_total\",\n\t\t\t\t\tLabelMatchers: []*labels.Matcher{\n\t\t\t\t\t\tMustLabelMatcher(labels.MatchEqual,\
+    \ \"namespace\", \"zzz\"),\n\t\t\t\t\t\tMustLabelMatcher(labels.MatchEqual, model.MetricNameLabel, \"http_request_counter_total\"\
+    ),\n\t\t\t\t\t},\n\t\t\t\t\tPosRange: posrange.PositionRange{Start: 5, End: 48},\n\t\t\t\t},\n\t\t\t\t&VectorSelector{\n\
+    \t\t\t\t\tLabelMatchers: []*labels.Matcher{\n\t\t\t\t\t\tMustLabelMatcher(labels.MatchNotEqual, \"data\", \"\
+    foo\"),\n\t\t\t\t\t},\n\t\t\t\t\tPosRange:                posrange.PositionRange{Start: 50, End: 63},\n\t\t\t\
+    \t\tBypassEmptyMatcherCheck: true,\n\t\t\t\t},\n\t\t\t},\n\t\t\tPosRange: posrange.PositionRange{Start: 0, End:\
+    \ 64},\n\t\t},\n\t},\n```"
+  evidence_url: https://github.com/prometheus/prometheus/pull/19820#discussion_r4102496796
+  category_confidence: keyword
+- id: c4102499690
+  file: web/ui/mantine-ui/src/promql/functionDocs.tsx
+  start_line: 1753
+  end_line: 1753
+  title: '```suggestion'
+  description: "```suggestion\n        ), may only contain label matchers, and must contain at least one. To add\
+    \ all data labels, omit the argument\n        instead of writing{\" \"}\n```"
+  evidence_url: https://github.com/prometheus/prometheus/pull/19820#discussion_r4102499690
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

@@ -6,6 +6,7 @@ repo: https://github.com/vitest-dev/vitest.git
 pr_url: https://github.com/vitest-dev/vitest/pull/9521
 base: 619179fb741c1b63a8bb983843ff6758de1333f3
 head: 05a0b99d76784cb830e0fae2667f53200de026ba
+merge_base: 619179fb741c1b63a8bb983843ff6758de1333f3
 language: TypeScript
 title: 'feat(coverage): add `coverage.changed` option to report only changed files'
 tags:

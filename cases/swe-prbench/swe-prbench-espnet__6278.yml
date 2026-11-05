@@ -5,6 +5,7 @@ repo: https://github.com/espnet/espnet.git
 pr_url: https://github.com/espnet/espnet/pull/6278
 base: 0a9cf53a9d754f52c2ad8ec6bbc439b0276565ff
 head: 5bbc8c7f82a627a3516435b15b3877e9b901b359
+merge_base: 0a9cf53a9d754f52c2ad8ec6bbc439b0276565ff
 language: Python
 title: '[SpeechLM] Deepspeed trainer'
 tags:

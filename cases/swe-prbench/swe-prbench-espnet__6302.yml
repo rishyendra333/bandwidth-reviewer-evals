@@ -5,6 +5,7 @@ repo: https://github.com/espnet/espnet.git
 pr_url: https://github.com/espnet/espnet/pull/6302
 base: c61e21170895255cb93d1d3857bc15b818daca99
 head: 42b49b597c97fd1ae46c35925d22080430051e3c
+merge_base: c61e21170895255cb93d1d3857bc15b818daca99
 language: Python
 title: fix CategoryChunkIterFactory
 tags:

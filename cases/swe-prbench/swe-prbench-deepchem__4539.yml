@@ -5,6 +5,7 @@ repo: https://github.com/deepchem/deepchem.git
 pr_url: https://github.com/deepchem/deepchem/pull/4539
 base: f03bc1db7f0183c56fa202b38f2bbc46b6a468df
 head: 6f1cc93de1e6aab4ea4e1eed1999dbb43ded9e06
+merge_base: f03bc1db7f0183c56fa202b38f2bbc46b6a468df
 language: Python
 title: Implementing Deepchem Model for LNN
 tags:

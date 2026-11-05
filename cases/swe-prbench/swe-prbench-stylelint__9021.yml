@@ -5,6 +5,7 @@ repo: https://github.com/stylelint/stylelint.git
 pr_url: https://github.com/stylelint/stylelint/pull/9021
 base: a5048123d8132cb05f1a8fad870113e36e2ca4cc
 head: 5f27d0c11b8a669813b120890a536abfc50d25e6
+merge_base: a5048123d8132cb05f1a8fad870113e36e2ca4cc
 language: JavaScript
 title: Fix performance of config augmentation and module imports
 tags:

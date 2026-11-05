@@ -1,0 +1,24 @@
+id: mined-prometheus-prometheus-20091-8b676bab
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/20091
+base: df0d3cc5bde0a153586897fa443e72b5b79c9064
+head: 8b676bab156d0917e8c7a2f6239b5236939d146e
+merge_base: df0d3cc5bde0a153586897fa443e72b5b79c9064
+title: 'scrape: support OpenMetrics 2.0-rc'
+expected:
+- id: c4322684608
+  agent: conventions
+  file: cmd/prometheus/main.go
+  start_line: 335
+  end_line: 335
+  title: '```suggestion'
+  description: "```suggestion\n\t\t\t\tlogger.Info(\"Experimental OpenMetrics 2.0 scrape format enabled. To negotiate\
+    \ OpenMetrics 2.0 with targets, add OpenMetricsText2.0.0 and OpenMetricsText2.0.0-rc to scrape_protocols in\
+    \ the configuration. WARNING: OpenMetrics 2.0 is not stable yet, the parser will be made stricter before stabilization\
+    \ and the exposition format may still change.\")\n```"
+  evidence_url: https://github.com/prometheus/prometheus/pull/20091#discussion_r4322684608
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

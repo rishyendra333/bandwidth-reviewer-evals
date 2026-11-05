@@ -5,6 +5,7 @@ repo: https://github.com/Chia-Network/chia-blockchain.git
 pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20235
 base: 716a296fed8f84108e4c76046543454f429ef2e6
 head: 3466f7bdc5a6ab6aeafa89451f71d0d1966dea1b
+merge_base: 716a296fed8f84108e4c76046543454f429ef2e6
 language: Python
 title: prev_tx_before_sp
 tags:

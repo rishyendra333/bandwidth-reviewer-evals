@@ -1,0 +1,14 @@
+id: mined-discourse-discourse-45547-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/discourse/discourse.git
+pr_url: https://github.com/discourse/discourse/pull/45547
+base: 7ad149fb816858a9285fb8b1b728788f025e26f4
+head: fd927432ceba4bc9e894496bf73c9c006481e523
+merge_base: 7ad149fb816858a9285fb8b1b728788f025e26f4
+title: 'FIX: Retry AI spam scans without a valid boolean verdict'
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

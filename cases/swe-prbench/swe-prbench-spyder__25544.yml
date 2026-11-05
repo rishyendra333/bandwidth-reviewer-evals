@@ -5,6 +5,7 @@ repo: https://github.com/spyder-ide/spyder.git
 pr_url: https://github.com/spyder-ide/spyder/pull/25544
 base: 1f711833692fefb9d88e202cbd2d283096ba8fc9
 head: 1640dbe863004518006381dd76b521b30f837dd7
+merge_base: 563b875914083877314c5714dbfb6c2e0fadc005
 language: Python
 title: 'PR: Fix several errors when connection credentials are wrong (Remote client)'
 tags:

@@ -6,6 +6,7 @@ repo: https://github.com/coreos/coreos-assembler.git
 pr_url: https://github.com/coreos/coreos-assembler/pull/4381
 base: 7a80e774b857e1c41f803669b4497a8cd1be4d8e
 head: 3af651763bac74466610dd3bc5c5074abdf83748
+merge_base: 7a80e774b857e1c41f803669b4497a8cd1be4d8e
 language: Go
 title: 'src/konflux-rpm-lockfile: use coreos-pool URLs only'
 tags:

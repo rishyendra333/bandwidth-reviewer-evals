@@ -5,6 +5,7 @@ repo: https://github.com/Effect-TS/effect.git
 pr_url: https://github.com/Effect-TS/effect/pull/6019
 base: e71889f35b081d13b7da2c04d2f81d6933056b49
 head: 007dd48780669484e6c36837afc6344c30cca7e6
+merge_base: e71889f35b081d13b7da2c04d2f81d6933056b49
 language: TypeScript
 title: 'fix(HttpClient): backport retryTransient fixes from v4'
 tags:

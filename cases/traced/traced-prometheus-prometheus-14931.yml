@@ -1,0 +1,42 @@
+id: traced-prometheus-prometheus-14931
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/14931
+base: bb47f789295f857f5cf974a92eb82ce26135371a
+head: 6e899fbb1601ea4a7a4c937c12442a4f3a274334
+merge_base: c328d5fc8820ec7fe45296cfd4de8036b58f4a3a
+title: 'UI/PromQL: autocomplete topk like aggregation function parameters'
+tags:
+- traced
+expected:
+- id: f19825-1
+  agent: infra
+  file: web/ui/module/codemirror-promql/src/complete/hybrid.ts
+  start_line: 232
+  end_line: 232
+  title: 'Fixed later by #19825: UI: Fix overeager autocompletion after closing parenthesis'
+  description: "UI: Fix overeager autocompletion after closing parenthesis\n\nCurrently when you type `rate(foo[5m])`,\
+    \ there is immediately an autocompletion dropdown suggesting all binary operators. Similar for aggregation op\
+    \ modifiers if an aggregation doesn't have a modifier yet. This changes it such that the dropdown only opens\
+    \ in this case if the user explicitly requests it (Ctrl+Space).\r\n\r\nThe annoying behavior:\r\n\r\nhttps://github.com/user-attachments/assets/dc189b6b-f612-48d3-800f-0e49490ac68a\r\
+    \n\r\nCC @MichaHoffmann, this seems to have gotten added in https://github.com/prometheus/prometheus/pull/18894/\r\
+    \n\r\n#### Release notes for end users (**ALL** commits must be co"
+  evidence_url: https://github.com/prometheus/prometheus/pull/19825
+  category_confidence: keyword
+- id: f19825-2
+  agent: infra
+  file: web/ui/module/codemirror-promql/src/complete/hybrid.ts
+  start_line: 557
+  end_line: 557
+  title: 'Fixed later by #19825: UI: Fix overeager autocompletion after closing parenthesis'
+  description: "UI: Fix overeager autocompletion after closing parenthesis\n\nCurrently when you type `rate(foo[5m])`,\
+    \ there is immediately an autocompletion dropdown suggesting all binary operators. Similar for aggregation op\
+    \ modifiers if an aggregation doesn't have a modifier yet. This changes it such that the dropdown only opens\
+    \ in this case if the user explicitly requests it (Ctrl+Space).\r\n\r\nThe annoying behavior:\r\n\r\nhttps://github.com/user-attachments/assets/dc189b6b-f612-48d3-800f-0e49490ac68a\r\
+    \n\r\nCC @MichaHoffmann, this seems to have gotten added in https://github.com/prometheus/prometheus/pull/18894/\r\
+    \n\r\n#### Release notes for end users (**ALL** commits must be co"
+  evidence_url: https://github.com/prometheus/prometheus/pull/19825
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

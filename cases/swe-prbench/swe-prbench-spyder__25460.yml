@@ -5,6 +5,7 @@ repo: https://github.com/spyder-ide/spyder.git
 pr_url: https://github.com/spyder-ide/spyder/pull/25460
 base: 31da5c3ee278864277c89e82d5c734d9e03bc980
 head: 667aad6fcf5da51c461ddb98b0c3229794c050d1
+merge_base: 31da5c3ee278864277c89e82d5c734d9e03bc980
 language: Python
 title: 'PR: Elevate User Account Control on Windows if Spyder is installed for all users (Installers)'
 tags:

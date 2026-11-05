@@ -5,6 +5,7 @@ repo: https://github.com/firebase/firebase-android-sdk.git
 pr_url: https://github.com/firebase/firebase-android-sdk/pull/7706
 base: b2a2bd2c01e27e6ddc4a8e4a75d5c7b0ec834ae4
 head: 529c517a00faba2b059c5f2c75501df9d972373e
+merge_base: b2a2bd2c01e27e6ddc4a8e4a75d5c7b0ec834ae4
 language: Java
 title: '[AI] Consolidate `generateContent` and `countTokens` overloads'
 tags:

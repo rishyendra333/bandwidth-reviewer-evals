@@ -5,6 +5,7 @@ repo: https://github.com/aws/serverless-application-model.git
 pr_url: https://github.com/aws/serverless-application-model/pull/3863
 base: f20277650171b431d7a34b311e8736ddf030ae69
 head: 311dd700afa1c89cd113804b31fe272d875d2dd8
+merge_base: f20277650171b431d7a34b311e8736ddf030ae69
 language: Python
 title: add integration test for LMI functions
 tags:

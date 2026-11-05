@@ -6,6 +6,7 @@ repo: https://github.com/livekit/agents.git
 pr_url: https://github.com/livekit/agents/pull/4494
 base: 373bae43dc97916808e712ba9fbd8574dbfa38c2
 head: 1cfd7bd6755f349782c6d811de37eb929cdf4582
+merge_base: 373bae43dc97916808e712ba9fbd8574dbfa38c2
 language: Python
 title: update examples to use LK Inference
 tags:

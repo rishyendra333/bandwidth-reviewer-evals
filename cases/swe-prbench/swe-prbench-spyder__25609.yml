@@ -5,6 +5,7 @@ repo: https://github.com/spyder-ide/spyder.git
 pr_url: https://github.com/spyder-ide/spyder/pull/25609
 base: 644faba3556a06a6c30c15db905e09d87dc3de8b
 head: 0a8b72ceeee2a9e82935100c4e18afb1a6d57e84
+merge_base: 644faba3556a06a6c30c15db905e09d87dc3de8b
 language: Python
 title: 'PR: Add option to disable Enter to accept code completions (Completions)'
 tags:

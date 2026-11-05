@@ -6,6 +6,7 @@ repo: https://github.com/vitest-dev/vitest.git
 pr_url: https://github.com/vitest-dev/vitest/pull/9512
 base: 7ef5cf4b78af32c4ac8cd8b68195331ad445a6b0
 head: 490e055911953086b5d69e21e4e8f52330a09052
+merge_base: 7ef5cf4b78af32c4ac8cd8b68195331ad445a6b0
 language: TypeScript
 title: 'feat: implement `mockThrow` and `mockThrowOnce`'
 tags:

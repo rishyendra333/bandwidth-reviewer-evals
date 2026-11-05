@@ -1,0 +1,26 @@
+id: mined-prometheus-prometheus-20145-fc2a3e60
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/20145
+base: f02aab2729fb1e6de83567d591a3b1a7b4d615ca
+head: fc2a3e60c88f8b2a2094555c884c76b777bc0cbe
+merge_base: 963274c60e357f9ba37dc96b0ec73db4ff644c6a
+title: 'util/pool: reject a factor that never advances the bucket sequence'
+expected:
+- id: c4374409582
+  agent: infra
+  file: util/pool/pool.go
+  start_line: 51
+  end_line: 51
+  title: Do we really want to panic inside the loop here (especially when the comment on line 46 says "stop as soon
+    as it does no
+  description: Do we really want to panic inside the loop here (especially when the comment on line 46 says "stop
+    as soon as it does not")? Since `s` only grows, if we want to reject small factors we can check `int(float64(minSize)*factor)
+    <= minSize` upfront on line 39 instead of having two `invalid factor` checks, or only panic on `factor <= 1`
+    upfront and advance with `max(next, s+1)` (or `math.Ceil`) so fractional factors like `1.5` still work when
+    `minSize = 1`.
+  evidence_url: https://github.com/prometheus/prometheus/pull/20145#discussion_r4374409582
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

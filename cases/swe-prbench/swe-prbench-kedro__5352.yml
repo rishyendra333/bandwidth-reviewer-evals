@@ -5,6 +5,7 @@ repo: https://github.com/kedro-org/kedro.git
 pr_url: https://github.com/kedro-org/kedro/pull/5352
 base: 37ec20e7db2a214d03b37ca1e83656eaabe4718e
 head: d88ab91d7d579b2b6803bd28c6277a30b9271511
+merge_base: 37ec20e7db2a214d03b37ca1e83656eaabe4718e
 language: Python
 title: Remove `cachetools` dependency
 tags:

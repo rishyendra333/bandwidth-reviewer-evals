@@ -5,6 +5,7 @@ repo: https://github.com/firebase/firebase-android-sdk.git
 pr_url: https://github.com/firebase/firebase-android-sdk/pull/7741
 base: d093ee445f7d8ea3ad662481384a21d099bef420
 head: 4190e12a47efa5e4ba1dd077f2f8105306e1122b
+merge_base: d093ee445f7d8ea3ad662481384a21d099bef420
 language: Java
 title: Fixed a race condition in test and remove null / nan related operations
 tags:

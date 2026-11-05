@@ -5,6 +5,7 @@ repo: https://github.com/falconry/falcon.git
 pr_url: https://github.com/falconry/falcon/pull/2572
 base: 49f0cb1dbca97a9c1a03f981e1961fab9bc5f4d5
 head: 53f1255e4df770a4b1fee5a796b6cbcd70aad89d
+merge_base: 49f0cb1dbca97a9c1a03f981e1961fab9bc5f4d5
 language: Python
 title: 'feat: deprecate falcon.testing.redirected in favor of contextlib'
 tags:

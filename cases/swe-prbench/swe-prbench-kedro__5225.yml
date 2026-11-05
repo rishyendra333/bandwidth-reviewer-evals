@@ -5,6 +5,7 @@ repo: https://github.com/kedro-org/kedro.git
 pr_url: https://github.com/kedro-org/kedro/pull/5225
 base: 8eff1563511a9778013b1900e99251bca448ab11
 head: 7a4845fdeb6b4c587294cd3a68fc542352d9a89a
+merge_base: 8eff1563511a9778013b1900e99251bca448ab11
 language: Python
 title: '(docs): Fix vale warnings'
 tags:

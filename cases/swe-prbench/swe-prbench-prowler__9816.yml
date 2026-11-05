@@ -6,6 +6,7 @@ repo: https://github.com/prowler-cloud/prowler.git
 pr_url: https://github.com/prowler-cloud/prowler/pull/9816
 base: a0166aede761ee3d97703ed98c0390f1f97586da
 head: f78b72a41283793fa0ab84df2bca0edee2e6fffa
+merge_base: a0166aede761ee3d97703ed98c0390f1f97586da
 language: Python
 title: 'chore(security): update filelock dep to solve vulnerability 82754'
 tags:

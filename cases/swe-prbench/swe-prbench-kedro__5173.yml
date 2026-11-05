@@ -5,6 +5,7 @@ repo: https://github.com/kedro-org/kedro.git
 pr_url: https://github.com/kedro-org/kedro/pull/5173
 base: 5d8024d6352e4d0009fc4817a005d0ba9e7e1a2f
 head: 82fe31307860e2771d0fa229e8dc327ca755136e
+merge_base: 5d8024d6352e4d0009fc4817a005d0ba9e7e1a2f
 language: Python
 title: Run MKDocs strict validation on new commit pushes.
 tags:

@@ -1,0 +1,14 @@
+id: mined-ansible-ansible-87874-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/ansible/ansible.git
+pr_url: https://github.com/ansible/ansible/pull/87874
+base: e6219121387a07adfa328eaa1d0475228a71c658
+head: a7ed6f3b9865d98b9b99d794ec63e045fa234683
+merge_base: e6219121387a07adfa328eaa1d0475228a71c658
+title: ansible-test - Update base and default containers
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

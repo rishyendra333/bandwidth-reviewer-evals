@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 Agent = Literal["security", "tests", "conventions", "blast-radius", "infra", "general"]
 AGENTS: tuple[str, ...] = ("security", "tests", "conventions", "blast-radius", "infra", "general")
@@ -28,7 +28,13 @@ LabelQuality = Literal["confirmed", "tool", "weak"]  # human-checked | computed 
 Split = Literal["dev", "test", "holdout"]
 
 
-class Expected(BaseModel):
+class _Strict(BaseModel):
+    """Case files are edited by hand: an unknown key is almost always a typo, so it's an error, not ignored."""
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class Expected(_Strict):
     """One issue a reviewer should flag."""
 
     id: str                                   # unique within the case, e.g. "e1"
@@ -45,7 +51,7 @@ class Expected(BaseModel):
     category_confidence: Literal["exact", "keyword", "model", "human"] = "exact"
 
 
-class MustNotFlag(BaseModel):
+class MustNotFlag(_Strict):
     file: str | None = None
     start_line: int | None = None
     end_line: int | None = None
@@ -53,7 +59,26 @@ class MustNotFlag(BaseModel):
     why: str = ""
 
 
-class Case(BaseModel):
+class SynthEdit(_Strict):
+    """Replace lines start_line..end_line (1-based, inclusive) of `path`; end_line < start_line inserts."""
+
+    path: str
+    start_line: int
+    end_line: int
+    text: str | None = None                   # literal replacement (planted code)
+    generator: str | None = None              # or a spec regenerated at build time, e.g. "secret:aws:17"
+    indent: str = ""                          # indent for generated lines (class fields)
+
+
+class Synthetic(_Strict):
+    """How a synthetic head commit is built from a real one (synth.py). `head` is the result."""
+
+    parent: str                               # the real commit the edit is applied to
+    edits: list[SynthEdit]
+    message: str = "evals: synthetic change"
+
+
+class Case(_Strict):
     id: str
     source: Source
     label_quality: LabelQuality
@@ -62,6 +87,7 @@ class Case(BaseModel):
     pr_url: str | None = None
     base: str | None = None                   # SHA or ref
     head: str | None = None
+    merge_base: str | None = None             # filled by `evals prepare`; lets the runner fetch shallow commits
     language: str | None = None
     title: str = ""
     tags: list[str] = []
@@ -69,10 +95,15 @@ class Case(BaseModel):
     max_inline: int | None = None
     expected: list[Expected] = []
     must_not_flag: list[MustNotFlag] = []
+    synthetic: Synthetic | None = None        # set for injected and planted cases (tag `synthetic`)
     notes: str = ""
 
     def agents(self) -> set[str]:
         return {e.agent for e in self.expected}
+
+    @property
+    def is_synthetic(self) -> bool:
+        return self.synthetic is not None or "synthetic" in self.tags
 
 
 class PredictedFinding(BaseModel):
@@ -88,6 +119,7 @@ class PredictedFinding(BaseModel):
     severity: str | None = None
     confidence: float | None = Field(default=None, ge=0, le=1)
     inline: bool = True
+    fingerprint: str | None = None
 
 
 class Prediction(BaseModel):
@@ -97,6 +129,14 @@ class Prediction(BaseModel):
     run: int = 0
     reviewer: str                             # e.g. "blast-radius@arm3"
     findings: list[PredictedFinding] = []
-    status: str = "ok"                        # ok | error | timeout | rules only
+    dropped: list[PredictedFinding] = []      # findings the reviewer's own filters removed (contract `dropped`)
+    agents: list[dict] = []                   # per-agent status, cost and tokens (contract `agents`)
+    status: str = "ok"                        # ok | partial | error: <why> | timeout | rules only
     seconds: float | None = None
     cost: float | None = None
+    warnings: list[str] = []                  # contract fields that had to be coerced (see contract.normalize)
+
+    @property
+    def failed(self) -> bool:
+        """The reviewer didn't produce a usable review (crash, timeout, bad output)."""
+        return self.status.startswith("error") or self.status == "timeout"

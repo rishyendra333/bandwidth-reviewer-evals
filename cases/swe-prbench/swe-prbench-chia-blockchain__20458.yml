@@ -5,6 +5,7 @@ repo: https://github.com/Chia-Network/chia-blockchain.git
 pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20458
 base: 11a333717c9019c47f01f1d9e303b76d49578b66
 head: e5480b925c6a798b87c4eaae895f23c28def0871
+merge_base: ce656ded88023f2944fa116408e4dc9d5777def3
 language: Python
 title: update the fast FullBlock parser
 tags:

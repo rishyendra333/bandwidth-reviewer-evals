@@ -51,6 +51,18 @@ class Tally:
     cases_scored: int = 0
     runs: int = 0
     cost: float = 0.0
+    inline_per_run: list = field(default_factory=list)   # inline findings per case-run (comments per PR)
+    duplicates: int = 0                                   # extra findings on an issue already caught in that run
+    matched_findings: int = 0
+    severity: Counter = field(default_factory=Counter)
+    seconds: list = field(default_factory=list)
+    costs: list = field(default_factory=list)
+    run_status: Counter = field(default_factory=Counter)  # ok / partial / error / timeout
+    agent_errors: Counter = field(default_factory=Counter)
+    contract_warnings: list = field(default_factory=list)  # (case_id, warning), from contract coercion
+    dropped_true_positives: int = 0                       # issues the reviewer found, then its own filters removed
+    errored_runs: int = 0                                 # crashed / timed out / bad output: counted as misses,
+                                                          # left out of noise and comments-per-PR
 
 
 def score(cases: list[Case], preds: list[Prediction], verdicts: dict[str, dict]) -> Tally:
@@ -67,8 +79,25 @@ def score(cases: list[Case], preds: list[Prediction], verdicts: dict[str, dict])
         hits: Counter = Counter()
         for p in runs:
             t.cost += p.cost or 0
+            t.costs.append(p.cost or 0.0)
+            if p.seconds is not None:
+                t.seconds.append(p.seconds)
+            t.run_status[p.status.split(":")[0]] += 1
+            t.contract_warnings += [(p.case_id, w) for w in p.warnings]
+            for a in p.agents:
+                if a.get("status") not in (None, "ok", "skipped"):
+                    t.agent_errors[a.get("name", "?")] += 1
+            if p.failed:
+                t.errored_runs += 1  # no review happened: it catches nothing, but it isn't a quiet clean PR either
+                continue
             cm = match_case(case, p.findings)
             caught = set(cm.caught)
+            t.inline_per_run.append(len(cm.findings))
+            t.matched_findings += len(cm.matched)
+            t.duplicates += len(cm.matched) - len(set(cm.matched.values()))
+            t.severity.update(f.severity or "unset" for f in cm.findings)
+            if p.dropped:
+                t.dropped_true_positives += len(match_case(case, p.dropped, inline_only=False).caught - caught)
             for i, f in enumerate(cm.findings):
                 agent = f.agent
                 if i in cm.matched:
@@ -134,12 +163,50 @@ def report(t: Tally, title: str) -> str:
     if tot["unjudged"]:
         out += ["", f"{tot['unjudged']} findings are unjudged. Run `evals judge` or `evals labels export`, "
                     "then score again; augmented precision only counts judged findings."]
+    out += review_quality(t)
     if t.missed:
         out += ["", "## Missed (first 30)", ""]
         for case_id, e in t.missed[:30]:
             where = e.symbol or (f"{e.file}:{e.start_line}" if e.start_line else e.file or "")
             out.append(f"- `{case_id}` [{e.agent}] {where}: {(e.title or e.description)[:100]}")
     return "\n".join(out) + "\n"
+
+
+def quantile(xs: list[float], q: float) -> float:
+    if not xs:
+        return 0.0
+    xs = sorted(xs)
+    return xs[min(len(xs) - 1, int(q * len(xs)))]
+
+
+def review_quality(t: Tally) -> list[str]:
+    """What a PR author would experience: how many comments, how repetitive, how slow, how costly."""
+    runs = len(t.inline_per_run)
+    if not runs:
+        status = ", ".join(f"{k} {v}" for k, v in t.run_status.most_common()) or "no runs"
+        return ["", "## Review quality", "", "| Measure | Value |", "| --- | --- |", f"| Run status | {status} |",
+                "", f"**No reviews completed.** {t.errored_runs} runs errored or timed out; check the logs in "
+                "`runs/_work/` and re-run with `--retry-errors`."]
+    mean = sum(t.inline_per_run) / runs
+    dup = f"{t.duplicates}/{t.matched_findings} = {t.duplicates / t.matched_findings:.0%}" if t.matched_findings else "–"
+    sev = ", ".join(f"{k} {v}" for k, v in sorted(t.severity.items(), key=lambda kv: -kv[1])) or "–"
+    status = ", ".join(f"{k} {v}" for k, v in t.run_status.most_common())
+    lines = ["", "## Review quality", "",
+             "| Measure | Value |", "| --- | --- |",
+             f"| Inline comments per PR | mean {mean:.1f}, p90 {quantile(t.inline_per_run, 0.9):.0f} |",
+             f"| Duplicate comments (same issue twice in one review) | {dup} |",
+             f"| Comments by severity | {sev} |",
+             f"| Time per review | p50 {quantile(t.seconds, 0.5):.0f}s, p95 {quantile(t.seconds, 0.95):.0f}s |",
+             f"| Cost per review | mean ${(sum(t.costs) / runs):.4f}, p95 ${quantile(t.costs, 0.95):.4f} |",
+             f"| Run status | {status} |"]
+    if t.agent_errors:
+        lines.append(f"| Agent errors | {', '.join(f'{k} {v}' for k, v in t.agent_errors.most_common())} |")
+    if t.contract_warnings:
+        first = t.contract_warnings[0]
+        lines.append(f"| Contract fields the runner had to fix | {len(t.contract_warnings)} (first: {first[0]}: {first[1][:80]}) |")
+    if t.dropped_true_positives:
+        lines.append(f"| Real issues removed by the reviewer's own filters | {t.dropped_true_positives} |")
+    return lines
 
 
 def compare(a: Tally, b: Tally, keys: set[tuple[str, str]], name_a: str, name_b: str) -> str:

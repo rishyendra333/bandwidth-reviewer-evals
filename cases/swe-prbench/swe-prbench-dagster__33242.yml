@@ -6,6 +6,7 @@ repo: https://github.com/dagster-io/dagster.git
 pr_url: https://github.com/dagster-io/dagster/pull/33242
 base: 1bab83cb70a19cc08069b84a0dcb286fec65769a
 head: ea50ec3da4a2475b1973f7208f2524a3429996c7
+merge_base: 1bab83cb70a19cc08069b84a0dcb286fec65769a
 language: Python
 title: '[pac] Add get_asset_check_partition_info storage method'
 tags:

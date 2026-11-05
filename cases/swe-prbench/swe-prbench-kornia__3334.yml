@@ -5,6 +5,7 @@ repo: https://github.com/kornia/kornia.git
 pr_url: https://github.com/kornia/kornia/pull/3334
 base: c18e3a1a00eae4ac86feaa436cdfa432c25fcdc9
 head: 0439f4c9b2113b4b89f88ff7d9436be013b3714d
+merge_base: c18e3a1a00eae4ac86feaa436cdfa432c25fcdc9
 language: Python
 title: 'Fix quaternion scalar arithmetic gradient issues (Issue #3101)'
 tags:

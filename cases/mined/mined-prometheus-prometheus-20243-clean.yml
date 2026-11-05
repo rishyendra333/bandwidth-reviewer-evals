@@ -1,0 +1,14 @@
+id: mined-prometheus-prometheus-20243-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/20243
+base: 91aa3cc6080343a5567cec86ec2e9fbaaa76fd87
+head: eacb6f8c64db8dfd9594ec2bddc91cba88cd02d4
+merge_base: 91aa3cc6080343a5567cec86ec2e9fbaaa76fd87
+title: 'rules: add optional metadata to recording rules'
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

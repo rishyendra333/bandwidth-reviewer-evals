@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
 from collections.abc import Iterable
 from pathlib import Path
 
 import yaml
+from pydantic import ValidationError
 
 from .schema import Case, Prediction
 
@@ -20,8 +22,9 @@ RUNS_DIR = ROOT / "runs"
 def split_for(key: str, public: bool) -> str:
     """Deterministic split by repo, so one repo's PRs never land in both dev and test.
 
-    Public cases (benchmarks and open-source repos) never go to holdout: models may have trained on them,
-    and vendors may have tuned on public benchmarks. Holdout is for private (Bandwidth) repos.
+    Our own cases (mined, traced, tool-labeled) use public=False: about 20% of repos land in holdout and are
+    never tuned on. Public benchmark cases (SWE-PRBench, Qodo) use public=True and never go to holdout,
+    because vendors and models may already have tuned on them.
     """
     bucket = int(hashlib.sha256(key.encode()).hexdigest(), 16) % 100
     if bucket < 50:
@@ -46,7 +49,13 @@ def load_cases(sources: Iterable[str] | None = None, split: str | None = None,
     cases = []
     for d in dirs:
         for p in sorted(d.glob("*.yml")):
-            c = Case.model_validate(yaml.safe_load(p.read_text()))
+            try:
+                c = Case.model_validate(yaml.safe_load(p.read_text()))
+            except (ValidationError, yaml.YAMLError, TypeError) as e:
+                # One bad file shouldn't stop a run or a report; `evals validate` reports it as an error.
+                print(f"warning: skipping {p.relative_to(CASES_DIR.parent)}: {str(e).splitlines()[0][:160]} "
+                      "(run `evals validate`)", file=sys.stderr)
+                continue
             if split and c.split != split:
                 continue
             if agent and agent not in c.agents() and not c.clean:
@@ -55,15 +64,45 @@ def load_cases(sources: Iterable[str] | None = None, split: str | None = None,
     return cases
 
 
-def read_predictions(path: Path) -> list[Prediction]:
-    return [Prediction.model_validate_json(line) for line in path.read_text().splitlines() if line.strip()]
+class PredictionsError(ValueError):
+    pass
+
+
+def read_predictions(path: Path, repair: bool = False) -> list[Prediction]:
+    """Read a predictions JSONL file.
+
+    A torn last line (a run killed mid-write) is skipped with a warning; with `repair=True` the file is also
+    rewritten without it. Any other bad line is an error, because silently dropping rows would skew scores.
+    """
+    if not path.exists():
+        raise PredictionsError(f"{path}: no such predictions file (run `evals run` first)")
+    lines = [ln for ln in path.read_text(errors="replace").splitlines() if ln.strip()]
+    preds = []
+    for i, line in enumerate(lines):
+        try:
+            preds.append(Prediction.model_validate_json(line))
+        except ValidationError as e:
+            if i == len(lines) - 1 and preds:  # only the last line, after good ones: a torn write
+                print(f"warning: {path.name}: last line is incomplete (an interrupted run?); "
+                      f"{'removed it' if repair else 'ignoring it'}", file=sys.stderr)
+                if repair:
+                    write_predictions(path, preds)
+                break
+            raise PredictionsError(f"{path}: line {i + 1} isn't a prediction: {str(e).splitlines()[0][:160]}") from None
+    return preds
+
+
+def dump_prediction(p: Prediction) -> str:
+    row = p.model_dump(mode="json", exclude_defaults=True)
+    row["run"], row["status"] = p.run, p.status   # always written, so jq and readers never see null
+    return json.dumps(row)
 
 
 def write_predictions(path: Path, preds: Iterable[Prediction]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w") as f:
         for p in preds:
-            f.write(p.model_dump_json(exclude_defaults=True) + "\n")
+            f.write(dump_prediction(p) + "\n")
 
 
 def append_jsonl(path: Path, row: dict) -> None:

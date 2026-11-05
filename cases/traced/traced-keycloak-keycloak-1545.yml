@@ -1,0 +1,25 @@
+id: traced-keycloak-keycloak-1545
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/1545
+base: a4e16ca9c7dc30e58a2d208d81465994710e0566
+head: 7028496601fe2000063a3e740f05dadd3043acca
+merge_base: a4e16ca9c7dc30e58a2d208d81465994710e0566
+title: KEYCLOAK-1295 pluggable client authentication. Support authenticate c…
+tags:
+- traced
+expected:
+- id: f54006-1
+  agent: security
+  file: services/src/main/java/org/keycloak/services/resources/admin/ClientAttributeCertificateResource.java
+  start_line: 286
+  end_line: 287
+  title: 'Fixed later by #54006: Fix of getting client keystore without private pem.'
+  description: "Fix of getting client keystore without private pem.\n\nCloses #49240\r\n\r\nCo-authored: Claude\
+    \ <noreply@anthropic.com>\r\n<!---\r\nPlease read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md\
+    \ and follow these guidelines when contributing to Keycloak\r\n-->"
+  evidence_url: https://github.com/keycloak/keycloak/pull/54006
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

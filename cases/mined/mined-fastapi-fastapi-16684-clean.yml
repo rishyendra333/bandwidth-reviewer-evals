@@ -1,0 +1,14 @@
+id: mined-fastapi-fastapi-16684-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/fastapi/fastapi.git
+pr_url: https://github.com/fastapi/fastapi/pull/16684
+base: aef4fcdb366370bc6a29deceba050b3c1122ae44
+head: b16d0dde0ff24ac6057eacc82c3e2094290d2653
+merge_base: aef4fcdb366370bc6a29deceba050b3c1122ae44
+title: 📝 Update FastAPI Cloud docs banner for general availability
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

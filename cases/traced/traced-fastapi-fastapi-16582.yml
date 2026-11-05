@@ -1,0 +1,32 @@
+id: traced-fastapi-fastapi-16582
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/fastapi/fastapi.git
+pr_url: https://github.com/fastapi/fastapi/pull/16582
+base: ed39e8b192a24da5b6b609436403da11ad4a93e8
+head: 957d54822ebe8e03dc490a7c0bbc54fbda7cdf5f
+merge_base: ed39e8b192a24da5b6b609436403da11ad4a93e8
+title: ✨ Add support for optional form models
+tags:
+- traced
+expected:
+- id: f16598-1
+  agent: blast-radius
+  file: fastapi/dependencies/utils.py
+  start_line: 1401
+  end_line: 1402
+  title: 'Fixed later by #16598: 🐛 Fix OpenAPI schemas for standalone nullable form unions'
+  description: '🐛 Fix OpenAPI schemas for standalone nullable form unions
+
+
+    🐛 Fix OpenAPI schemas for standalone nullable form unions
+
+
+    ## AI Disclaimer
+
+
+    Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.'
+  evidence_url: https://github.com/fastapi/fastapi/pull/16598
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

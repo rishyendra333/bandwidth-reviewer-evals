@@ -1,0 +1,33 @@
+id: mined-fastapi-fastapi-14829-7fed2671
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/fastapi/fastapi.git
+pr_url: https://github.com/fastapi/fastapi/pull/14829
+base: 3070b5105fe02c4afdba5e3aea6c2cf2e3796c7f
+head: 7fed2671c4c8e3651911df05d36b4a93d3a4f294
+merge_base: 5ca11c59e36e8a177cec8341861a26a084415a11
+title: ✅ Add tests for parameter defaults, nullability, and browser form behavior
+expected:
+- id: c2772998074
+  file: tests/test_request_params/test_body/test_nullable_and_defaults.py
+  start_line: 174
+  end_line: 174
+  title: 'I think ideally we should fix this as well - make parameters declared as model and non-model parameters
+    return the same '
+  description: 'I think ideally we should fix this as well - make parameters declared as model and non-model parameters
+    return the same value. And, it should be probably `{}`.
+
+    This will likely be fixed as a side effect if we address all other issues'
+  evidence_url: https://github.com/fastapi/fastapi/pull/14829#discussion_r2772998074
+  category_confidence: keyword
+- id: c2773677293
+  file: tests/test_request_params/test_file/test_nullable_and_defaults.py
+  start_line: 388
+  end_line: 388
+  title: '```suggestion'
+  description: "```suggestion\n                \"default\": \"default\",\n```\nDoes it make sense to have default\
+    \ value for `File` field?"
+  evidence_url: https://github.com/fastapi/fastapi/pull/14829#discussion_r2773677293
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

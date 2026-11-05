@@ -6,6 +6,7 @@ repo: https://github.com/dask/dask.git
 pr_url: https://github.com/dask/dask/pull/12153
 base: dce3ec521e689e9bdf0edfa3217c7a0aa5160400
 head: daf2dcd05889ead18f2b75b4429f523cc9420a37
+merge_base: dce3ec521e689e9bdf0edfa3217c7a0aa5160400
 language: Python
 title: Support zarr sharding through create_array
 tags:

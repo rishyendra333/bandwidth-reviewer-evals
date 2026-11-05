@@ -6,6 +6,7 @@ repo: https://github.com/coreos/coreos-assembler.git
 pr_url: https://github.com/coreos/coreos-assembler/pull/4298
 base: b3054cc5d5298162be0bc884c5ccf208bba06ccd
 head: 0e1104d16641d11d515aaa255e9ada3a37128f65
+merge_base: e9034eed1341d49138878550ef7633611cce8f08
 language: Go
 title: 'cmd-fetch: Derive konflux lockfiles from rpm-ostree'
 tags:

@@ -1,0 +1,14 @@
+id: mined-keycloak-keycloak-54541-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/54541
+base: 7ab879fb514fb4661408cbaf2510007abae1a9f7
+head: 35a8b4115f71be957186d6d0c29ff6daadcdb735
+merge_base: 753cace5c7e6f8a6b065ec3de03b2429b1be1f8c
+title: Don't drop groups when the cached user falls back to the store
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

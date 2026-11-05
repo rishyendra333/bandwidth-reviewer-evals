@@ -5,6 +5,7 @@ repo: https://github.com/kedro-org/kedro.git
 pr_url: https://github.com/kedro-org/kedro/pull/5250
 base: 8d44b2a516b5bdf9138c6ad0e0cb4849d5344cae
 head: 8a21b9a52378af4d1a87eaec4040393137e0da69
+merge_base: 8d44b2a516b5bdf9138c6ad0e0cb4849d5344cae
 language: Python
 title: Add `@experimental` decorator
 tags:

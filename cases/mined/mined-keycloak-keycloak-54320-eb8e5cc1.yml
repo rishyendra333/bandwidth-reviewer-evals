@@ -1,0 +1,32 @@
+id: mined-keycloak-keycloak-54320-eb8e5cc1
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/54320
+base: 7e07aeecd7281e6cd90a0dcc46957d74332dd553
+head: eb8e5cc17e70fa2cec04ce5bedb08c3bb22dbbb4
+merge_base: 7e07aeecd7281e6cd90a0dcc46957d74332dd553
+title: Store outbox errors that contain null characters or exceed the column in bytes
+expected:
+- id: c4380950735
+  agent: tests
+  file: model/jpa/src/main/java/org/keycloak/events/outbox/OutboxStore.java
+  start_line: 68
+  end_line: 68
+  title: Now that this constant means UTF-8 bytes, the existing `recordFailure_bumpsAttemptsAndSchedulesRetryAndTruncatesLongErro
+  description: 'Now that this constant means UTF-8 bytes, the existing `recordFailure_bumpsAttemptsAndSchedulesRetryAndTruncatesLongError`
+    checks the wrong unit. At [OutboxStoreTests.java:294](https://github.com/keycloak/keycloak/blob/eb8e5cc17e70fa2cec04ce5bedb08c3bb22dbbb4/tests/base/src/test/java/org/keycloak/tests/events/outbox/OutboxStoreTests.java#L294)
+    it still asserts `getLastError().length() <= MAX_LAST_ERROR_LENGTH`, in characters. A 2048-char multi-byte value
+    would pass that check and still overflow a byte-semantics column. Please change it to `getLastError().getBytes(StandardCharsets.UTF_8).length`,
+    as the new test does.
+
+
+    The name `MAX_LAST_ERROR_LENGTH` also still reads as a character count, which is how the SSF handler''s 1024-char
+    cap appears to use it. Consider renaming it to something like `MAX_LAST_ERROR_BYTES`, or at least noting "in
+    UTF-8 bytes" wherever it''s referenced.
+
+    '
+  evidence_url: https://github.com/keycloak/keycloak/pull/54320#discussion_r4380950735
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

@@ -5,6 +5,7 @@ repo: https://github.com/sqlfluff/sqlfluff.git
 pr_url: https://github.com/sqlfluff/sqlfluff/pull/7499
 base: dae1af2cdbd2fb5d9e6294e09a3d0a4c37ee5f74
 head: 747bbf5bf8dcd33974874bf9ef1160a848e0a1f6
+merge_base: dae1af2cdbd2fb5d9e6294e09a3d0a4c37ee5f74
 language: Python
 title: 'TSQL parsing issues: table var w index, create login, neg identity seed, alter drop [column/constraint]'
 tags:

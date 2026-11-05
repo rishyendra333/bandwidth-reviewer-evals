@@ -6,6 +6,7 @@ repo: https://github.com/numba/numba.git
 pr_url: https://github.com/numba/numba/pull/10276
 base: 4c37ce138ef7ecbf04474cc706885a6d4312b279
 head: 4c207e080b07db515851aeaa882121babaf579e8
+merge_base: 4c37ce138ef7ecbf04474cc706885a6d4312b279
 language: Python
 title: add support for `math.exp2`
 tags:

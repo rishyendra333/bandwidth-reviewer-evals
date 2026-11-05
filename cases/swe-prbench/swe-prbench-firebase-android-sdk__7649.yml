@@ -5,6 +5,7 @@ repo: https://github.com/firebase/firebase-android-sdk.git
 pr_url: https://github.com/firebase/firebase-android-sdk/pull/7649
 base: 6404b283750aed647ad7b69ec91fe500debeb9eb
 head: ee4fa86ba2ecb866c98ebaa29532fa48f689ae99
+merge_base: 6404b283750aed647ad7b69ec91fe500debeb9eb
 language: Java
 title: '[AI] Fix crash caused by unhandled goAway server message in LiveSession'
 tags:

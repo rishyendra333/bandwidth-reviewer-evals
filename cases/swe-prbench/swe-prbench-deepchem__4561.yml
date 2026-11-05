@@ -5,6 +5,7 @@ repo: https://github.com/deepchem/deepchem.git
 pr_url: https://github.com/deepchem/deepchem/pull/4561
 base: d6f0999fcf23a8c751038a0786dea53b82e4069a
 head: e2abe9e7d3abc343813d30c74b274c18100bd0b8
+merge_base: d6f0999fcf23a8c751038a0786dea53b82e4069a
 language: Python
 title: Tutorial for Lagrangian Neural Network
 tags:

@@ -1,0 +1,14 @@
+id: mined-keycloak-keycloak-54603-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/54603
+base: 2174fdf38731f7191a00240f66fb599e9779005d
+head: 3941af72dc63ada2a1da5d77b0c2e4f1845c4445
+merge_base: 244ec899ef71bf1582d5ad81a3f5788078f133e8
+title: Fail assigning an ID when creating resources
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

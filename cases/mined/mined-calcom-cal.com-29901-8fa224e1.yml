@@ -1,0 +1,26 @@
+id: mined-calcom-cal.com-29901-8fa224e1
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/calcom/cal.com.git
+pr_url: https://github.com/calcom/cal.diy/pull/29901
+base: 5e3fe3cbe60e529b7f0d9d18065fd094c4d2152a
+head: 8fa224e17162ae04f7af0075162a4b78aebe4b23
+merge_base: 8418db70c71e5364e6baf26275aafa10e6bc9bd7
+title: 'fix: language update functionality #29900'
+expected:
+- id: c3715515362
+  file: apps/web/modules/users/components/UserForm.tsx
+  start_line: 81
+  end_line: 81
+  title: '@AyushKumar123456789 can we memoize it?'
+  description: "@AyushKumar123456789 can we memoize it?\n\nsomething like: \n\n```\n  const weekStartOptions = useMemo(\n\
+    \    () => [\n      { value: \"Sunday\", label: nameOfDay(language || localeProp, 0) },\n      { value: \"Monday\"\
+    , label: nameOfDay(language || localeProp, 1) },\n      { value: \"Tuesday\", label: nameOfDay(language || localeProp,\
+    \ 2) },\n      { value: \"Wednesday\", label: nameOfDay(language || localeProp, 3) },\n      { value: \"Thursday\"\
+    , label: nameOfDay(language || localeProp, 4) },\n      { value: \"Friday\", label: nameOfDay(language || localeProp,\
+    \ 5) },\n      { value: \"Saturday\", label: nameOfDay(language || localeProp, 6) },\n    ],\n    [localeProp,\
+    \ language]\n  );\n```"
+  evidence_url: https://github.com/calcom/cal.diy/pull/29901#discussion_r3715515362
+  category_confidence: keyword
+notes: Comment lines were changed by a later commit in the PR. Confirm before promoting.

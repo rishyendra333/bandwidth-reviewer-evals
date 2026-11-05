@@ -6,6 +6,7 @@ repo: https://github.com/prowler-cloud/prowler.git
 pr_url: https://github.com/prowler-cloud/prowler/pull/9606
 base: 0719e31b586ee56de14d453eb27a6029e7c49937
 head: 22ebf4500efd9a817c16b4c0e4af5db3abf0a225
+merge_base: 0719e31b586ee56de14d453eb27a6029e7c49937
 language: Python
 title: 'feat(bedrock): API pagination'
 tags:

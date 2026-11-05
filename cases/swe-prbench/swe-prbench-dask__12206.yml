@@ -6,6 +6,7 @@ repo: https://github.com/dask/dask.git
 pr_url: https://github.com/dask/dask/pull/12206
 base: 08ecad3eaf831804bd2ba58fb80cb1d5ff4f4115
 head: 890f9f831ecb3773ca9dd2d1be3798e8dd56fc97
+merge_base: 08ecad3eaf831804bd2ba58fb80cb1d5ff4f4115
 language: Python
 title: Fix pickle compatibility for Python 3.14
 tags:

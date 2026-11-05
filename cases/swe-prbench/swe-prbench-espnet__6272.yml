@@ -5,6 +5,7 @@ repo: https://github.com/espnet/espnet.git
 pr_url: https://github.com/espnet/espnet/pull/6272
 base: 13be209683c37a9895d75be32a981da1844d5780
 head: e6f26405bc691d4e64f604fce22b8521c5b47592
+merge_base: 13be209683c37a9895d75be32a981da1844d5780
 language: Python
 title: Add Pytorch version 2.9
 tags:

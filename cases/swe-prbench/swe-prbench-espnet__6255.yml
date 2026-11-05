@@ -5,6 +5,7 @@ repo: https://github.com/espnet/espnet.git
 pr_url: https://github.com/espnet/espnet/pull/6255
 base: 7bbb72f431362361d490f63a4418d60516f14ad8
 head: 7c0bd1ea07314160da7edbfa6c1dc30491991114
+merge_base: 7bbb72f431362361d490f63a4418d60516f14ad8
 language: Python
 title: Fix default batch sampler fallback for category iterator
 tags:

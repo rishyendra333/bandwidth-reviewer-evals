@@ -5,6 +5,7 @@ repo: https://github.com/sktime/sktime.git
 pr_url: https://github.com/sktime/sktime/pull/9042
 base: f131a1c132c0ea663ad958ca7901eaf36cd07cc5
 head: 3cf3c86b7ae4aa2963a8246eb704679ec47d78f7
+merge_base: f131a1c132c0ea663ad958ca7901eaf36cd07cc5
 language: Python
 title: '[ENH] torch based MLP classifier'
 tags:

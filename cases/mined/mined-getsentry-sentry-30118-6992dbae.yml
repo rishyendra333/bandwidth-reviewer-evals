@@ -1,11 +1,12 @@
 id: mined-getsentry-sentry-30118-6992dbae
 source: mined
 label_quality: weak
-split: test
+split: holdout
 repo: https://github.com/getsentry/sentry.git
 pr_url: https://github.com/getsentry/sentry/pull/30118
 base: 0a8db2b428038ad370755f1b1da33ed18e1e924b
 head: 6992dbaea2cc850384e24d28cd9d0b030533a8f0
+merge_base: 5e359d14ef1bda12a0a28c698e9ecbff2c9aa36d
 title: 'feat(wizard): add flutter and kotlin to missing wizard categories'
 expected:
 - id: c753202875

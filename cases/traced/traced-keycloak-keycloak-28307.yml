@@ -1,0 +1,42 @@
+id: traced-keycloak-keycloak-28307
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/28307
+base: 73e22b32c9b6c77c79d1e011efdf9902e63a295b
+head: 88bd300e7ccc9453b6db96a2817febd5d19e3481
+merge_base: 73e22b32c9b6c77c79d1e011efdf9902e63a295b
+title: 'LDAP: Show error message when groups synchronization fails'
+tags:
+- traced
+expected:
+- id: f54074-1
+  agent: security
+  file: model/storage-services/src/main/java/org/keycloak/services/resources/admin/UserStorageProviderResource.java
+  start_line: 255
+  end_line: 259
+  title: 'Fixed later by #54074: Fix LDAP group resolution for users with limited admin permissions'
+  description: "Fix LDAP group resolution for users with limited admin permissions\n\nCloses #54054\r\n\r\nThe fix\
+    \ also covers inherited LDAP groups, automatic synchronization of newly discovered groups, and hardcoded group\
+    \ mappers. These paths could cause duplicate-group errors, missing group-derived roles in tokens, or a stack\
+    \ overflow. Regression tests cover login, token issuance and refresh with cold and populated group caches, while\
+    \ verifying that administrative group access remains restricted.\r\n\r\n<!---\r\nPlease read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md\
+    \ and follow these guidelines when contributing to Keycloak\r\n-->"
+  evidence_url: https://github.com/keycloak/keycloak/pull/54074
+  category_confidence: keyword
+- id: f54074-2
+  agent: security
+  file: model/storage-services/src/main/java/org/keycloak/services/resources/admin/UserStorageProviderResource.java
+  start_line: 262
+  end_line: 266
+  title: 'Fixed later by #54074: Fix LDAP group resolution for users with limited admin permissions'
+  description: "Fix LDAP group resolution for users with limited admin permissions\n\nCloses #54054\r\n\r\nThe fix\
+    \ also covers inherited LDAP groups, automatic synchronization of newly discovered groups, and hardcoded group\
+    \ mappers. These paths could cause duplicate-group errors, missing group-derived roles in tokens, or a stack\
+    \ overflow. Regression tests cover login, token issuance and refresh with cold and populated group caches, while\
+    \ verifying that administrative group access remains restricted.\r\n\r\n<!---\r\nPlease read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md\
+    \ and follow these guidelines when contributing to Keycloak\r\n-->"
+  evidence_url: https://github.com/keycloak/keycloak/pull/54074
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

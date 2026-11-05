@@ -5,6 +5,7 @@ repo: https://github.com/openbao/openbao.git
 pr_url: https://github.com/openbao/openbao/pull/2321
 base: fcdc2da6f7e05af35f6dabbee045eb93baeb2dab
 head: 4ae44b8225ca53fd04a5075bc4e1efaa95f4a9aa
+merge_base: fcdc2da6f7e05af35f6dabbee045eb93baeb2dab
 language: Go
 title: Fix cross namespace identiy corrupts data
 tags:

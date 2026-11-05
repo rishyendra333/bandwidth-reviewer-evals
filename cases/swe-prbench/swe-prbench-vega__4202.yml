@@ -6,6 +6,7 @@ repo: https://github.com/vega/vega.git
 pr_url: https://github.com/vega/vega/pull/4202
 base: 919301a4b9d6b9dc30acef089dbfc029ee158e4c
 head: 0d969c90a1342cc005783b6577a53db27ec54eb6
+merge_base: 919301a4b9d6b9dc30acef089dbfc029ee158e4c
 language: JavaScript
 title: 'chore(vega-util): migrate type-only files to TypeScript (Wave 2a)'
 tags:

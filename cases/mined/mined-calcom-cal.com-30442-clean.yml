@@ -1,0 +1,14 @@
+id: mined-calcom-cal.com-30442-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/calcom/cal.com.git
+pr_url: https://github.com/calcom/cal.diy/pull/30442
+base: 91eefbf9f460bac7d69327fea4d9560295390e0a
+head: 9508bf54e0af676615d4f566271f53c1d8e9f894
+merge_base: 91eefbf9f460bac7d69327fea4d9560295390e0a
+title: 'chore: remove Twilio page and unused Twilio env vars'
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

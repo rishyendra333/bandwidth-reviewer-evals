@@ -6,6 +6,7 @@ repo: https://github.com/webpack/webpack-bundle-analyzer.git
 pr_url: https://github.com/webpack/webpack-bundle-analyzer/pull/699
 base: 3017bb69930d28f92f108e8bc3c651e831d52c46
 head: 735458006df8af61a1e7b39da799a1989177ce56
+merge_base: 3017bb69930d28f92f108e8bc3c651e831d52c46
 language: JavaScript
 title: Reduce extra deps more
 tags:

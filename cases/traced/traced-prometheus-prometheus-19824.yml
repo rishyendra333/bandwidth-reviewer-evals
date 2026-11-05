@@ -1,0 +1,28 @@
+id: traced-prometheus-prometheus-19824
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/19824
+base: 854c40d28b0dfbdb01f6915f55e64ce0b7932824
+head: dce8876ba6bc8f453bf32a5bb2496ce3842886bc
+merge_base: ae12f1afea9837adad6fd6ee750b83b0b17541e6
+title: 'web/api/v1: resolve metric family metadata in search'
+tags:
+- traced
+expected:
+- id: f19910-1
+  file: web/api/v1/search.go
+  start_line: 432
+  end_line: 433
+  title: 'Fixed later by #19910: web/api/v1: Fix for metadata enrichment on double suffixed _total and _info'
+  description: "web/api/v1: Fix for metadata enrichment on double suffixed _total and _info\n\n#### Which issue(s)\
+    \ does the PR fix:\r\n\r\nThis PR is a follow up to https://github.com/prometheus/prometheus/pull/19824 and\
+    \ fixes an issue where metrics with double `_total` or `_info` suffixes are incorrectly considered as part of\
+    \ the wrong series family.\r\n\r\nThis can result in incorrect metadata added to metrics via the experimental\
+    \ search API.\r\n\r\nPrior to this PR `metadataForMetric` strips the last suffix and matches it against the\
+    \ family name. So `requests_total_total` gets the metadata of a `requests_total` counter, and `build_info_info`\
+    \ gets the metadata of a `build_info` info metric.\r\n\r\nTh"
+  evidence_url: https://github.com/prometheus/prometheus/pull/19910
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

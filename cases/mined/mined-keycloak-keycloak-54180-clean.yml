@@ -1,0 +1,14 @@
+id: mined-keycloak-keycloak-54180-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/54180
+base: 244ec899ef71bf1582d5ad81a3f5788078f133e8
+head: 6f0b95ea819bf9f13ce6cdd174e9c71cbc83edb4
+merge_base: 244ec899ef71bf1582d5ad81a3f5788078f133e8
+title: Avoid the wasted getGroupByName lookup for path-style group claims an…
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

@@ -1,0 +1,114 @@
+id: traced-keycloak-keycloak-45808
+source: traced
+label_quality: weak
+split: holdout
+repo: https://github.com/keycloak/keycloak.git
+pr_url: https://github.com/keycloak/keycloak/pull/45808
+base: bc0e2ff10bfd599bf3b06090241714e77b557160
+head: dd3cd14e4fbe0b687d29afa94890a862646e1e5f
+merge_base: 76c4263db9f2fa9b0363f554a5925093c33d2f36
+title: Refactor SessionsResource for better memory usage and performance
+tags:
+- traced
+expected:
+- id: f54020-1
+  agent: blast-radius
+  file: model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/remote/RemoteUserSessionProvider.java
+  start_line: 306
+  end_line: 306
+  title: 'Fixed later by #54020: Fix used time units for session predicates'
+  description: 'Fix used time units for session predicates
+
+
+    Closes #54014
+
+
+    <!---
+
+    Please read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines when
+    contributing to Keycloak
+
+    -->'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54020
+  category_confidence: keyword
+- id: f54020-2
+  agent: blast-radius
+  file: model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/remote/RemoteUserSessionProvider.java
+  start_line: 317
+  end_line: 317
+  title: 'Fixed later by #54020: Fix used time units for session predicates'
+  description: 'Fix used time units for session predicates
+
+
+    Closes #54014
+
+
+    <!---
+
+    Please read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines when
+    contributing to Keycloak
+
+    -->'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54020
+  category_confidence: keyword
+- id: f54020-3
+  agent: blast-radius
+  file: model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/util/SessionExpirationPredicates.java
+  start_line: 21
+  end_line: 21
+  title: 'Fixed later by #54020: Fix used time units for session predicates'
+  description: 'Fix used time units for session predicates
+
+
+    Closes #54014
+
+
+    <!---
+
+    Please read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines when
+    contributing to Keycloak
+
+    -->'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54020
+  category_confidence: keyword
+- id: f54020-4
+  agent: blast-radius
+  file: model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/util/SessionExpirationPredicates.java
+  start_line: 24
+  end_line: 24
+  title: 'Fixed later by #54020: Fix used time units for session predicates'
+  description: 'Fix used time units for session predicates
+
+
+    Closes #54014
+
+
+    <!---
+
+    Please read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines when
+    contributing to Keycloak
+
+    -->'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54020
+  category_confidence: keyword
+- id: f54020-5
+  agent: blast-radius
+  file: model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/util/SessionExpirationPredicates.java
+  start_line: 28
+  end_line: 28
+  title: 'Fixed later by #54020: Fix used time units for session predicates'
+  description: 'Fix used time units for session predicates
+
+
+    Closes #54014
+
+
+    <!---
+
+    Please read https://github.com/keycloak/keycloak/blob/main/CONTRIBUTING.md and follow these guidelines when
+    contributing to Keycloak
+
+    -->'
+  evidence_url: https://github.com/keycloak/keycloak/pull/54020
+  category_confidence: keyword
+notes: 'SZZ-lite: lines a later fix changed, blamed to this PR. Weak until a person confirms.'

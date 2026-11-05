@@ -5,6 +5,7 @@ repo: https://github.com/openbao/openbao.git
 pr_url: https://github.com/openbao/openbao/pull/2445
 base: 6e319f04acc5026f9496bb8e89a32f6beaf3ebab
 head: 000b3a020dd2e348205db336c710f721f9980143
+merge_base: f6622d2a210e954d265a19c5eaca5bf1db39f687
 language: Go
 title: 'chore: unify algorithm constants'
 tags:

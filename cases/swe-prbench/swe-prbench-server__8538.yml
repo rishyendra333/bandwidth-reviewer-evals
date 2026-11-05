@@ -5,6 +5,7 @@ repo: https://github.com/triton-inference-server/server.git
 pr_url: https://github.com/triton-inference-server/server/pull/8538
 base: 35ff880b8ff745920e1539d16fca92d1b079a600
 head: d644d84d75438d07e0c9ff4d70c95610d084820e
+merge_base: 35ff880b8ff745920e1539d16fca92d1b079a600
 language: Python
 title: 'feat: Support `logprobs` for vLLM models in OpenAI Frontend'
 tags:

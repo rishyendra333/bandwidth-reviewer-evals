@@ -6,6 +6,7 @@ repo: https://github.com/livekit/agents.git
 pr_url: https://github.com/livekit/agents/pull/4846
 base: 6317935bfdc6dd2e4de41fca8adf6e62be444c0b
 head: 201ef0a22e2bfc42dae03a4ed8fd4efbfae359ad
+merge_base: 6317935bfdc6dd2e4de41fca8adf6e62be444c0b
 language: Python
 title: upload logs to server even when session fails to start
 tags:

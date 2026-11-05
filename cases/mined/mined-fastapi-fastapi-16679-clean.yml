@@ -1,0 +1,14 @@
+id: mined-fastapi-fastapi-16679-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/fastapi/fastapi.git
+pr_url: https://github.com/fastapi/fastapi/pull/16679
+base: 5cb6272ed7e3e07eaf6978e1e65b94aca76fa8e0
+head: 856fc731e63a3cfe80070085334795221b895ac4
+merge_base: 5cb6272ed7e3e07eaf6978e1e65b94aca76fa8e0
+title: 🔥 Remove conference rail component and related styles
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -11,9 +12,9 @@ import yaml
 
 from .categorize import categorize
 from .schema import Case, Expected, MustNotFlag
-import os
+from .store import CASES_DIR, RAW_DIR, ROOT, split_for, write_case
 
-from .store import RAW_DIR, ROOT, split_for, write_case
+DATASETS = {"swe-prbench": "foundry-ai/swe-prbench", "qodo": "Qodo/PR-Review-Bench"}  # Hugging Face dataset ids
 
 HUNK_HEADER = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@")
 
@@ -31,6 +32,38 @@ def line_from_hunk(diff_hunk: str | None) -> int | None:
         if not ln.startswith("-"):
             n += 1
     return max(n, 1)
+
+
+def download(which: str = "all") -> list[tuple[str, Path, int]]:
+    """Download the public datasets into data/raw. Returns (name, folder, bytes) per dataset."""
+    from huggingface_hub import snapshot_download
+    names = list(DATASETS) if which == "all" else [which]
+    out = []
+    for name in names:
+        folder = RAW_DIR / name
+        snapshot_download(repo_id=DATASETS[name], repo_type="dataset", local_dir=str(folder))
+        size = sum(f.stat().st_size for f in folder.rglob("*") if f.is_file())
+        out.append((name, folder, size))
+    return out
+
+
+def keep_prepared(new: Case) -> Case:
+    """Re-importing must not undo `evals prepare` or `evals categorize`: keep the existing file's SHAs and merge
+    base when they're for the same PR, and its model- or human-sorted agents for the same expected items."""
+    path = CASES_DIR / new.source / f"{new.id}.yml"
+    if not path.exists():
+        return new
+    try:
+        old = Case.model_validate(yaml.safe_load(path.read_text()))
+    except Exception:  # noqa: BLE001  (a broken file is validate's problem; importing rewrites it)
+        return new
+    if new.base in (None, old.base) and old.base:
+        new.base, new.head, new.merge_base = old.base, old.head, old.merge_base
+    sorted_before = {e.id: e for e in old.expected if e.category_confidence in ("model", "human")}
+    for e in new.expected:
+        if e.id in sorted_before:
+            e.agent, e.category_confidence = sorted_before[e.id].agent, sorted_before[e.id].category_confidence
+    return new
 
 
 def import_swe_prbench(raw: Path = RAW_DIR / "swe-prbench" / "dataset") -> int:
@@ -53,13 +86,15 @@ def import_swe_prbench(raw: Path = RAW_DIR / "swe-prbench" / "dataset") -> int:
                 start_line=line_no, end_line=line_no, title=c["body"].split("\n")[0][:120],
                 description=c["body"], evidence_url=pr["pr_url"], category_confidence="keyword",
             ))
-        write_case(Case(
+        if not expected:
+            continue  # no substantive human comments: no ground truth, and not known to be clean either
+        write_case(keep_prepared(Case(
             id=f"swe-prbench-{pr['task_id']}", source="swe-prbench", label_quality="confirmed",
             split=split_for(pr["repo"], public=True), repo=pr["repo_clone_url"], pr_url=pr["pr_url"],
             base=pr["base_commit"], head=pr["head_commit"], language=pr.get("language"), title=pr["title"],
             tags=[t for t in (pr.get("pr_type"), pr.get("difficulty")) if t], expected=expected,
             notes="Human comments are incomplete: unmatched findings need judging, not automatic FP.",
-        ))
+        )))
         count += 1
     return count
 
@@ -90,19 +125,24 @@ def import_qodo(raw: Path = RAW_DIR / "qodo", resolve_shas: bool = False) -> int
             text = f"{issue['title']}\n{issue['description']}"
             expected.append(Expected(
                 id=f"q{i}", agent="conventions" if is_rule else categorize(text), file=issue["file_path"],
-                start_line=issue.get("start_line"), end_line=issue.get("end_line"), rule=issue.get("rule_name"),
+                start_line=_line(issue.get("start_line")), end_line=_line(issue.get("end_line")),
+                rule=issue.get("rule_name"),
                 title=issue["title"], description=issue["description"], evidence_url=url,
                 category_confidence="exact" if is_rule else "keyword",
             ))
-        write_case(Case(
+        write_case(keep_prepared(Case(
             id=f"qodo-{row['repo'].lower()}-{number}", source="qodo", label_quality="tool",
             split=split_for(row["repo"], public=True), repo=f"https://github.com/{owner_repo}.git", pr_url=url,
             base=base, head=head or f"refs/pull/{number}/head", title=row["repo"], tags=["injected"],
             expected=expected,
             notes="Injected issues; rule violations use the repo rules in data/raw/qodo/rules_for_repo.jsonl.",
-        ))
+        )))
         count += 1
     return count
+
+
+def _line(n: int | None) -> int | None:
+    return None if n is None else max(1, int(n))  # a few benchmark rows use 0 for "first line"
 
 
 def _split_symbol(s: str) -> tuple[str | None, str]:

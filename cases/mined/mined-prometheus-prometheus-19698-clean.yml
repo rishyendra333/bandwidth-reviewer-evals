@@ -1,0 +1,14 @@
+id: mined-prometheus-prometheus-19698-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/prometheus/prometheus.git
+pr_url: https://github.com/prometheus/prometheus/pull/19698
+base: b0f312ba48c9d31dad04e7014bfb0fa300153a07
+head: 7c22cafd474681e143c648125e454f701ef1ac47
+merge_base: b0f312ba48c9d31dad04e7014bfb0fa300153a07
+title: 'logging: share LogValue test assertions'
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.

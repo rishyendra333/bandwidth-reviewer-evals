@@ -6,6 +6,7 @@ repo: https://github.com/prowler-cloud/prowler.git
 pr_url: https://github.com/prowler-cloud/prowler/pull/9837
 base: ea847d88248dc798f50f410ccabc06a0f45ebd06
 head: edc3881af49b8227efb2dd98c843ef369ff090a2
+merge_base: ea847d88248dc798f50f410ccabc06a0f45ebd06
 language: Python
 title: 'feat(m365): add defender_atp_safe_attachments_and_docs_configured security check'
 tags:

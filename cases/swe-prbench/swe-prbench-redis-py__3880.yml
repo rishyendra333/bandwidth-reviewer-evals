@@ -5,6 +5,7 @@ repo: https://github.com/redis/redis-py.git
 pr_url: https://github.com/redis/redis-py/pull/3880
 base: 12c9a38154c71bd95c89161cf50eaabc3c976cf7
 head: 791de9b0056bf484519a975edadde6ba0fef5782
+merge_base: 12c9a38154c71bd95c89161cf50eaabc3c976cf7
 language: Python
 title: Add DriverInfo class for upstream driver tracking
 tags:

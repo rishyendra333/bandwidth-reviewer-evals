@@ -5,6 +5,7 @@ repo: https://github.com/openbao/openbao.git
 pr_url: https://github.com/openbao/openbao/pull/2301
 base: 03c7bfe4b96fb191b0dc00fa6b19077ed1797112
 head: ef52725c279f99937a09dbea62b154110e70c9bb
+merge_base: 03c7bfe4b96fb191b0dc00fa6b19077ed1797112
 language: Go
 title: Move to github.com/cenkalti/backoff/v5
 tags:

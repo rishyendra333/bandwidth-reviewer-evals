@@ -5,6 +5,7 @@ repo: https://github.com/Chia-Network/chia-blockchain.git
 pr_url: https://github.com/Chia-Network/chia-blockchain/pull/20019
 base: e124fe05956b2a51e80909659e7cfec1fe0d2357
 head: 5c15e29d57b7b0d03656fb151bd2a12664a9805d
+merge_base: 61034b5646c9b52205263e211d95af0250191c92
 language: Python
 title: Farmer solver networking
 tags:

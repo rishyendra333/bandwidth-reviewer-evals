@@ -1,0 +1,14 @@
+id: mined-ansible-ansible-87871-clean
+source: mined
+label_quality: weak
+split: holdout
+repo: https://github.com/ansible/ansible.git
+pr_url: https://github.com/ansible/ansible/pull/87871
+base: b003b9fd45ffc92dd8b5e8aa3b149b47f184c371
+head: 121d4b259ca6cd07954b3e44cc03a420a4385a30
+merge_base: b003b9fd45ffc92dd8b5e8aa3b149b47f184c371
+title: ansible-test - Fix pylint plugin loading
+tags:
+- clean-candidate
+clean: true
+notes: No human inline comments. Clean only if no fix or revert followed; confirm.
