@@ -44,8 +44,8 @@ Without a key, `doctor` prints one ❌ line and exits 1. That's expected. The ou
 ✅ GitHub CLI logged in
 ❌ Bedrock credentials in the environment (needed for model runs, judge, categorize)
    → export AWS_BEARER_TOKEN_BEDROCK=<your Bedrock API key>
-✅ reviewer bwr: not configured yet (set BWR_REVIEWER_CMD)
-✅ reviewer blast-radius / blast-radius-no-graph / blast-radius-rules: path found
+✅ reviewer bwr / bwr-replay / bwr-rules: ../bandwidth-ai-reviewer found
+✅ reviewer blast-radius / blast-radius-no-graph / blast-radius-rules: ../bandwidth-ai-reviewer/agents/blast-radius found
 ✅ disk: 43 GB free
 ```
 

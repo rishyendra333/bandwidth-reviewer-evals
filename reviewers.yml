@@ -4,22 +4,30 @@
 # `evals run --agents`, or empty. ${VAR:-default} reads the environment.
 # output: `contract` (docs/reviewer-contract.md) or `blast-radius-log` (the prototype's --log file).
 
-# The production reviewer. Point BWR_REVIEWER_CMD at its eval mode once it exists, e.g.
-#   export BWR_REVIEWER_CMD='uv run --directory ../bandwidth-ai-reviewer bwr'
+# The production reviewer (bandwidth-ai-reviewer, cloned next to this repo). BWR_REVIEWER_CMD overrides how
+# it's started, e.g. export BWR_REVIEWER_CMD='uv run --quiet --directory ~/src/bandwidth-ai-reviewer bwr'
 bwr:
   cmd: >-
-    ${BWR_REVIEWER_CMD:-bwr} review --repo-path {repo} --base {base} --head {head} --merge-base {merge_base}
+    ${BWR_REVIEWER_CMD:-uv run --quiet --directory ../bandwidth-ai-reviewer bwr} review --repo-path {repo} --base {base} --head {head} --merge-base {merge_base}
     --agents={agents} --title={title} --out {out}
   output: contract
   needs_model: true
 
-# The production reviewer replaying recorded model calls: free and deterministic, for the CI smoke tier once
-# `bwr` exists. `bwr review --replay DIR` reads recorded Bedrock responses instead of calling Bedrock
-# (production spec 5.3, record and replay).
+# The production reviewer replaying recorded model calls: free and deterministic, for the CI smoke tier.
+# `bwr review --replay DIR` reads recorded Bedrock responses instead of calling Bedrock (production spec 5.3).
+# Record them with a live run: add `--record DIR` to the `bwr` command.
 bwr-replay:
   cmd: >-
-    ${BWR_REVIEWER_CMD:-bwr} review --repo-path {repo} --base {base} --head {head} --merge-base {merge_base}
+    ${BWR_REVIEWER_CMD:-uv run --quiet --directory ../bandwidth-ai-reviewer bwr} review --repo-path {repo} --base {base} --head {head} --merge-base {merge_base}
     --agents={agents} --title={title} --replay ${BWR_REPLAY_DIR:-tests/transcripts} --out {out}
+  output: contract
+  needs_model: false
+
+# The production reviewer with rules only (no model calls): free and deterministic.
+bwr-rules:
+  cmd: >-
+    ${BWR_REVIEWER_CMD:-uv run --quiet --directory ../bandwidth-ai-reviewer bwr} review --repo-path {repo}
+    --base {base} --head {head} --merge-base {merge_base} --agents={agents} --title={title} --no-model --out {out}
   output: contract
   needs_model: false
 

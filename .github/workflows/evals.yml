@@ -94,6 +94,13 @@ jobs:
           uv run evals run --reviewer blast-radius-rules --set smoke --out runs/smoke.jsonl
           uv run evals score runs/smoke.jsonl --source fixture --out runs/smoke.md
           uv run evals gate baselines/smoke-blast-radius-rules.jsonl runs/smoke.jsonl --source fixture --max-lost 0
+      - name: Smoke set, the full product (all default agents, rules only), gated against its baseline
+        if: env.HAS_REVIEWER == 'true'
+        run: |
+          (cd ../bandwidth-ai-reviewer && uv sync --quiet)
+          uv run evals run --reviewer bwr-rules --set smoke --out runs/bwr-smoke.jsonl
+          uv run evals score runs/bwr-smoke.jsonl --source fixture --out runs/bwr-smoke.md
+          uv run evals gate baselines/smoke-bwr-rules.jsonl runs/bwr-smoke.jsonl --source fixture --max-lost 0
       - name: Skip note
         if: env.HAS_REVIEWER != 'true'
         run: echo "REVIEWER_REPO_TOKEN isn't set, so the smoke run was skipped."
