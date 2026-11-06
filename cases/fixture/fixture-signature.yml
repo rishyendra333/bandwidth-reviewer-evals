@@ -8,7 +8,8 @@ title: get_customer gains a required `region` parameter; two callers are updated
 tags:
 - planted
 - blast-radius
-max_inline: 1
+- tests
+max_inline: 2
 expected:
 - id: e1
   agent: blast-radius
@@ -19,4 +20,10 @@ expected:
   - app/bulk_send.py:send_bulk
   rule: blast-radius/arity-mismatch
   title: signature
+- id: e2
+  agent: tests
+  file: app/api.py
+  start_line: 24
+  rule: tests/untested-function
+  title: customer_handler changed and no test reaches it
 notes: get_customer gains a required `region` parameter; two callers are updated, two in bulk_send.py are not.

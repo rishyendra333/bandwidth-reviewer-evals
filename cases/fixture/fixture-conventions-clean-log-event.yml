@@ -1,0 +1,20 @@
+id: fixture-conventions-clean-log-event
+source: fixture
+label_quality: confirmed
+repo: ../blast-radius-demo
+base: fixture-base/conventions
+head: fixture/conventions-clean-log-event
+title: estimate_cost logs with log_event, as C-01 asks. Nothing to flag.
+tags:
+- planted
+- conventions
+- clean
+clean: true
+max_inline: 0
+must_not_flag:
+- file: app/bulk_send.py
+  start_line: 21
+  end_line: 26
+  why: log_event follows C-01
+notes: estimate_cost logs with log_event, as C-01 asks. Nothing to flag. Base fixture-base/conventions adds what
+  the agent needs at the merge base.

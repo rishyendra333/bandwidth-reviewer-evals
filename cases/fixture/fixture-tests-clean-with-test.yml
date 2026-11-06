@@ -1,0 +1,19 @@
+id: fixture-tests-clean-with-test
+source: fixture
+label_quality: confirmed
+repo: ../blast-radius-demo
+base: main
+head: fixture/tests-clean-with-test
+title: late_fee is added together with tests/test_billing.py covering it. Nothing to flag.
+tags:
+- planted
+- tests
+- clean
+clean: true
+max_inline: 0
+must_not_flag:
+- file: app/billing.py
+  start_line: 14
+  end_line: 20
+  why: late_fee is covered by tests/test_billing.py
+notes: late_fee is added together with tests/test_billing.py covering it. Nothing to flag.

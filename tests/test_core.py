@@ -144,3 +144,14 @@ def test_categorize():
     assert categorize("please add a test for the empty case") == "tests"
     assert categorize("this loop makes an N+1 query") == "infra"
     assert categorize("looks good") == "general"
+
+
+def test_one_agent_never_earns_credit_for_another_agents_confirmed_issue():
+    e = Expected(id="e1", agent="blast-radius", file="app/sms.py", symbol="app/sms.py:send",
+                 affected=["app/notify.py:n"])
+    other = f(agent="tests", file="app/sms.py", line=8, symbol="send", body="`send` has no test; `n` calls it")
+    own = f(agent="blast-radius", file="app/sms.py", line=8, symbol="send", body="breaks `n` in notify.py")
+    assert match_case(case(expected=[e]), [other]).unmatched == [0]
+    assert match_case(case(expected=[e]), [own]).matched == {0: "e1"}
+    # unconfirmed labels (e.g. auto-categorized imports) still allow the cross-agent fallback
+    assert match_case(case(expected=[e], label_quality="weak"), [other]).matched == {0: "e1"}

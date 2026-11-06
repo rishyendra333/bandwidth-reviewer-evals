@@ -1,0 +1,20 @@
+id: fixture-infra-instance-size
+source: fixture
+label_quality: confirmed
+repo: ../blast-radius-demo
+base: fixture-base/infra
+head: fixture/infra-instance-size
+title: The gateway instance goes from t3.small to t3.xlarge, three sizes up.
+tags:
+- planted
+- infra
+max_inline: 2
+expected:
+- id: e1
+  agent: infra
+  file: infra/gateway.tf
+  start_line: 5
+  rule: infra/resource-change
+  title: instance_type t3.small -> t3.xlarge
+notes: The gateway instance goes from t3.small to t3.xlarge, three sizes up. Base fixture-base/infra adds what the
+  agent needs at the merge base.

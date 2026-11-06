@@ -1,0 +1,20 @@
+id: fixture-infra-nat-gateway
+source: fixture
+label_quality: confirmed
+repo: ../blast-radius-demo
+base: fixture-base/infra
+head: fixture/infra-nat-gateway
+title: A NAT gateway (and its Elastic IP) is added for the private subnets.
+tags:
+- planted
+- infra
+max_inline: 2
+expected:
+- id: e1
+  agent: infra
+  file: infra/network.tf
+  start_line: 11
+  rule: infra/resource-change
+  title: new NAT gateway
+notes: A NAT gateway (and its Elastic IP) is added for the private subnets. Base fixture-base/infra adds what the
+  agent needs at the merge base.

@@ -83,7 +83,10 @@ def match_case(case: Case, findings: list[PredictedFinding], inline_only: bool =
         # near a blast-radius issue counts for the security issue, and two findings on one issue count once.
         hits = [e for e in case.expected if matches(f, e)]
         if f.agent and f.agent != "general":
-            hits = [e for e in hits if e.agent == f.agent] or hits  # other agents' issues only as a fallback
+            own = [e for e in hits if e.agent == f.agent]
+            # Other agents' issues only as a fallback, and never on confirmed cases: there the agent label is
+            # known, so one agent's finding can't earn credit for another agent's issue.
+            hits = own if own or case.label_quality == "confirmed" else hits
         hit = next((e for e in hits if e.id not in taken), hits[0] if hits else None)
         if hit:
             cm.matched[i] = hit.id

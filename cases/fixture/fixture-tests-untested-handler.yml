@@ -1,0 +1,19 @@
+id: fixture-tests-untested-handler
+source: fixture
+label_quality: confirmed
+repo: ../blast-radius-demo
+base: main
+head: fixture/tests-untested-handler
+title: A new POST /v1/opt-outs handler validates and records numbers, and no test reaches it.
+tags:
+- planted
+- tests
+max_inline: 2
+expected:
+- id: e1
+  agent: tests
+  file: app/api.py
+  start_line: 33
+  rule: tests/untested-function
+  title: opt_out_handler has no test
+notes: A new POST /v1/opt-outs handler validates and records numbers, and no test reaches it.

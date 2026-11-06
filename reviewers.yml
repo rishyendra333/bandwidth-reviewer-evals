@@ -2,7 +2,7 @@
 #
 # Placeholders: {repo} {base} {head} {merge_base} {out} {agents} {title}. {agents} is a comma list from
 # `evals run --agents`, or empty. ${VAR:-default} reads the environment.
-# output: `contract` (docs/reviewer-contract.md) or `blast-radius-log` (the prototype's --log file).
+# output: `contract` (docs/reviewer-contract.md).
 
 # The production reviewer (bandwidth-ai-reviewer, cloned next to this repo). BWR_REVIEWER_CMD overrides how
 # it's started, e.g. export BWR_REVIEWER_CMD='uv run --quiet --directory ~/src/bandwidth-ai-reviewer bwr'
@@ -23,41 +23,13 @@ bwr-replay:
   output: contract
   needs_model: false
 
-# The production reviewer with rules only (no model calls): free and deterministic.
+# The production reviewer with rules only (no model calls): free and deterministic. Used by the CI smoke tier.
+# Every agent runs by default; `evals run --agent X` narrows the cases, `--agents X` narrows the reviewer.
 bwr-rules:
   cmd: >-
     ${BWR_REVIEWER_CMD:-uv run --quiet --directory ../bandwidth-ai-reviewer bwr} review --repo-path {repo}
     --base {base} --head {head} --merge-base {merge_base} --agents={agents} --title={title} --no-model --out {out}
   output: contract
-  needs_model: false
-
-# The blast-radius agent in ../bandwidth-ai-reviewer/agents/blast-radius (BLAST_RADIUS_DIR overrides).
-blast-radius:
-  cmd: >-
-    uv run --quiet --directory "${BLAST_RADIUS_DIR:-../bandwidth-ai-reviewer/agents/blast-radius}"
-    python -m blast_radius run --repo-path {repo} --base {base} --head {head} --merge-base {merge_base}
-    --workers 0 --log {out}
-  output: blast-radius-log
-  agents: [blast-radius]
-  needs_model: true
-
-blast-radius-no-graph:
-  cmd: >-
-    uv run --quiet --directory "${BLAST_RADIUS_DIR:-../bandwidth-ai-reviewer/agents/blast-radius}"
-    python -m blast_radius run --repo-path {repo} --base {base} --head {head} --merge-base {merge_base}
-    --workers 0 --no-graph --log {out}
-  output: blast-radius-log
-  agents: [blast-radius]
-  needs_model: true
-
-# Rule checks only, no model: free and deterministic. Used by the CI smoke tier.
-blast-radius-rules:
-  cmd: >-
-    uv run --quiet --directory "${BLAST_RADIUS_DIR:-../bandwidth-ai-reviewer/agents/blast-radius}"
-    python -m blast_radius run --repo-path {repo} --base {base} --head {head} --merge-base {merge_base}
-    --workers 0 --no-llm --log {out}
-  output: blast-radius-log
-  agents: [blast-radius]
   needs_model: false
 
 # Built-in baselines (src/bandwidth_evals/baselines.py). Model from EVAL_MODEL.

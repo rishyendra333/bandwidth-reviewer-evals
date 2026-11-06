@@ -79,8 +79,6 @@ def select(set_name: str, agent: str | None = None, sources: list[str] | None = 
 
 def _parse(output: str, path: Path, label: str) -> tuple[contract.ReviewOutput, list[str]]:
     data = json.loads(path.read_text(errors="replace"))
-    if output == "blast-radius-log":
-        return contract.from_blast_radius_log(data, reviewer=label), []
     data, warnings = contract.normalize(data)
     return contract.ReviewOutput.model_validate(data), warnings
 

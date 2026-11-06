@@ -1,7 +1,6 @@
 """The reviewer contract (docs/reviewer-contract.md): the one JSON file every reviewer writes in eval mode.
 
-The production reviewer (`bwr review ... --out FILE`) writes it directly. Older reviewers get an adapter here:
-`from_blast_radius_log` converts the blast-radius prototype's `--log` file.
+The production reviewer (`bwr review ... --out FILE`) writes it directly.
 """
 
 from __future__ import annotations
@@ -163,41 +162,3 @@ def to_prediction(out: ReviewOutput, case_id: str, run: int, label: str,
     )
 
 
-def _br_finding(f: dict, placement: str) -> ContractFinding:
-    return ContractFinding(
-        id=f.get("finding_id"), agent="blast-radius", rule=f.get("rule_id"), severity=f.get("severity"),
-        confidence=f.get("confidence"), file=f.get("file"), line=f.get("line"), end_line=f.get("end_line"),
-        symbol=f.get("symbol"), affected=f.get("affected") or [], title=f.get("title", ""), body=f.get("body", ""),
-        suggestion=f.get("suggestion"), evidence=f.get("evidence") or [], placement=placement,
-    )
-
-
-def _br_key(f: dict) -> tuple:
-    return (f.get("rule_id"), f.get("file"), f.get("line"), f.get("title"))
-
-
-def from_blast_radius_log(log: dict, reviewer: str = "blast-radius") -> ReviewOutput:
-    """The prototype's run log has posted.inline / posted.summary_only, rule findings and the agent's findings."""
-    if not isinstance(log, dict) or not isinstance(log.get("posted", {}), dict):
-        raise ContractError("not a blast-radius run log (no `posted` object)")
-    posted = log.get("posted", {})
-    inline, summary = posted.get("inline") or [], posted.get("summary_only") or []
-    agent = log.get("agent") if isinstance(log.get("agent"), dict) else {}
-    kept = {_br_key(f) for f in inline + summary}
-    produced = list(log.get("rule_findings", [])) + list(agent.get("findings", []))
-    dropped = [Dropped(agent="blast-radius", reason="filtered", finding=_br_finding(f, "inline"))
-               for f in produced if _br_key(f) not in kept]
-    agent_status = agent.get("status")
-    run = AgentRun(
-        name="blast-radius", version=log.get("version"),
-        status="ok" if agent_status in (None, "ok", "forced") else "error",
-        seconds=log.get("seconds"), cost_usd=agent.get("estimated_cost_usd", 0.0),
-        input_tokens=agent.get("input_tokens"), output_tokens=agent.get("output_tokens"),
-        error=None if agent_status in (None, "ok", "forced") else f"{agent_status}: {agent.get('detail') or ''}"[:300],
-    )
-    return ReviewOutput(
-        reviewer=reviewer, reviewer_version=log.get("version"),
-        status="ok" if run.status == "ok" else "partial", seconds=log.get("seconds"), cost_usd=run.cost_usd,
-        agents=[run], findings=[_br_finding(f, "inline") for f in inline] + [_br_finding(f, "summary") for f in summary],
-        dropped=dropped,
-    )

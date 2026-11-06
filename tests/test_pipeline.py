@@ -74,21 +74,6 @@ def test_contract_to_prediction_keeps_placement_dropped_and_agent_status():
     assert p.status.startswith("partial") and "tests timeout" in p.status
 
 
-def test_blast_radius_log_adapter_marks_summary_and_dropped():
-    f = {"rule_id": "blast-radius/behavior", "file": "a.py", "line": 4, "title": "t", "body": "b", "severity": "high",
-         "confidence": 0.9, "symbol": "segments", "affected": ["billing.py:4 cost"]}
-    log = {"version": "0.1.0", "seconds": 7.5, "rule_findings": [],
-           "agent": {"status": "ok", "estimated_cost_usd": 0.01, "input_tokens": 5, "output_tokens": 2,
-                     "findings": [f, {**f, "line": 99, "title": "filtered out"}]},
-           "posted": {"inline": [f], "summary_only": [{**f, "line": 50, "title": "s"}]}}
-    out = contract.from_blast_radius_log(log)
-    assert [x.placement for x in out.findings] == ["inline", "summary"]
-    assert [d.finding.title for d in out.dropped] == ["filtered out"]
-    assert out.cost_usd == 0.01 and out.status == "ok"
-    failed = contract.from_blast_radius_log({**log, "agent": {**log["agent"], "status": "error", "detail": "x"}})
-    assert failed.status == "partial" and failed.agents[0].error.startswith("error")
-
-
 # --- runner ---------------------------------------------------------------------------------------------
 
 def test_render_fills_placeholders_per_argument_and_expands_env():

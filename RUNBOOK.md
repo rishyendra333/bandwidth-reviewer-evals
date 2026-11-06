@@ -16,8 +16,7 @@ uv run evals doctor --live
 With a key set, `doctor --live` should show ✅ everywhere. Without a key, the Bedrock line is ❌ and `doctor` exits 1, which is expected: everything in the README's [Quickstart without a key](README.md#quickstart-without-a-key) still works.
 
 The reviewer under test needs its own setup:
-- **Blast-radius agent:** run `make setup` in `../bandwidth-ai-reviewer/agents/blast-radius`. `bandwidth-ai-reviewer` and `blast-radius-demo` (the fixture branches) must both sit next to this repo; set `BLAST_RADIUS_DIR` if the agent lives elsewhere.
-- **Production reviewer:** set `BWR_REVIEWER_CMD`, for example `export BWR_REVIEWER_CMD='uv run --directory ../bandwidth-ai-reviewer bwr'`.
+- **The product (all five agents):** run `uv sync && uv run bwr grammars` in `../bandwidth-ai-reviewer`. `bandwidth-ai-reviewer` and `blast-radius-demo` (the fixture branches) must both sit next to this repo; otherwise set `BWR_REVIEWER_CMD`, for example `export BWR_REVIEWER_CMD='uv run --directory ~/src/bandwidth-ai-reviewer bwr'`.
 
 The datasets in `data/raw/` are only needed to re-import cases: `uv run evals download`.
 
@@ -100,20 +99,20 @@ If the model is right less than about 85% of the time, fix the definitions in `c
 ## 4. Dry run: 10 cases, to check everything works and measure cost
 
 ```bash
-uv run evals run --reviewer blast-radius --set dry-run --label dry-br
-uv run evals score runs/dry-br.jsonl --out runs/dry-br.md
+uv run evals run --reviewer bwr --set dry-run --label dry-bwr
+uv run evals score runs/dry-bwr.jsonl --out runs/dry-bwr.md
 ```
 
-If `run` refused to start (for example, no key), there's no `runs/dry-br.jsonl` yet, and `score` says so.
+If `run` refused to start (for example, no key), there's no `runs/dry-bwr.jsonl` yet, and `score` says so.
 
-The "Review quality" table shows cost per review. Multiply by the number of cases × runs × reviewers below to estimate the full run before you start it. For reference, blast radius on gpt-oss-120b cost about $0.002 per review on the fixtures. A Sonnet-class model costs roughly 10–20× more per token. Check the run status line: any `error` rows mean something is wrong with setup; their logs are in `runs/_work/<out-file stem>-<hash>/` (for example `runs/_work/dry-br-1a2b3c4d/`; `evals run` prints the folder when it starts).
+The "Review quality" table shows cost per review. Multiply by the number of cases × runs × reviewers below to estimate the full run before you start it. For reference, blast radius on gpt-oss-120b cost about $0.002 per review on the fixtures. A Sonnet-class model costs roughly 10–20× more per token. Check the run status line: any `error` rows mean something is wrong with setup; their logs are in `runs/_work/<out-file stem>-<hash>/` (for example `runs/_work/dry-bwr-1a2b3c4d/`; `evals run` prints the folder when it starts).
 
 ## 5. The benchmark run: reviewer and both baselines, 3 runs each
 
-For one agent (blast radius here), on the regression set, which is the test split capped at 60 cases per source:
+For one agent (blast radius here; every agent runs the same way), on the regression set, which is the test split capped at 60 cases per source:
 
 ```bash
-uv run evals run --reviewer blast-radius  --set regression --agent blast-radius --runs 3 --label br
+uv run evals run --reviewer bwr           --set regression --agent blast-radius --runs 3 --agents blast-radius --label br
 uv run evals run --reviewer diff-only     --set regression --agent blast-radius --runs 3 --agents blast-radius --label diff-br
 uv run evals run --reviewer grep-agent    --set regression --agent blast-radius --runs 3 --agents blast-radius --label grep-br
 ```
@@ -159,10 +158,10 @@ Write a short README there: the model, the reviewer version (git commit), the se
 
 ## In CI
 
-`.github/workflows/evals.yml` runs the tests, `validate` (including the credential scan), and the smoke set on pushes to main and on every PR. The smoke set runs rules-only, gated against `baselines/smoke-blast-radius-rules.jsonl` with `--max-lost 0`. The gate also fails when runs error, when cases are missing, or when no cases are in common, so a broken reviewer can't turn CI green. **Actions → evals → Run workflow** runs any reviewer on any set with a model and uploads the predictions and report as an artifact.
+`.github/workflows/evals.yml` runs the tests, `validate` (including the credential scan), and the smoke set on pushes to main and on every PR. The smoke set runs the product rules-only with every agent, gated against `baselines/smoke-bwr-rules.jsonl` with `--max-lost 0`. The gate also fails when runs error, when cases are missing, or when no cases are in common, so a broken reviewer can't turn CI green. **Actions → evals → Run workflow** runs any reviewer on any set with a model and uploads the predictions and report as an artifact.
 
 It needs these repo secrets:
-- `REVIEWER_REPO_TOKEN`: read access to the blast-radius repo
+- `REVIEWER_REPO_TOKEN`: read access to bandwidth-ai-reviewer and blast-radius-demo
 - `AWS_BEARER_TOKEN_BEDROCK`
 
 ## When something goes wrong

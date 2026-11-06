@@ -1,0 +1,20 @@
+id: fixture-conventions-console-log
+source: fixture
+label_quality: confirmed
+repo: ../blast-radius-demo
+base: fixture-base/conventions
+head: fixture/conventions-console-log
+title: previewAndSend logs the send result with console.log, against C-04.
+tags:
+- planted
+- conventions
+max_inline: 2
+expected:
+- id: e1
+  agent: conventions
+  file: web/src/index.ts
+  start_line: 11
+  rule: conventions/C-04
+  title: console.log in dashboard code
+notes: previewAndSend logs the send result with console.log, against C-04. Base fixture-base/conventions adds what
+  the agent needs at the merge base.

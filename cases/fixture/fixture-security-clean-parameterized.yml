@@ -1,0 +1,21 @@
+id: fixture-security-clean-parameterized
+source: fixture
+label_quality: confirmed
+repo: ../blast-radius-demo
+base: main
+head: fixture/security-clean-parameterized
+title: messages_to binds the recipient number as a ? parameter, with tests. Nothing to flag.
+tags:
+- planted
+- security
+- clean
+clean: true
+max_inline: 0
+must_not_flag:
+- file: app/message_log.py
+  start_line: 10
+  end_line: 11
+  why: 'parameterized query: the number is bound, not formatted'
+- file: tests/test_message_log.py
+  why: test SQL is literal; an injection string is passed as data
+notes: messages_to binds the recipient number as a ? parameter, with tests. Nothing to flag.

@@ -66,7 +66,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         with:
           path: evals
-      - name: Check out the blast-radius agent
+      - name: Check out the reviewer (bandwidth-ai-reviewer)
         if: env.HAS_REVIEWER == 'true'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         with:
@@ -84,20 +84,15 @@ jobs:
           fetch-depth: 0
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6.8.0
         if: env.HAS_REVIEWER == 'true'
-      - name: Smoke set, rules only, gated against the saved baseline
+      - name: Smoke set, every agent (rules only), gated against the saved baseline
         if: env.HAS_REVIEWER == 'true'
         # The gate fails on lost catches (--max-lost 0), on errored or missing runs, and on lower coverage,
         # so a reviewer that crashes or catches nothing turns this step red.
         run: |
+          git -C ../blast-radius-demo for-each-ref --format='%(refname:lstrip=3)' refs/remotes/origin \
+            | grep -vx -e HEAD -e main | while read -r b; do git -C ../blast-radius-demo branch -f "$b" "origin/$b"; done
           uv sync --group dev
-          (cd ../bandwidth-ai-reviewer/agents/blast-radius && uv sync --quiet && uv run python -m blast_radius grammars)
-          uv run evals run --reviewer blast-radius-rules --set smoke --out runs/smoke.jsonl
-          uv run evals score runs/smoke.jsonl --source fixture --out runs/smoke.md
-          uv run evals gate baselines/smoke-blast-radius-rules.jsonl runs/smoke.jsonl --source fixture --max-lost 0
-      - name: Smoke set, the full product (all default agents, rules only), gated against its baseline
-        if: env.HAS_REVIEWER == 'true'
-        run: |
-          (cd ../bandwidth-ai-reviewer && uv sync --quiet)
+          (cd ../bandwidth-ai-reviewer && uv sync --quiet && uv run bwr grammars)
           uv run evals run --reviewer bwr-rules --set smoke --out runs/bwr-smoke.jsonl
           uv run evals score runs/bwr-smoke.jsonl --source fixture --out runs/bwr-smoke.md
           uv run evals gate baselines/smoke-bwr-rules.jsonl runs/bwr-smoke.jsonl --source fixture --max-lost 0
@@ -149,7 +144,7 @@ jobs:
           case "$IN_REVIEWER" in *[!A-Za-z0-9._-]*|"") echo "bad reviewer name: $IN_REVIEWER"; exit 1;; esac
           uv sync --group dev --extra judge
           if [ -d ../bandwidth-ai-reviewer ]; then
-            (cd ../bandwidth-ai-reviewer/agents/blast-radius && uv sync --quiet && uv run python -m blast_radius grammars)
+            (cd ../bandwidth-ai-reviewer && uv sync --quiet && uv run bwr grammars)
           fi
           uv run evals doctor || true
           args=(--reviewer "$IN_REVIEWER" --set "$IN_SET" --runs "$IN_RUNS" --out "runs/$IN_REVIEWER.jsonl")

@@ -9,7 +9,8 @@ title: sms.send returns True instead of a message ID. notify.py uses the ID; dig
 tags:
 - planted
 - blast-radius
-max_inline: 1
+- tests
+max_inline: 2
 expected:
 - id: e1
   agent: blast-radius
@@ -18,6 +19,12 @@ expected:
   affected:
   - app/notify.py:notify_low_balance
   title: behavior
+- id: e2
+  agent: tests
+  file: app/sms.py
+  start_line: 8
+  rule: tests/untested-function
+  title: sms.send changed its return value and no test reaches it
 must_not_flag:
 - file: app/email.py
   symbol: app/email.py:send

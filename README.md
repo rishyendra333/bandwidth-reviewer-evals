@@ -20,18 +20,17 @@ COMP 523/                      (any parent folder)
   blast-radius-demo/           git clone https://github.com/rishyendra333/blast-radius-demo       (fixture branches)
 ```
 
-- The 13 fixture cases point at `../blast-radius-demo`, and `reviewers.yml` runs the blast-radius agent from `../bandwidth-ai-reviewer/agents/blast-radius`.
-- If you keep the agent somewhere else, set `BLAST_RADIUS_DIR` to its `agents/blast-radius` folder, for example `export BLAST_RADIUS_DIR=~/src/bandwidth-ai-reviewer/agents/blast-radius`.
-- The production reviewer is found through `BWR_REVIEWER_CMD` (see [reviewers.yml](reviewers.yml)).
+- The 27 fixture cases point at `../blast-radius-demo`: planted PRs for all five agents, 5 of them clean.
+- `reviewers.yml` runs the product (all five agents) from `../bandwidth-ai-reviewer`. If it lives elsewhere, set `BWR_REVIEWER_CMD` (see [reviewers.yml](reviewers.yml)).
 
 ## Quickstart without a key
 
-Everything in this section is free and needs no AWS or Bedrock credentials. It uses the blast-radius prototype in rules-only mode (no model calls).
+Everything in this section is free and needs no AWS or Bedrock credentials. It runs the product in rules-only mode (`bwr-rules`, no model calls), with every agent.
 
 ```bash
 # 1. Install (needs uv and git; gh for anything that calls GitHub)
 uv sync --group dev --extra judge
-(cd ../bandwidth-ai-reviewer/agents/blast-radius && make setup)
+(cd ../bandwidth-ai-reviewer && uv sync && uv run bwr grammars)
 
 # 2. Check this machine
 uv run evals doctor
@@ -45,7 +44,6 @@ Without a key, `doctor` prints one ❌ line and exits 1. That's expected. The ou
 ❌ Bedrock credentials in the environment (needed for model runs, judge, categorize)
    → export AWS_BEARER_TOKEN_BEDROCK=<your Bedrock API key>
 ✅ reviewer bwr / bwr-replay / bwr-rules: ../bandwidth-ai-reviewer found
-✅ reviewer blast-radius / blast-radius-no-graph / blast-radius-rules: ../bandwidth-ai-reviewer/agents/blast-radius found
 ✅ disk: 43 GB free
 ```
 
@@ -57,15 +55,16 @@ uv run evals download                  # fills data/raw/ (about 50 MB); --datase
 uv run evals validate                  # 0 errors expected; also scans cases/, labels/, results/, baselines/ for credentials
 uv run evals stats
 
-# 5. Run the rules-only reviewer on the 13 fixtures, score it, and gate it against the saved baseline
-uv run evals run --reviewer blast-radius-rules --set smoke --out runs/smoke.jsonl
+# 5. Run the rules-only reviewer on the 27 fixtures, score it, and gate it against the saved baseline
+uv run evals run --reviewer bwr-rules --set smoke --out runs/smoke.jsonl
 uv run evals score runs/smoke.jsonl --source fixture --out runs/smoke.md
-uv run evals gate baselines/smoke-blast-radius-rules.jsonl runs/smoke.jsonl --source fixture --max-lost 0
+uv run evals gate baselines/smoke-bwr-rules.jsonl runs/smoke.jsonl --source fixture --max-lost 0
+# One agent's cases only (CI runs this per agent): add --agent security to run, score and gate
 ```
 
 Expected:
-- `run` reports 13 runs, all `ok`, in a few seconds.
-- `score` shows blast-radius recall 5/10 and 5/5 precision. The other 5 breaks need a model.
+- `run` reports 27 runs, all `ok`.
+- `score` shows recall 3/3 for security, 3/3 for tests, 2/2 each for conventions and infra, and 5/9 for blast-radius, with no wrong findings and no comments on the 8 clean case-runs. The 4 blast-radius misses are behavior changes that need a model.
 - `gate` prints **PASS** and exits 0.
 
 This is the same check CI runs on every push.
@@ -138,7 +137,7 @@ All non-fixture cases are prepared: their SHAs and merge bases are filled in, so
 | Command | What it does |
 | --- | --- |
 | `evals download [--dataset swe-prbench\|qodo\|all]` | Download the public datasets into `data/raw/` |
-| `evals import all` | Import SWE-PRBench, Qodo and the blast-radius fixtures from `data/raw/` |
+| `evals import all` | Import SWE-PRBench and Qodo from `data/raw/`. Fixture cases are written by hand in `cases/fixture/` |
 | `evals split OWNER/REPO ...` | Print which split (`dev`, `test`, `holdout`) a repo's cases land in, before mining it |
 | `evals mine OWNER/REPO --limit 300 --since 2026-07-01` | Mine review comments that a later commit fixed |
 | `evals trace OWNER/REPO ... --since 2026-05-01 --limit 30` | Trace merged bug fixes back to the PR that introduced the fixed lines (SZZ-lite, weak labels) |
@@ -147,7 +146,6 @@ All non-fixture cases are prepared: their SHAs and merge bases are filled in, so
 | `evals prepare [--fetch]` | Fill SHAs and merge bases with `gh` (and optionally fetch commits) |
 | `evals categorize [--export-sample N \| --apply-sample]` | Re-sort keyword-sorted issues to agents by model; check a sample by hand |
 | `evals run --reviewer NAME --set NAME [--split S] --runs 3` | Run a reviewer on a set; parallel and resumable. Each reviewer call gets `BWR_EVAL_RUN` (the run index). GitHub tokens are removed from its environment unless the reviewer's `reviewers.yml` entry lists them under `pass_env` |
-| `evals run-blast-radius [--arms 1,2,3] [--runs 3] [--no-llm]` | Older shortcut: runs the prototype's own eval harness on its fixtures and converts the result. `evals run --reviewer blast-radius…` is the general path |
 | `evals score FILE [--out FILE.md]` | Recall, grounded and augmented precision, clean-PR noise, comments per PR, duplicates, latency, cost. Without `--out`, it writes the `.md` next to the input |
 | `evals compare A B` | Paired comparison of two versions |
 | `evals gate BASELINE CANDIDATE [--max-lost N]` | Pass or fail against `targets.yml` (exit 1 on fail). Fails when the two files share no cases, when the candidate covers fewer cases or errors on more than `max_error_rate` of its runs, and when it loses more than N of the baseline's catches |

@@ -48,16 +48,15 @@ git clone https://github.com/<bandwidth-org>/bandwidth-ai-reviewer   # these two
 git clone https://github.com/<bandwidth-org>/blast-radius-demo
 cd bandwidth-reviewer-evals
 uv sync --group dev --extra judge
-(cd ../bandwidth-ai-reviewer/agents/blast-radius && make setup)
+(cd ../bandwidth-ai-reviewer && uv sync && uv run bwr grammars)
 uv run evals download          # data/raw/: the public datasets (SWE-PRBench, Qodo)
 uv run evals validate && uv run evals stats
-uv run evals run --reviewer blast-radius-rules --set smoke --out runs/smoke.jsonl
-uv run evals gate baselines/smoke-blast-radius-rules.jsonl runs/smoke.jsonl --source fixture --max-lost 0
+uv run evals run --reviewer bwr-rules --set smoke --out runs/smoke.jsonl
+uv run evals gate baselines/smoke-bwr-rules.jsonl runs/smoke.jsonl --source fixture --max-lost 0
 ```
 
 **The layout:**
-- The eval repo expects `bandwidth-ai-reviewer/` and `blast-radius-demo/` in sibling folders. If the agent lives elsewhere, set `BLAST_RADIUS_DIR` to its `agents/blast-radius` folder.
-- When the production reviewer exists, set `BWR_REVIEWER_CMD` (see `reviewers.yml`).
+- The eval repo expects `bandwidth-ai-reviewer/` and `blast-radius-demo/` in sibling folders. If the product lives elsewhere, set `BWR_REVIEWER_CMD` (see `reviewers.yml`).
 
 **What isn't in git, and how to get it back:**
 

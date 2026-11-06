@@ -9,7 +9,6 @@ from collections import Counter
 from pathlib import Path
 
 from . import (
-    adapters,
     bedrock,
     calibrate,
     categorize,
@@ -29,15 +28,11 @@ from .match import match_case
 from .schema import AGENTS
 from .score import compare, report, score
 from .store import (
-    RUNS_DIR,
     PredictionsError,
     load_cases,
     read_predictions,
     split_for,
-    write_predictions,
 )
-
-DEFAULT_REVIEWER = Path(__file__).resolve().parents[3] / "bandwidth-ai-reviewer" / "agents" / "blast-radius"
 
 
 def cmd_import(a) -> None:
@@ -45,8 +40,6 @@ def cmd_import(a) -> None:
         print(f"swe-prbench: {importers.import_swe_prbench()} cases")
     if a.what in ("qodo", "all"):
         print(f"qodo: {importers.import_qodo(resolve_shas=a.resolve_shas)} cases")
-    if a.what in ("fixtures", "all"):
-        print(f"fixtures: {importers.import_blast_fixtures(Path(a.reviewer))} cases")
 
 
 def _preds(path: str):
@@ -82,18 +75,6 @@ def cmd_stats(a) -> None:
                        for e in c.expected)
         print(f"  holdout (release set), {kind}: {dict(hold) or 'none'}")
     print(f"  (validate wants >= {validate.HOLDOUT_MIN_PER_AGENT} holdout issues per agent, real and synthetic together)")
-
-
-def cmd_run_blast(a) -> None:
-    preds = adapters.run_blast_radius(Path(a.reviewer), arms=a.arms, runs=a.runs, llm=not a.no_llm)
-    # One file per arm: scoring groups runs by case, so arms must not share a file.
-    by_arm: dict[str, list] = {}
-    for p in preds:
-        by_arm.setdefault(p.reviewer.split("@")[-1], []).append(p)
-    for arm, arm_preds in by_arm.items():
-        out = Path(a.out_dir) / f"{arm}.jsonl"
-        write_predictions(out, arm_preds)
-        print(f"{len(arm_preds)} predictions -> {out}")
 
 
 def _check_agent(a) -> None:
@@ -375,9 +356,8 @@ def main() -> None:
         p.add_argument("--agent", help="only cases with expected issues for this agent (plus clean cases)")
 
     p = sub.add_parser("import", help="import public benchmarks and fixtures into cases/")
-    p.add_argument("what", choices=["swe-prbench", "qodo", "fixtures", "all"])
+    p.add_argument("what", choices=["swe-prbench", "qodo", "all"])
     p.add_argument("--resolve-shas", action="store_true", help="qodo: look up base/head SHAs with gh (100 calls)")
-    p.add_argument("--reviewer", default=str(DEFAULT_REVIEWER), help="blast-radius reviewer folder (fixtures)")
     p.set_defaults(func=cmd_import)
 
     p = sub.add_parser("mine", help="mine review comments that led to a fix from a GitHub repo")
@@ -391,13 +371,6 @@ def main() -> None:
     filters(p)
     p.set_defaults(func=cmd_stats)
 
-    p = sub.add_parser("run-blast-radius", help="run the blast-radius prototype on its fixtures")
-    p.add_argument("--reviewer", default=str(DEFAULT_REVIEWER))
-    p.add_argument("--arms", default="3")
-    p.add_argument("--runs", type=int, default=1)
-    p.add_argument("--no-llm", action="store_true", help="rules only, no Bedrock")
-    p.add_argument("--out-dir", default=str(RUNS_DIR), help="writes <arm>.jsonl per arm")
-    p.set_defaults(func=cmd_run_blast)
 
     p = sub.add_parser("score", help="score a predictions file")
     p.add_argument("predictions")

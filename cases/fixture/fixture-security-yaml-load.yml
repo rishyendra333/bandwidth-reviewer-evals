@@ -1,0 +1,19 @@
+id: fixture-security-yaml-load
+source: fixture
+label_quality: confirmed
+repo: ../blast-radius-demo
+base: main
+head: fixture/security-yaml-load
+title: load_route_table parses config/routes.yaml with yaml.load and the full (unsafe) yaml.Loader.
+tags:
+- planted
+- security
+max_inline: 2
+expected:
+- id: e1
+  agent: security
+  file: app/route_table.py
+  start_line: 9
+  rule: security/unsafe-deserialization
+  title: yaml.load with yaml.Loader
+notes: load_route_table parses config/routes.yaml with yaml.load and the full (unsafe) yaml.Loader.

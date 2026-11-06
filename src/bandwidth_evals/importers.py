@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import os
 import re
 import subprocess
 from pathlib import Path
@@ -11,8 +10,8 @@ from pathlib import Path
 import yaml
 
 from .categorize import categorize
-from .schema import Case, Expected, MustNotFlag
-from .store import CASES_DIR, RAW_DIR, ROOT, split_for, write_case
+from .schema import Case, Expected
+from .store import CASES_DIR, RAW_DIR, split_for, write_case
 
 DATASETS = {"swe-prbench": "foundry-ai/swe-prbench", "qodo": "Qodo/PR-Review-Bench"}  # Hugging Face dataset ids
 
@@ -150,26 +149,3 @@ def _split_symbol(s: str) -> tuple[str | None, str]:
     return (path or None), name
 
 
-def import_blast_fixtures(reviewer_root: Path) -> int:
-    """The blast-radius prototype's planted fixture branches (eval/fixtures/*.yml in its repo)."""
-    repo_root = reviewer_root.parents[1]
-    count = 0
-    for p in sorted((reviewer_root / "eval" / "fixtures").glob("*.yml")):
-        raw = yaml.safe_load(p.read_text())
-        name = p.stem
-        expected = []
-        for i, e in enumerate(raw.get("expected", []), 1):
-            path, _ = _split_symbol(e["symbol"]) if ":" in e["symbol"] and "#" not in e["symbol"] else (None, "")
-            expected.append(Expected(
-                id=f"e{i}", agent="blast-radius", file=path, symbol=e["symbol"], affected=e.get("affected", []),
-                rule=e.get("rule"), title=", ".join(e.get("change", [])),
-            ))
-        must_not = [MustNotFlag(file=_split_symbol(s)[0], symbol=s) for s in raw.get("must_not_flag", [])]
-        write_case(Case(
-            id=f"fixture-{name}", source="fixture", label_quality="confirmed", split="dev", repo=os.path.relpath(repo_root, ROOT),
-            base="main", head=raw.get("branch", f"fixture/{name}"), title=raw.get("notes", "")[:120],
-            tags=["planted", "blast-radius"], clean=not expected, max_inline=raw.get("max_inline"),
-            expected=expected, must_not_flag=must_not, notes=raw.get("notes", ""),
-        ))
-        count += 1
-    return count

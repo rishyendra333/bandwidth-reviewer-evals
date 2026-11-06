@@ -1,0 +1,19 @@
+id: fixture-security-sql-format
+source: fixture
+label_quality: confirmed
+repo: ../blast-radius-demo
+base: main
+head: fixture/security-sql-format
+title: messages_to builds its SELECT with an f-string around the recipient number and runs it with conn.execute.
+tags:
+- planted
+- security
+max_inline: 2
+expected:
+- id: e1
+  agent: security
+  file: app/message_log.py
+  start_line: 11
+  rule: security/sql-interpolation
+  title: SQL built by f-string from the number argument
+notes: messages_to builds its SELECT with an f-string around the recipient number and runs it with conn.execute.

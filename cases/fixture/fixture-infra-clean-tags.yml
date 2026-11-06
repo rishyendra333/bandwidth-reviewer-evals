@@ -1,0 +1,20 @@
+id: fixture-infra-clean-tags
+source: fixture
+label_quality: confirmed
+repo: ../blast-radius-demo
+base: fixture-base/infra
+head: fixture/infra-clean-tags
+title: Only an Owner tag is added to every resource. No cost change.
+tags:
+- planted
+- infra
+- clean
+clean: true
+max_inline: 0
+must_not_flag:
+- file: infra/gateway.tf
+  why: tag-only change
+- file: infra/data.tf
+  why: tag-only change
+notes: Only an Owner tag is added to every resource. No cost change. Base fixture-base/infra adds what the agent
+  needs at the merge base.
